@@ -41,9 +41,9 @@ fileprivate struct MyView : View {
                 }
             }
         }
-//        .task(id: key) { 
-//            array.removeAll()
-//        }
+        .task(id: key) { 
+            array.removeAll()
+        }
     }
 }
 
