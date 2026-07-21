@@ -1,5 +1,5 @@
 //
-//  FlexFrameLayoutViewController.swift
+//  FlexFrameLayout3DViewController.swift
 //  NativePlayground
 //
 //  Created by Jinwoo Kim on 7/21/26.
@@ -7,6 +7,7 @@
 
 import SwiftUI
 import UIKit
+import _SwiftUIPrivate
 
 fileprivate struct MyView : View {
     var body: some View {
@@ -21,6 +22,9 @@ fileprivate struct MyView : View {
                             minHeight: nil,
                             idealHeight: nil,
                             maxHeight: nil,
+                            minDepth: 50,
+                            idealDepth: 100,
+                            maxDepth: 200,
                             alignment: .center
                         )
                     
@@ -32,6 +36,9 @@ fileprivate struct MyView : View {
                             minHeight: nil,
                             idealHeight: nil,
                             maxHeight: nil,
+                            minDepth: 100,
+                            idealDepth: 150,
+                            maxDepth: 250,
                             alignment: .center
                         )
                 }
@@ -46,6 +53,9 @@ fileprivate struct MyView : View {
                             minHeight: nil,
                             idealHeight: proxy.size.height * 0.3,
                             maxHeight: proxy.size.height * 0.5,
+                            minDepth: 50,
+                            idealDepth: 100,
+                            maxDepth: 200,
                             alignment: .center
                         )
                     
@@ -57,6 +67,9 @@ fileprivate struct MyView : View {
                             minHeight: proxy.size.height * 0.7,
                             idealHeight: nil,
                             maxHeight: proxy.size.height * 0.8,
+                            minDepth: 100,
+                            idealDepth: 150,
+                            maxDepth: 250,
                             alignment: .center
                         )
                 }
@@ -65,7 +78,7 @@ fileprivate struct MyView : View {
     }
 }
 
-final class FlexFrameLayoutViewController : UIViewController {
+final class FlexFrameLayout3DViewController : UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         
