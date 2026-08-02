@@ -1,9 +1,9 @@
-public struct VideoComponent : Component {
-    @MainActor @preconcurrency public static func __fromCore(_ coreComponent: __ComponentRef) -> VideoComponent {
+struct VideoComponent : Component {
+    @MainActor @preconcurrency static func __fromCore(_ coreComponent: __ComponentRef) -> VideoComponent {
         assertUnimplemented()
     }
 
-    @MainActor @preconcurrency public func __toCore(_ coreComponent: __ComponentRef) {
+    @MainActor @preconcurrency func __toCore(_ coreComponent: __ComponentRef) {
         assertUnimplemented()
     }
 
