@@ -9,8 +9,6 @@ import UIKit
 import MySwiftUI
 
 fileprivate struct MyView : View {
-    @AppStorage("testKey") private var flag = false
-    
     var body: some View {
         VStack {
             ForEach(0..<4) { _ in
