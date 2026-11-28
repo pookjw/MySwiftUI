@@ -920,6 +920,10 @@ package struct TextLayoutProperties {
 
 extension TextLayoutProperties {
     struct Flags : OptionSet {
+        static var unknown0: TextLayoutProperties.Flags {
+            return TextLayoutProperties.Flags(rawValue: 1 << 0)
+        }
+        
         var rawValue: UInt8
     }
     
