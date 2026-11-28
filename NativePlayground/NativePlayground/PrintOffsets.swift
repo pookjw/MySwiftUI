@@ -299,6 +299,9 @@ func printOffsets() {
     printFields(SwiftUI::Text.self, isClassType: false)
     printFields("7SwiftUI4FontVAAE06SystemC10DefinitionV", isClassType: false)
     printFields("7SwiftUI4FontVAAE05NamedC10DefinitionV", isClassType: false)
+    printFields("7SwiftUI18ResolvedStyledTextC", isClassType: true)
+    printFields("7SwiftUI20TextLayoutPropertiesV", isClassType: false)
+    printFields("7SwiftUI4TextV18ResolvedPropertiesV", isClassType: false)
     
     print(_mangledTypeName(_UIHostingView<AnyView>.self)!)
     print(NSStringFromClass(_UIHostingView<AnyView>.self))

@@ -1,4 +1,5 @@
 internal import Foundation
+private import CoreGraphics
 
 extension NSAttributedString {
     final var isDynamic: Bool {
@@ -11,6 +12,14 @@ extension NSAttributedString {
     
     struct Metrics {
         // TODO
+    }
+    
+    struct EncodedFontMetrics {
+        private var capHeight: CGFloat
+        private var ascender: CGFloat
+        private var descender: CGFloat
+        private var leading: CGFloat
+        private var outsets: EdgeInsets
     }
 }
 
