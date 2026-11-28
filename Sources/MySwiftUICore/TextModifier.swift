@@ -350,3 +350,17 @@ fileprivate final class StylisticAlternativeTextModifier : AnyTextModifier {
         super.init()
     }
 }
+
+final class CollapsibleTextModifier : AnyTextModifier {
+    override func isStyled(options: Text.ResolveOptions) -> Bool {
+        return false
+    }
+
+    override func modify(style: inout Text.Style, environment: EnvironmentValues) {
+        // noop
+    }
+    
+    override func isEqual(to other: AnyTextModifier) -> Bool {
+        return other is Self
+    }
+}
