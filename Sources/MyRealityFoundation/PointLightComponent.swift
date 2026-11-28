@@ -197,7 +197,7 @@ extension PointLightComponent : DefaultInitializable {
     }
 }
 
-extension PointLightComponent : CustomReflectable {
+@_spi(Internal) extension PointLightComponent : CustomReflectable {
     public var customMirror: Mirror {
         assertUnimplemented()
     }

@@ -54,7 +54,7 @@ extension ImageBasedLightReceiverComponent {
     }
 }
 
-extension ImageBasedLightReceiverComponent : CustomReflectable {
+@_spi(Internal) extension ImageBasedLightReceiverComponent : CustomReflectable {
     public var customMirror: Mirror {
         assertUnimplemented()
     }

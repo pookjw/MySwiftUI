@@ -122,7 +122,7 @@ extension SceneUnderstandingComponent {
     }
 }
 
-extension SceneUnderstandingComponent : CustomReflectable {
+@_spi(Internal) extension SceneUnderstandingComponent : CustomReflectable {
     public var customMirror: Mirror {
         assertUnimplemented()
     }

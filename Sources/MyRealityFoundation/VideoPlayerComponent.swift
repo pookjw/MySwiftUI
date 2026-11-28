@@ -304,7 +304,7 @@ extension VideoPlayerComponent.RenderingStatus : Equatable {}
 @available(watchOS, unavailable)
 extension VideoPlayerComponent.RenderingStatus : Hashable {}
 
-extension VideoPlayerComponent : CustomReflectable {
+@_spi(Internal) extension VideoPlayerComponent : CustomReflectable {
     public var customMirror: Mirror {
         assertUnimplemented()
     }

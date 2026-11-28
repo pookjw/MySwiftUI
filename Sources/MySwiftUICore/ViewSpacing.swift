@@ -45,7 +45,7 @@ public struct ViewSpacing : Sendable {
     }
 }
 
-extension ViewSpacing : CustomStringConvertible {
+@_spi(Internal) extension ViewSpacing : CustomStringConvertible {
     public var description: String {
         assertUnimplemented()
     }

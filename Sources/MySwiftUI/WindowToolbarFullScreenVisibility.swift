@@ -8,7 +8,7 @@ extension View {
 }
 
 @available(iOS 18.0, macOS 15.0, tvOS 18.0, watchOS 11.0, visionOS 2.0, *)
-public struct WindowToolbarFullScreenVisibility : Sendable, Equatable {
+public struct WindowToolbarFullScreenVisibility : Sendable {
     private(set) var role: WindowToolbarFullScreenVisibility.Role
     
     public static let automatic = WindowToolbarFullScreenVisibility(role: .automatic)
@@ -29,6 +29,8 @@ public struct WindowToolbarFullScreenVisibility : Sendable, Equatable {
     @available(visionOS, unavailable)
     public static let onHover = WindowToolbarFullScreenVisibility(role: .onHover)
 }
+
+@_spi(Internal) extension WindowToolbarFullScreenVisibility : Equatable {}
 
 extension WindowToolbarFullScreenVisibility {
     enum Role : Hashable {

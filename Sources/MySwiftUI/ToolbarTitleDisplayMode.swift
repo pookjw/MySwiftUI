@@ -29,7 +29,7 @@ public struct ToolbarTitleDisplayMode {
 extension ToolbarTitleDisplayMode : Sendable {
 }
 
-extension ToolbarTitleDisplayMode : Equatable {}
+@_spi(Internal) extension ToolbarTitleDisplayMode : Equatable {}
 
 extension ToolbarTitleDisplayMode {
     enum Role : Hashable {

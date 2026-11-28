@@ -119,7 +119,7 @@ public struct PhysicsSimulationComponent : Component, Equatable {
     }
 }
 
-extension PhysicsSimulationComponent : CustomReflectable {
+@_spi(Internal) extension PhysicsSimulationComponent : CustomReflectable {
     public var customMirror: Mirror {
         assertUnimplemented()
     }

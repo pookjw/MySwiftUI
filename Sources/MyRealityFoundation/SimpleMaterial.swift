@@ -173,7 +173,7 @@ public struct SimpleMaterial : Material {
     }
 }
 
-extension SimpleMaterial : CustomReflectable {
+@_spi(Internal) extension SimpleMaterial : CustomReflectable {
     public var customMirror: Mirror {
         assertUnimplemented()
     }

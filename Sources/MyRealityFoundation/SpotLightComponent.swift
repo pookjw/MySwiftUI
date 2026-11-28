@@ -183,7 +183,7 @@ extension SpotLightComponent : DefaultInitializable {
     }
 }
 
-extension SpotLightComponent : CustomReflectable {
+@_spi(Internal) extension SpotLightComponent : CustomReflectable {
     public var customMirror: Mirror {
         assertUnimplemented()
     }

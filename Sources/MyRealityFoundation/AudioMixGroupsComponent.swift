@@ -77,7 +77,7 @@ extension AudioMixGroupsComponent : Component {
     }
 }
 
-extension AudioMixGroupsComponent : CustomReflectable {
+@_spi(Internal) extension AudioMixGroupsComponent : CustomReflectable {
     public var customMirror: Mirror {
         assertUnimplemented()
     }
