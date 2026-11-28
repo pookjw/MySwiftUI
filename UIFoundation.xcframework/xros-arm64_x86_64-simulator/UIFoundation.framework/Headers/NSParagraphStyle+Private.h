@@ -3,7 +3,7 @@
 NS_ASSUME_NONNULL_BEGIN
 
 @interface NSParagraphStyle (Private)
-- (NSCompositionLanguage)compositionLanguage; 
+- (NSCompositionLanguage)compositionLanguage;
 @end
 
 NS_ASSUME_NONNULL_END

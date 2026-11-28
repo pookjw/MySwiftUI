@@ -28,7 +28,15 @@ public struct WindowProxy {
 @available(*, unavailable)
 extension WindowProxy : Sendable {}
 
-extension WindowProxy : Hashable {}
+@_spi(Internal) extension WindowProxy : Hashable {
+    public static func == (lhs: WindowProxy, rhs: WindowProxy) -> Bool {
+        assertUnimplemented()
+    }
+    
+    public func hash(into hasher: inout Hasher) {
+        assertUnimplemented()
+    }
+}
 
 extension EnvironmentValues {
     @inline(always)

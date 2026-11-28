@@ -15,7 +15,9 @@ exports:
     _$sSo7UISceneC5UIKitE22_destructionConditionsShyAbCE21_DestructionConditionVGvs,
     __UIWindowSceneSessionRoleVolumetricApplication,
     _NSFontAttributeName ]
-    objc-classes:         [ NSStringDrawingContext ]
+    objc-classes:         [ NSStringDrawingContext,
+    NSTextLayoutManager,
+    NSTextContentStorage ]
     objc-ivars:           [  ]
 --- !tapi-tbd
 tbd-version:     4
