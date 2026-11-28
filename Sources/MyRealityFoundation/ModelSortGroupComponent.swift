@@ -66,7 +66,7 @@ extension ModelSortGroupComponent {
     }
 }
 
-extension ModelSortGroupComponent : CustomReflectable {
+@_spi(Internal) extension ModelSortGroupComponent : CustomReflectable {
     public var customMirror: Mirror {
         assertUnimplemented()
     }

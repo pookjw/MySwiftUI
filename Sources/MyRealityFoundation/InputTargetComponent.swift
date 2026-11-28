@@ -82,7 +82,7 @@ public struct InputTargetComponent : Component, Equatable {
     }
 }
 
-extension InputTargetComponent : CustomReflectable {
+@_spi(Internal) extension InputTargetComponent : CustomReflectable {
     public var customMirror: Mirror {
         assertUnimplemented()
     }

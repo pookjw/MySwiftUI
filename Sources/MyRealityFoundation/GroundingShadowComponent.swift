@@ -114,7 +114,7 @@ extension GroundingShadowComponent.FadeBehaviorNearPhysicalObjects : Equatable {
 @available(tvOS, unavailable)
 extension GroundingShadowComponent.FadeBehaviorNearPhysicalObjects : Hashable {}
 
-extension GroundingShadowComponent : CustomReflectable {
+@_spi(Internal) extension GroundingShadowComponent : CustomReflectable {
     public var customMirror: Mirror {
         assertUnimplemented()
     }

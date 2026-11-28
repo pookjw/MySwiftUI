@@ -29,7 +29,7 @@ public struct AnyMeshBuffer {
     }
 }
 
-extension AnyMeshBuffer : CustomReflectable {
+@_spi(Internal) extension AnyMeshBuffer : CustomReflectable {
     public var customMirror: Mirror {
         assertUnimplemented()
     }

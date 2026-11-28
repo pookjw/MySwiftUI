@@ -436,7 +436,7 @@ extension ManipulationComponent {
 @available(macCatalyst, unavailable)
 extension ManipulationComponent.InputDevice.Kind : RawRepresentable {}
 
-extension ManipulationComponent : CustomReflectable {
+@_spi(Internal) extension ManipulationComponent : CustomReflectable {
     public var customMirror: Mirror {
         assertUnimplemented()
     }

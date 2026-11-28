@@ -16,7 +16,7 @@ extension _IdentifiedViewTree : Sendable {
 }
 
 @available(iOS 13.0, macOS 10.15, tvOS 13.0, watchOS 6.0, *)
-public struct _IdentifiedViewsKey : PreferenceKey {
+public struct _IdentifiedViewsKey {
     public typealias Value = _IdentifiedViewTree
     
     @safe public static nonisolated(unsafe) let defaultValue: _IdentifiedViewTree = {
@@ -27,6 +27,8 @@ public struct _IdentifiedViewsKey : PreferenceKey {
         assertUnimplemented()
     }
 }
+
+@_spi(Internal) extension _IdentifiedViewsKey : PreferenceKey {}
 
 @_spi(Internal) extension _IdentifiedViewsKey : HostPreferenceKey {}
 

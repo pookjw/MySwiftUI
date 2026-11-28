@@ -335,7 +335,7 @@ extension _ColorMatrix {
     }
 }
 
-extension _ColorMatrix : ShapeStyle {
+@_spi(Internal) extension _ColorMatrix : ShapeStyle {
     public func _apply(to shape: inout _ShapeStyle_Shape) {
         assertUnimplemented()
     }

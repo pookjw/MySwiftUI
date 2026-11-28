@@ -113,7 +113,7 @@ extension MeshModelCollection : ExpressibleByArrayLiteral {
     public typealias ArrayLiteralElement = MeshResource.Model
 }
 
-extension MeshModelCollection : CustomReflectable {
+@_spi(Internal) extension MeshModelCollection : CustomReflectable {
     public var customMirror: Mirror {
         assertUnimplemented()
     }

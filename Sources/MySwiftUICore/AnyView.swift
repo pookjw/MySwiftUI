@@ -56,7 +56,7 @@ extension AnyView : DynamicView {
 @available(*, unavailable)
 extension AnyView : Sendable {}
 
-extension AnyView : CustomDebugStringConvertible {
+@_spi(Internal) extension AnyView : CustomDebugStringConvertible {
     public var debugDescription: String {
         assertUnimplemented()
     }

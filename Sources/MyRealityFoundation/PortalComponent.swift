@@ -189,7 +189,7 @@ extension PortalComponent {
     }
 }
 
-extension PortalComponent : CustomReflectable {
+@_spi(Internal) extension PortalComponent : CustomReflectable {
     public var customMirror: Mirror {
         assertUnimplemented()
     }

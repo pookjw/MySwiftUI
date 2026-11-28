@@ -69,7 +69,7 @@ extension DockingRegionComponent {
     }
 }
 
-extension DockingRegionComponent : CustomReflectable {
+@_spi(Internal) extension DockingRegionComponent : CustomReflectable {
     public var customMirror: Mirror {
         assertUnimplemented()
     }

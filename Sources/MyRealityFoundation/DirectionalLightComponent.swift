@@ -173,7 +173,7 @@ extension DirectionalLightComponent : DefaultInitializable {
     }
 }
 
-extension DirectionalLightComponent : CustomReflectable {
+@_spi(Internal) extension DirectionalLightComponent : CustomReflectable {
     public var customMirror: Mirror {
         assertUnimplemented()
     }

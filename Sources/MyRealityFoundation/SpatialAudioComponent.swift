@@ -97,7 +97,7 @@ extension SpatialAudioComponent {
     }
 }
 
-extension SpatialAudioComponent : CustomReflectable {
+@_spi(Internal) extension SpatialAudioComponent : CustomReflectable {
     public var customMirror: Mirror {
         assertUnimplemented()
     }

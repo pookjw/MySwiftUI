@@ -66,7 +66,7 @@ extension WorldComponent {
     }
 }
 
-extension WorldComponent : CustomReflectable {
+@_spi(Internal) extension WorldComponent : CustomReflectable {
     public var customMirror: Mirror {
         assertUnimplemented()
     }
