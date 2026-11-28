@@ -119,6 +119,10 @@ extension _ShapeStyle_Shape {
     enum PreparedTextResult {
         case foregroundColor(Color)
         case foregroundKeyColor
+        
+        func apply(to text: Text) -> Text {
+            assertUnimplemented()
+        }
     }
     
     struct RecursiveStyles : OptionSet {

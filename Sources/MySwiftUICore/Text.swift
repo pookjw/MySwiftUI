@@ -5,6 +5,7 @@ private import os.log
 private import CoreText
 internal import UIFoundation
 internal import AttributeGraph
+package import Spatial
 
 @frozen public struct Text : Equatable, Sendable {
     @usableFromInline
@@ -366,6 +367,27 @@ extension Text {
             assertUnimplemented()
         }
     }
+    
+    struct Sizing {
+        private var storage: Text.Sizing.Storage
+        private var modifiers: [AnyTextSizingModifier]
+        
+        func layoutMargins(
+            for: NSAttributedString,
+            metrics: inout NSAttributedString.EncodedFontMetrics?,
+            layoutProperties: TextLayoutProperties
+        ) -> EdgeInsets {
+            assertUnimplemented()
+        }
+    }
+}
+
+extension Text.Sizing {
+    enum Storage {
+        case standard
+        case uniformLineHeight
+        case adjustsForOversizedCharacters
+    }
 }
 
 @available(iOS 14.0, macOS 11.0, tvOS 14.0, watchOS 7.0, *)
@@ -550,7 +572,15 @@ extension Text {
     }
     
     package struct ResolvedProperties {
-        // TODO
+        private var insets: EdgeInsets // 0x0
+        private var features: Text.ResolvedProperties.Features // 0x20
+        private var styles: [_ShapeStyle_Pack.Style] // 0x28
+        private var transitions: [Text.ResolvedProperties.Transition] // 0x30
+        private var suffix: ResolvedTextSuffix // 0x38
+        private var customAttachments: Text.ResolvedProperties.CustomAttachments // 0x70
+        private var paragraph: Text.ResolvedProperties.Paragraph // 0x78
+        private var multilineTextAlignment: TextAlignment? // 0x98
+        private var links: Text.ResolvedProperties.Links // 0xa0
     }
     
     struct Superscript : Hashable {
@@ -558,7 +588,7 @@ extension Text {
     }
     
     struct CustomAttributes : Hashable {
-        // TODO
+        private var characterIndices: [Int]
     }
     
     public struct LineStyle : Hashable, Sendable {
@@ -602,7 +632,7 @@ extension Text {
 
 extension Text.ResolvedProperties {
     struct CustomAttachments {
-        // TODO
+        private var characterIndices: [Int]
     }
     
     struct Features : OptionSet {
@@ -654,11 +684,14 @@ extension Text.ResolvedProperties {
     }
     
     struct Paragraph {
-        // TODO
+        private var compositionLanguage: NSCompositionLanguage
+        private var languageIdentifiers: Set<String>
+        private var cachedStyle: NSMutableParagraphStyle?
+        private var startIndex: Int
     }
     
     struct Links {
-        // TODO
+        private var ranges: [NSRange]
     }
 }
 
@@ -837,6 +870,1064 @@ extension Text {
         }
     }
     
+    func resolveAttributedStringAndProperties(
+        in environment: EnvironmentValues,
+        includeDefaultAttributes: Bool,
+        options: Text.ResolveOptions,
+        idiom: AnyInterfaceIdiom?
+    ) -> (NSMutableAttributedString?, Text.ResolvedProperties) {
+        assertUnimplemented()
+    }
+}
+
+package struct TextLayoutProperties {
+    private var lineLimit: Int? // 0x0
+    private var lowerLineLimit: Int? // 0x10
+    private var truncationMode: Text.TruncationMode // 0x19
+    private var multilineTextAlignment: TextAlignment // 0x1a
+    private var layoutDirection: LayoutDirection // 0x1b
+    private var transitionStyle: ContentTransition.Style // 0x1c
+    private var minScaleFactor: CGFloat // 0x20
+    private var lineSpacing: CGFloat // 0x28
+    private var lineHeightMultiple: CGFloat // 0x30
+    private var maximumLineHeight: CGFloat // 0x38
+    private var minimumLineHeight: CGFloat // 0x40
+    private var hyphenationFactor: CGFloat // 0x48
+    private var hyphenationDisabled: Bool // 0x50
+    private var writingMode: Text.WritingMode // 0x51
+    private var bodyHeadOutdent: CGFloat // 0x58
+    private var pixelLength: CGFloat // 0x60
+    var textSizing: Text.Sizing // 0x68
+    private var textShape: TextShape // 0x78
+    private var flags: TextLayoutProperties.Flags // 0x90
+}
+
+extension TextLayoutProperties {
+    struct Flags : OptionSet {
+        var rawValue: UInt8
+    }
+    
+    fileprivate struct Key {
+        // TODO
+    }
+}
+
+fileprivate struct ResolvedTextFilter : AsyncAttribute, StatefulRule {
+    @Attribute private(set) var text: Text
+    @Attribute private(set) var environment: EnvironmentValues
+    private(set) var helper: ResolvedTextHelper
+    
+    static var flags: AnyAttribute.TypeFlags {
+        return [.unknown5]
+    }
+    
+    typealias Value = ResolvedStyledText
+    
+    mutating func updateValue() {
+        let (text, textChanged) = self.$text.changedValue(options: [])
+        let (environment, environmentChanged) = self.$environment.changedValue(options: [])
+        
+        let flag: Bool
+        if self.hasValue {
+            // <+168>
+            if textChanged && !(self.helper.lastText == text) {
+                // <+864>
+                flag = true
+            } else {
+                // <+196>
+                if environmentChanged && self.helper.tracker.hasDifferentUsedValues(environment.plist) {
+                    // <+836>
+                    // <+864>
+                    flag = true
+                } else {
+                    // <+260>
+                    if let d8 = self.helper.nextUpdate.time() {
+                        // <+488>
+                        let d9 = self.helper.time
+                        
+                        if !(d9 < d8) {
+                            // <+864>
+                            flag = true
+                        } else {
+                            // <+996>
+                            flag = false
+                        }
+                    } else {
+                        // <+996>
+                        flag = false
+                    }
+                }
+            }
+        } else {
+            // <+324>
+            // <+864>
+            flag = true
+        }
+        
+        if flag {
+            self.value = self.helper.resolve(text, with: environment, sizeFitting: false)!
+        }
+        
+        // <+996>
+        if let d8 = self.helper.nextUpdate.time() {
+            var d0 = self.helper.time
+            
+            if !(d0 < d8) {
+                // <+1216>
+            } else {
+                // <+1084>
+                let graph = ViewGraph.current
+                d0 = graph.nextUpdate.views.time
+                
+                if !(d8 < d0) {
+                    // <+1204>
+                } else {
+                    graph.nextUpdate.views.time = d8
+                    // <+1256>
+                }
+            }
+        } else {
+            // <+1216>
+        }
+        
+        // <+1256>
+    }
+}
+
+struct ResolvedTextHelper : SizeFittingTextResolver {
+    @Attribute private(set) var time: Time // 0x0
+    @WeakAttribute var referenceDate: Date?? // 0x4
+    let includeDefaultAttributes: Bool // 0xc
+    let allowsKeyColors: Bool // 0xd
+    let archiveOptions: ArchivedViewInput.Value // 0xe
+    let features: Text.ResolvedProperties.Features // 0x10
+    let attachmentsAsAuxiliaryMetadata: Bool // 0x12
+    let allowsAccessibilityAttributes: Bool // 0x13
+    let idiom: AnyInterfaceIdiom // 0x18
+    let tracker: PropertyList.Tracker // 0x28
+    private(set) var lastText: Text? // 0x30
+    private(set) var nextUpdate: ResolvedTextHelper.NextUpdate // 0x50 (offset field : 0x3c)
+    private(set) var sizeVariant: TextSizeVariant // 0x78 (offset field : 0x40)
+    
+    typealias Input = (text: Text?, env: EnvironmentValues, renderer: TextRendererBoxBase?)
+    typealias Engine = StyledTextLayoutEngine
+    
+    func shouldUpdate(for input: Self.Input, inputChanged: Bool) -> Bool {
+        assertUnimplemented()
+    }
+    
+    func value(for input: Self.Input) -> SizeFittingTextCacheValue<Self.Engine> {
+        assertUnimplemented()
+    }
+    
+    var narrowerVariant: Self {
+        assertUnimplemented()
+    }
+    
+    func layoutPriority() -> Double {
+        assertUnimplemented()
+    }
+    
+    func ignoresAutomaticPadding() -> Bool {
+        assertUnimplemented()
+    }
+    
+    func requiresSpacingProjection() -> Bool {
+        assertUnimplemented()
+    }
+    
+    func spacing() -> Spacing {
+        assertUnimplemented()
+    }
+    
+    func sizeThatFits(_ proposedSize: _ProposedSize) -> CGSize {
+        assertUnimplemented()
+    }
+    
+    func lengthThatFits(_ proposedSize: _ProposedSize, in axis: Axis) -> CGFloat {
+        assertUnimplemented()
+    }
+    
+    func childGeometries(at viewSize: ViewSize, origin: CGPoint) -> [ViewGeometry] {
+        assertUnimplemented()
+    }
+    
+    func explicitAlignment(_ alignmentKey: AlignmentKey, at viewSize: ViewSize) -> CGFloat? {
+        assertUnimplemented()
+    }
+    
+    func childPlacement(at viewSize: ViewSize) -> _Placement {
+        assertUnimplemented()
+    }
+    
+    func childPlacement(at viewSize: ViewSize, placementContext: _PositionAwarePlacementContext) -> _Placement {
+        assertUnimplemented()
+    }
+    
+    func depthThatFits(_ proposedSize: _ProposedSize3D) -> CGFloat {
+        assertUnimplemented()
+    }
+    
+    func explicitDepthAlignment(_ alignmentKey: DepthAlignmentKey, at viewSize: ViewSize3D) -> CGFloat? {
+        assertUnimplemented()
+    }
+    
+    func requiresTrueDepthLayout() -> Bool {
+        assertUnimplemented()
+    }
+    
+    var debugContentDescription: String? {
+        assertUnimplemented()
+    }
+    
+    mutating func resolve(
+        _ text: Text?,
+        with environment: EnvironmentValues,
+        sizeFitting: Bool
+    ) -> ResolvedStyledText? {
+        /*
+         self -> x20 -> x25
+         text -> x0/x1/x2/x3 -> x19 + 0x1c0 (sp + 0x480) / x19 + 0x1c8 / x19 + 0x1d0 / x26
+         environment -> x4 -> x20
+         sizeFitting -> w5 -> x19 + 0x120 (sp + 0x3e0)
+         */
+        // <+1188>
+        self.tracker.reset()
+        
+        // <+1476>
+        guard var text else {
+            // <+1504>
+            self.nextUpdate = .none
+            return nil
+        }
+       
+        // <+1552>
+        var env = EnvironmentValues(environment.plist, tracker: self.tracker)
+        
+        // <+1664>
+        // self -> x25 -> x19 + 0x1d8 (sp + 0x498)
+        if let referenceDate {
+            env.resolvableStringReferenceDate = referenceDate
+        }
+        
+        // <+1816>
+        if self.sizeVariant != .regular {
+            env.textSizeVariant = self.sizeVariant
+        }
+        
+        // <+2008>
+        self.lastText = text
+        
+        if self.includeDefaultAttributes {
+            // <+2064>
+            var shape = _ShapeStyle_Shape(
+                operation: .prepareText(level: 0),
+                result: .none,
+                environment: env,
+                foregroundStyle: nil,
+                bounds: nil,
+                role: .stroke,
+                substrate: nil
+            )
+            
+            shape.activeRecursiveStyles = [.foreground]
+            
+            let style = env.currentForegroundStyle ?? HierarchicalShapeStyle.sharedPrimary
+            style._apply(to: &shape)
+            
+            if shape.activeRecursiveStyles.contains(.foreground) {
+                shape.activeRecursiveStyles.subtract(.foreground)
+            }
+            
+            if case .preparedText(let result) = shape.result {
+                // <+2376>
+                text = result.apply(to: text)
+            }
+        } else {
+            // <+2264>
+        }
+        
+        var options: Text.ResolveOptions
+        let includeDefaultAttributes: Bool
+        
+        if env.disableLinkColor {
+            if self.allowsAccessibilityAttributes {
+                // <+2308>
+                options = [.disableLinkColor]
+                let accessibilityEnabled = env.accessibilityEnabled
+                
+                // <+2600>
+                if accessibilityEnabled {
+                    options.formUnion([.includeAccessibility])
+                }
+                
+                if self.attachmentsAsAuxiliaryMetadata {
+                    // <+2628>
+                    options.formUnion([.writeAuxiliaryMetadata])
+                    includeDefaultAttributes = true
+                } else {
+                    // <+4076>
+                    includeDefaultAttributes = false
+                    options.formUnion([.includeTransitions])
+                }
+            } else {
+                // <+2336>
+                includeDefaultAttributes = self.attachmentsAsAuxiliaryMetadata
+                options = self.attachmentsAsAuxiliaryMetadata ? [.writeAuxiliaryMetadata, .disableLinkColor] : [.includeTransitions, .disableLinkColor]
+            }
+            
+            // <+2688>
+        } else {
+            // <+2552>
+            if self.allowsAccessibilityAttributes {
+                options = []
+                let accessibilityEnabled = env.accessibilityEnabled
+                
+                if accessibilityEnabled {
+                    options.formUnion([.includeAccessibility])
+                }
+                
+                if self.attachmentsAsAuxiliaryMetadata {
+                    // <+2628>
+                    options.formUnion([.writeAuxiliaryMetadata])
+                    includeDefaultAttributes = true
+                } else {
+                    // <+4076>
+                    includeDefaultAttributes = false
+                    options.formUnion([.includeTransitions])
+                }
+            } else {
+                includeDefaultAttributes = self.attachmentsAsAuxiliaryMetadata
+                options = self.attachmentsAsAuxiliaryMetadata ? [.writeAuxiliaryMetadata] : [.includeTransitions]
+            }
+        }
+        
+        if self.allowsKeyColors {
+            options.formUnion([.allowsKeyColors])
+        }
+        
+        // <+2688>
+        if self.features.contains(.useTextSuffix) {
+            options.formUnion([.allowsTextSuffix])
+        }
+        
+        if self.archiveOptions.flags.contains(.isArchived) {
+            options.formUnion([.includeSupportForRepeatedResolution])
+        }
+        
+        // <+2712>
+        // inlined
+        return unsafe withStableDate(for: self.time) { stableDate in
+            // inlined
+            unsafe env.setLazyStringResolutionDate(stableDate)
+            
+            // <+2972>
+            let (resolved, properties) = text.resolveAttributedStringAndProperties(
+                in: env,
+                includeDefaultAttributes: self.includeDefaultAttributes || includeDefaultAttributes,
+                options: options,
+                idiom: self.idiom
+            )
+            
+            assertUnimplemented()
+        }
+    }
+}
+
+extension ResolvedTextHelper {
+    enum NextUpdate {
+        case time(Time)
+        case recipe(lastTime: Time, SwiftDate: Date, reduceFrequency: Bool, resolved: ResolvedStyledText)
+        case none
+        
+        func time() -> Time? {
+            assertUnimplemented()
+        }
+    }
+}
+
+protocol SizeFittingTextResolver : LayoutEngine {
+    associatedtype Input
+    associatedtype Engine
+    
+    func shouldUpdate(for input: Self.Input, inputChanged: Bool) -> Bool
+    func value(for input: Self.Input) -> SizeFittingTextCacheValue<Self.Engine>
+    var narrowerVariant: Self { get }
+}
+
+struct SizeFittingTextCacheValue<T> {
+    var text: ResolvedStyledText
+    var engine: T
+    var renderer: TextRendererBoxBase?
+}
+
+struct StyledTextLayoutEngine {
+    private var text: ResolvedStyledText
+    private var renderer: TextRendererBoxBase?
+}
+
+struct TextRendererInput : ViewInput {
+    static var defaultValue: WeakAttribute<TextRendererBoxBase> {
+        return WeakAttribute()
+    }
+}
+
+fileprivate struct TextChildQuery<T : TextAccessibilityProvider> : ScrapeableAttribute, AsyncAttribute, Rule {
+    static func scrapeContent(from attribute: AnyAttribute) -> ScrapeableContent.Item? {
+        assertUnimplemented()
+    }
+    
+    @Attribute private(set) var resolvedText: ResolvedStyledText
+    @Attribute private(set) var unresolvedText: Text
+    @WeakAttribute var renderer: TextRendererBoxBase?
+    @Attribute private(set) var environment: EnvironmentValues
+    @Attribute private(set) var position: CGPoint
+    @Attribute private(set) var size: ViewSize
+    @Attribute private(set) var transform: ViewTransform
+    let parentID: ScrapeableID
+    
+    var value: some View {
+        let resolvedText = self.resolvedText
+        let unresolvedText = self.unresolvedText
+        let renderer = self.renderer
+        
+        let needsDrawingGroup: Bool
+        if self.renderer != nil {
+            needsDrawingGroup = self.environment.textRendererAddsDrawingGroup
+        } else {
+            needsDrawingGroup = false
+        }
+        
+        let contentView = AccessibilityStyledTextContentView<T>(
+            text: resolvedText,
+            unresolvedText: unresolvedText,
+            renderer: renderer,
+            needsDrawingGroup: needsDrawingGroup
+        )
+        
+        return contentView.body
+    }
+}
+
+class AnyTextSizingModifier {
+    func updateLayoutMargins(_ insets: inout EdgeInsets) {
+        assertUnimplemented()
+    }
+    
+    func isEqual(to modifier: AnyTextSizingModifier) -> Bool {
+        assertUnimplemented()
+    }
+    
+    init() {}
+}
+
+package struct StyledTextContentView : UnaryView, PrimitiveView, @preconcurrency ShapeStyledLeafView {
+    @safe nonisolated(unsafe) var text: ResolvedStyledText
+    var renderer: TextRendererBoxBase?
+    var needsDrawingGroup: Bool
+    
+    init(text: ResolvedStyledText, renderer: TextRendererBoxBase?, needsDrawingGroup: Bool = false) {
+        self.text = text
+        self.renderer = renderer
+        self.needsDrawingGroup = needsDrawingGroup
+    }
+    
+    package func contains(points: UnsafeBufferPointer<Point3D>, size: CGSize) -> BitVector64 {
+        assertUnimplemented()
+    }
+    
+    package func contentPath(size: CGSize) -> Path {
+        assertUnimplemented()
+    }
+    
+    package func contentPath(size: CGSize, kind: ContentShapeKinds) -> Path {
+        assertUnimplemented()
+    }
+    
+    static var animatesSize: Bool {
+        assertUnimplemented()
+    }
+    
+    func mustUpdate(data: Self.ShapeUpdateData, position: Attribute<CGPoint>, environment: Attribute<EnvironmentValues>) -> Bool {
+        assertUnimplemented()
+    }
+    
+    func shape(in size: CGSize) -> (shape: _ShapeStyle_RenderedShape.Shape, frame: CGRect) {
+        assertUnimplemented()
+    }
+    
+    static var hasBackground: Bool {
+        assertUnimplemented()
+    }
+    
+    func backgroundShape(in size: CGSize) -> (shape: _ShapeStyle_RenderedShape.Shape, frame: CGRect) {
+        assertUnimplemented()
+    }
+    
+    func isClear(styles: _ShapeStyle_Pack) -> Bool {
+        assertUnimplemented()
+    }
+    
+    func finalPlacement(oldIndex: Int, oldPlacedSubviews: [_LazyLayout_PlacedSubview], newPlacedSubviews: [_LazyLayout_PlacedSubview], wasRemovedFromSubviews: Bool, context: AnyRuleContext) -> _Placement {
+        assertUnimplemented()
+    }
+    
+    package nonisolated static func _makeView(view: _GraphValue<StyledTextContentView>, inputs: _ViewInputs) -> _ViewOutputs {
+        let modifier = LinksHoverEffectOverlayModifier.ModifierRule(text: view.value.text)
+        
+        return LinksHoverEffectOverlayModifier
+            .makeDebuggableView(
+                modifier: _GraphValue(modifier),
+                inputs: inputs
+            ) { _, inputs in
+                // $s7SwiftUI31LinksHoverEffectOverlayModifierV9_makeView8modifier6inputs4bodyAA01_I7OutputsVAA11_GraphValueVyACG_AA01_I6InputsVAiA01_N0V_ANtctFZ03$s7a21UI21StyledTextContenti4V05_h21F04view6inputsAA01_F7m6VAA11_no6VyACG_x3_F6P22VtFZAhA01_K0V_AMtcfU0_AA0stuI0VXMtAKyASGTf1nnncn_n
+                return self._makeInnerView(view: view, inputs: inputs)
+            }
+    }
+    
+    fileprivate nonisolated static func _makeInnerView(view: _GraphValue<StyledTextContentView>, inputs: _ViewInputs) -> _ViewOutputs {
+        // x22 + 0x180 (sp + 0x230)
+        let copy_1 = inputs
+        // x22 + 0xc0 (sp + 0x170)
+        var copy_2 = inputs
+        // sp + 0x30
+        let options_1 = copy_1.base.options
+        // view -> sp + 0x34
+        copy_2.base.options.subtract(.viewRequestsLayoutComputer)
+        
+        // <+180>
+        copy_2.preferences.remove(ViewRespondersKey.self)
+        // <+252>
+        let pack = copy_1.base.cachedEnvironment.value.resolvedShapeStyles(
+            for: copy_1,
+            role: .stroke,
+            mode: nil
+        )
+        
+        var outputs: _ViewOutputs
+        
+        if copy_1.preferences.contains(DisplayList.Key.self) || copy_1.preferences.contains(ViewRespondersKey.self) {
+            // <+376>
+            if copy_1[ArchivedViewInput.self].flags.contains(.isArchived) {
+                // <+708>
+                let environment = Attribute(
+                    StyledTextContentView.ArchivedTransitionEnvironment(
+                        view: view.value,
+                        environment: copy_1.environment
+                    )
+                )
+                
+                copy_2.environment = environment
+                
+                let effect = ContentTransitionEffect.Init(
+                    environment: copy_2.environment,
+                    defaultTransition: ContentTransition(
+                        storage: .named(
+                            ContentTransition.NamedTransition(
+                                name: .text(different: true),
+                                layoutDirection: nil,
+                                style: nil
+                            )
+                        )
+                    )
+                )
+                
+                outputs = ContentTransitionEffect.makeDebuggableView(
+                    modifier: _GraphValue(Attribute(effect)),
+                    inputs: copy_2) { _, inputs in
+                        // $s7SwiftUI15_RendererEffectPAAE05_makecD06effect6inputs4bodyAA12_ViewOutputsVAA11_GraphValueVyxG_AA01_I6InputsVAiA01_K0V_ANtctFZAA017ContentTransitionD0V_Tt3B503$s7a14UI21StyledTextni5V010_e63InnerF033_641995D812913A47B866B20B88782376LL4view6inputsAA01_F7j6VAA11_kl13VyACG_AA01_F6M21VtFZAiA01_Q0V_ANtcfU_AA0rsnI0VXMtAKyAUG09AttributeK09AttributeVyAA16_ShapeStyle_PackVGTf1nnnc_n
+                        return StyledTextContentView.makeLeafView(
+                            view: view,
+                            inputs: inputs,
+                            styles: pack,
+                            interpolatorGroup: nil,
+                            data: ()
+                        )
+                    }
+                
+                // <+1356>
+            } else {
+                // <+452>
+                let group = _ShapeStyle_InterpolatorGroup()
+                copy_2.containerPosition = copy_1.animatedPosition()
+                
+                // x22 + 0x120 (sp + 0x1d0)
+                let copy_4 = copy_2
+                
+                outputs = StyledTextContentView.makeLeafView(
+                    view: view,
+                    inputs: copy_4,
+                    styles: pack,
+                    interpolatorGroup: group,
+                    data: ()
+                )
+                
+                outputs.interpolateDisplayList(
+                    group: group,
+                    content: view.value.text,
+                    inputs: copy_1
+                )
+                
+                // <+1356>
+            }
+            
+            // <+1356>
+        } else {
+            // <+1296>
+            outputs = StyledTextContentView.makeLeafView(
+                view: view,
+                inputs: copy_2,
+                styles: pack,
+                interpolatorGroup: nil,
+                data: ()
+            )
+            // <+1356>
+        }
+        
+        // <+1356>
+        if options_1.contains(.viewRequestsLayoutComputer) {
+            outputs.layoutComputer = Attribute(StyledTextLayoutComputer(textView: view.value))
+        }
+        
+        // <+1440>
+        if copy_1.preferences.contains(Text.LayoutKey.self) {
+            let query = TextLayoutQuery(
+                resolvedText: view.value.text,
+                position: copy_1.position,
+                size: copy_1.size.cgSize(),
+                transform: copy_1.transform
+            )
+            
+            outputs.preferences[Text.LayoutKey.self] = Attribute(query)
+        }
+        
+        // <+1628>
+        if copy_1.preferences.contains(ViewRespondersKey.self) {
+            let filter = StyledTextResponderFilter(
+                responder: StyledTextResponder(
+                    view: view.value,
+                    styles: pack,
+                    inputs: copy_1
+                )
+            )
+            
+            outputs.preferences[ViewRespondersKey.self] = Attribute(filter)
+        }
+        
+        // <+1872>
+        if copy_1.preferences.contains(ContentShapePathData.self) {
+            let pathData = Attribute(
+                ContentResponderPathDataRule<StyledTextContentView>(
+                    transform: copy_1.transform,
+                    position: copy_1.position,
+                    size: copy_1.size.cgSize(),
+                    content: view.value,
+                    kinds: OptionalAttribute()
+                )
+            )
+            
+            if copy_1.preferences.contains(ContentShapePathData.self) {
+                outputs.preferences[ContentShapePathData.self] = pathData.toOptional
+            }
+        }
+        
+        // <+2248>
+        return outputs
+    }
+}
+
+package class ResolvedStyledText {
+    package private(set) final var layoutProperties: TextLayoutProperties // 0x10
+    private var layoutMargins: EdgeInsets // 0xa8
+    private var scaleFactorOverride: CGFloat? // 0xc8
+    final let storage: NSAttributedString? // 0xd8
+    private let stylePadding: EdgeInsets // 0xe0
+    final let archiveOptions: ArchivedViewInput.Value // 0x100
+    private let isCollapsible: Bool // 0x102
+    private let features: Text.ResolvedProperties.Features // 0x104
+    private let styles: [_ShapeStyle_Pack.Style] // 0x108
+    private let transitions: [Text.ResolvedProperties.Transition] // 0x110
+    private let links: Text.ResolvedProperties.Links // 0x118
+    private var _computedMaxFontMetrics: NSAttributedString.EncodedFontMetrics? // 0x120
+    
+    func resetCache() {
+        assertUnimplemented()
+    }
+    
+    var drawingMargins: EdgeInsets {
+        assertUnimplemented()
+    }
+    
+    init(
+        storage: NSAttributedString?,
+        layoutProperties: TextLayoutProperties,
+        layoutMargins: EdgeInsets?,
+        stylePadding: EdgeInsets,
+        archiveOptions: ArchivedViewInput.Value,
+        isCollapsible: Bool,
+        features: Text.ResolvedProperties.Features,
+        suffix: ResolvedTextSuffix,
+        attachments: Text.ResolvedProperties.CustomAttachments,
+        styles: [_ShapeStyle_Pack.Style],
+        transitions: [Text.ResolvedProperties.Transition],
+        scaleFactorOverride: CGFloat?,
+        links: Text.ResolvedProperties.Links
+    ) {
+        self._computedMaxFontMetrics = nil
+        self.stylePadding = stylePadding
+        self.layoutProperties = layoutProperties
+        self.scaleFactorOverride = nil
+        self.storage = storage
+        self.archiveOptions = archiveOptions
+        self.isCollapsible = isCollapsible
+        self.features = features
+        self.styles = styles
+        self.transitions = transitions
+        self.links = links
+        
+        if let layoutMargins {
+            // <+520>
+            self.layoutMargins = layoutMargins
+        } else if let storage {
+            // <+320>
+            var metrics: NSAttributedString.EncodedFontMetrics? = nil
+            
+            self.layoutMargins = layoutProperties.textSizing.layoutMargins(
+                for: storage,
+                metrics: &metrics, 
+                layoutProperties: layoutProperties
+            )
+            
+            self._computedMaxFontMetrics = metrics
+        } else {
+            // <+540>
+            self.layoutMargins = .zero
+        }
+    }
+    
+    func lineHeightScalingAdjustment(lineHeightMultiple: CGFloat, maximumLineHeight: CGFloat, minimumLineHeight: CGFloat) -> CGFloat {
+        assertUnimplemented()
+    }
+    
+    var majorAxis: Axis {
+        assertUnimplemented()
+    }
+    
+    func drawingScale(size: CGSize) -> CGFloat {
+        assertUnimplemented()
+    }
+    
+    func spacing() -> Spacing {
+        assertUnimplemented()
+    }
+    
+    func sizeThatFits(_ size: _ProposedSize) -> CGSize {
+        assertUnimplemented()
+    }
+    
+    func size(in size: CGSize) -> CGSize {
+        assertUnimplemented()
+    }
+    
+    func frameSize(in size: CGSize) -> CGSize {
+        assertUnimplemented()
+    }
+    
+    func truncates(in size: _ProposedSize) -> Bool {
+        assertUnimplemented()
+    }
+    
+    func metrics(in size: CGSize, layoutMargins: EdgeInsets?) -> NSAttributedString.Metrics {
+        assertUnimplemented()
+    }
+    
+    func size(in size: CGSize, context: TextDrawingContext) -> CGSize {
+        assertUnimplemented()
+    }
+    
+    func explicitAlignment(_ key: AlignmentKey, at size: CGSize) -> CGFloat? {
+        assertUnimplemented()
+    }
+    
+    func linkURL(at location: CGPoint, in size: CGSize) -> URL? {
+        assertUnimplemented()
+    }
+    
+    func linksHoverEffectViewConfiguration() -> TextLinksHoverEffectViewConfiguration? {
+        assertUnimplemented()
+    }
+    
+    func draw(in: CGRect, with: CGSize, applyingMarginOffsets: Bool, containsResolvable: Bool, context: TextDrawingContext, renderer: TextRendererBoxBase?) {
+        assertUnimplemented()
+    }
+    
+    func layoutValue(in rect: CGRect, with size: CGSize, applyingMarginOffsets: Bool) -> Text.Layout? {
+        assertUnimplemented()
+    }
+    
+    final var needsDynamicRenderingInArchive: Bool {
+        assertUnimplemented()
+    }
+    
+    var needsStyledRendering: Bool {
+        assertUnimplemented()
+    }
+    
+    final func draw(
+        in rect: CGRect,
+        with size: CGSize,
+        applyingMarginOffsets: Bool = true,
+        context: TextDrawingContext = .shared,
+        renderer: TextRendererBoxBase?
+    ) {
+        let isDynamic: Bool
+        if let storage = self.storage {
+            isDynamic = storage.isDynamic
+        } else {
+            isDynamic = false
+        }
+        
+        self.draw(
+            in: rect,
+            with: size,
+            applyingMarginOffsets: applyingMarginOffsets,
+            containsResolvable: isDynamic,
+            context: context,
+            renderer: renderer
+        )
+    }
+    
+    package final var isDynamic: Bool {
+        assertUnimplemented()
+    }
+    
+    package final var isEmpty: Bool {
+        assertUnimplemented()
+    }
+}
+
+class TextRendererBoxBase {
+    let environment: EnvironmentValues
+    
+    init() {
+        assertUnimplemented()
+    }
+}
+
+extension ResolvedStyledText : InterpolatableContent {
+    static var defaultTransition: ContentTransition {
+        assertUnimplemented()
+    }
+    
+    final func requiresTransition(to other: ResolvedStyledText) -> Bool {
+        assertUnimplemented()
+    }
+    
+    final var appliesTransitionsForSizeChanges: Bool {
+        assertUnimplemented()
+    }
+    
+    final var addsDrawingGroup: Bool {
+        assertUnimplemented()
+    }
+    
+    final func modifyTransition(state: inout ContentTransition.State, to other: ResolvedStyledText) {
+        assertUnimplemented()
+    }
+    
+    final func defaultAnimation(to other: ResolvedStyledText) -> Animation? {
+        assertUnimplemented()
+    }
+}
+
+extension ResolvedStyledText : CustomStringConvertible {
+    package var description: String {
+        assertUnimplemented()
+    }
+}
+
+enum ResolvedTextSuffix {
+    case truncated(Text.Layout.Line, [_ShapeStyle_Pack.Style])
+    case alwaysVisible(Text.Layout.Line, [_ShapeStyle_Pack.Style])
+    case none
+}
+
+struct AccessibilityStyledTextContentView<T : TextAccessibilityProvider> : View {
+    var text: ResolvedStyledText
+    var unresolvedText: Text
+    var renderer: TextRendererBoxBase?
+    var needsDrawingGroup: Bool
+    
+    init(text: ResolvedStyledText, unresolvedText: Text, renderer: TextRendererBoxBase?, needsDrawingGroup: Bool) {
+        self.text = text
+        self.unresolvedText = unresolvedText
+        self.renderer = renderer
+        self.needsDrawingGroup = needsDrawingGroup
+    }
+    
+    var body: some View {
+        T.makeView(
+            content: StyledTextContentView(
+                text: self.text,
+                renderer: self.renderer,
+                needsDrawingGroup: self.needsDrawingGroup
+            ),
+            text: self.unresolvedText,
+            resolved: self.text
+        )
+    }
+}
+
+struct EnableLinkHoverEffects : UserDefaultKeyedFeature {
+    static var key: String {
+        return "com.apple.SwiftUI.EnableLinkHoverEffects"
+    }
+    
+    static var defaultValue: Bool {
+        return true
+    }
+    
+    @safe static nonisolated(unsafe) var cachedValue: Bool?
+}
+
+fileprivate struct StyledTextLayoutComputer : AsyncAttribute, StatefulRule {
+    @Attribute private(set) var textView: StyledTextContentView
+    
+    typealias Value = LayoutComputer
+    
+    func updateValue() {
+        assertUnimplemented()
+    }
+}
+
+fileprivate struct TextLayoutQuery : AsyncAttribute, Rule {
+    @Attribute private(set) var resolvedText: ResolvedStyledText
+    @Attribute private(set) var position: CGPoint
+    @Attribute private(set) var size: CGSize
+    @Attribute private(set) var transform: ViewTransform
+    
+    var value: [Text.LayoutKey.AnchoredLayout] {
+        assertUnimplemented()
+    }
+}
+
+struct StyledTextResponderFilter : StatefulRule {
+    let responder: StyledTextResponder
+    
+    typealias Value = [ViewResponder]
+    
+    func updateValue() {
+        assertUnimplemented()
+    }
+}
+
+final class StyledTextResponder : ViewResponder {
+    @Attribute var view: StyledTextContentView // 0x30
+    @Attribute var styles: _ShapeStyle_Pack // 0x34
+    let inputs: _ViewInputs // 0x38
+    let viewSubgraph: Subgraph // 0x90
+    var helper = ContentResponderHelper<ShapeStyledResponderData<StyledTextContentView>>() // 0x98
+    var childSubgraph: Subgraph? = nil // 0x130
+    var childViewSubgraph: Subgraph? = nil // 0x138
+    lazy var gestureGraph: GestureGraph = {
+        // $s7SwiftUI19StyledTextResponderC12gestureGraphAA07GestureG0Cvg
+        assertUnimplemented()
+    }() // 0x140
+    lazy var bindingBridge: any EventBindingBridge & GestureGraphDelegate = {
+        // $s7SwiftUI19StyledTextResponderC13bindingBridgeAA20GestureGraphDelegate_AA012EventBindingG0CXcvgAaE_AGXcyXEfU_
+        assertUnimplemented()
+    }() // 0x148
+    var _gestureContainer: AnyObject? = nil // 0x158
+    
+    init(
+        view: Attribute<StyledTextContentView>,
+        styles: Attribute<_ShapeStyle_Pack>,
+        inputs: _ViewInputs
+    ) {
+        self._view = view
+        self._styles = styles
+        self.inputs = inputs
+        self.viewSubgraph = view.subgraph
+        super.init()
+    }
+    
+    func update() {
+        assertUnimplemented()
+    }
+    
+    override var gestureContainer: AnyObject? {
+        assertUnimplemented()
+    }
+    
+    var eventSources: [EventBindingSource] {
+        assertUnimplemented()
+    }
+    
+    var gestureType: Any.Type {
+        assertUnimplemented()
+    }
+    
+    var relatedAttribute: AnyAttribute {
+        assertUnimplemented()
+    }
+    
+    var isValid: Bool {
+        assertUnimplemented()
+    }
+    
+    func detachContainer() {
+        assertUnimplemented()
+    }
+    
+    override var features: ViewResponder.Features {
+        assertUnimplemented()
+    }
+    
+    override func hitTestPolicy(options: ViewResponder.ContainsPointsOptions) -> ViewResponder.HitTestPolicy {
+        assertUnimplemented()
+    }
+    
+    override func containsGlobalPoints(_ points: [Point3D], cacheKey: UInt32?, options: ViewResponder.ContainsPointsOptions) -> ViewResponder.ContainsPointsResult {
+        assertUnimplemented()
+    }
+    
+    override func addContentPath(to path: inout Path, kind: ContentShapeKinds, in space: CoordinateSpace, observer: (any ContentPathObserver)?) {
+        assertUnimplemented()
+    }
+    
+    func addAccessibilityGeometry(to geometry: inout AccessibilityGeometry3D, in space: CoordinateSpace) {
+        assertUnimplemented()
+    }
+    
+    override func extendPrintTree(string: inout String) {
+        assertUnimplemented()
+    }
+    
+    override func bindEvent(_ type: any EventType) -> ResponderNode? {
+        assertUnimplemented()
+    }
+    
+    override func makeGesture(inputs: _GestureInputs) -> _GestureOutputs<Void> {
+        assertUnimplemented()
+    }
+    
+    override func resetGesture() {
+        assertUnimplemented()
+    }
+}
+
+extension StyledTextContentView {
+    fileprivate struct ArchivedTransitionEnvironment : AsyncAttribute, Rule {
+        @Attribute private(set) var view: StyledTextContentView
+        @Attribute private(set) var environment: EnvironmentValues
+        
+        var value: EnvironmentValues {
+            assertUnimplemented()
+        }
+    }
+}
+
+extension Text {
     fileprivate static func makeCommonAttributes(view: _GraphValue<Text>, inputs: _ViewInputs) -> _ViewOutputs {
         if !inputs[ShouldAttachScrollEdgeEffectTag.self] || inputs[UsingGraphicsRenderer.self] {
             // <+68>
@@ -1070,263 +2161,5 @@ extension Text {
         var value: PlatformTextRepresentableContext {
             assertUnimplemented()
         }
-    }
-}
-
-package struct TextLayoutProperties {
-    // TODO
-}
-
-extension TextLayoutProperties {
-    fileprivate struct Key {
-        // TODO
-    }
-}
-
-fileprivate struct ResolvedTextFilter : AsyncAttribute, StatefulRule {
-    @Attribute private(set) var text: Text
-    @Attribute private(set) var environment: EnvironmentValues
-    private(set) var helper: ResolvedTextHelper
-    
-    static var flags: AnyAttribute.TypeFlags {
-        return [.unknown5]
-    }
-    
-    typealias Value = ResolvedStyledText
-    
-    func updateValue() {
-        let (text, textChanged) = self.$text.changedValue(options: [])
-        let (environment, environmentChanged) = self.$environment.changedValue(options: [])
-        
-        let flag: Bool
-        if self.hasValue {
-            // <+168>
-            if textChanged && !(self.helper.lastText == text) {
-                // <+864>
-                flag = true
-            } else {
-                // <+196>
-                if environmentChanged && self.helper.tracker.hasDifferentUsedValues(environment.plist) {
-                    // <+836>
-                    // <+864>
-                    flag = true
-                } else {
-                    // <+260>
-                    if let d8 = self.helper.nextUpdate.time() {
-                        // <+488>
-                        let d9 = self.helper.time
-                        
-                        if !(d9 < d8) {
-                            // <+864>
-                            flag = true
-                        } else {
-                            // <+996>
-                            flag = false
-                        }
-                    } else {
-                        // <+996>
-                        flag = false
-                    }
-                }
-            }
-        } else {
-            // <+324>
-            // <+864>
-            flag = true
-        }
-        
-        if flag {
-            self.value = self.helper.resolve(text, with: environment, sizeFitting: false)!
-        }
-        
-        // <+996>
-        if let d8 = self.helper.nextUpdate.time() {
-            var d0 = self.helper.time
-            
-            if !(d0 < d8) {
-                // <+1216>
-            } else {
-                // <+1084>
-                let graph = ViewGraph.current
-                d0 = graph.nextUpdate.views.time
-                
-                if !(d8 < d0) {
-                    // <+1204>
-                } else {
-                    graph.nextUpdate.views.time = d8
-                    // <+1256>
-                }
-            }
-        } else {
-            // <+1216>
-        }
-        
-        // <+1256>
-    }
-}
-
-struct ResolvedTextHelper : SizeFittingTextResolver {
-    @Attribute private(set) var time: Time // 0x0
-    @WeakAttribute var referenceDate: Date?? // 0x4
-    let includeDefaultAttributes: Bool // 0xc
-    let allowsKeyColors: Bool // 0xd
-    let archiveOptions: ArchivedViewInput.Value // 0xe
-    let features: Text.ResolvedProperties.Features // 0x10
-    let attachmentsAsAuxiliaryMetadata: Bool // 0x12
-    let allowsAccessibilityAttributes: Bool // 0x13
-    let idiom: AnyInterfaceIdiom // 0x18
-    let tracker: PropertyList.Tracker // 0x28
-    private(set) var lastText: Text? // 0x30
-    private(set) var nextUpdate: ResolvedTextHelper.NextUpdate // 0x50 (offset field : 0x3c)
-    private(set) var sizeVariant: TextSizeVariant // 0x78 (offset field : 0x40)
-    
-    typealias Input = (text: Text?, env: EnvironmentValues, renderer: TextRendererBoxBase?)
-    typealias Engine = StyledTextLayoutEngine
-    
-    func shouldUpdate(for input: Self.Input, inputChanged: Bool) -> Bool {
-        assertUnimplemented()
-    }
-    
-    func value(for input: Self.Input) -> SizeFittingTextCacheValue<Self.Engine> {
-        assertUnimplemented()
-    }
-    
-    var narrowerVariant: Self {
-        assertUnimplemented()
-    }
-    
-    func layoutPriority() -> Double {
-        assertUnimplemented()
-    }
-    
-    func ignoresAutomaticPadding() -> Bool {
-        assertUnimplemented()
-    }
-    
-    func requiresSpacingProjection() -> Bool {
-        assertUnimplemented()
-    }
-    
-    func spacing() -> Spacing {
-        assertUnimplemented()
-    }
-    
-    func sizeThatFits(_ proposedSize: _ProposedSize) -> CGSize {
-        assertUnimplemented()
-    }
-    
-    func lengthThatFits(_ proposedSize: _ProposedSize, in axis: Axis) -> CGFloat {
-        assertUnimplemented()
-    }
-    
-    func childGeometries(at viewSize: ViewSize, origin: CGPoint) -> [ViewGeometry] {
-        assertUnimplemented()
-    }
-    
-    func explicitAlignment(_ alignmentKey: AlignmentKey, at viewSize: ViewSize) -> CGFloat? {
-        assertUnimplemented()
-    }
-    
-    func childPlacement(at viewSize: ViewSize) -> _Placement {
-        assertUnimplemented()
-    }
-    
-    func childPlacement(at viewSize: ViewSize, placementContext: _PositionAwarePlacementContext) -> _Placement {
-        assertUnimplemented()
-    }
-    
-    func depthThatFits(_ proposedSize: _ProposedSize3D) -> CGFloat {
-        assertUnimplemented()
-    }
-    
-    func explicitDepthAlignment(_ alignmentKey: DepthAlignmentKey, at viewSize: ViewSize3D) -> CGFloat? {
-        assertUnimplemented()
-    }
-    
-    func requiresTrueDepthLayout() -> Bool {
-        assertUnimplemented()
-    }
-    
-    var debugContentDescription: String? {
-        assertUnimplemented()
-    }
-    
-    func resolve(_ text: Text?, with environment: EnvironmentValues, sizeFitting: Bool) -> ResolvedStyledText? {
-        assertUnimplemented()
-    }
-}
-
-extension ResolvedTextHelper {
-    enum NextUpdate {
-        case time(Time)
-        case recipe(lastTime: Time, SwiftDate: Date, reduceFrequency: Bool, resolved: ResolvedStyledText)
-        case none
-        
-        func time() -> Time? {
-            assertUnimplemented()
-        }
-    }
-}
-
-protocol SizeFittingTextResolver : LayoutEngine {
-    associatedtype Input
-    associatedtype Engine
-    
-    func shouldUpdate(for input: Self.Input, inputChanged: Bool) -> Bool
-    func value(for input: Self.Input) -> SizeFittingTextCacheValue<Self.Engine>
-    var narrowerVariant: Self { get }
-}
-
-struct SizeFittingTextCacheValue<T> {
-    var text: ResolvedStyledText
-    var engine: T
-    var renderer: TextRendererBoxBase?
-}
-
-struct StyledTextLayoutEngine {
-    private var text: ResolvedStyledText
-    private var renderer: TextRendererBoxBase?
-}
-
-struct TextRendererInput : ViewInput {
-    static var defaultValue: WeakAttribute<TextRendererBoxBase> {
-        return WeakAttribute()
-    }
-}
-
-fileprivate struct TextChildQuery<T : TextAccessibilityProvider> : ScrapeableAttribute, AsyncAttribute, Rule {
-    static func scrapeContent(from attribute: AnyAttribute) -> ScrapeableContent.Item? {
-        assertUnimplemented()
-    }
-    
-    @Attribute private(set) var resolvedText: ResolvedStyledText
-    @Attribute private(set) var unresolvedText: Text
-    @WeakAttribute var renderer: TextRendererBoxBase?
-    @Attribute private(set) var environment: EnvironmentValues
-    @Attribute private(set) var position: CGPoint
-    @Attribute private(set) var size: ViewSize
-    @Attribute private(set) var transform: ViewTransform
-    let parentID: ScrapeableID
-    
-    var value: some View {
-        let resolvedText = self.resolvedText
-        let unresolvedText = self.unresolvedText
-        let renderer = self.renderer
-        
-        let needsDrawingGroup: Bool
-        if self.renderer != nil {
-            needsDrawingGroup = self.environment.textRendererAddsDrawingGroup
-        } else {
-            needsDrawingGroup = false
-        }
-        
-        let contentView = AccessibilityStyledTextContentView<T>(
-            text: resolvedText,
-            unresolvedText: unresolvedText,
-            renderer: renderer,
-            needsDrawingGroup: needsDrawingGroup
-        )
-        
-        return contentView.body
     }
 }

@@ -19,4 +19,8 @@ typedef NS_ENUM(NSUInteger, NSTextEncapsulationPlatterSize) {
     NSTextEncapsulationPlatterSizeNone = 0
 };
 
+typedef NS_ENUM(NSInteger, NSCompositionLanguage) {
+    NSCompositionLanguageNone = 0
+};
+
 #endif
