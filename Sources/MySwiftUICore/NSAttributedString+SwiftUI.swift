@@ -1,4 +1,4 @@
-internal import Foundation
+internal import UIKit
 private import CoreGraphics
 
 extension NSAttributedString {
@@ -10,8 +10,19 @@ extension NSAttributedString {
         assertUnimplemented()
     }
     
+    final func replacingLineBreakModes(_: NSLineBreakMode) -> NSAttributedString {
+        assertUnimplemented()
+    }
+    
     struct Metrics {
-        // TODO
+        private var size: CGSize
+        private let scale: CGFloat
+        private var firstBaseline: CGFloat
+        private var lastBaseline: CGFloat
+        private var baselineAdjustment: CGFloat
+        private var requestedWidth: CGFloat
+        private var numberOfLines: UInt?
+        private var hasTruncatedRanges: Bool
     }
     
     struct EncodedFontMetrics {

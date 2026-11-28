@@ -56,7 +56,7 @@ extension EnvironmentValues {
 }
 
 @unsafe struct StableDate {
-    fileprivate let pointer: UnsafeMutablePointer<Date?>
+    let pointer: UnsafeMutablePointer<Date?>
     fileprivate let time: Time
 }
 

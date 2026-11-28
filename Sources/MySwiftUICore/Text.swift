@@ -632,7 +632,7 @@ extension Text {
 
 extension Text.ResolvedProperties {
     struct CustomAttachments {
-        private var characterIndices: [Int]
+        var characterIndices: [Int]
     }
     
     struct Features : OptionSet {
@@ -881,25 +881,41 @@ extension Text {
 }
 
 package struct TextLayoutProperties {
-    private var lineLimit: Int? // 0x0
-    private var lowerLineLimit: Int? // 0x10
-    private var truncationMode: Text.TruncationMode // 0x19
-    private var multilineTextAlignment: TextAlignment // 0x1a
-    private var layoutDirection: LayoutDirection // 0x1b
-    private var transitionStyle: ContentTransition.Style // 0x1c
-    private var minScaleFactor: CGFloat // 0x20
-    private var lineSpacing: CGFloat // 0x28
-    private var lineHeightMultiple: CGFloat // 0x30
-    private var maximumLineHeight: CGFloat // 0x38
-    private var minimumLineHeight: CGFloat // 0x40
-    private var hyphenationFactor: CGFloat // 0x48
-    private var hyphenationDisabled: Bool // 0x50
-    private var writingMode: Text.WritingMode // 0x51
-    private var bodyHeadOutdent: CGFloat // 0x58
-    private var pixelLength: CGFloat // 0x60
+    var lineLimit: Int? // 0x0
+    var lowerLineLimit: Int? // 0x10
+    var truncationMode: Text.TruncationMode // 0x19
+    var multilineTextAlignment: TextAlignment // 0x1a
+    var layoutDirection: LayoutDirection // 0x1b
+    var transitionStyle: ContentTransition.Style // 0x1c
+    var minScaleFactor: CGFloat // 0x20
+    var lineSpacing: CGFloat // 0x28
+    var lineHeightMultiple: CGFloat // 0x30
+    var maximumLineHeight: CGFloat // 0x38
+    var minimumLineHeight: CGFloat // 0x40
+    var hyphenationFactor: CGFloat // 0x48
+    var hyphenationDisabled: Bool // 0x50
+    var writingMode: Text.WritingMode // 0x51
+    var bodyHeadOutdent: CGFloat // 0x58
+    var pixelLength: CGFloat // 0x60
     var textSizing: Text.Sizing // 0x68
-    private var textShape: TextShape // 0x78
-    private var flags: TextLayoutProperties.Flags // 0x90
+    var textShape: TextShape // 0x78
+    var flags: TextLayoutProperties.Flags // 0x90
+    
+    init() {
+        assertUnimplemented()
+    }
+    
+    init(from environment: EnvironmentValues) {
+        assertUnimplemented()
+    }
+    
+    init(_ environment: EnvironmentValues) {
+        assertUnimplemented()
+    }
+    
+    func update(_ environment: inout EnvironmentValues, from properties: TextLayoutProperties) {
+        assertUnimplemented()
+    }
 }
 
 extension TextLayoutProperties {
@@ -1217,7 +1233,7 @@ struct ResolvedTextHelper : SizeFittingTextResolver {
         
         // <+2712>
         // inlined
-        return unsafe withStableDate(for: self.time) { stableDate in
+        unsafe withStableDate(for: self.time) { stableDate in
             // inlined
             unsafe env.setLazyStringResolutionDate(stableDate)
             
@@ -1229,8 +1245,25 @@ struct ResolvedTextHelper : SizeFittingTextResolver {
                 idiom: self.idiom
             )
             
-            assertUnimplemented()
+            env.stringResolutionDate = unsafe stableDate.pointer.pointee
         }
+        
+        // <+3404>
+        var x190xbc = false
+        
+        for modifier in text.modifiers {
+            guard case .anyTextModifier(let modifier) = modifier else {
+                continue
+            }
+            
+            if modifier is CollapsibleTextModifier {
+                x190xbc = true
+                break
+            }
+        }
+        
+        // <+3512>
+        assertUnimplemented()
     }
 }
 
@@ -1536,220 +1569,12 @@ package struct StyledTextContentView : UnaryView, PrimitiveView, @preconcurrency
     }
 }
 
-package class ResolvedStyledText {
-    package private(set) final var layoutProperties: TextLayoutProperties // 0x10
-    private var layoutMargins: EdgeInsets // 0xa8
-    private var scaleFactorOverride: CGFloat? // 0xc8
-    final let storage: NSAttributedString? // 0xd8
-    private let stylePadding: EdgeInsets // 0xe0
-    final let archiveOptions: ArchivedViewInput.Value // 0x100
-    private let isCollapsible: Bool // 0x102
-    private let features: Text.ResolvedProperties.Features // 0x104
-    private let styles: [_ShapeStyle_Pack.Style] // 0x108
-    private let transitions: [Text.ResolvedProperties.Transition] // 0x110
-    private let links: Text.ResolvedProperties.Links // 0x118
-    private var _computedMaxFontMetrics: NSAttributedString.EncodedFontMetrics? // 0x120
-    
-    func resetCache() {
-        assertUnimplemented()
-    }
-    
-    var drawingMargins: EdgeInsets {
-        assertUnimplemented()
-    }
-    
-    init(
-        storage: NSAttributedString?,
-        layoutProperties: TextLayoutProperties,
-        layoutMargins: EdgeInsets?,
-        stylePadding: EdgeInsets,
-        archiveOptions: ArchivedViewInput.Value,
-        isCollapsible: Bool,
-        features: Text.ResolvedProperties.Features,
-        suffix: ResolvedTextSuffix,
-        attachments: Text.ResolvedProperties.CustomAttachments,
-        styles: [_ShapeStyle_Pack.Style],
-        transitions: [Text.ResolvedProperties.Transition],
-        scaleFactorOverride: CGFloat?,
-        links: Text.ResolvedProperties.Links
-    ) {
-        self._computedMaxFontMetrics = nil
-        self.stylePadding = stylePadding
-        self.layoutProperties = layoutProperties
-        self.scaleFactorOverride = nil
-        self.storage = storage
-        self.archiveOptions = archiveOptions
-        self.isCollapsible = isCollapsible
-        self.features = features
-        self.styles = styles
-        self.transitions = transitions
-        self.links = links
-        
-        if let layoutMargins {
-            // <+520>
-            self.layoutMargins = layoutMargins
-        } else if let storage {
-            // <+320>
-            var metrics: NSAttributedString.EncodedFontMetrics? = nil
-            
-            self.layoutMargins = layoutProperties.textSizing.layoutMargins(
-                for: storage,
-                metrics: &metrics, 
-                layoutProperties: layoutProperties
-            )
-            
-            self._computedMaxFontMetrics = metrics
-        } else {
-            // <+540>
-            self.layoutMargins = .zero
-        }
-    }
-    
-    func lineHeightScalingAdjustment(lineHeightMultiple: CGFloat, maximumLineHeight: CGFloat, minimumLineHeight: CGFloat) -> CGFloat {
-        assertUnimplemented()
-    }
-    
-    var majorAxis: Axis {
-        assertUnimplemented()
-    }
-    
-    func drawingScale(size: CGSize) -> CGFloat {
-        assertUnimplemented()
-    }
-    
-    func spacing() -> Spacing {
-        assertUnimplemented()
-    }
-    
-    func sizeThatFits(_ size: _ProposedSize) -> CGSize {
-        assertUnimplemented()
-    }
-    
-    func size(in size: CGSize) -> CGSize {
-        assertUnimplemented()
-    }
-    
-    func frameSize(in size: CGSize) -> CGSize {
-        assertUnimplemented()
-    }
-    
-    func truncates(in size: _ProposedSize) -> Bool {
-        assertUnimplemented()
-    }
-    
-    func metrics(in size: CGSize, layoutMargins: EdgeInsets?) -> NSAttributedString.Metrics {
-        assertUnimplemented()
-    }
-    
-    func size(in size: CGSize, context: TextDrawingContext) -> CGSize {
-        assertUnimplemented()
-    }
-    
-    func explicitAlignment(_ key: AlignmentKey, at size: CGSize) -> CGFloat? {
-        assertUnimplemented()
-    }
-    
-    func linkURL(at location: CGPoint, in size: CGSize) -> URL? {
-        assertUnimplemented()
-    }
-    
-    func linksHoverEffectViewConfiguration() -> TextLinksHoverEffectViewConfiguration? {
-        assertUnimplemented()
-    }
-    
-    func draw(in: CGRect, with: CGSize, applyingMarginOffsets: Bool, containsResolvable: Bool, context: TextDrawingContext, renderer: TextRendererBoxBase?) {
-        assertUnimplemented()
-    }
-    
-    func layoutValue(in rect: CGRect, with size: CGSize, applyingMarginOffsets: Bool) -> Text.Layout? {
-        assertUnimplemented()
-    }
-    
-    final var needsDynamicRenderingInArchive: Bool {
-        assertUnimplemented()
-    }
-    
-    var needsStyledRendering: Bool {
-        assertUnimplemented()
-    }
-    
-    final func draw(
-        in rect: CGRect,
-        with size: CGSize,
-        applyingMarginOffsets: Bool = true,
-        context: TextDrawingContext = .shared,
-        renderer: TextRendererBoxBase?
-    ) {
-        let isDynamic: Bool
-        if let storage = self.storage {
-            isDynamic = storage.isDynamic
-        } else {
-            isDynamic = false
-        }
-        
-        self.draw(
-            in: rect,
-            with: size,
-            applyingMarginOffsets: applyingMarginOffsets,
-            containsResolvable: isDynamic,
-            context: context,
-            renderer: renderer
-        )
-    }
-    
-    package final var isDynamic: Bool {
-        assertUnimplemented()
-    }
-    
-    package final var isEmpty: Bool {
-        assertUnimplemented()
-    }
-}
-
 class TextRendererBoxBase {
     let environment: EnvironmentValues
     
     init() {
         assertUnimplemented()
     }
-}
-
-extension ResolvedStyledText : InterpolatableContent {
-    static var defaultTransition: ContentTransition {
-        assertUnimplemented()
-    }
-    
-    final func requiresTransition(to other: ResolvedStyledText) -> Bool {
-        assertUnimplemented()
-    }
-    
-    final var appliesTransitionsForSizeChanges: Bool {
-        assertUnimplemented()
-    }
-    
-    final var addsDrawingGroup: Bool {
-        assertUnimplemented()
-    }
-    
-    final func modifyTransition(state: inout ContentTransition.State, to other: ResolvedStyledText) {
-        assertUnimplemented()
-    }
-    
-    final func defaultAnimation(to other: ResolvedStyledText) -> Animation? {
-        assertUnimplemented()
-    }
-}
-
-extension ResolvedStyledText : CustomStringConvertible {
-    package var description: String {
-        assertUnimplemented()
-    }
-}
-
-enum ResolvedTextSuffix {
-    case truncated(Text.Layout.Line, [_ShapeStyle_Pack.Style])
-    case alwaysVisible(Text.Layout.Line, [_ShapeStyle_Pack.Style])
-    case none
 }
 
 struct AccessibilityStyledTextContentView<T : TextAccessibilityProvider> : View {

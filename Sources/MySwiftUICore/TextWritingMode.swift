@@ -1,6 +1,6 @@
 extension Text {
     struct WritingMode {
-        private var storage: Text.WritingMode.Storage
+        private(set) var storage: Text.WritingMode.Storage
     }
 }
 
