@@ -20,12 +20,10 @@ public struct ListItemTint : Sendable {
         )
     }
     
-    public static let monochrome: ListItemTint = {
-        return ListItemTint(
-            effect: .monochrome,
-            isFixed: true
-        )
-    }()
+    public static let monochrome = ListItemTint(
+        effect: .monochrome,
+        isFixed: true
+    )
 }
 
 extension ListItemTint {

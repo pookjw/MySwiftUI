@@ -21,7 +21,6 @@ final class UIKitResponderEventBindingBridge : EventBindingBridge, GestureGraphD
         self.gestureRecognizer.responder = responder
         super.init(eventBindingManager: eventBindingManager)
         self.gestureRecognizer.eventBridge = self
-        self.gestureRecognizer.addTarget(self, action: #selector(flushActions))
     }
     
     public override var eventSources: [any EventBindingSource] {
@@ -44,7 +43,12 @@ final class UIKitResponderEventBindingBridge : EventBindingBridge, GestureGraphD
 }
 
 final class UIKitResponderGestureRecognizer : UIKitGestureRecognizer {
-    weak var responder: AnyGestureResponder?
+    weak var responder: AnyGestureResponder? {
+        didSet {
+            assertUnimplemented()
+        }
+    }
+    
     fileprivate var isDeterminingDynamicFailureRequirement = false
     
     override init() {
@@ -56,7 +60,11 @@ final class UIKitResponderGestureRecognizer : UIKitGestureRecognizer {
     }
     
     override func didAttach(to bridge: EventBindingBridge?) {
-        assertUnimplemented()
+        if let casted = bridge as? UIKitResponderEventBindingBridge {
+            self.addTarget(casted, action: #selector(UIKitResponderEventBindingBridge.flushActions))
+        }
+        
+        super.didAttach(to: bridge)
     }
 
     override var name: String? {
