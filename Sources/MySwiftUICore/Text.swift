@@ -1261,7 +1261,7 @@ struct ResolvedTextHelper : SizeFittingTextResolver {
         }
         
         // <+2712>
-        // x19 + 0x170 / x19 + 0x510
+        // x19 + 0x170 / x19 + 0x510 / x19 + 0x160
         // inlined
         let (resolved, properties, resolutionDate): (NSMutableAttributedString?, Text.ResolvedProperties, Date?) = unsafe withStableDate(for: self.time) { stableDate in
             // inlined
@@ -1360,8 +1360,51 @@ struct ResolvedTextHelper : SizeFittingTextResolver {
             )
         }
         
-        // <+5540>
-        assertUnimplemented()
+        // <+5544>
+        let isDynamic: Bool
+        if let storage = result.storage {
+            isDynamic = storage.isDynamic
+        } else {
+            isDynamic = false
+        }
+        
+        if self.archiveOptions.flags.contains(.isArchived) {
+            // <+5632>
+            self.nextUpdate = .none
+        } else {
+            // <+5584>
+            if self.referenceDate != nil, let referenceDate, referenceDate != nil {
+                // <+7240>
+                self.nextUpdate = .none
+            } else {
+                // <+6784>
+                if isDynamic {
+                    // <+6800>
+                    let reduceFrequency = env.isLuminanceReduced
+                    let lastTime = self.time
+                    
+                    let lastDate: Date
+                    if let resolutionDate {
+                        lastDate = resolutionDate
+                    } else {
+                        _ = self.time
+                        lastDate = .now
+                    }
+                    
+                    self.nextUpdate = .recipe(
+                        lastTime: lastTime,
+                        lastDate: lastDate,
+                        reduceFrequency: reduceFrequency,
+                        resolved: result
+                    )
+                } else {
+                    // <+7240>
+                    self.nextUpdate = .none
+                }
+            }
+        }
+        
+        return result
     }
 }
 
