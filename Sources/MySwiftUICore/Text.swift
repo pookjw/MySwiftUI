@@ -572,15 +572,15 @@ extension Text {
     }
     
     package struct ResolvedProperties {
-        private var insets: EdgeInsets // 0x0
-        private var features: Text.ResolvedProperties.Features // 0x20
-        private var styles: [_ShapeStyle_Pack.Style] // 0x28
-        private var transitions: [Text.ResolvedProperties.Transition] // 0x30
-        private var suffix: ResolvedTextSuffix // 0x38
-        private var customAttachments: Text.ResolvedProperties.CustomAttachments // 0x70
+        private(set) var insets: EdgeInsets // 0x0
+        private(set) var features: Text.ResolvedProperties.Features // 0x20
+        private(set) var styles: [_ShapeStyle_Pack.Style] // 0x28
+        private(set) var transitions: [Text.ResolvedProperties.Transition] // 0x30
+        private(set) var suffix: ResolvedTextSuffix // 0x38
+        private(set) var customAttachments: Text.ResolvedProperties.CustomAttachments // 0x70
         private var paragraph: Text.ResolvedProperties.Paragraph // 0x78
-        private var multilineTextAlignment: TextAlignment? // 0x98
-        private var links: Text.ResolvedProperties.Links // 0xa0
+        private(set) var multilineTextAlignment: TextAlignment? // 0x98
+        private(set) var links: Text.ResolvedProperties.Links // 0xa0
     }
     
     struct Superscript : Hashable {
@@ -880,7 +880,11 @@ extension Text {
     }
 }
 
-package struct TextLayoutProperties {
+package struct TextLayoutProperties : Equatable, ProtobufEncodableMessage, ProtobufDecodableMessage {
+    package static func == (lhs: TextLayoutProperties, rhs: TextLayoutProperties) -> Bool {
+        assertUnimplemented()
+    }
+    
     var lineLimit: Int? // 0x0
     var lowerLineLimit: Int? // 0x10
     var truncationMode: Text.TruncationMode // 0x19
@@ -916,6 +920,14 @@ package struct TextLayoutProperties {
     func update(_ environment: inout EnvironmentValues, from properties: TextLayoutProperties) {
         assertUnimplemented()
     }
+    
+    package init(from decoder: inout ProtobufDecoder) throws {
+        assertUnimplemented()
+    }
+    
+    package func encode(to encoder: inout ProtobufEncoder) throws {
+        assertUnimplemented()
+    }
 }
 
 extension TextLayoutProperties {
@@ -924,11 +936,24 @@ extension TextLayoutProperties {
             return TextLayoutProperties.Flags(rawValue: 1 << 0)
         }
         
+        static var unknown1: TextLayoutProperties.Flags {
+            return TextLayoutProperties.Flags(rawValue: 1 << 1)
+        }
+        
         var rawValue: UInt8
     }
     
-    fileprivate struct Key {
-        // TODO
+    fileprivate struct Key : DerivedEnvironmentKey {
+        static func value(in environment: EnvironmentValues) -> TextLayoutProperties {
+            return TextLayoutProperties(from: environment)
+        }
+    }
+}
+
+extension EnvironmentValues {
+    @inline(always) // 원래 없음
+    var textLayoutProperties: TextLayoutProperties {
+        return self[TextLayoutProperties.Key.self]
     }
 }
 
@@ -1236,20 +1261,23 @@ struct ResolvedTextHelper : SizeFittingTextResolver {
         }
         
         // <+2712>
+        // x19 + 0x170 / x19 + 0x510
         // inlined
-        unsafe withStableDate(for: self.time) { stableDate in
+        let (resolved, properties, resolutionDate): (NSMutableAttributedString?, Text.ResolvedProperties, Date?) = unsafe withStableDate(for: self.time) { stableDate in
             // inlined
             unsafe env.setLazyStringResolutionDate(stableDate)
             
             // <+2972>
-            let (resolved, properties) = text.resolveAttributedStringAndProperties(
+            let result = text.resolveAttributedStringAndProperties(
                 in: env,
                 includeDefaultAttributes: self.includeDefaultAttributes || includeDefaultAttributes,
                 options: options,
                 idiom: self.idiom
             )
             
-            env.stringResolutionDate = unsafe stableDate.pointer.pointee
+            let date = unsafe stableDate.pointer.pointee
+            env.stringResolutionDate = date
+            return (result.0, result.1, date)
         }
         
         // <+3404>
@@ -1267,6 +1295,72 @@ struct ResolvedTextHelper : SizeFittingTextResolver {
         }
         
         // <+3512>
+        let features = properties.features.union(self.features)
+        var layoutProperties = env.textLayoutProperties
+        
+        if let alignment = properties.multilineTextAlignment {
+            layoutProperties.multilineTextAlignment = alignment
+        } 
+        
+        layoutProperties.flags.subtract(.unknown1)
+        if sizeFitting {
+            layoutProperties.flags.formUnion(.unknown1)
+        }
+        
+        let flag: Bool
+        if case .verticalRightToLeft = layoutProperties.writingMode.storage {
+            // <+4248>
+            flag = true
+        } else if !features.intersection([.customRenderer, .useTextLayoutManager, .produceTextLayout, .checkInterpolationStrategy]).isEmpty {
+            // <+4248>
+            flag = true
+        } else if !properties.customAttachments.characterIndices.isEmpty {
+            // <+4248>
+            flag = true
+        } else if case .none = properties.suffix {
+            // <+4104>
+            flag = layoutProperties.textShape.hasExclusion
+        } else {
+            // <+4248>
+            flag = true
+        }
+        
+        let result: ResolvedStyledText
+        if flag {
+            result = ResolvedStyledText.TextLayoutManager(
+                storage: resolved,
+                layoutProperties: layoutProperties,
+                layoutMargins: nil,
+                stylePadding: properties.insets.negatedInsets,
+                archiveOptions: self.archiveOptions,
+                isCollapsible: x190xbc,
+                features: features,
+                suffix: properties.suffix,
+                attachments: properties.customAttachments,
+                styles: properties.styles,
+                transitions: properties.transitions,
+                scaleFactorOverride: nil,
+                links: properties.links
+            )
+        } else {
+            result = ResolvedStyledText.StringDrawing(
+                storage: resolved,
+                layoutProperties: layoutProperties,
+                layoutMargins: nil,
+                stylePadding: properties.insets.negatedInsets,
+                archiveOptions: self.archiveOptions,
+                isCollapsible: x190xbc,
+                features: features,
+                suffix: properties.suffix,
+                attachments: properties.customAttachments,
+                styles: properties.styles,
+                transitions: properties.transitions,
+                scaleFactorOverride: nil,
+                links: properties.links
+            )
+        }
+        
+        // <+5540>
         assertUnimplemented()
     }
 }
@@ -1274,7 +1368,7 @@ struct ResolvedTextHelper : SizeFittingTextResolver {
 extension ResolvedTextHelper {
     enum NextUpdate {
         case time(Time)
-        case recipe(lastTime: Time, SwiftDate: Date, reduceFrequency: Bool, resolved: ResolvedStyledText)
+        case recipe(lastTime: Time, lastDate: Date, reduceFrequency: Bool, resolved: ResolvedStyledText)
         case none
         
         func time() -> Time? {

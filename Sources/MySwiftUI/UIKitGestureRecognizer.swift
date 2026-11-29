@@ -5,7 +5,12 @@ internal import _UIKitPrivate
 
 class UIKitGestureRecognizer : UIGestureRecognizer, EventBindingSource, _UIScrollEventRespondable, _UITransformEventRespondable {
     private static var nextTouchSerialID: UInt32 = 0
-    weak var eventBridge: EventBindingBridge? = nil
+    weak var eventBridge: EventBindingBridge? = nil {
+        didSet {
+            didAttach(to: eventBridge)
+        }
+    }
+    
     final let twoHandedInteractionRelationshipGesture = UIKitRelationshipGestureRecognizer()
     private var inFlightTouchSerialIDs: [ObjectIdentifier : UInt32] = [:]
     private var initialScale: CGFloat = 1.0
@@ -50,7 +55,7 @@ class UIKitGestureRecognizer : UIGestureRecognizer, EventBindingSource, _UIScrol
     }
 
     func didAttach(to bridge: EventBindingBridge?) {
-        assertUnimplemented()
+        // noop
     }
 
     func eventBindingSourceDidUpdate(gestureCategory: GestureCategory, in bridge: EventBindingBridge) {
