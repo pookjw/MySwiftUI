@@ -295,7 +295,7 @@ extension Text {
     
     struct Resolved : ResolvedTextContainer {
         var style: Text.Style // 0x0
-        fileprivate private(set) var attributedString: NSMutableAttributedString? // 0x14 (offset field)
+        private(set) var attributedString: NSMutableAttributedString? // 0x14 (offset field)
         var includeDefaultAttributes: Bool // 0x18 (offset field)
         var idiom: AnyInterfaceIdiom? // 0x1c (offset field)
         var properties: Text.ResolvedProperties // 0x20 (offset field)
@@ -473,7 +473,7 @@ extension AnyTextStorage : CustomDebugStringConvertible {
     }
 }
 
-final class AttributedStringTextStorage : AnyTextStorage {
+final class AttributedStringTextStorage : AnyTextStorage, @unchecked Sendable {
     private let str: AttributedString
     
     override func resolve<C>(into container: inout C, in environment: EnvironmentValues, with options: Text.ResolveOptions) where C : ResolvedTextContainer {
@@ -548,7 +548,7 @@ extension Text {
         private var transition: TextTransitionModifier? // 0x138
         private var scale: Text.Scale? = nil // 0x140
         private var superscript: Text.Superscript? = nil // 0x141
-        fileprivate var typesettingConfiguration = TypesettingConfiguration(languageAwareLineHeightRatio: .automatic) // 0x54 (offset field)
+        var typesettingConfiguration = TypesettingConfiguration(languageAwareLineHeightRatio: .automatic) // 0x54 (offset field)
         private var customAttributes: [TextAttributeModifierBase] = [] // 0x58 (offset field)
         private var adaptiveImageGlyph: AttributedString.AdaptiveImageGlyph? = nil // 0x5c (offset field)
         private var alignment: AttributedString.TextAlignment? = nil // 0x60 (offset field)
@@ -577,11 +577,11 @@ extension Text {
     
     package struct ResolvedProperties {
         private(set) var insets: EdgeInsets // 0x0
-        fileprivate(set) var features: Text.ResolvedProperties.Features // 0x20
-        fileprivate(set) var styles: [_ShapeStyle_Pack.Style] // 0x28
+        var features: Text.ResolvedProperties.Features // 0x20
+        var styles: [_ShapeStyle_Pack.Style] // 0x28
         private(set) var transitions: [Text.ResolvedProperties.Transition] // 0x30
-        fileprivate(set) var suffix: ResolvedTextSuffix // 0x38
-        private(set) var customAttachments: Text.ResolvedProperties.CustomAttachments // 0x70
+        var suffix: ResolvedTextSuffix // 0x38
+        var customAttachments: Text.ResolvedProperties.CustomAttachments // 0x70
         private var paragraph: Text.ResolvedProperties.Paragraph // 0x78
         private(set) var multilineTextAlignment: TextAlignment? // 0x98
         private(set) var links: Text.ResolvedProperties.Links // 0xa0
@@ -660,7 +660,7 @@ extension Text.ResolvedProperties {
         var characterIndices: [Int]
     }
     
-    struct Features : OptionSet {
+    package struct Features : OptionSet {
         static var keyColor: Text.ResolvedProperties.Features {
             return Text.ResolvedProperties.Features(rawValue: 1 << 0)
         }
@@ -701,7 +701,11 @@ extension Text.ResolvedProperties {
             return Text.ResolvedProperties.Features(rawValue: 1 << 9)
         }
         
-        let rawValue: UInt16
+        package let rawValue: UInt16
+        
+        package init(rawValue: UInt16) {
+            self.rawValue = rawValue
+        }
     }
     
     struct Transition {
@@ -848,10 +852,6 @@ extension Text.Encapsulation {
     }
 }
 
-package protocol ResolvableStringAttribute {
-    // TODO
-}
-
 package struct AccessibilitySpeechAttributes {
     // TODO
 }
@@ -897,93 +897,6 @@ extension Text {
         var value: ViewTraitCollection {
             assertUnimplemented()
         }
-    }
-    
-    func resolveAttributedStringAndProperties(
-        in environment: EnvironmentValues,
-        includeDefaultAttributes: Bool,
-        options: Text.ResolveOptions,
-        idiom: AnyInterfaceIdiom?
-    ) -> (NSMutableAttributedString?, Text.ResolvedProperties) {
-        // <+192>
-        var resolved = Text.Resolved()
-        resolved.includeDefaultAttributes = includeDefaultAttributes
-        resolved.idiom = idiom
-        
-        var typesettingConfiguration = environment.typesettingConfiguration
-        
-        switch self.storage {
-        case .verbatim(_):
-            // <+484>
-            break
-        case .anyTextStorage(let storage):
-            if storage.allowsTypesettingLanguage() {
-                // <+484>
-            } else {
-                // <+428>
-                typesettingConfiguration.language = TypesettingLanguage.automatic
-                // <+484>
-            }
-        }
-        
-        // <+484>
-        resolved.style.typesettingConfiguration = typesettingConfiguration
-        
-        // <+516>
-        if options.contains([.allowsKeyColors, .allowsTextSuffix]) {
-            // <+532>
-            switch environment.textSuffix {
-            case .truncated(_, let styles):
-                // <+700>
-                if !styles.isEmpty {
-                    resolved.properties.styles = styles
-                    resolved.properties.features = [.keyColor]
-                }
-            case .alwaysVisible(_, let styles):
-                // <+700>
-                if !styles.isEmpty {
-                    resolved.properties.styles = styles
-                    resolved.properties.features = [.keyColor]
-                }
-            case .none:
-                // <+748>
-                break
-            }
-        } else {
-            // <+752>
-        }
-        
-        self.resolve(into: &resolved, in: environment, with: options)
-        
-        // <+784>
-        if let attributedString = resolved.attributedString {
-            resolved.properties.markParagraphBoundary(
-                at: attributedString.length,
-                in: attributedString,
-                environment: environment
-            )
-        }
-        
-        resolved.properties.suffix = .none
-        
-        guard options.contains(.allowsTextSuffix) else {
-            // <+2304>
-            return (resolved.attributedString, resolved.properties)
-        }
-        
-        // <+944>
-        assertUnimplemented()
-        
-        // <+1872>
-        guard
-            let attributedString = resolved.attributedString,
-            !(attributedString.length <= 0)
-        else {
-            return (resolved.attributedString, resolved.properties)
-        }
-        
-        // <+1900>
-        assertUnimplemented()
     }
 }
 

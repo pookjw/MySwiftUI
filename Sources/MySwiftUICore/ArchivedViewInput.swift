@@ -69,8 +69,8 @@ extension ArchivedViewInput {
         }
     }
     
-    struct DeploymentVersion : Hashable, Comparable, Codable {
-        static func < (lhs : ArchivedViewInput.DeploymentVersion, rhs : ArchivedViewInput.DeploymentVersion) -> Bool {
+    package struct DeploymentVersion : Hashable, Comparable, Codable {
+        package static func < (lhs : ArchivedViewInput.DeploymentVersion, rhs : ArchivedViewInput.DeploymentVersion) -> Bool {
             return lhs.rawValue < rhs.rawValue
         }
         
@@ -89,7 +89,7 @@ extension ArchivedViewInput {
         static var current: ArchivedViewInput.DeploymentVersion {
             return .v7_4
         }
-
+        
         static var v7_4: ArchivedViewInput.DeploymentVersion {
             return ArchivedViewInput.DeploymentVersion(rawValue: 4)
         }
@@ -98,17 +98,17 @@ extension ArchivedViewInput {
             return .v5
         }
         
-        let rawValue: Int8
-
-        init(rawValue: Int8) {
+        package let rawValue: Int8
+        
+        package init(rawValue: Int8) {
             self.rawValue = rawValue
         }
-
-        init(from decoder: any Decoder) throws {
+        
+        package init(from decoder: any Decoder) throws {
             assertUnimplemented()
         }
-
-        func encode(to encoder: any Encoder) throws {
+        
+        package func encode(to encoder: any Encoder) throws {
             assertUnimplemented()
         }
     }
