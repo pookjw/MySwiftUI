@@ -18,6 +18,10 @@ extension NSAttributedString {
         assertUnimplemented()
     }
     
+    convenience init(swiftUIAttributedString: AttributedString, in context: AttributeScopeContext) {
+        assertUnimplemented()
+    }
+    
     struct Metrics {
         private var size: CGSize
         private let scale: CGFloat
