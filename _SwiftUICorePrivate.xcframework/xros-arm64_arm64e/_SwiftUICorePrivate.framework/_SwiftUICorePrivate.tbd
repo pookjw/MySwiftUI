@@ -8,7 +8,10 @@ exports:
     symbols:              [ _$s7SwiftUI11LayoutTraceV8RecorderCMa,
     _$s7SwiftUI11ObjectCacheCMn,
     _$s7SwiftUI12_ViewList_IDV8ExplicitVMa,
-    _$s7SwiftUI24CUIDesignLibraryCacheKeyV5PropsVMa ]
+    _$s7SwiftUI24CUIDesignLibraryCacheKeyV5PropsVMa,
+    _$s7SwiftUI4TextV5StyleV0cD5ColorO7defaultyA2GmFWC,
+    _$s7SwiftUI4TextV5StyleV0cD5ColorOMa,
+    _$s7SwiftUI4TextV5StyleV0cD5ColorO8implicityA2GmFWC ]
     objc-classes:         [  ]
     objc-ivars:           [  ]
 reexported-libraries:

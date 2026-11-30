@@ -522,7 +522,7 @@ package class AnyTextStorage {
     package init() {}
     
     package func resolve<C>(into container: inout C, in environment: EnvironmentValues, with options: Text.ResolveOptions) where C : ResolvedTextContainer {
-        assertUnimplemented()
+        fatalError()
     }
     
     package func resolvesToEmpty(in environment: EnvironmentValues, with options: Text.ResolveOptions) -> Bool {
@@ -559,7 +559,10 @@ final class AttributedStringTextStorage : AnyTextStorage, @unchecked Sendable {
     private let str: AttributedString
     
     override func resolve<C>(into container: inout C, in environment: EnvironmentValues, with options: Text.ResolveOptions) where C : ResolvedTextContainer {
-        assertUnimplemented()
+        let str = self.str
+        let context = environment.attributeScopeContext
+        let string = NSAttributedString(swiftUIAttributedString: str, in: context)
+        container.append(string, in: environment, with: options)
     }
     
     override func resolvesToEmpty(in environment: EnvironmentValues, with options: Text.ResolveOptions) -> Bool {
@@ -615,7 +618,7 @@ extension Text {
     package struct Style {
         fileprivate var baseFont: Text.Style.TextStyleFont = .implicit // 0x0
         fileprivate var fontModifiers: [AnyFontModifier] = [] // 0x8
-        fileprivate var color: Text.Style.TextStyleColor = .implicit // 0x10
+        var color: Text.Style.TextStyleColor = .implicit // 0x10
         private var backgroundColor: Color? = nil // 0x18
         fileprivate var baselineOffset: CGFloat? = nil // 0x20
         fileprivate var kerning: CGFloat? = nil // 0x30

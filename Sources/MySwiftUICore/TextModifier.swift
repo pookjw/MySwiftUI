@@ -369,7 +369,7 @@ final class TextForegroundKeyColorModifier : AnyTextModifier {
     @safe static nonisolated(unsafe) let shared = TextForegroundKeyColorModifier()
     
     override func modify(style: inout Text.Style, environment: EnvironmentValues) {
-        assertUnimplemented()
+        style.color = .foregroundKeyColor(base: style.color.baseStyle(in: environment))
     }
     
     override func isEqual(to other: AnyTextModifier) -> Bool {
@@ -390,7 +390,7 @@ extension Text.Style {
     
     enum TextStyleColor {
         case explicit(AnyShapeStyle)
-        case foregroundKeyColor(base: AnyShapeStyle)
+        case foregroundKeyColor(base: AnyShapeStyle) // 0x4000000000000000
         case implicit // 0x8000000000000000
         case `default` // 0x8000000000000008
         
@@ -414,7 +414,20 @@ extension Text.Style {
         }
         
         fileprivate func baseStyle(in environment: EnvironmentValues) -> AnyShapeStyle {
-            assertUnimplemented()
+            switch self {
+            case .explicit(let style):
+                // <+48>
+                return style
+            case .foregroundKeyColor(let style):
+                // <+40>
+                return style
+            case .implicit:
+                // <+76>
+                return environment.foregroundStyle ?? HierarchicalShapeStyle.sharedPrimary
+            case .default:
+                // <+100>
+                return environment.defaultForegroundStyle ?? HierarchicalShapeStyle.sharedPrimary
+            }
         }
     }
     
