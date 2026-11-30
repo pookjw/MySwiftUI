@@ -10,8 +10,8 @@ extension CGSize {
     @available(iOS 18.0, macOS 15.0, tvOS 18.0, watchOS 11.0, visionOS 2.0, *)
     @inlinable package func scaledBy(x: CGFloat = 1, y: CGFloat = 1) -> CGSize {
         
-        return CGSize(width: width == 0 ? 0 : width * x,
-                      height: height == 0 ? 0 : height * y)
+        return CGSize(width: x == 0 ? 0 : width * x,
+                      height: y == 0 ? 0 : height * y)
     }
     
     @available(iOS 18.0, macOS 15.0, tvOS 18.0, watchOS 11.0, visionOS 2.0, *)

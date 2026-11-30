@@ -56,6 +56,10 @@ package import Spatial
         package static func == (lhs: Text.Modifier, rhs: Text.Modifier) -> Bool {
             assertUnimplemented()
         }
+        
+        func modify(style: inout Text.Style, environment: EnvironmentValues) {
+            assertUnimplemented()
+        }
     }
     
     @usableFromInline
@@ -113,13 +117,18 @@ package import Spatial
         }
     }
     
-    func resolve<T : ResolvedTextContainer>(into container: inout T, in environmentValues: EnvironmentValues, with options: Text.ResolveOptions) {
-        let _ = container.style
+    func resolve<T : ResolvedTextContainer>(into container: inout T, in environment: EnvironmentValues, with options: Text.ResolveOptions) {
+        let style = container.style
         
-        if modifiers.isEmpty {
-            storage.resolve(into: &container, in: environmentValues, with: options)
+        if self.modifiers.isEmpty {
+            self.storage.resolve(into: &container, in: environment, with: options)
         } else {
-            assertUnimplemented()
+            for modifier in self.modifiers.reversed() {
+                modifier.modify(style: &container.style, environment: environment)
+            }
+            
+            self.storage.resolve(into: &container, in: environment, with: options)
+            container.style = style
         }
     }
 }
@@ -493,7 +502,7 @@ final class AttributedStringTextStorage : AnyTextStorage, @unchecked Sendable {
     }
     
     override func allowsTypesettingLanguage() -> Bool {
-        assertUnimplemented()
+        return true
     }
     
     override var localizationInfo: _LocalizationInfo {

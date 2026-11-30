@@ -54,14 +54,13 @@ void _UIKitAddSubview(UIView *fromView, UIView *toView, NSInteger index) {
         return;
     }
     
-    NSInteger nextIndex = index + 1;
+    NSInteger nextIndex = (NSInteger)((NSUInteger)index + 1);
     if (nextIndex < count) {
         CALayer *sublayer = sublayers[nextIndex];
         if (sublayer == fromLayer) {
             // <+272>
             fromLayer = sublayers[index];
             assert(fromLayer != nil);
-            index = count;
         }
     }
     
