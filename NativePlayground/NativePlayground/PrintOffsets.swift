@@ -306,6 +306,7 @@ func printOffsets() {
     printFields("So18NSAttributedStringC7SwiftUIE12MetricsCacheV", isClassType: false)
     printFields("7SwiftUI18ResolvedStyledTextC13StringDrawingC", isClassType: true)
     printFields("7SwiftUI4TextV5StyleV", isClassType: false)
+    printFields(SwiftUI::AttributedTextFormatting.ValueConstraint<MyScope, ASKey>.self, isClassType: false)
     
     print(_mangledTypeName(_UIHostingView<AnyView>.self)!)
     print(NSStringFromClass(_UIHostingView<AnyView>.self))
@@ -322,4 +323,12 @@ fileprivate struct TestKey : _ViewTraitKey {
     static var defaultValue: Int {
         return 0
     }
+}
+
+fileprivate struct MyScope : AttributeScope {
+}
+
+fileprivate struct ASKey : AttributedStringKey {
+    typealias Value = CGFloat
+    static let name: String = "test"
 }
