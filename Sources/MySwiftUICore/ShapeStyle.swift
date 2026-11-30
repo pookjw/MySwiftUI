@@ -121,7 +121,18 @@ extension _ShapeStyle_Shape {
         case foregroundKeyColor
         
         func apply(to text: Text) -> Text {
-            assertUnimplemented()
+            switch self {
+            case .foregroundColor(let color):
+                var text = text
+                text.modifiers.append(.color(color))
+                return text
+            case .foregroundKeyColor:
+                let modifier = TextForegroundKeyColorModifier.shared
+                
+                var text = text
+                text.modifiers.append(.anyTextModifier(modifier))
+                return text
+            }
         }
     }
     
