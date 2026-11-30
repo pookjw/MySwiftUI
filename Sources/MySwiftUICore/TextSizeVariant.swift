@@ -1,23 +1,23 @@
 // 22A2F77020526CCA53FF38DE37184183
 
-struct TextSizeVariant : Hashable, Comparable, Codable, RawRepresentable {
-    static func < (lhs : TextSizeVariant, rhs : TextSizeVariant) -> Bool {
+package struct TextSizeVariant : Hashable, Comparable, Codable, RawRepresentable {
+    package static func < (lhs : TextSizeVariant, rhs : TextSizeVariant) -> Bool {
         return rhs.rawValue < lhs.rawValue
     }
     
-    static var regular: TextSizeVariant {
+    package static var regular: TextSizeVariant {
         return TextSizeVariant(rawValue: 0)
     }
     
-    static var compact: TextSizeVariant {
+    package static var compact: TextSizeVariant {
         return TextSizeVariant(rawValue: 1)
     }
     
-    static var small: TextSizeVariant {
+    package  static var small: TextSizeVariant {
         return TextSizeVariant(rawValue: 2)
     }
     
-    static var tiny: TextSizeVariant {
+    package static var tiny: TextSizeVariant {
         return TextSizeVariant(rawValue: 3)
     }
     
@@ -33,9 +33,9 @@ struct TextSizeVariant : Hashable, Comparable, Codable, RawRepresentable {
         return TextSizeVariant(rawValue: rawValue + 1)
     }
     
-    var rawValue: Int
+    package var rawValue: Int
     
-    init(rawValue: Int) {
+    package init(rawValue: Int) {
         self.rawValue = rawValue
     }
 }

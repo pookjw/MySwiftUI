@@ -70,6 +70,8 @@ extension NSAttributedString.Key {
     static var updateSchedule: NSAttributedString.Key {
         assertUnimplemented()
     }
+    
+    static let resolvableTextSegment: NSAttributedString.Key = { assertUnimplemented() }()
 }
 
 extension ResolvedStyledText {
