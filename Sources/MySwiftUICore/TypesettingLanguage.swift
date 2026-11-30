@@ -5,8 +5,8 @@ package struct TypesettingConfiguration : Equatable {
         assertUnimplemented()
     }
     
-    package private(set) var language: TypesettingLanguage = .automatic
-    private var languageAwareLineHeightRatio: TypesettingLanguageAwareLineHeightRatio = .automatic
+    package internal(set) var language: TypesettingLanguage = .automatic // 0x0
+    private var languageAwareLineHeightRatio: TypesettingLanguageAwareLineHeightRatio = .automatic // 0x14 (offset field)
     
     init(language: TypesettingLanguage = .automatic, languageAwareLineHeightRatio: TypesettingLanguageAwareLineHeightRatio = .automatic) {
         self.language = language

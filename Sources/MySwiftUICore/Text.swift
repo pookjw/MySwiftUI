@@ -294,15 +294,19 @@ extension Text {
     }
     
     struct Resolved : ResolvedTextContainer {
-        init() {
-            assertUnimplemented()
-        }
+        var style: Text.Style // 0x0
+        fileprivate private(set) var attributedString: NSMutableAttributedString? // 0x14 (offset field)
+        var includeDefaultAttributes: Bool // 0x18 (offset field)
+        var idiom: AnyInterfaceIdiom? // 0x1c (offset field)
+        var properties: Text.ResolvedProperties // 0x20 (offset field)
         
-        var style: Text.Style
-        private var attributedString: NSMutableAttributedString?
-        var includeDefaultAttributes: Bool
-        var idiom: AnyInterfaceIdiom?
-        var properties: Text.ResolvedProperties
+        init() {
+            self.style = Text.Style()
+            self.attributedString = nil
+            self.includeDefaultAttributes = true
+            self.idiom = nil
+            self.properties = Text.ResolvedProperties()
+        }
         
         mutating func append<S>(_ string: S, in environment: EnvironmentValues, with options: Text.ResolveOptions, isUniqueSizeVariant: Bool) where S : StringProtocol {
             assertUnimplemented()
@@ -452,7 +456,7 @@ package class AnyTextStorage {
     }
     
     package func allowsTypesettingLanguage() -> Bool {
-        assertUnimplemented()
+        return false
     }
     
     package var localizationInfo: _LocalizationInfo {
@@ -527,30 +531,30 @@ extension ResolvedTextContainer {
 
 extension Text {
     package struct Style {
-        private var baseFont: Text.Style.TextStyleFont = .implicit
-        private var fontModifiers: [AnyFontModifier] = []
-        private var color: Text.Style.TextStyleColor = .default
-        private var backgroundColor: Color? = nil
-        private var baselineOffset: CGFloat? = nil
-        private var kerning: CGFloat? = nil
-        private var tracking: CGFloat? = nil
-        private var strikethrough: Text.Style.LineStyle = .implicit
-        private var underline: Text.Style.LineStyle = .implicit
-        private var encapsulation: Text.Encapsulation? = nil
-        private var speech: AccessibilitySpeechAttributes? = nil
-        private var accessibility: AccessibilityTextAttributes? = nil
-        private var glyphInfo: CTGlyphInfo? = nil
-        private var shadow: TextShadowModifier? = nil
-        private var transition: TextTransitionModifier?
-        private var scale: Text.Scale? = nil
-        private var superscript: Text.Superscript? = nil
-        private var typesettingConfiguration = TypesettingConfiguration(languageAwareLineHeightRatio: .automatic)
-        private var customAttributes: [TextAttributeModifierBase] = []
-        private var adaptiveImageGlyph: AttributedString.AdaptiveImageGlyph? = nil
-        private var alignment: AttributedString.TextAlignment? = nil
-        private var writingDirection: AttributedString.WritingDirection? = nil
-        private var lineHeight: AttributedString.LineHeight? = nil
-        var clearedFontModifiers: Set<ObjectIdentifier> = []
+        private var baseFont: Text.Style.TextStyleFont = .implicit // 0x0
+        private var fontModifiers: [AnyFontModifier] = [] // 0x8
+        private var color: Text.Style.TextStyleColor = .default // 0x10
+        private var backgroundColor: Color? = nil // 0x18
+        private var baselineOffset: CGFloat? = nil // 0x20
+        private var kerning: CGFloat? = nil // 0x30
+        private var tracking: CGFloat? = nil // 0x40
+        private var strikethrough: Text.Style.LineStyle = .implicit // 0x50
+        private var underline: Text.Style.LineStyle = .implicit // 0x60
+        private var encapsulation: Text.Encapsulation? = nil // 0x70
+        private var speech: AccessibilitySpeechAttributes? = nil // 0xd8
+        private var accessibility: AccessibilityTextAttributes? = nil // 0x100
+        private var glyphInfo: CTGlyphInfo? = nil // 0x128
+        private var shadow: TextShadowModifier? = nil // 0x130
+        private var transition: TextTransitionModifier? // 0x138
+        private var scale: Text.Scale? = nil // 0x140
+        private var superscript: Text.Superscript? = nil // 0x141
+        fileprivate var typesettingConfiguration = TypesettingConfiguration(languageAwareLineHeightRatio: .automatic) // 0x54 (offset field)
+        private var customAttributes: [TextAttributeModifierBase] = [] // 0x58 (offset field)
+        private var adaptiveImageGlyph: AttributedString.AdaptiveImageGlyph? = nil // 0x5c (offset field)
+        private var alignment: AttributedString.TextAlignment? = nil // 0x60 (offset field)
+        private var writingDirection: AttributedString.WritingDirection? = nil // 0x64 (offset field)
+        private var lineHeight: AttributedString.LineHeight? = nil // 0x68 (offset field)
+        var clearedFontModifiers: Set<ObjectIdentifier> = [] // 0x6c (offset field)
         
         init() {}
         
@@ -573,14 +577,35 @@ extension Text {
     
     package struct ResolvedProperties {
         private(set) var insets: EdgeInsets // 0x0
-        private(set) var features: Text.ResolvedProperties.Features // 0x20
-        private(set) var styles: [_ShapeStyle_Pack.Style] // 0x28
+        fileprivate(set) var features: Text.ResolvedProperties.Features // 0x20
+        fileprivate(set) var styles: [_ShapeStyle_Pack.Style] // 0x28
         private(set) var transitions: [Text.ResolvedProperties.Transition] // 0x30
-        private(set) var suffix: ResolvedTextSuffix // 0x38
+        fileprivate(set) var suffix: ResolvedTextSuffix // 0x38
         private(set) var customAttachments: Text.ResolvedProperties.CustomAttachments // 0x70
         private var paragraph: Text.ResolvedProperties.Paragraph // 0x78
         private(set) var multilineTextAlignment: TextAlignment? // 0x98
         private(set) var links: Text.ResolvedProperties.Links // 0xa0
+        
+        init() {
+            self.features = []
+            self.insets = .zero
+            self.styles = []
+            self.transitions = []
+            self.suffix = .none
+            self.customAttachments = Text.ResolvedProperties.CustomAttachments(characterIndices: [])
+            self.paragraph = Text.ResolvedProperties.Paragraph(
+                compositionLanguage: .none,
+                languageIdentifiers: [],
+                cachedStyle: nil,
+                startIndex: 0
+            )
+            self.multilineTextAlignment = nil
+            self.links = Text.ResolvedProperties.Links(ranges: [])
+        }
+        
+        mutating func markParagraphBoundary(at: Int, in: NSAttributedString, environment: EnvironmentValues) {
+            assertUnimplemented()
+        }
     }
     
     struct Superscript : Hashable {
@@ -684,14 +709,18 @@ extension Text.ResolvedProperties {
     }
     
     struct Paragraph {
-        private var compositionLanguage: NSCompositionLanguage
-        private var languageIdentifiers: Set<String>
-        private var cachedStyle: NSMutableParagraphStyle?
-        private var startIndex: Int
+        var compositionLanguage: NSCompositionLanguage
+        private(set) var languageIdentifiers: Set<String>
+        private(set) var cachedStyle: NSMutableParagraphStyle?
+        private(set) var startIndex: Int
     }
     
     struct Links {
         private var ranges: [NSRange]
+        
+        init(ranges: [NSRange] = []) {
+            self.ranges = ranges
+        }
     }
 }
 
@@ -876,6 +905,84 @@ extension Text {
         options: Text.ResolveOptions,
         idiom: AnyInterfaceIdiom?
     ) -> (NSMutableAttributedString?, Text.ResolvedProperties) {
+        // <+192>
+        var resolved = Text.Resolved()
+        resolved.includeDefaultAttributes = includeDefaultAttributes
+        resolved.idiom = idiom
+        
+        var typesettingConfiguration = environment.typesettingConfiguration
+        
+        switch self.storage {
+        case .verbatim(_):
+            // <+484>
+            break
+        case .anyTextStorage(let storage):
+            if storage.allowsTypesettingLanguage() {
+                // <+484>
+            } else {
+                // <+428>
+                typesettingConfiguration.language = TypesettingLanguage.automatic
+                // <+484>
+            }
+        }
+        
+        // <+484>
+        resolved.style.typesettingConfiguration = typesettingConfiguration
+        
+        // <+516>
+        if options.contains([.allowsKeyColors, .allowsTextSuffix]) {
+            // <+532>
+            switch environment.textSuffix {
+            case .truncated(_, let styles):
+                // <+700>
+                if !styles.isEmpty {
+                    resolved.properties.styles = styles
+                    resolved.properties.features = [.keyColor]
+                }
+            case .alwaysVisible(_, let styles):
+                // <+700>
+                if !styles.isEmpty {
+                    resolved.properties.styles = styles
+                    resolved.properties.features = [.keyColor]
+                }
+            case .none:
+                // <+748>
+                break
+            }
+        } else {
+            // <+752>
+        }
+        
+        self.resolve(into: &resolved, in: environment, with: options)
+        
+        // <+784>
+        if let attributedString = resolved.attributedString {
+            resolved.properties.markParagraphBoundary(
+                at: attributedString.length,
+                in: attributedString,
+                environment: environment
+            )
+        }
+        
+        resolved.properties.suffix = .none
+        
+        guard options.contains(.allowsTextSuffix) else {
+            // <+2304>
+            return (resolved.attributedString, resolved.properties)
+        }
+        
+        // <+944>
+        assertUnimplemented()
+        
+        // <+1872>
+        guard
+            let attributedString = resolved.attributedString,
+            !(attributedString.length <= 0)
+        else {
+            return (resolved.attributedString, resolved.properties)
+        }
+        
+        // <+1900>
         assertUnimplemented()
     }
 }

@@ -364,3 +364,15 @@ final class CollapsibleTextModifier : AnyTextModifier {
         return other is Self
     }
 }
+
+final class TextForegroundKeyColorModifier : AnyTextModifier {
+    @safe static nonisolated(unsafe) let shared = TextForegroundKeyColorModifier()
+    
+    override func modify(style: inout Text.Style, environment: EnvironmentValues) {
+        assertUnimplemented()
+    }
+    
+    override func isEqual(to other: AnyTextModifier) -> Bool {
+        assertUnimplemented()
+    }
+}
