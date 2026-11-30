@@ -376,3 +376,51 @@ final class TextForegroundKeyColorModifier : AnyTextModifier {
         assertUnimplemented()
     }
 }
+
+extension Text.Style {
+    enum TextStyleFont {
+        case explicit(Font)
+        case implicit
+        case `default`
+        
+        func resolve(in environment: EnvironmentValues, includeDefaultAttributes: Bool) -> Font? {
+            assertUnimplemented()
+        }
+    }
+    
+    enum TextStyleColor {
+        case explicit(AnyShapeStyle)
+        case foregroundKeyColor(base: AnyShapeStyle)
+        case implicit // 0x8000000000000000
+        case `default` // 0x8000000000000008
+        
+        func resolve(
+            in environment: EnvironmentValues,
+            with options: Text.ResolveOptions,
+            properties: inout Text.ResolvedProperties,
+            includeDefaultAttributes: Bool = true
+        ) -> Color.ResolvedHDR? {
+            assertUnimplemented()
+        }
+        
+        @inline(always) // 원래 없음
+        func foregrounddStyle(for color: Color, in environment: EnvironmentValues) -> AnyShapeStyle {
+            return AnyShapeStyle(color)
+                .copyStyle(
+                    name: .foreground,
+                    in: environment,
+                    foregroundStyle: self.baseStyle(in: environment)
+                )
+        }
+        
+        fileprivate func baseStyle(in environment: EnvironmentValues) -> AnyShapeStyle {
+            assertUnimplemented()
+        }
+    }
+    
+    enum LineStyle {
+        case explicit(Text.LineStyle)
+        case implicit
+        case `default`
+    }
+}

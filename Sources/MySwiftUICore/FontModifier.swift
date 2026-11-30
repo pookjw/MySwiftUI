@@ -44,6 +44,10 @@ class AnyFontModifier : Hashable, @unchecked Sendable {
         return lhs.isEqual(to: rhs)
     }
     
+    static func `static`<T : StaticFontModifier>(_ type: T.Type) -> AnyFontModifier {
+        assertUnimplemented()
+    }
+    
     func modify(descriptor: inout CTFontDescriptor, in context: Font.Context) {
         // noop
     }
@@ -124,7 +128,7 @@ fileprivate struct FontModifiersKey : EnvironmentKey {
 
 extension Font {
     struct DesignModifier : FontModifier {
-        fileprivate let design: Font.Design
+        let design: Font.Design
         
         func serialize(to encoder: any Encoder) throws {
             assertUnimplemented()
@@ -173,7 +177,7 @@ extension Font {
     }
     
     struct WeightModifier: FontModifier {
-        fileprivate private(set) var weight: Font.Weight
+        private(set) var weight: Font.Weight
         
         func serialize(to encoder: any Encoder) throws {
             assertUnimplemented()

@@ -44,13 +44,13 @@ package import Spatial
     @frozen package enum Modifier : Equatable {
         case color(Color?) // 0x0
         case font(Font?) // 0x20
-        case italic // 0xe0
         case weight(Font.Weight?) // 0x40 / 0x41
         case kerning(CGFloat) // 0x60
         case tracking(CGFloat) // 0x80
         case baseline(CGFloat) // 0xa0
-        case rounded
         case anyTextModifier(AnyTextModifier) // 0xc0
+        case italic // 0xe0
+        case rounded
         
         @usableFromInline
         package static func == (lhs: Text.Modifier, rhs: Text.Modifier) -> Bool {
@@ -58,7 +58,80 @@ package import Spatial
         }
         
         func modify(style: inout Text.Style, environment: EnvironmentValues) {
-            assertUnimplemented()
+            switch self {
+            case .color(let color):
+                // <+64>
+                if let color {
+                    // <+68>
+                    style.color = .explicit(style.color.foregrounddStyle(for: color, in: environment))
+                } else {
+                    // <+1016>
+                    if isLinkedOnOrAfter(.v4) {
+                        // <+1344>
+                        style.color = .default
+                    } else {
+                        // <+1112>
+                        style.color = .implicit
+                    }
+                }
+            case .font(let font):
+                // <+476>
+                if let font {
+                    // <+480>
+                    style.baseFont = .explicit(font)
+                } else {
+                    // <+1132>
+                    if isLinkedOnOrAfter(.v4) {
+                        // <+1384>
+                        style.baseFont = .default
+                    } else {
+                        // <+1228>
+                        style.baseFont = .implicit
+                    }
+                }
+            case .weight(let weight):
+                // <+220>
+                if let weight {
+                    // <+800>
+                    let modifier = AnyDynamicFontModifier(Font.WeightModifier(weight: weight))
+                    style.fontModifiers.append(modifier)
+                } else {
+                    // <+256>
+                    style.removeFontModifier(ofType: Font.WeightModifier.self)
+                    
+                    if isLinkedOnOrAfter(.v7) {
+                        // <+992>
+                    } else {
+                        // <+1260>
+                        style.removeFontModifier(ofType: Font.BoldModifier.self)
+                    }
+                }
+            case .kerning(let value):
+                // <+612>
+                if isLinkedOnOrAfter(.v4) {
+                    // <+884>
+                    style.kerning = value
+                } else {
+                    // <+708>
+                    style.kerning = (style.kerning ?? 0) + value
+                }
+            case .tracking(let value):
+                // <+200>
+                style.tracking = value
+            case .baseline(let value):
+                // <+508>
+                _ = isLinkedOnOrAfter(.v4)
+                style.baselineOffset = value
+            case .anyTextModifier(let modifier):
+                // <+444>
+                modifier.modify(style: &style, environment: environment)
+            case .italic:
+                // <+764>
+                style.fontModifiers.append(.static(Font.ItalicModifier.self))
+            case .rounded:
+                // <+896>
+                style.fontModifiers.append(AnyDynamicFontModifier(Font.DesignModifier(design: .rounded)))
+            }
         }
     }
     
@@ -540,13 +613,13 @@ extension ResolvedTextContainer {
 
 extension Text {
     package struct Style {
-        private var baseFont: Text.Style.TextStyleFont = .implicit // 0x0
-        private var fontModifiers: [AnyFontModifier] = [] // 0x8
-        private var color: Text.Style.TextStyleColor = .default // 0x10
+        fileprivate var baseFont: Text.Style.TextStyleFont = .implicit // 0x0
+        fileprivate var fontModifiers: [AnyFontModifier] = [] // 0x8
+        fileprivate var color: Text.Style.TextStyleColor = .implicit // 0x10
         private var backgroundColor: Color? = nil // 0x18
-        private var baselineOffset: CGFloat? = nil // 0x20
-        private var kerning: CGFloat? = nil // 0x30
-        private var tracking: CGFloat? = nil // 0x40
+        fileprivate var baselineOffset: CGFloat? = nil // 0x20
+        fileprivate var kerning: CGFloat? = nil // 0x30
+        fileprivate var tracking: CGFloat? = nil // 0x40
         private var strikethrough: Text.Style.LineStyle = .implicit // 0x50
         private var underline: Text.Style.LineStyle = .implicit // 0x60
         private var encapsulation: Text.Encapsulation? = nil // 0x70
@@ -566,6 +639,10 @@ extension Text {
         var clearedFontModifiers: Set<ObjectIdentifier> = [] // 0x6c (offset field)
         
         init() {}
+        
+        mutating func removeFontModifier<T : FontModifier>(ofType: T.Type) {
+            assertUnimplemented()
+        }
         
         mutating func addFontModifier<T : StaticFontModifier>(type: T.Type) {
             assertUnimplemented()
@@ -813,35 +890,6 @@ public protocol TextVariantPreference {
 
 @available(iOS 18.0, macOS 15.0, tvOS 18.0, watchOS 11.0, visionOS 2.0, *)
 public struct _TextVariantPreference<Preference> : Sendable where Preference : TextVariantPreference {}
-
-extension Text.Style {
-    enum TextStyleFont {
-        case explicit(Font)
-        case implicit
-        case `default`
-        
-        func resolve(in environment: EnvironmentValues, includeDefaultAttributes: Bool) -> Font? {
-            assertUnimplemented()
-        }
-    }
-    
-    enum TextStyleColor {
-        case explicit(AnyShapeStyle)
-        case foregroundKeyColor(base: AnyShapeStyle)
-        case implicit
-        case `default`
-        
-        func resolve(in environment: EnvironmentValues, with options: Text.ResolveOptions, properties: inout Text.ResolvedProperties, includeDefaultAttributes: Bool) -> Color.ResolvedHDR? {
-            assertUnimplemented()
-        }
-    }
-    
-    enum LineStyle {
-        case explicit(Text.LineStyle)
-        case implicit
-        case `default`
-    }
-}
 
 extension Text.Encapsulation {
     struct Scale {
