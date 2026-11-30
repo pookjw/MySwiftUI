@@ -47,15 +47,24 @@ public enum AttributedTextFormatting {
             assertUnimplemented()
         }
     }
-    
+}
+
+@available(iOS 26.0, macOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, *)
+extension AttributedTextFormatting {
     public struct _Inputs<Definition> {
         private let operation: AttributedTextFormatting._Inputs<Definition>.Operation
     }
-    
+}
+
+@available(iOS 26.0, macOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, *)
+extension AttributedTextFormatting {
     public struct _Outputs<Definition> {
         private let operation: AttributedTextFormatting._Outputs<Definition>.Operation
     }
-    
+}
+
+@available(iOS 26.0, macOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, *)
+extension AttributedTextFormatting {
     @resultBuilder public struct DefinitionBuilder<Scope> {
         @_alwaysEmitIntoClient public static func buildExpression<D>(_ definition: D) -> D where D: AttributedTextFormattingDefinition, Scope == D.Scope {
             definition
@@ -89,7 +98,10 @@ public enum AttributedTextFormatting {
             .init(storage: .falseContent(second))
         }
     }
-    
+}
+
+@available(iOS 26.0, macOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, *)
+extension AttributedTextFormatting {
     public struct EmptyDefinition<Scope>: AttributedTextFormattingDefinition where Scope: AttributeScope {
         public init() {}
         
@@ -106,7 +118,10 @@ public enum AttributedTextFormatting {
             assertUnimplemented()
         }
     }
-    
+}
+
+@available(iOS 26.0, macOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, *)
+extension AttributedTextFormatting {
     public struct AnyDefinition<Scope>: AttributedTextFormattingDefinition where Scope: AttributeScope {
         private let erased: any AttributedTextFormattingDefinition
         
@@ -127,7 +142,10 @@ public enum AttributedTextFormatting {
             assertUnimplemented()
         }
     }
-    
+}
+
+@available(iOS 26.0, macOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, *)
+extension AttributedTextFormatting {
     public struct TupleDefinition<Scope, each Definition>: AttributedTextFormattingDefinition where Scope: AttributeScope, repeat each Definition: AttributedTextFormattingDefinition {
         private let definition: (repeat each Definition)
         
@@ -148,7 +166,10 @@ public enum AttributedTextFormatting {
             assertUnimplemented()
         }
     }
-    
+}
+
+@available(iOS 26.0, macOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, *)
+extension AttributedTextFormatting {
     public struct ValueConstraint<Scope, AttributeKey>: AttributedTextValueConstraint where Scope: AttributeScope, AttributeKey: AttributedStringKey, AttributeKey.Value: Sendable {
         private let allowedValues: Set<AttributeKey.Value?>
         private let defaultValue: AttributeKey.Value?
@@ -177,7 +198,10 @@ public enum AttributedTextFormatting {
             assertUnimplemented()
         }
     }
-    
+}
+
+@available(iOS 26.0, macOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, *)
+extension AttributedTextFormatting {
     @dynamicMemberLookup public struct AttributeContainerProxy<Scope, Attribute>: Sendable where Scope: AttributeScope, Attribute: AttributedStringKey, Attribute.Value: Sendable {
         private var base: ConstraintAttributeContainerProxyBase
         
