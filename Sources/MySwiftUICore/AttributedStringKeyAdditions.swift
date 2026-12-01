@@ -3,6 +3,7 @@ public import Foundation
 public import CoreGraphics
 public import CoreText
 public import Accessibility
+private import os.log
 
 @available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, *)
 extension AttributeScopes {
@@ -242,3 +243,107 @@ extension AttributeScopes.MySwiftUIAttributes.BaselineOffsetAttribute : BitwiseC
 extension AttributeScopes.MySwiftUIAttributes.AdaptiveImageGlyphAttribute : Sendable {}
 @available(macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0, *)
 extension AttributeScopes.MySwiftUIAttributes.AdaptiveImageGlyphAttribute : BitwiseCopyable {}
+
+extension NSAttributedString {
+    convenience init(swiftUIAttributedString: AttributedString, in context: AttributeScopeContext) {
+        // <+716>
+        var transformed = CoreGlue2.shared.transformingEquivalentAttributes(swiftUIAttributedString)
+        let other = AttributeScopeContext()
+        let scope: any AttributeScope.Type
+        
+        if context == other {
+            scope = AttributeScopes.MySwiftUIAttributes.self
+        } else {
+            // <+1288>
+            var _customKeys: [any CustomAttributeWriter.Type]? = nil
+            
+            for run in transformed.runs {
+                var container = run.attributes
+                _ = context.constraints.constrain(&container)
+                
+                var customKeys: [any CustomAttributeWriter.Type] {
+                    // $sSo18NSAttributedStringC7SwiftUIE017swiftUIAttributedB02inAB10Foundation010AttributedB0V_AC21AttributeScopeContextVtcfc10customKeysL_SayAC06CustomJ6Writer33_9E031884FB9C9CDFD774AD0758E0F537LL_pXpGvgTf0sn_n
+                    if let _customKeys {
+                        return _customKeys
+                    }
+                    
+                    if context.scope == AttributeScopes.MySwiftUIAttributes.self {
+                        _customKeys = []
+                        return []
+                    }
+                    
+                    var results: [any CustomAttributeWriter.Type] = []
+                    
+                    for key in context.scope.keys {
+                        guard let casted = key as? (any TextAttribute.Type) else {
+                            continue
+                        }
+                        
+                        func project<T : TextAttribute>(type: T.Type) {
+                            results.append(TextAttributedStringKeyWriter<T>.self)
+                        }
+                        
+                        _openExistential(casted, do: project)
+                    }
+                    
+                    _customKeys = results
+                    return results
+                }
+                
+                var customAttributes = Text.CustomAttributes(attributes: [])
+                
+                for key in customKeys {
+                    key.copyValue(from: container, to: &customAttributes)
+                }
+                
+                // <+2096>
+                if !(customAttributes.attributes == []) {
+                    container[AttributeScopes.MySwiftUIAttributes.CustomContainerAttribute.self] = customAttributes
+                }
+                
+                // <+1468>
+                transformed[run.range].setAttributes(container)
+            }
+            
+            func project<T : AttributeScope>(type: T.Type) -> any AttributeScope.Type {
+                return ScopeWithCustomAttributes<T>.self
+            }
+            
+            scope = _openExistential(context.scope, do: project)
+        }
+        
+        // <+2272>
+        do {
+            func project<T : AttributeScope>(type: T.Type) throws -> NSAttributedString {
+                return try NSAttributedString(
+                    transformed,
+                    including: T.self
+                )
+            }
+            
+            let result = try _openExistential(scope, do: project)
+            self.init(attributedString: result)
+        } catch {
+            unsafe os_log(.fault, log: .runtimeIssuesLog, "AttributedString %@ has invalid attributes. A plain string will be used instead.", transformed.description)
+            self.init(string: String(transformed.characters))
+        }
+    }
+}
+
+fileprivate protocol CustomAttributeWriter {
+    static func copyValue(from container: AttributeContainer, to attributes: inout Text.CustomAttributes)
+}
+
+fileprivate struct TextAttributedStringKeyWriter<T> {
+}
+
+extension TextAttributedStringKeyWriter : CustomAttributeWriter where T : TextAttribute {
+    static func copyValue(from container: AttributeContainer, to attributes: inout Text.CustomAttributes) {
+        assertUnimplemented()
+    }
+}
+
+fileprivate struct ScopeWithCustomAttributes<T : AttributeScope> : AttributeScope {
+    private let base: T
+    private let customAttributes: AttributeScopes.MySwiftUIAttributes.CustomContainerAttribute
+}

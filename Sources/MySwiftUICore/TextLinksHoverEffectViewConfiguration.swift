@@ -1,3 +1,3 @@
-struct TextLinksHoverEffectViewConfiguration {
+@_spi(Internal) public struct TextLinksHoverEffectViewConfiguration {
     // TODO
 }

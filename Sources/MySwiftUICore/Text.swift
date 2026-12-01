@@ -702,7 +702,7 @@ extension Text {
     }
     
     struct CustomAttributes : Hashable {
-        private var characterIndices: [Int]
+        private(set) var attributes: [TextAttributeModifierBase]
     }
     
     public struct LineStyle : Hashable, Sendable {
@@ -928,9 +928,18 @@ struct TextTransitionModifier {
     // TODO
 }
 
-class TextAttributeModifierBase {
-    // TODO
-
+class TextAttributeModifierBase : AnyTextModifier, Hashable {
+    static func == (lhs: TextAttributeModifierBase, rhs: TextAttributeModifierBase) -> Bool {
+        return lhs.isEqual(to: rhs)
+    }
+    
+    override func isStyled(options: Text.ResolveOptions) -> Bool {
+        return true
+    }
+    
+    func hash(into hasher: inout Hasher) {
+        fatalError()
+    }
 }
 
 extension String {
