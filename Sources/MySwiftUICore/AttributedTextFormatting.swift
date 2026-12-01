@@ -7,6 +7,19 @@ public enum AttributedTextFormatting {
         private var orderedConstraints: [AnyAttributedTextValueConstraint]
         private var constraintIndicesByKey: [NSAttributedString.Key: RangeSet<AttributedTextFormatting.Constraints.Index>]
         
+        init() {
+            self.orderedConstraints = []
+            self.constraintIndicesByKey = [:]
+        }
+        
+        init<T : AttributedTextValueConstraint>(_: T) {
+            assertUnimplemented()
+        }
+        
+        init(_: NSAttributedString.Key, _: AnyAttributedTextValueConstraint) {
+            assertUnimplemented()
+        }
+        
         var startIndex: AttributedTextFormatting.Constraints.Index {
             return AttributedTextFormatting.Constraints.Index(
                 _orderedConstraintsIndex: self.orderedConstraints.startIndex
