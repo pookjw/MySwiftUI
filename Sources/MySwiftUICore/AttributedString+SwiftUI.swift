@@ -5,4 +5,14 @@ extension AttributedString {
     struct AttributeDependencies {
         // TODO
     }
+    
+    struct Keys {
+        // TODO
+    }
+}
+
+extension AttributeScope {
+    static var keys: AttributedString.Keys {
+        assertUnimplemented()
+    }
 }

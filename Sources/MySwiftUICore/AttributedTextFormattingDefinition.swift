@@ -31,3 +31,9 @@ extension AttributedTextFormattingDefinition {
         assertUnimplemented()
     }
 }
+
+extension AttributedTextFormattingDefinition {
+    var constraints: AttributedTextFormatting.Constraints {
+        assertUnimplemented()
+    }
+}
