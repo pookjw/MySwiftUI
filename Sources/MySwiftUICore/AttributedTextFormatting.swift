@@ -44,6 +44,10 @@ public enum AttributedTextFormatting {
             assertUnimplemented()
         }
         
+        func constrain(_: inout AttributeContainer) -> AttributedString.AttributeDependencies {
+            assertUnimplemented()
+        }
+        
         func constraints<T : AttributedStringKey>(for: T.Type, in: RangeSet<AttributedTextFormatting.Constraints.Index>) -> DiscontiguousSlice<AttributedTextFormatting.Constraints> {
             assertUnimplemented()
         }

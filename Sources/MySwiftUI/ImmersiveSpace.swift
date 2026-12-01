@@ -87,6 +87,7 @@ extension ImmersiveSpace {
     @usableFromInline
     internal init(id: String, @ImmersiveSpaceContentBuilder lazyContent: @escaping () -> Content) where Data == Never {
         self.id = id
+        self.decoder = nil
         let view = PresentedImmersiveSpaceContent(rootContent: .lazy(lazyContent))
         self.content = .view(view)
     }

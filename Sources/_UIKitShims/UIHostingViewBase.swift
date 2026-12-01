@@ -43,7 +43,13 @@ package final class UIHostingViewBase : NSObject {
     private var lastRenderTime: MySwiftUICore::Time = .zero
     private var pendingPreferencesUpdate: Bool = false
     private var pendingPostDisappearPreferencesUpdate: Bool = false
-    private var _updateFidelity: _UpdateFidelity = .milliseconds
+    
+    private var _updateFidelity: _UpdateFidelity = .milliseconds {
+        didSet {
+            assertUnimplemented()
+        }
+    }
+    
     package var isHiddenForReuse: Bool = false {
         didSet {
             guard let uiView else {
@@ -361,18 +367,17 @@ package final class UIHostingViewBase : NSObject {
     }
     
     package func interval(time: Double) -> Double {
-        // time = x19
-        // x23
         var lastRenderTime = lastRenderTime
-        let zeroTime = MySwiftUICore::Time.zero
         
-        if lastRenderTime <= zeroTime {
-            // <+320>
-            lastRenderTime = Time(seconds: time - 1.0e-06)
-            self.lastRenderTime = lastRenderTime
+        if lastRenderTime == .zero {
+            self.lastRenderTime = Time(seconds: time - 1.0e-06)
+        } else {
+            if Time(seconds: time) < lastRenderTime {
+                self.lastRenderTime = Time(seconds: time - 1.0e-06)
+            }
         }
         
-        // <+396>
+        lastRenderTime = self.lastRenderTime
         let result = time - lastRenderTime.seconds
         self.lastRenderTime = Time(seconds: time)
         return result

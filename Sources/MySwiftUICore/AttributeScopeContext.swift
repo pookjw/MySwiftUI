@@ -1,9 +1,13 @@
 // F292DF68746B29BB2072B6FAA73BF5DC
 internal import Foundation
 
-struct AttributeScopeContext {
+struct AttributeScopeContext : Equatable {
     var constraints: AttributedTextFormatting.Constraints
     var scope: any AttributeScope.Type
+    
+    static func == (lhs: AttributeScopeContext, rhs: AttributeScopeContext) -> Bool {
+        return lhs.scope == rhs.scope && lhs.constraints == rhs.constraints
+    }
     
     init() {
         self.init(
