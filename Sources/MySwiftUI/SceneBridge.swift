@@ -392,7 +392,7 @@ final class SceneBridge : CustomStringConvertible, ObservableObject {
         
         if _defaultSwiftUIActivityEnvironmentLoggingEnabled {
             // $s7SwiftUI11SceneBridgeC40activationConditionsPreferencesDidChangeyyAA16PreferenceValuesVFSSyXEfu1_TA
-            Log.log("Set Preferred Scene ActivationConditions to \(String(describing: self))")
+            Log.log("Set Preferred Scene ActivationConditions to \(String(describing: self._preferredActivationConditions))")
         }
     }
     

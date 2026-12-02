@@ -3,7 +3,7 @@ public import Foundation
 package import CoreGraphics
 private import os.log
 private import CoreText
-internal import UIFoundation
+package import UIFoundation
 internal import AttributeGraph
 package import Spatial
 
@@ -707,14 +707,14 @@ extension Text {
     
     public struct LineStyle : Hashable, Sendable {
         private var nsUnderlineStyleValue: Int
-        fileprivate var color: Color?
-
+        package var color: Color?
+        
         public init(pattern: Pattern = .solid, color: Color? = nil) {
             self.nsUnderlineStyleValue = pattern.nsUnderlineStyle.union(.single).rawValue
             self.color = color
         }
         
-        init?(_nsUnderlineStyle: NSUnderlineStyle) {
+        package init?(_nsUnderlineStyle: NSUnderlineStyle) {
             assertUnimplemented()
         }
         

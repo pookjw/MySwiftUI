@@ -40,7 +40,7 @@ private import CoreRE
 //    }
     
     override func transformingEquivalentAttributes(_ attributedString: AttributedString) -> AttributedString {
-        assertUnimplemented()
+        return attributedString.transformingUIKitAttributedForSwiftUI()
     }
     
     override func configure(textContainer: AnyObject, exclusionPaths: [Path]) {
