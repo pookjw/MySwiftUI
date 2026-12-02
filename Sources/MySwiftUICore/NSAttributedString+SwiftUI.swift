@@ -72,6 +72,7 @@ extension NSAttributedString.Key {
     }
     
     static let resolvableTextSegment: NSAttributedString.Key = { assertUnimplemented() }()
+    static let kitLink: NSAttributedString.Key = { assertUnimplemented() }()
 }
 
 extension ResolvedStyledText {
@@ -206,5 +207,23 @@ extension ResolvedStyledText {
         override func linksHoverEffectViewConfiguration() -> TextLinksHoverEffectViewConfiguration? {
             assertUnimplemented()
         }
+    }
+}
+
+extension Dictionary where Key == NSAttributedString.Key, Value == Any {
+    mutating func transferAttributedStringStyles(to style: inout Text.Style) {
+        assertUnimplemented()
+    }
+}
+
+extension Text.Style {
+    func nsAttributes(
+        content: (() -> String)?,
+        environment: EnvironmentValues,
+        includeDefaultAttributes: Bool,
+        with: Text.ResolveOptions,
+        properties: inout Text.ResolvedProperties
+    ) -> [NSAttributedString.Key: Any] {
+        assertUnimplemented()
     }
 }

@@ -88,14 +88,6 @@ extension Font {
             assertUnimplemented()
         }
         
-        static func == (lhs: Font.SystemProvider, rhs: Font.SystemProvider) -> Bool {
-            assertUnimplemented()
-        }
-        
-        func hash(into hasher: inout Hasher) {
-            assertUnimplemented()
-        }
-        
         fileprivate func effectiveSize(in context: Font.Context) -> CGFloat {
             assertUnimplemented()
         }
