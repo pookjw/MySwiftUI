@@ -1,5 +1,6 @@
 // 93D88693A30DD34F9C9D4BE382D691E3
 internal import Foundation
+private import Synchronization
 
 extension AttributedString {
     struct AttributeDependencies {
@@ -11,6 +12,8 @@ extension AttributedString {
         typealias ArrayLiteralElement = any AttributedStringKey.Type
         
         private var set: Set<AttributedString.AnyAttribute>
+
+        fileprivate static let scopeCache = Mutex<[ObjectIdentifier : AttributedString.Keys]>([:])
         
         var isEmpty: Bool {
             assertUnimplemented()
@@ -85,7 +88,7 @@ extension AttributedString {
         }
         
         init<S>(_ sequence: S) where S : Sequence, Element == S.Element {
-            assertUnimplemented()
+            self.set = Set(sequence.map { AttributedString.AnyAttribute.swift($0) })
         }
         
         func subtract(_ other: AttributedString.Keys) {
@@ -128,11 +131,19 @@ extension AttributedString {
             }
         }
     }
+    
 }
 
 extension AttributeScope {
     static var keys: AttributedString.Keys {
-        assertUnimplemented()
+        if let cache = AttributedString.Keys.scopeCache.withLock({ $0[ObjectIdentifier(self)] }) {
+            return cache
+        }
+        
+        let keys = AttributedString.Keys(self.attributeKeys)
+        AttributedString.Keys.scopeCache.withLock({ $0[ObjectIdentifier(self)] = keys })
+        
+        return keys
     }
 }
 

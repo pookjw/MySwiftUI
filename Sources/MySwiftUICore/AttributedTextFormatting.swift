@@ -55,14 +55,6 @@ public enum AttributedTextFormatting {
         mutating func append(_: AttributedTextFormatting.Constraints) {
             assertUnimplemented()
         }
-        
-        static func == (lhs: AttributedTextFormatting.Constraints, rhs: AttributedTextFormatting.Constraints) -> Bool {
-            assertUnimplemented()
-        }
-        
-        func hash(into hasher: inout Hasher) {
-            assertUnimplemented()
-        }
     }
 }
 
@@ -347,8 +339,16 @@ extension AttributedTextFormatting._Inputs {
     }
 }
 
-struct AnyAttributedTextValueConstraint {
+struct AnyAttributedTextValueConstraint : Hashable {
+    static func == (lhs: AnyAttributedTextValueConstraint, rhs: AnyAttributedTextValueConstraint) -> Bool {
+        return areEqual(lhs.constraint, rhs.constraint)
+    }
+    
     private let constraint: any AttributedTextValueConstraint
+    
+    func hash(into hasher: inout Hasher) {
+        self.constraint.hash(into: &hasher)
+    }
 }
 
 fileprivate struct ConstraintAttributeContainerProxyBase: @unchecked Sendable {
