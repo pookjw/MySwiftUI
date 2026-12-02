@@ -1,5 +1,6 @@
 // C648E6A51A5817691B7DBFA00A618C21
 internal import _MySwiftUICoreShims
+package import UIFoundation
 
 @_spi(Internal) open class CorePlatformProvidersDefinition {
     class var providers: CorePlatformProviders {
@@ -110,5 +111,16 @@ extension _GraphInputs {
     
     fileprivate struct CorePlatfromProvidersDefinitionKey : GraphInput {
         static let defaultValue: CorePlatformProvidersDefinition.Type = CorePlatformProvidersDefinition.self
+    }
+}
+
+package protocol ResolvedTextProvider {
+    static func defaultLinkColor(for environment: EnvironmentValues) -> Color
+    static func updateWidgetTextAttachment(_ attachment: NSTextAttachment, namedImage: Image.NamedResolved)
+}
+
+extension EnvironmentValues {
+    var resolvedTextProvider: (any ResolvedTextProvider.Type)? {
+        assertUnimplemented()
     }
 }

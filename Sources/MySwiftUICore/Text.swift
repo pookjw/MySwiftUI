@@ -6,6 +6,7 @@ private import CoreText
 package import UIFoundation
 internal import AttributeGraph
 package import Spatial
+private import _MySwiftUICoreShims
 
 @frozen public struct Text : Equatable, Sendable {
     @usableFromInline
@@ -395,7 +396,86 @@ extension Text {
         }
         
         mutating func append(_ attributedString: NSAttributedString, in environment: EnvironmentValues, with options: Text.ResolveOptions, isUniqueSizeVariant: Bool) {
-            assertUnimplemented()
+            // x27
+            let length_1: Int
+            if let string = self.attributedString {
+                length_1 = string.length
+            } else {
+                length_1 = 0
+            }
+            
+            // x26
+            let length_2 = attributedString.length
+            
+            unsafe attributedString.enumerateAttributes(
+                in: NSRange(location: 0, length: length_2),
+                options: []
+            ) { attributes, range, _ in
+                // $s7SwiftUI4TextV8ResolvedV6append_2in4with19isUniqueSizeVariantySo18NSAttributedStringC_AA17EnvironmentValuesVAC14ResolveOptionsVSbtFySDySo0lM3KeyaypG_So8_NSRangeVSpy10ObjectiveC8ObjCBoolVGtXEfU_TA
+                // $s7SwiftUI4TextV8ResolvedV6append_2in4with19isUniqueSizeVariantySo18NSAttributedStringC_AA17EnvironmentValuesVAC14ResolveOptionsVSbtFySDySo0lM3KeyaypG_So8_NSRangeVSpy10ObjectiveC8ObjCBoolVGtXEfU_
+                var attributes = attributes
+                var style = self.style
+                attributes.transferAttributedStringStyles(to: &style)
+                
+                if attributes[.kitLink] != nil {
+                    if
+                        !options.contains(.disableLinkColor) &&
+                            (attributes[NSAttributedString.Key(rawValue: AttributeScopes.MySwiftUIAttributes.ForegroundColorAttribute.name)] == nil)
+                    {
+                        if let tintColor = environment.tintColor {
+                            style.color = .explicit(AnyShapeStyle(tintColor))
+                        } else if let resolvedTextProvider = environment.resolvedTextProvider {
+                            style.color = .explicit(AnyShapeStyle(resolvedTextProvider.defaultLinkColor(for: environment)))
+                        } else {
+                            style.color = .explicit(AnyShapeStyle(Color(box: ColorBox(Color.AccentColorProvider()))))
+                        }
+                        
+                        // <+536>
+                    } else {
+                        // <+536>
+                    }
+                    
+                    // <+536>
+                    self.properties.links.ranges.append(NSRange(location: range.location + length_1, length: range.length))
+                } else {
+                    // <+676>
+                }
+                
+                let string = attributedString
+                    .attributedSubstring(from: range)
+                    .string
+                    .caseConvertedIfNeeded(environment)
+                
+                var other = style.nsAttributes(
+                    content: { 
+                        // $s7SwiftUI25PlatformAttributeResolverV18platformAttributes3for019includeDefaultValueG0SDySo21NSAttributedStringKeyaypG10Foundation0D9ContainerV_SbtFSSycfU_TA
+                        return string
+                    },
+                    environment: environment,
+                    includeDefaultAttributes: self.includeDefaultAttributes,
+                    with: options,
+                    properties: &self.properties
+                )
+                
+                other.merge(attributes) { _, rhs in
+                    return rhs
+                }
+                
+                self.append(string, with: other, in: environment)
+                
+                guard self.attributedString!.isEmptyOrTerminatedByParagraphSeparator else {
+                    return
+                }
+                
+                self.properties.markParagraphBoundary(at: self.attributedString!.length, in: self.attributedString!, environment: environment)
+            }
+            
+            // <+364>
+            if self.attributedString == nil {
+                self.attributedString = NSMutableAttributedString(attributedString: attributedString)
+            }
+            
+            self.properties.features.formUnion(isUniqueSizeVariant ? [.isUniqueSizeVariant] : [])
         }
         
         mutating func append(_ image: Image.Resolved, in environment: EnvironmentValues, with options: Text.ResolveOptions) {
@@ -406,6 +486,10 @@ extension Text {
             assertUnimplemented()
         }
         
+        mutating func append(_: String, with: [NSAttributedString.Key: Any], in: EnvironmentValues) {
+            assertUnimplemented()
+        }
+        
         func finalized(in environment: EnvironmentValues) -> NSMutableAttributedString? {
             assertUnimplemented()
         }
@@ -413,6 +497,7 @@ extension Text {
         func nsAttributes(content: (() -> String)?, in environment: EnvironmentValues, with options: Text.ResolveOptions, properties: inout Text.ResolvedProperties) -> [NSAttributedString.Key : Any] {
             assertUnimplemented()
         }
+        
     }
     
     struct ResolvedString : ResolvedTextContainer {
@@ -658,10 +743,6 @@ extension Text {
         func fontTraits(in environment: EnvironmentValues) -> Font.ResolvedTraits {
             assertUnimplemented()
         }
-        
-        func nsAttributes(content: (() -> String)?, environment: EnvironmentValues, includeDefaultAttributes: Bool, with options: Text.ResolveOptions, properties: inout Text.ResolvedProperties) -> [NSAttributedString.Key : Any] {
-            assertUnimplemented()
-        }
     }
     
     package struct ResolvedProperties {
@@ -673,7 +754,7 @@ extension Text {
         var customAttachments: Text.ResolvedProperties.CustomAttachments // 0x70
         private var paragraph: Text.ResolvedProperties.Paragraph // 0x78
         private(set) var multilineTextAlignment: TextAlignment? // 0x98
-        private(set) var links: Text.ResolvedProperties.Links // 0xa0
+        fileprivate(set) var links: Text.ResolvedProperties.Links // 0xa0
         
         init() {
             self.features = []
@@ -809,7 +890,7 @@ extension Text.ResolvedProperties {
     }
     
     struct Links {
-        private var ranges: [NSRange]
+        fileprivate var ranges: [NSRange]
         
         init(ranges: [NSRange] = []) {
             self.ranges = ranges
