@@ -46,7 +46,6 @@ extension EnvironmentValues {
 }
 
 extension EnvironmentValues {
-    @inline(always)
     var shouldRedactContent: Bool {
         return self[ShouldRedactContentKey.self]
     }
