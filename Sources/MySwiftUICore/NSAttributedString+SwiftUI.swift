@@ -85,9 +85,15 @@ extension NSAttributedString.Key {
     static let coreAXTextualContext = NSAttributedString.Key(rawValue: "UIAccessibilityTextAttributeContext")
     static let coreAXSpeechAnnouncementPriority = NSAttributedString.Key(rawValue: "UIAccessibilitySpeechAttributeAnnouncementPriority")
     static let coreAXSpeechLanguage = NSAttributedString.Key(rawValue: "UIAccessibilitySpeechAttributeLanguage")
-    static let coreAXLabel = NSAttributedString.Key(rawValue: "SwiftUI.accessibilityLabel")
+    
+//    static let coreAXLabel = NSAttributedString.Key(rawValue: "SwiftUI.accessibilityLabel")
+    static let coreAXLabel = NSAttributedString.Key(rawValue: "MySwiftUI.accessibilityLabel")
+    
     static let coreAXDurationTimeMMSS = NSAttributedString.Key(rawValue: "UIAccessibilityTokenDurationTimeMMSS")
-    static let resolvableAttributeConfiguration = NSAttributedString.Key(rawValue: "SwiftUI.resolvableAttributeConfiguration")
+    
+//    static let resolvableAttributeConfiguration = NSAttributedString.Key(rawValue: "SwiftUI.resolvableAttributeConfiguration")
+    static let resolvableAttributeConfiguration = NSAttributedString.Key(rawValue: "MySwiftUI.resolvableAttributeConfiguration")
+    
     static let _textScaleRatio = NSAttributedString.Key(rawValue: "NSTextScaleRatio")
     static let _textScaleStaticWeightMatching = NSAttributedString.Key(rawValue: "NSTextScaleStaticWeightMatching")
     static let kitFont = NSAttributedString.Key(rawValue: "NSFont")
@@ -110,11 +116,20 @@ extension NSAttributedString.Key {
     static let kitStrikethroughColor = NSAttributedString.Key(rawValue: "NSStrikethroughColor")
     static let kitWritingDirection = NSAttributedString.Key(rawValue: "NSWritingDirection")
     static let kitGlyphInfo = NSAttributedString.Key(rawValue: "NSGlyphInfo")
-    static let updateSchedule = NSAttributedString.Key(rawValue: "SwiftUI.updateSchedule")
+    
+//    static let updateSchedule = NSAttributedString.Key(rawValue: "SwiftUI.updateSchedule")
+    static let updateSchedule = NSAttributedString.Key(rawValue: "MySwiftUI.updateSchedule")
+    
     static let coreTextRunDelegate = NSAttributedString.Key(rawValue: "CTRunDelegate")
-    static let customAttachment = NSAttributedString.Key(rawValue: "SwiftUI.CustomAttachment")
-    static let resolvableTextSegment = NSAttributedString.Key(rawValue: "SwiftUI.resolvableTextSegment")
-    static let customAttributes = NSAttributedString.Key(rawValue: "SwiftUI.CustomAttributes")
+    
+//    static let customAttachment = NSAttributedString.Key(rawValue: "SwiftUI.CustomAttachment")
+    static let customAttachment = NSAttributedString.Key(rawValue: "MySwiftUI.CustomAttachment")
+    
+//    static let resolvableTextSegment = NSAttributedString.Key(rawValue: "SwiftUI.resolvableTextSegment")
+    static let resolvableTextSegment = NSAttributedString.Key(rawValue: "MySwiftUI.resolvableTextSegment")
+    
+//    static let customAttributes = NSAttributedString.Key(rawValue: "SwiftUI.CustomAttributes")
+    static let customAttributes = NSAttributedString.Key(rawValue: "MySwiftUI.CustomAttributes")
 }
 
 extension ResolvedStyledText {
