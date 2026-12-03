@@ -38,32 +38,38 @@ extension AttributeScopes.MySwiftUIAttributes : Sendable {}
 extension AttributeScopes.MySwiftUIAttributes {
     @frozen public enum FontAttribute : AttributedStringKey {
         public typealias Value = Font
-        public static let name: String = "SwiftUI.Font"
+//        public static let name: String = "SwiftUI.Font"
+        public static let name: String = "MySwiftUI.Font"
     }
     
     @frozen public enum ForegroundColorAttribute : AttributedStringKey {
         public typealias Value = Color
-        public static let name: String = "SwiftUI.ForegroundColor"
+//        public static let name: String = "SwiftUI.ForegroundColor"
+        public static let name: String = "MySwiftUI.ForegroundColor"
     }
     
     @frozen public enum BackgroundColorAttribute : AttributedStringKey {
         public typealias Value = Color
-        public static let name: String = "SwiftUI.BackgroundColor"
+//        public static let name: String = "SwiftUI.BackgroundColor"
+        public static let name: String = "MySwiftUI.BackgroundColor"
     }
     
     @frozen public enum StrikethroughStyleAttribute : AttributedStringKey {
         public typealias Value = Text.LineStyle
-        public static let name: String = "SwiftUI.StrikethroughStyle"
+//        public static let name: String = "SwiftUI.StrikethroughStyle"
+        public static let name: String = "MySwiftUI.StrikethroughStyle"
     }
     
     @frozen public enum UnderlineStyleAttribute : AttributedStringKey {
         public typealias Value = Text.LineStyle
-        public static let name: String = "SwiftUI.UnderlineStyle"
+//        public static let name: String = "SwiftUI.UnderlineStyle"
+        public static let name: String = "MySwiftUI.UnderlineStyle"
     }
     
     enum EncapsulationAttribute : CodableAttributedStringKey {
         public typealias Value = Text.Encapsulation
-        public static let name: String = "SwiftUI.Encapsulation"
+//        public static let name: String = "SwiftUI.Encapsulation"
+        public static let name: String = "MySwiftUI.Encapsulation"
         
         static func decode(from decoder: any Decoder) throws -> Value {
             assertUnimplemented()
@@ -76,27 +82,32 @@ extension AttributeScopes.MySwiftUIAttributes {
     
     @frozen public enum KerningAttribute : CodableAttributedStringKey {
         public typealias Value = CGFloat
-        public static let name: String = "SwiftUI.Kern"
+//        public static let name: String = "SwiftUI.Kern"
+        public static let name: String = "MySwiftUI.Kern"
     }
     
     @frozen public enum TrackingAttribute : CodableAttributedStringKey {
         public typealias Value = CGFloat
-        public static let name: String = "SwiftUI.Tracking"
+//        public static let name: String = "SwiftUI.Tracking"
+        public static let name: String = "MySwiftUI.Tracking"
     }
     
     @frozen public enum BaselineOffsetAttribute : CodableAttributedStringKey {
         public typealias Value = CGFloat
-        public static let name: String = "SwiftUI.BaselineOffset"
+//        public static let name: String = "SwiftUI.BaselineOffset"
+        public static let name: String = "MySwiftUI.BaselineOffset"
     }
     
     enum GlyphInfoAttribute : AttributedStringKey {
         typealias Value = CTGlyphInfo
-        static let name: String = "SwiftUI.GlyphInfo"
+//        static let name: String = "SwiftUI.GlyphInfo"
+        static let name: String = "MySwiftUI.GlyphInfo"
     }
     
     enum TextScaleAttribute : CodableAttributedStringKey {
         typealias Value = Text.Scale.Storage
-        static let name: String = "SwiftUI.TextScale"
+//        static let name: String = "SwiftUI.TextScale"
+        static let name: String = "MySwiftUI.TextScale"
         
         static func decode(from decoder: any Decoder) throws -> Value {
             assertUnimplemented()
@@ -110,7 +121,8 @@ extension AttributeScopes.MySwiftUIAttributes {
     enum TextJustificationAttribute : CodableAttributedStringKey {
         typealias Value = TextJustification.Storage
         
-        static let name: String = "SwiftUI.TextJustification"
+//        static let name: String = "SwiftUI.TextJustification"
+        static let name: String = "MySwiftUI.TextJustification"
         
         static let runBoundaries: AttributedString.AttributeRunBoundaries? = {
             assertUnimplemented()
@@ -127,23 +139,27 @@ extension AttributeScopes.MySwiftUIAttributes {
     
     enum SuperscriptAttribute : AttributedStringKey {
         typealias Value = Text.Superscript
-        static let name: String = "SwiftUI.Superscript"
+//        static let name: String = "SwiftUI.Superscript"
+        static let name: String = "MySwiftUI.Superscript"
     }
     
     enum CustomContainerAttribute : AttributedStringKey {
         typealias Value = Text.CustomAttributes
-        static let name: String = "SwiftUI.CustomAttributes"
+//        static let name: String = "SwiftUI.CustomAttributes"
+        static let name: String = "MySwiftUI.CustomAttributes"
     }
     
     enum FontModifiersAttribute : AttributedStringKey {
         typealias Value = [AnyFontModifier]
-        static let name: String = "SwiftUI.FontModifiers"
+//        static let name: String = "SwiftUI.FontModifiers"
+        static let name: String = "MySwiftUI.FontModifiers"
     }
     
     @available(macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0, *)
     @frozen public enum AdaptiveImageGlyphAttribute : AttributedStringKey {
         public typealias Value = AttributedString.AdaptiveImageGlyph
-        public static let name: String = "SwiftUI.AdaptiveImageGlyph"
+//        public static let name: String = "SwiftUI.AdaptiveImageGlyph"
+        public static let name: String = "MySwiftUI.AdaptiveImageGlyph"
         nonisolated(unsafe) public static var inheritedByAddedText: Bool = false
         public static var runBoundaries: AttributedString.AttributeRunBoundaries? { assertUnimplemented() }
     }
@@ -153,14 +169,16 @@ extension AttributeScopes.MySwiftUIAttributes {
         case unanimated
         
         typealias Value = Self
-        static let name: String = "SwiftUI.InterpolationStrategy"
+//        static let name: String = "SwiftUI.InterpolationStrategy"
+        static let name: String = "MySwiftUI.InterpolationStrategy"
     }
     
     enum PrivateStrikethroughColorAttribute : AttributedStringKey {
         typealias Value = Color
         
         static var name: String {
-            return "SwiftUI.StrikethroughColor"
+//            return "SwiftUI.StrikethroughColor"
+            return "MySwiftUI.StrikethroughColor"
         }
     }
 }
