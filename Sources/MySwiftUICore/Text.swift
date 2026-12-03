@@ -701,29 +701,29 @@ extension ResolvedTextContainer {
 
 extension Text {
     package struct Style {
-        fileprivate var baseFont: Text.Style.TextStyleFont = .implicit // 0x0
-        fileprivate var fontModifiers: [AnyFontModifier] = [] // 0x8
+        var baseFont: Text.Style.TextStyleFont = .implicit // 0x0
+        var fontModifiers: [AnyFontModifier] = [] // 0x8
         var color: Text.Style.TextStyleColor = .implicit // 0x10
-        private var backgroundColor: Color? = nil // 0x18
-        fileprivate var baselineOffset: CGFloat? = nil // 0x20
-        fileprivate var kerning: CGFloat? = nil // 0x30
-        fileprivate var tracking: CGFloat? = nil // 0x40
-        private var strikethrough: Text.Style.LineStyle = .implicit // 0x50
-        private var underline: Text.Style.LineStyle = .implicit // 0x60
-        private var encapsulation: Text.Encapsulation? = nil // 0x70
+        var backgroundColor: Color? = nil // 0x18
+        var baselineOffset: CGFloat? = nil // 0x20
+        var kerning: CGFloat? = nil // 0x30
+        var tracking: CGFloat? = nil // 0x40
+        var strikethrough: Text.Style.LineStyle = .implicit // 0x50
+        var underline: Text.Style.LineStyle = .implicit // 0x60
+        var encapsulation: Text.Encapsulation? = nil // 0x70
         private var speech: AccessibilitySpeechAttributes? = nil // 0xd8
         private var accessibility: AccessibilityTextAttributes? = nil // 0x100
-        private var glyphInfo: CTGlyphInfo? = nil // 0x128
+        var glyphInfo: CTGlyphInfo? = nil // 0x128
         private var shadow: TextShadowModifier? = nil // 0x130
         private var transition: TextTransitionModifier? // 0x138
-        private var scale: Text.Scale? = nil // 0x140
-        private var superscript: Text.Superscript? = nil // 0x141
+        var scale: Text.Scale? = nil // 0x140
+        var superscript: Text.Superscript? = nil // 0x141
         var typesettingConfiguration = TypesettingConfiguration(languageAwareLineHeightRatio: .automatic) // 0x54 (offset field)
-        private var customAttributes: [TextAttributeModifierBase] = [] // 0x58 (offset field)
-        private var adaptiveImageGlyph: AttributedString.AdaptiveImageGlyph? = nil // 0x5c (offset field)
-        private var alignment: AttributedString.TextAlignment? = nil // 0x60 (offset field)
-        private var writingDirection: AttributedString.WritingDirection? = nil // 0x64 (offset field)
-        private var lineHeight: AttributedString.LineHeight? = nil // 0x68 (offset field)
+        var customAttributes: [TextAttributeModifierBase] = [] // 0x58 (offset field)
+        var adaptiveImageGlyph: AttributedString.AdaptiveImageGlyph? = nil // 0x5c (offset field)
+        var alignment: AttributedString.TextAlignment? = nil // 0x60 (offset field)
+        var writingDirection: AttributedString.WritingDirection? = nil // 0x64 (offset field)
+        var lineHeight: AttributedString.LineHeight? = nil // 0x68 (offset field)
         var clearedFontModifiers: Set<ObjectIdentifier> = [] // 0x6c (offset field)
         
         init() {}
