@@ -752,7 +752,7 @@ extension Text {
         private(set) var transitions: [Text.ResolvedProperties.Transition] // 0x30
         var suffix: ResolvedTextSuffix // 0x38
         var customAttachments: Text.ResolvedProperties.CustomAttachments // 0x70
-        private var paragraph: Text.ResolvedProperties.Paragraph // 0x78
+        var paragraph: Text.ResolvedProperties.Paragraph // 0x78
         private(set) var multilineTextAlignment: TextAlignment? // 0x98
         fileprivate(set) var links: Text.ResolvedProperties.Links // 0xa0
         
