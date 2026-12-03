@@ -212,7 +212,213 @@ extension ResolvedStyledText {
 
 extension Dictionary where Key == NSAttributedString.Key, Value == Any {
     mutating func transferAttributedStringStyles(to style: inout Text.Style) {
-        assertUnimplemented()
+        /*
+         self -> x20 -> x25
+         style -> x0 -> x19 + 0xf8
+         */
+        // <+552>
+        if
+            let font = self[NSAttributedString.Key(rawValue: AttributeScopes.MySwiftUIAttributes.FontAttribute.name)],
+            let casted = font as? Font
+        {
+            style.baseFont = .explicit(casted)
+            self[NSAttributedString.Key(rawValue: AttributeScopes.MySwiftUIAttributes.FontAttribute.name)] = nil
+        }
+        
+        if
+            let foregroundColor = self[NSAttributedString.Key(rawValue: AttributeScopes.MySwiftUIAttributes.ForegroundColorAttribute.name)],
+            let casted = foregroundColor as? Color
+        {
+            style.color = .explicit(AnyShapeStyle(casted))
+            self[NSAttributedString.Key(rawValue: AttributeScopes.MySwiftUIAttributes.ForegroundColorAttribute.name)] = nil
+        }
+        
+        if
+            let backgroundColor = self[NSAttributedString.Key(rawValue: AttributeScopes.MySwiftUIAttributes.BackgroundColorAttribute.name)],
+            let casted = backgroundColor as? Color
+        {
+            style.backgroundColor = casted
+            self[NSAttributedString.Key(rawValue: AttributeScopes.MySwiftUIAttributes.BackgroundColorAttribute.name)] = nil
+        }
+        
+        if
+            let strikethroughStyle = self[NSAttributedString.Key(rawValue: AttributeScopes.MySwiftUIAttributes.StrikethroughStyleAttribute.name)],
+            let casted = strikethroughStyle as? Text.LineStyle
+        {
+            style.strikethrough = .explicit(casted)
+            self[NSAttributedString.Key(rawValue: AttributeScopes.MySwiftUIAttributes.StrikethroughStyleAttribute.name)] = nil
+        }
+        
+        if
+            let strikethroughColor = self[NSAttributedString.Key(rawValue: AttributeScopes.MySwiftUIAttributes.PrivateStrikethroughColorAttribute.name)],
+            let casted = strikethroughColor as? Color
+        {
+            switch style.strikethrough {
+            case .explicit:
+                break
+            case .implicit, .default:
+                var lineStyle = Text.LineStyle.single
+                lineStyle.color = casted
+                style.strikethrough = .explicit(lineStyle)
+            }
+            
+            self[NSAttributedString.Key(rawValue: AttributeScopes.MySwiftUIAttributes.PrivateStrikethroughColorAttribute.name)] = nil
+        }
+        
+        if
+            let underlineStyle = self[NSAttributedString.Key(rawValue: AttributeScopes.MySwiftUIAttributes.UnderlineStyleAttribute.name)],
+            let casted = underlineStyle as? Text.LineStyle
+        {
+            style.underline = .explicit(casted)
+            self[NSAttributedString.Key(rawValue: AttributeScopes.MySwiftUIAttributes.UnderlineStyleAttribute.name)] = nil
+        }
+        
+        if
+            let encapsulation = self[NSAttributedString.Key(rawValue: AttributeScopes.MySwiftUIAttributes.EncapsulationAttribute.name)],
+            let casted = encapsulation as? Text.Encapsulation
+        {
+            style.encapsulation = casted
+            self[NSAttributedString.Key(rawValue: AttributeScopes.MySwiftUIAttributes.EncapsulationAttribute.name)] = nil
+        }
+        
+        if
+            let kern = self[NSAttributedString.Key(rawValue: AttributeScopes.MySwiftUIAttributes.KerningAttribute.name)],
+            let casted = kern as? CGFloat
+        {
+            style.kerning = casted
+            self[NSAttributedString.Key(rawValue: AttributeScopes.MySwiftUIAttributes.KerningAttribute.name)] = nil
+        }
+        
+        if
+            let tracking = self[NSAttributedString.Key(rawValue: AttributeScopes.MySwiftUIAttributes.TrackingAttribute.name)],
+            let casted = tracking as? CGFloat
+        {
+            style.tracking = casted
+            self[NSAttributedString.Key(rawValue: AttributeScopes.MySwiftUIAttributes.TrackingAttribute.name)] = nil
+        }
+        
+        if
+            let baselineOffset = self[NSAttributedString.Key(rawValue: AttributeScopes.MySwiftUIAttributes.BaselineOffsetAttribute.name)],
+            let casted = baselineOffset as? CGFloat
+        {
+            style.baselineOffset = casted
+            self[NSAttributedString.Key(rawValue: AttributeScopes.MySwiftUIAttributes.BaselineOffsetAttribute.name)] = nil
+        }
+        
+        if let glyphInfo = self[NSAttributedString.Key(rawValue: AttributeScopes.MySwiftUIAttributes.GlyphInfoAttribute.name)] {
+            style.glyphInfo = (glyphInfo as! CTGlyphInfo)
+            self[NSAttributedString.Key(rawValue: AttributeScopes.MySwiftUIAttributes.GlyphInfoAttribute.name)] = nil
+        }
+        
+        if
+            let textScale = self[NSAttributedString.Key(rawValue: AttributeScopes.MySwiftUIAttributes.TextScaleAttribute.name)],
+            let casted = textScale as? Text.Scale
+        {
+            style.scale = casted
+            self[NSAttributedString.Key(rawValue: AttributeScopes.MySwiftUIAttributes.TextScaleAttribute.name)] = nil
+        }
+        
+        if
+            let superscript = self[NSAttributedString.Key(rawValue: AttributeScopes.MySwiftUIAttributes.SuperscriptAttribute.name)],
+            let casted = superscript as? Text.Superscript
+        {
+            style.superscript = casted
+            self[NSAttributedString.Key(rawValue: AttributeScopes.MySwiftUIAttributes.SuperscriptAttribute.name)] = nil
+        }
+        
+        if
+            let customAttributes = self[NSAttributedString.Key(rawValue: AttributeScopes.MySwiftUIAttributes.CustomContainerAttribute.name)],
+            let casted = customAttributes as? Text.CustomAttributes
+        {
+            style.customAttributes.insert(contentsOf: casted.attributes, at: 0)
+            self[NSAttributedString.Key(rawValue: AttributeScopes.MySwiftUIAttributes.CustomContainerAttribute.name)] = nil
+        }
+        
+        if
+            let fontModifiers = self[NSAttributedString.Key(rawValue: AttributeScopes.MySwiftUIAttributes.FontModifiersAttribute.name)],
+            let casted = fontModifiers as? [AnyFontModifier]
+        {
+            style.fontModifiers.append(contentsOf: casted)
+            self[NSAttributedString.Key(rawValue: AttributeScopes.MySwiftUIAttributes.FontModifiersAttribute.name)] = nil
+        }
+        
+        // <+3020>
+        if
+            let intent = self[NSAttributedString.Key.inlinePresentationIntent],
+            let rawValue = intent as? UInt
+        {
+            let intent = InlinePresentationIntent(rawValue: rawValue)
+
+            if intent.contains(.emphasized) {
+                // <+4668>
+                style.fontModifiers.append(.static(Font.ItalicModifier.self))
+            }
+            
+            if intent.contains(.stronglyEmphasized) {
+                // <+4728>
+                style.fontModifiers.append(.static(Font.BoldModifier.self))
+            }
+            
+            if intent.contains(.code) {
+                style.fontModifiers.append(.static(Font.MonospacedModifier.self))
+                // <+4788>
+            }
+            
+            if intent.contains(.strikethrough) {
+                // <+4788>
+                style.strikethrough = .explicit(.single)
+            }
+            
+            // <+3160>
+            self[NSAttributedString.Key.inlinePresentationIntent] = nil
+            // <+3196>
+        } else {
+            // <+3192>
+            // <+3196>
+        }
+        
+        // <+3196>
+        if
+            style.typesettingConfiguration.language == .automatic,
+            let languageIdentifier = self[NSAttributedString.Key.languageIdentifier],
+            let casted = languageIdentifier as? String
+        {
+            style.typesettingConfiguration.language = .explicit(from: casted)
+        }
+        
+        // <+3500>
+        if
+            let adaptiveImageGlyph = self[NSAttributedString.Key(rawValue: AttributeScopes.MySwiftUIAttributes.AdaptiveImageGlyphAttribute.name)],
+            let casted = adaptiveImageGlyph as? AttributedString.AdaptiveImageGlyph
+        {
+            style.adaptiveImageGlyph = casted
+            self[NSAttributedString.Key(rawValue: AttributeScopes.MySwiftUIAttributes.AdaptiveImageGlyphAttribute.name)] = nil
+        }
+        
+        // <+3872>
+        if
+            let textAlignment = self.removeValue(forKey: NSAttributedString.Key(rawValue: AttributeScopes.CoreTextAttributes.TextAlignmentAttribute.name)),
+            let casted = textAlignment as? AttributedString.TextAlignment
+        {
+            style.alignment = casted
+        }
+        
+        // <+4168>
+        if
+            let writingDirection = self.removeValue(forKey: NSAttributedString.Key(rawValue: AttributeScopes.FoundationAttributes.WritingDirectionAttribute.name)),
+            let casted = writingDirection as? AttributedString.WritingDirection
+        {
+            style.writingDirection = casted
+        }
+        
+        if
+            let lineHeight = self.removeValue(forKey: NSAttributedString.Key(rawValue: AttributeScopes.CoreTextAttributes.LineHeightAttribute.name)),
+            let casted = lineHeight as? AttributedString.LineHeight
+        {
+            style.lineHeight = casted
+        }
+        
+        // <+4636>
     }
 }
 

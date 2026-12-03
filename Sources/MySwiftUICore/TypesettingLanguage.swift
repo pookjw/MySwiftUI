@@ -67,11 +67,11 @@ package struct TypesettingConfigurationKey : BridgedEnvironmentKey {
 public struct TypesettingLanguage : Sendable, Equatable {
     public static let automatic = TypesettingLanguage(storage: .automatic)
     
-    public static func explicit(_ language: Locale.Language) -> TypesettingLanguage {
+    static func explicit(from: String) -> TypesettingLanguage {
         assertUnimplemented()
     }
     
-    public static func == (a: TypesettingLanguage, b: TypesettingLanguage) -> Bool {
+    public static func explicit(_ language: Locale.Language) -> TypesettingLanguage {
         assertUnimplemented()
     }
     
@@ -87,7 +87,7 @@ extension TypesettingLanguage {
         }
     }
     
-    package enum Storage {
+    package enum Storage : Equatable {
         case explicit(Locale.Language, TypesettingLanguage.Flags)
         case automatic
         case contentAware

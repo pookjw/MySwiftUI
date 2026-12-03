@@ -86,6 +86,32 @@ extension Font {
         }
     }
     
+    struct MonospacedModifier: UndoableStaticFontModifier {
+        static var tag: Font.StaticModifierTag {
+            assertUnimplemented()
+        }
+        
+        static func modify(descriptor: inout CTFontDescriptor, in context: Font.Context) {
+            assertUnimplemented()
+        }
+        
+        static func modify(traits: inout Font.ResolvedTraits) {
+            assertUnimplemented()
+        }
+        
+        static var undoableTag: Font.UndoableStaticModifierTag {
+            assertUnimplemented()
+        }
+        
+        static func undo(descriptor: inout CTFontDescriptor, in context: Font.Context) {
+            assertUnimplemented()
+        }
+        
+        static func undo(traits: inout Font.ResolvedTraits) {
+            assertUnimplemented()
+        }
+    }
+    
     enum UndoableStaticModifierTag {
         case bold
         case italic
