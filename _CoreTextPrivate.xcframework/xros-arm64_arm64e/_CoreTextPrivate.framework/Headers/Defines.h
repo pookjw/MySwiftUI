@@ -53,6 +53,10 @@ typedef CF_ENUM(uint32_t, CTFontTargetEnvironment) {
     CTFontTargetEnvironmentUnknown3 = 3
 };
 
+typedef CF_ENUM(uint32_t, CTCompositionLanguage) {
+    CTCompositionLanguageUnknown0 = 0
+};
+
 CF_ASSUME_NONNULL_END
 CF_EXTERN_C_END
 CF_IMPLICIT_BRIDGING_DISABLED

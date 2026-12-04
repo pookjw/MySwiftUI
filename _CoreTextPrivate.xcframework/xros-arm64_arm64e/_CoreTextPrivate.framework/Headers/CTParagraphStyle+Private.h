@@ -1,0 +1,11 @@
+#import <_CoreTextPrivate/Defines.h>
+
+CF_IMPLICIT_BRIDGING_ENABLED
+CF_EXTERN_C_BEGIN
+CF_ASSUME_NONNULL_BEGIN
+
+CT_EXPORT CTCompositionLanguage CTParagraphStyleGetCompositionLanguageForLanguage(CFStringRef);
+
+CF_ASSUME_NONNULL_END
+CF_EXTERN_C_END
+CF_IMPLICIT_BRIDGING_DISABLED

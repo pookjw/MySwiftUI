@@ -76,15 +76,15 @@ extension AnyWindowLayout {
 
 class AnyWindowLayoutStorageBase {
     func makeCache(content: WindowLayoutRootView, context: WindowPlacementContext) -> AnyWindowLayout.Cache {
-        fatalError()
+        fatalError("Abstract")
     }
     
     func updateCache(_ cache: inout AnyWindowLayout.Cache, content: WindowLayoutRootView, context: WindowPlacementContext) {
-        fatalError()
+        fatalError("Abstract")
     }
     
     func windowPlacement(content: WindowLayoutRootView, context: WindowPlacementContext, cache: inout AnyWindowLayout.Cache) -> WindowPlacement {
-        fatalError()
+        fatalError("Abstract")
     }
 }
 

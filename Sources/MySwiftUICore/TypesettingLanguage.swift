@@ -6,7 +6,7 @@ package struct TypesettingConfiguration : Equatable {
     }
     
     package internal(set) var language: TypesettingLanguage = .automatic // 0x0
-    private var languageAwareLineHeightRatio: TypesettingLanguageAwareLineHeightRatio = .automatic // 0x14 (offset field)
+    private(set) var languageAwareLineHeightRatio: TypesettingLanguageAwareLineHeightRatio = .automatic // 0x14 (offset field)
     
     init(language: TypesettingLanguage = .automatic, languageAwareLineHeightRatio: TypesettingLanguageAwareLineHeightRatio = .automatic) {
         self.language = language
@@ -33,6 +33,10 @@ struct TypesettingLanguageAwareLineHeightRatio {
         return TypesettingLanguageAwareLineHeightRatio(
             storage: .custom(min(1, max(0, ratio)))
         )
+    }
+    
+    var fontModifier: AnyFontModifier? {
+        assertUnimplemented()
     }
 }
 
@@ -80,6 +84,10 @@ public struct TypesettingLanguage : Sendable, Equatable {
 
 extension TypesettingLanguage {
     package struct Flags : OptionSet {
+        static var modifyFont: TypesettingLanguage.Flags {
+            return TypesettingLanguage.Flags(rawValue: 1 << 0)
+        }
+        
         package var rawValue: UInt8
         
         package init(rawValue: UInt8) {
@@ -93,7 +101,11 @@ extension TypesettingLanguage {
         case contentAware
     }
     
-    struct Resolved : Equatable {
+    enum Resolved : Equatable {
+        case explicit(String, TypesettingLanguage.Flags)
+        case detected(String)
+        case automatic
+        
         var fontModifier: AnyFontModifier? {
             assertUnimplemented()
         }
