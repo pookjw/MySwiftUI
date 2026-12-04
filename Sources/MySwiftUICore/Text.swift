@@ -884,7 +884,7 @@ extension Text.ResolvedProperties {
     
     struct Paragraph {
         var compositionLanguage: NSCompositionLanguage
-        private(set) var languageIdentifiers: Set<String>
+        var languageIdentifiers: Set<String>
         private(set) var cachedStyle: NSMutableParagraphStyle?
         private(set) var startIndex: Int
     }

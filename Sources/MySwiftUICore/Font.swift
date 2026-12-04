@@ -26,6 +26,45 @@ private import _SwiftPrivate
         
         return Font.FontCache.shared[key]
     }
+    
+    func platformFont(in context: Font.Context, modifiers: [AnyFontModifier], overrideContextModifiers: Bool) -> CTFont {
+        var fontModifiers: [AnyFontModifier]
+        
+        if overrideContextModifiers {
+            fontModifiers = modifiers
+        } else {
+            fontModifiers = context.fontModifiers
+            fontModifiers.append(contentsOf: modifiers)
+        }
+        
+        var context = context
+        context.fontModifiers = []
+        
+        let key = Font.FontCache.Key(
+            font: self,
+            modifiers: fontModifiers,
+            context: context
+        )
+        
+        return Font.FontCache.shared[key]
+    }
+    
+    func platformFont(in environment: EnvironmentValues) -> CTFont {
+        var context = environment.fontResolutionContext
+        
+        var fontModifiers = context.fontModifiers
+        fontModifiers.append(contentsOf: [])
+        
+        context.fontModifiers = []
+        
+        let key = Font.FontCache.Key(
+            font: self,
+            modifiers: fontModifiers,
+            context: context
+        )
+        
+        return Font.FontCache.shared[key]
+    }
 }
 
 @usableFromInline
@@ -70,7 +109,7 @@ extension Font {
         private(set) var watchDisplayVariant: WatchDisplayVariant // 0x18
         private(set) var shouldRedactContent: Bool // 0x19
         private(set) var effectiveFont: Font // 0x20
-        fileprivate(set) var fontModifiers: [AnyFontModifier] // 0x28
+        var fontModifiers: [AnyFontModifier] // 0x28
 
         public static func == (a: Font.Context, b: Font.Context) -> Bool {
             assertUnimplemented()

@@ -1,0 +1,245 @@
+// E539E054FF6DF2E95534C4C9F8C35428
+internal import CoreText
+internal import UIFoundation
+private import _CoreTextPrivate
+
+class AnyFontModifier : Hashable, @unchecked Sendable {
+    static func == (lhs: AnyFontModifier, rhs: AnyFontModifier) -> Bool {
+        return lhs.isEqual(to: rhs)
+    }
+    
+    static func `static`<T : StaticFontModifier>(_ type: T.Type) -> AnyFontModifier {
+        assertUnimplemented()
+    }
+    
+    func modify(descriptor: inout CTFontDescriptor, in context: Font.Context) {
+        // noop
+    }
+    
+    func modify(traits: inout Font.ResolvedTraits) {
+        // noop
+    }
+    
+    func isEqual(to other: AnyFontModifier) -> Bool {
+        return false
+    }
+    
+    func hash(into hasher: inout Hasher) {
+        // noop
+    }
+    
+    var typeID: ObjectIdentifier {
+        fatalError() // abtract
+    }
+    
+    var hashValue: Int {
+        var hasher = Hasher()
+        self.hash(into: &hasher)
+        return hasher.finalize()
+    }
+    
+    init() {}
+    
+    fileprivate static func languageModifier(_: String) -> AnyFontModifier {
+        assertUnimplemented()
+    }
+}
+
+final class AnyDynamicFontModifier<T : FontModifier> : AnyFontModifier, @unchecked Sendable {
+    let modifier: T
+    
+    init(_ modifier: T) {
+        self.modifier = modifier
+    }
+    
+    override func modify(descriptor: inout CTFontDescriptor, in context: Font.Context) {
+        assertUnimplemented()
+    }
+    
+    override func modify(traits: inout Font.ResolvedTraits) {
+        assertUnimplemented()
+    }
+    
+    override func isEqual(to other: AnyFontModifier) -> Bool {
+        guard let casted = other as? Self else {
+            return false
+        }
+        
+        return casted.modifier == self.modifier
+    }
+    
+    override func hash(into hasher: inout Hasher) {
+        assertUnimplemented()
+    }
+    
+    override var typeID: ObjectIdentifier {
+        assertUnimplemented()
+    }
+}
+
+extension Text.Style {
+    func nsAttributes(
+        content: (() -> String)?,
+        environment: EnvironmentValues,
+        includeDefaultAttributes: Bool,
+        with options: Text.ResolveOptions,
+        properties: inout Text.ResolvedProperties
+    ) -> [NSAttributedString.Key: Any] {
+        /*
+         content -> x0/x1 -> x19 + 0x20 / x19 + 0x28
+         environment -> x2 -> x23
+         includeDefaultAttributes -> w3 -> w21
+         options -> x4 -> x20
+         properties -> x5 -> x19 + 0xd8
+         */
+        // <+440>
+        var result: [NSAttributedString.Key: Any] = [:]
+        // x19 + 0xac
+        let shouldRedactContent = environment.shouldRedactContent
+        
+        // <+548>
+        var fontModifiers: [AnyFontModifier]
+        if self.clearedFontModifiers.isEmpty {
+            fontModifiers = environment.fontModifiers
+            // <+1476>
+        } else {
+            fontModifiers = []
+            // <+744>
+            
+            for modifier in environment.fontModifiers {
+                let typeID = modifier.typeID
+                
+                guard !self.clearedFontModifiers.contains(typeID) else {
+                    continue
+                }
+                
+                if
+                    let casted = modifier as? AnyDynamicFontModifier<Font.WeightModifier>,
+                    casted.modifier.weight.value >= 0.3,
+                    !isLinkedOnOrAfter(.v7)
+                {
+                    guard !self.clearedFontModifiers.contains(ObjectIdentifier(Font.BoldModifier.self)) else {
+                        continue
+                    }
+                }
+                
+                // <+808>
+                fontModifiers.append(modifier)
+            }
+            
+            // <+1476>
+        }
+        
+        // <+1476>
+        fontModifiers.append(contentsOf: self.fontModifiers)
+        // <+1504>
+        properties.paragraph.compositionLanguage = .none
+        
+        var attributes: [NSAttributedString.Key : Any]
+        
+        if (self.typesettingConfiguration.language == .automatic) {
+            attributes = [:]
+        } else {
+            // <+1688>
+            let resolved = self.typesettingConfiguration.language
+                .resolve(with: content, locale: environment.locale)
+            
+            attributes = [:]
+            
+            switch resolved {
+            case .explicit(let identifier, let flags):
+                // <+1968>
+                attributes = [:]
+                result = attributes
+                result[NSAttributedString.Key.languageIdentifier] = identifier
+                
+                let compositionLanguage = CTParagraphStyleGetCompositionLanguageForLanguage(identifier as NSString)
+                properties.paragraph.compositionLanguage = unsafe NSCompositionLanguage(rawValue: Int(compositionLanguage.rawValue)).unsafelyUnwrapped
+                
+                if flags.contains(.modifyFont) {
+                    // <+2144>
+                    fontModifiers.append(.languageModifier(identifier))
+                }
+            case .detected(let identifier):
+                // <+2144>
+                fontModifiers.append(.languageModifier(identifier))
+            case .automatic:
+                // <+2244>
+                break
+            }
+        }
+        
+        // <+2244>
+        if
+            let identifier = result[NSAttributedString.Key.languageIdentifier],
+            let casted = identifier as? String
+        {
+            properties.paragraph.languageIdentifiers.insert(casted)
+        }
+        
+        // <+2360>
+        if let fontModifier = self.typesettingConfiguration.languageAwareLineHeightRatio.fontModifier {
+            fontModifiers.append(fontModifier)
+        }
+        
+        // <+2436>
+        let kitFont = NSAttributedString.Key.kitFont
+        
+        if let resolved = self.baseFont.resolve(in: environment, includeDefaultAttributes: includeDefaultAttributes) {
+            // <+2584>
+            // inlined
+            result[kitFont] = resolved.platformFont(
+                in: environment.fontResolutionContext,
+                modifiers: fontModifiers,
+                overrideContextModifiers: true
+            )
+        } else {
+            result.removeValue(forKey: kitFont)
+        }
+        
+        // <+2944>
+        if let resolvedColor = self.color.resolve(
+            in: environment,
+            with: options,
+            properties: &properties,
+            includeDefaultAttributes: includeDefaultAttributes && !options.contains(.writeAuxiliaryMetadata)
+        ) {
+            let kitForegroundColor = NSAttributedString.Key.kitForegroundColor
+            var base = resolvedColor.base
+            
+            if shouldRedactContent {
+                base.opacity = base.opacity * 0.16
+            }
+            
+            result[kitForegroundColor] = base.kitColor
+            
+            // <+3324>
+            if properties.features.contains(.keyColor) || (base.linearRed != -1.0) || (base.linearGreen != -1.0) {
+                // <+3368>
+            } else {
+                properties.features.formUnion(.keyColor)
+            }
+        }
+        
+        // <+3368>
+        if let backgroundColor {
+            let resolved = backgroundColor.provider.resolveHDR(in: environment)
+            let kitBackgroundColor = NSAttributedString.Key.kitBackgroundColor
+            result[kitBackgroundColor] = resolved.kitColor
+            
+            // <+3676>
+            if properties.features.contains(.keyColor) || (resolved.base.linearRed != -1.0) || (resolved.base.linearGreen != -1.0) {
+                // <+3720>
+            } else {
+                properties.features.formUnion(.keyColor)
+            }
+        }
+        
+        // <+3720>
+        if let baselineOffset {
+            assertUnimplemented()
+        }
+        
+        assertUnimplemented()
+    }
+}
