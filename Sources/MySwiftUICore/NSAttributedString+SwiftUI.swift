@@ -477,4 +477,8 @@ extension Dictionary where Key == NSAttributedString.Key, Value == Any {
         
         // <+4636>
     }
+    
+    mutating func setShadow(shadowStyle: ResolvedShadowStyle) {
+        assertUnimplemented()
+    }
 }

@@ -3,6 +3,12 @@
 
 #import <Foundation/Foundation.h>
 
+#ifdef __cplusplus
+#define UIF_EXTERN       extern "C"
+#else
+#define UIF_EXTERN           extern
+#endif
+
 typedef NS_ENUM(NSUInteger, NSTextEncapsulationScale) {
     NSTextEncapsulationScaleNone = 0
 };
@@ -22,5 +28,10 @@ typedef NS_ENUM(NSUInteger, NSTextEncapsulationPlatterSize) {
 typedef NS_ENUM(NSInteger, NSCompositionLanguage) {
     NSCompositionLanguageNone = 0
 };
+
+UIF_EXTERN const NSAttributedStringKey NSTextScaleAttributeName;
+
+typedef NSString * NSTextScale NS_TYPED_EXTENSIBLE_ENUM;
+UIF_EXTERN NSTextScale const NSTextScaleSecondary;
 
 #endif

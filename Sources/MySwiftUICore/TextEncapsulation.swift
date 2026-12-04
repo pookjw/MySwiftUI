@@ -1,5 +1,6 @@
 // 3CCB4DBB323B4F65E75C0FA5480180C6
 private import CoreGraphics
+internal import _CoreTextPrivate
 
 extension Text {
     struct Encapsulation : Hashable, CodableByProxy {
@@ -32,6 +33,10 @@ extension Text {
         }
         
         static func unwrap(codingProxy: CodingProxy) -> Text.Encapsulation {
+            assertUnimplemented()
+        }
+        
+        func resolve(in environment: EnvironmentValues) -> NSTextEncapsulation {
             assertUnimplemented()
         }
     }

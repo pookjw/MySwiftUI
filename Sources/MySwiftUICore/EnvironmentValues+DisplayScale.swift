@@ -170,3 +170,92 @@ extension EnvironmentValues {
         }
     }
 }
+
+extension EnvironmentValues {
+    var defaultBaselineOffset: CGFloat {
+        get {
+            return self[DefaultBaselineOffsetKey.self]
+        }
+        set {
+            self[DefaultBaselineOffsetKey.self] = newValue
+        }
+    }
+    
+    var defaultKerning: CGFloat {
+        get {
+            return self[DefaultKerningKey.self]
+        }
+        set {
+            self[DefaultKerningKey.self] = newValue
+        }
+    }
+    
+    var defaultTracking: CGFloat {
+        get {
+            return self[DefaultTrackingKey.self]
+        }
+        set {
+            self[DefaultTrackingKey.self] = newValue
+        }
+    }
+}
+
+fileprivate struct DefaultBaselineOffsetKey : EnvironmentKey {
+    static var defaultValue: CGFloat {
+        return 0
+    }
+}
+
+fileprivate struct DefaultKerningKey : EnvironmentKey {
+    static var defaultValue: CGFloat {
+        return 0
+    }
+}
+
+fileprivate struct DefaultTrackingKey : EnvironmentKey {
+    static var defaultValue: CGFloat {
+        return 0
+    }
+}
+
+extension EnvironmentValues {
+    var strikethroughStyle: Text.LineStyle? {
+        return self[StrikethroughStyleKey.self]
+    }
+    
+    var underlineStyle: Text.LineStyle? {
+        get {
+            return self[UnderlineStyleKey.self]
+        }
+        set {
+            self[UnderlineStyleKey.self] = newValue
+        }
+    }
+    
+    var textScale: Text.Scale? {
+        get {
+            return self[TextScaleKey.self]
+        }
+        set {
+            self[TextScaleKey.self] = newValue
+        }
+    }
+}
+
+struct StrikethroughStyleKey : EnvironmentKey {
+    static var defaultValue: Text.LineStyle? {
+        return nil
+    }
+}
+
+struct UnderlineStyleKey : EnvironmentKey {
+    static var defaultValue: Text.LineStyle? {
+        return nil
+    }
+}
+
+struct TextScaleKey : EnvironmentKey {
+    static var defaultValue: Text.Scale? {
+        return nil
+    }
+}

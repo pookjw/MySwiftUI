@@ -714,8 +714,8 @@ extension Text {
         private var speech: AccessibilitySpeechAttributes? = nil // 0xd8
         private var accessibility: AccessibilityTextAttributes? = nil // 0x100
         var glyphInfo: CTGlyphInfo? = nil // 0x128
-        private var shadow: TextShadowModifier? = nil // 0x130
-        private var transition: TextTransitionModifier? // 0x138
+        private(set) var shadow: TextShadowModifier? = nil // 0x130
+        private(set) var transition: TextTransitionModifier? // 0x138
         var scale: Text.Scale? = nil // 0x140
         var superscript: Text.Superscript? = nil // 0x141
         var typesettingConfiguration = TypesettingConfiguration(languageAwareLineHeightRatio: .automatic) // 0x54 (offset field)
@@ -746,7 +746,7 @@ extension Text {
     }
     
     package struct ResolvedProperties {
-        private(set) var insets: EdgeInsets // 0x0
+        var insets: EdgeInsets // 0x0
         var features: Text.ResolvedProperties.Features // 0x20
         var styles: [_ShapeStyle_Pack.Style] // 0x28
         private(set) var transitions: [Text.ResolvedProperties.Transition] // 0x30
@@ -787,7 +787,7 @@ extension Text {
     }
     
     public struct LineStyle : Hashable, Sendable {
-        private var nsUnderlineStyleValue: Int
+        private(set) var nsUnderlineStyleValue: Int
         package var color: Color?
         
         public init(pattern: Pattern = .solid, color: Color? = nil) {
@@ -879,7 +879,7 @@ extension Text.ResolvedProperties {
     }
     
     struct Transition {
-        // TODO
+        private var transition: ContentTransition
     }
     
     struct Paragraph {
@@ -1001,12 +1001,38 @@ struct AccessibilityTextAttributes {
     // TODO
 }
 
-struct TextShadowModifier {
-    // TODO
+final class TextShadowModifier : AnyTextModifier {
+    let shadow: _ShadowEffect
+    
+    override func modify(style: inout Text.Style, environment: EnvironmentValues) {
+        assertUnimplemented()
+    }
+    
+    override func isEqual(to other: AnyTextModifier) -> Bool {
+        assertUnimplemented()
+    }
+    
+    init(_ shadow: _ShadowEffect) {
+        self.shadow = shadow
+        super.init()
+    }
 }
 
-struct TextTransitionModifier {
-    // TODO
+final class TextTransitionModifier : AnyTextModifier {
+    let resolved: Text.ResolvedProperties.Transition
+    
+    override func modify(style: inout Text.Style, environment: EnvironmentValues) {
+        assertUnimplemented()
+    }
+    
+    override func isEqual(to other: AnyTextModifier) -> Bool {
+        assertUnimplemented()
+    }
+    
+    init(_ resolved: Text.ResolvedProperties.Transition) {
+        self.resolved = resolved
+        super.init()
+    }
 }
 
 class TextAttributeModifierBase : AnyTextModifier, Hashable {

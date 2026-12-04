@@ -4,7 +4,12 @@ targets:         [ x86_64-xros-simulator, arm64-xros-simulator ]
 install-name:    '/System/Library/PrivateFrameworks/UIFoundation.framework/UIFoundation'
 exports:
   - targets:         [ x86_64-xros-simulator, arm64-xros-simulator ]
-    symbols:              [  ]
-    objc-classes:         [ UIFont ]
+    symbols:              [ _NSTextScaleAttributeName,
+    _NSTextScaleSecondary,
+    _NSFontAttributeName,
+    _NSTrackingAttributeName,
+    _NSAdaptiveImageGlyphAttributeName ]
+    objc-classes:         [ UIFont,
+    NSAdaptiveImageGlyph ]
     objc-ivars:           [  ]
 ...
