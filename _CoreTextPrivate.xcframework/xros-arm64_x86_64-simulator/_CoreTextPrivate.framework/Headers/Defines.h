@@ -1,4 +1,5 @@
 #import <CoreText/CoreText.h>
+#import <Foundation/Foundation.h>
 
 CF_IMPLICIT_BRIDGING_ENABLED
 CF_EXTERN_C_BEGIN
@@ -43,6 +44,8 @@ CT_EXPORT const CGFloat kCTFontWidthCompressed;
 CT_EXPORT const CGFloat kCTFontWidthCondensed;
 CT_EXPORT const CGFloat kCTFontWidthStandard;
 CT_EXPORT const CGFloat kCTFontWidthExpanded;
+
+CT_EXPORT const NSAttributedStringKey NSTextEncapsulationAttributeName;
 
 typedef CF_ENUM(NSInteger, CTFontLegibilityWeight) {
     CTFontLegibilityWeightRegular = 0,

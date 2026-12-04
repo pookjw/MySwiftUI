@@ -236,10 +236,159 @@ extension Text.Style {
         }
         
         // <+3720>
-        if let baselineOffset {
-            assertUnimplemented()
+        let baselineOffset = self.baselineOffset ?? environment.defaultBaselineOffset
+        if !(baselineOffset == 0) {
+            // <+3824>
+            result[NSAttributedString.Key.kitBaselineOffset] = baselineOffset
         }
         
+        // <+3932>
+        let kerning = self.kerning ?? environment.defaultKerning
+        if !(kerning == 0) {
+            result[NSAttributedString.Key.kitKern] = kerning
+        }
+        
+        // <+4204>
+        let tracking = self.tracking ?? environment.defaultTracking
+        if !(tracking == 0) {
+            result[NSAttributedString.Key.kitTracking] = tracking
+        }
+        
+        // <+4364>
+        let strikethroughStyle: Text.LineStyle?
+        switch self.strikethrough {
+        case .explicit(let style):
+            // <+4556>
+            strikethroughStyle = style
+        case .implicit:
+            // <+4396>
+            strikethroughStyle = environment.strikethroughStyle
+        case .default:
+            // <+4452>
+            strikethroughStyle = nil
+        }
+        
+        if let strikethroughStyle {
+            let resolved: Color.Resolved?
+            if let color = strikethroughStyle.color {
+                resolved = color.provider.resolveHDR(in: environment).base
+            } else {
+                resolved = nil
+            }
+            
+            result[NSAttributedString.Key.kitStrikethroughStyle] = (strikethroughStyle.nsUnderlineStyleValue as NSNumber)
+            
+            if let resolved {
+                result[NSAttributedString.Key.kitStrikethroughColor] = resolved.kitColor
+                
+                if properties.features.contains(.keyColor) || (resolved.linearRed != -1.0) || (resolved.linearGreen != -1.0) {
+                } else {
+                    properties.features.formUnion(.keyColor)
+                }
+            }
+        }
+        
+        // <+5020>
+        let underlineStyle: Text.LineStyle?
+        switch self.underline {
+        case .explicit(let style):
+            // <+5208>
+            underlineStyle = style
+        case .implicit:
+            // <+5048>
+            underlineStyle = environment.underlineStyle
+        case .default:
+            // <+5104>
+            underlineStyle = nil
+        }
+        
+        if let underlineStyle {
+            // <+5208>
+            let resolved: Color.Resolved?
+            if let color = underlineStyle.color {
+                resolved = color.provider.resolveHDR(in: environment).base
+            } else {
+                resolved = nil
+            }
+            
+            result[NSAttributedString.Key.kitUnderlineStyle] = (underlineStyle.nsUnderlineStyleValue as NSNumber)
+            
+            if let resolved {
+                result[NSAttributedString.Key.kitUnderlineColor] = resolved.kitColor
+                
+                if properties.features.contains(.keyColor) || (resolved.linearRed != -1.0) || (resolved.linearGreen != -1.0) {
+                } else {
+                    properties.features.formUnion(.keyColor)
+                }
+            }
+        }
+        
+        // <+5672>
+        if let encapsulation {
+            let key = NSAttributedString.Key.textEncapsulationAttributeName
+            let resolved = encapsulation.resolve(in: environment)
+            result[key] = resolved
+        }
+        
+        // <+5924>
+        if !environment.shouldRedactContent {
+            let environmentScale = environment.textScale
+            
+            if let textScale = self.scale ?? environmentScale, textScale == .secondary {
+                // <+6172>
+                result[NSAttributedString.Key.textScaleAttributeName] = NSTextScale.secondary.rawValue
+            }
+        }
+        
+        // <+6236>
+        if let adaptiveImageGlyph {
+            let converted = CTAdaptiveImageGlyph._adaptiveImageGlyph(convertingFrom: adaptiveImageGlyph)
+            let glyph = NSAdaptiveImageGlyph(ctAdaptiveImageGlyph: converted)
+            result[NSAttributedString.Key.adaptiveImageGlyph] = glyph
+        }
+        
+        // <+6548>
+        if let shadow {
+            let resolvedColor = shadow.shadow.color.provider.resolveHDR(in: environment)
+            
+            // -2.8
+            let resolvedStyle = ResolvedShadowStyle(
+                color: resolvedColor,
+                radius: shadow.shadow.radius + shadow.shadow.radius,
+                offset: shadow.shadow.offset,
+                midpoint: 0.5,
+                kind: .drop
+            )
+            
+            var v1 = ((shadow.shadow.radius * -2.8) + shadow.shadow.offset.height, (shadow.shadow.radius * -2.8) + shadow.shadow.offset.width)
+            var v0 = ((shadow.shadow.radius * -2.8) - shadow.shadow.offset.height, (shadow.shadow.radius * -2.8) - shadow.shadow.offset.width)
+            let v3 = (properties.insets.top, properties.insets.leading)
+            let v2 = (properties.insets.bottom, properties.insets.trailing)
+            v0.0 = (v2.0 > v0.0) ? v0.0 : v2.0
+            v0.1 = (v2.1 > v0.1) ? v0.1 : v2.1
+            v1.0 = (v3.0 > v1.0) ? v1.0 : v3.0
+            v1.1 = (v3.1 > v1.1) ? v1.1 : v3.1
+            
+            properties.insets = EdgeInsets(
+                top: v1.0,
+                leading: v1.1,
+                bottom: v0.0,
+                trailing: v0.1
+            )
+            
+            result.setShadow(shadowStyle: resolvedStyle)
+        } else {
+            // <+6732>
+            if
+                options.contains(.includeTransitions),
+                let transition
+            {
+                // <+6748>
+                assertUnimplemented()
+            }
+        }
+        
+        // <+7008>
         assertUnimplemented()
     }
 }

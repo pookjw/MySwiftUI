@@ -3,8 +3,10 @@
 extension Text {
     @available(iOS 17.0, macOS 14.0, tvOS 17.0, watchOS 10.0, *)
     public struct Scale : Sendable, Hashable {
-        public static let `default`: Self = { assertUnimplemented() }()
-        public static let secondary: Self = { assertUnimplemented() }()
+        private var storage: Text.Scale.Storage
+        
+        public static let `default` = Text.Scale(storage: .default)
+        public static let secondary = Text.Scale(storage: .secondary)
     }
 }
 

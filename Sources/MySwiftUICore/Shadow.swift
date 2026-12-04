@@ -7,13 +7,25 @@ package struct ResolvedShadowStyle : Equatable, Animatable, ProtobufEncodableMes
     var offset: CGSize // 0x20
     private(set) var midpoint: Float // 0x30
     private(set) var kind: ShadowStyle.Kind // 0x34
-
+    
+    init?(nsShadow: NSObject) {
+        assertUnimplemented()
+    }
+    
+    init(color: Color.ResolvedHDR, radius: CGFloat, offset: CGSize, midpoint: Float, kind: ShadowStyle.Kind) {
+        self.color = color
+        self.radius = radius
+        self.offset = offset
+        self.midpoint = midpoint
+        self.kind = kind
+    }
+    
     package static func == (lhs: ResolvedShadowStyle, rhs: ResolvedShadowStyle) -> Bool {
         assertUnimplemented()
     }
-
+    
     package typealias AnimatableData = AnimatablePair<AnimatablePair<Float, AnimatablePair<Float, AnimatablePair<Float, Float>>>, AnimatablePair<CGFloat, AnimatablePair<CGFloat, CGFloat>>>
-
+    
     package var animatableData: AnimatableData {
         get {
             assertUnimplemented()
@@ -25,11 +37,11 @@ package struct ResolvedShadowStyle : Equatable, Animatable, ProtobufEncodableMes
             assertUnimplemented()
         }
     }
-
+    
     package func encode(to encoder: inout ProtobufEncoder) throws {
         assertUnimplemented()
     }
-
+    
     package init(from decoder: inout ProtobufDecoder) throws {
         assertUnimplemented()
     }
@@ -38,7 +50,7 @@ package struct ResolvedShadowStyle : Equatable, Animatable, ProtobufEncodableMes
 public struct ShadowStyle : Equatable {
     private var storage: ShadowStyle.Storage
     private var midpoint: Float
-
+    
     public static func == (lhs: ShadowStyle, rhs: ShadowStyle) -> Bool {
         assertUnimplemented()
     }
@@ -48,7 +60,7 @@ extension ShadowStyle {
     enum Storage : Equatable {
         case standard(ShadowStyle.Kind)
         case custom(ShadowStyle.Kind, Color, CGFloat, CGSize)
-
+        
         static func == (lhs: ShadowStyle.Storage, rhs: ShadowStyle.Storage) -> Bool {
             assertUnimplemented()
         }
