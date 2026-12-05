@@ -420,7 +420,227 @@ extension Text.Style {
             properties: inout Text.ResolvedProperties,
             includeDefaultAttributes: Bool = true
         ) -> Color.ResolvedHDR? {
-            assertUnimplemented()
+            switch self {
+            case .explicit(let style):
+                // <+68>
+                if options.contains(.allowsKeyColors) {
+                    // <+336>
+                    var shape = _ShapeStyle_Shape(
+                        operation: .resolveStyle(name: .foreground, levels: 0..<1),
+                        result: .none,
+                        environment: environment,
+                        foregroundStyle: nil,
+                        bounds: nil,
+                        role: .stroke,
+                        substrate: nil
+                    )
+                    
+                    style._apply(to: &shape)
+                    
+                    let pack: _ShapeStyle_Pack
+                    if case .pack(let _pack) = shape.result {
+                        // <+464>
+                        pack = _pack
+                    } else {
+                        // <+456>
+                        pack = _ShapeStyle_Pack()
+                    }
+                    
+                    let style = pack[.foreground, 0]
+                    return properties.addCustomStyle(style)
+                } else if let fallbackColor = style.fallbackColor(in: environment, level: 0) {
+                    return fallbackColor.provider.resolveHDR(in: environment)
+                } else {
+                    // <+224>
+                    return Color.foreground.provider.resolveHDR(in: environment)
+                }
+            case .foregroundKeyColor(let base):
+                // <+60>
+                if options.contains(.allowsKeyColors) {
+                    // <+176>
+                    return Color.ResolvedHDR(
+                        Color.Resolved(linearRed: -1, linearGreen: -1, linearBlue: -1, opacity: 1),
+                        headroom: nil
+                    )
+                } else if let fallbackColor = base.fallbackColor(in: environment, level: 0) {
+                    return fallbackColor.provider.resolveHDR(in: environment)
+                } else {
+                    // <+224>
+                    return Color.foreground.provider.resolveHDR(in: environment)
+                }
+            case .implicit, .default:
+                // <+112>
+                guard includeDefaultAttributes else {
+                    return nil
+                }
+                
+                // <+116>
+                if options.contains(.foregroundKeyColor) {
+                    // <+176>
+                    return Color.ResolvedHDR(
+                        Color.Resolved(linearRed: -1, linearGreen: -1, linearBlue: -1, opacity: 1),
+                        headroom: nil
+                    )
+                } else {
+                    // <+120>
+                    if case .implicit = self {
+                        // <+132>
+                        if let foregroundColor = environment.foregroundColor {
+                            // <+328>
+                            if options.contains(.allowsKeyColors) {
+                                // <+336>
+                                var shape = _ShapeStyle_Shape(
+                                    operation: .resolveStyle(name: .foreground, levels: 0..<1),
+                                    result: .none,
+                                    environment: environment,
+                                    foregroundStyle: nil,
+                                    bounds: nil,
+                                    role: .stroke,
+                                    substrate: nil
+                                )
+                                
+                                AnyShapeStyle(foregroundColor)._apply(to: &shape)
+                                
+                                let pack: _ShapeStyle_Pack
+                                if case .pack(let _pack) = shape.result {
+                                    // <+464>
+                                    pack = _pack
+                                } else {
+                                    // <+456>
+                                    pack = _ShapeStyle_Pack()
+                                }
+                                
+                                let style = pack[.foreground, 0]
+                                return properties.addCustomStyle(style)
+                            } else {
+                                // <+80>
+                                if let fallbackColor = AnyShapeStyle(foregroundColor).fallbackColor(in: environment, level: 0) {
+                                    return fallbackColor.provider.resolveHDR(in: environment)
+                                } else {
+                                    // <+224>
+                                    return Color.foreground.provider.resolveHDR(in: environment)
+                                }
+                            }
+                        } else {
+                            let primaryColor = Color.primary
+                            
+                            // <+68>
+                            if options.contains(.allowsKeyColors) {
+                                // <+336>
+                                var shape = _ShapeStyle_Shape(
+                                    operation: .resolveStyle(name: .foreground, levels: 0..<1),
+                                    result: .none,
+                                    environment: environment,
+                                    foregroundStyle: nil,
+                                    bounds: nil,
+                                    role: .stroke,
+                                    substrate: nil
+                                )
+                                
+                                AnyShapeStyle(primaryColor)._apply(to: &shape)
+                                
+                                let pack: _ShapeStyle_Pack
+                                if case .pack(let _pack) = shape.result {
+                                    // <+464>
+                                    pack = _pack
+                                } else {
+                                    // <+456>
+                                    pack = _ShapeStyle_Pack()
+                                }
+                                
+                                let style = pack[.foreground, 0]
+                                return properties.addCustomStyle(style)
+                            } else {
+                                // <+80>
+                                if let fallbackColor = AnyShapeStyle(primaryColor).fallbackColor(in: environment, level: 0) {
+                                    return fallbackColor.provider.resolveHDR(in: environment)
+                                } else {
+                                    // <+224>
+                                    return Color.foreground.provider.resolveHDR(in: environment)
+                                }
+                            }
+                        }
+                    } else {
+                        // <+312>
+                        if let defaultForegroundColor = environment.defaultForegroundColor {
+                            // <+328>
+                            if options.contains(.allowsKeyColors) {
+                                // <+336>
+                                var shape = _ShapeStyle_Shape(
+                                    operation: .resolveStyle(name: .foreground, levels: 0..<1),
+                                    result: .none,
+                                    environment: environment,
+                                    foregroundStyle: nil,
+                                    bounds: nil,
+                                    role: .stroke,
+                                    substrate: nil
+                                )
+                                
+                                AnyShapeStyle(defaultForegroundColor)._apply(to: &shape)
+                                
+                                let pack: _ShapeStyle_Pack
+                                if case .pack(let _pack) = shape.result {
+                                    // <+464>
+                                    pack = _pack
+                                } else {
+                                    // <+456>
+                                    pack = _ShapeStyle_Pack()
+                                }
+                                
+                                let style = pack[.foreground, 0]
+                                return properties.addCustomStyle(style)
+                            } else {
+                                // <+80>
+                                if let fallbackColor = AnyShapeStyle(defaultForegroundColor).fallbackColor(in: environment, level: 0) {
+                                    return fallbackColor.provider.resolveHDR(in: environment)
+                                } else {
+                                    // <+224>
+                                    return Color.foreground.provider.resolveHDR(in: environment)
+                                }
+                            }
+                        } else {
+                            // <+148>
+                            let primaryColor = Color.primary
+                            
+                            // <+68>
+                            if options.contains(.allowsKeyColors) {
+                                // <+336>
+                                var shape = _ShapeStyle_Shape(
+                                    operation: .resolveStyle(name: .foreground, levels: 0..<1),
+                                    result: .none,
+                                    environment: environment,
+                                    foregroundStyle: nil,
+                                    bounds: nil,
+                                    role: .stroke,
+                                    substrate: nil
+                                )
+                                
+                                AnyShapeStyle(primaryColor)._apply(to: &shape)
+                                
+                                let pack: _ShapeStyle_Pack
+                                if case .pack(let _pack) = shape.result {
+                                    // <+464>
+                                    pack = _pack
+                                } else {
+                                    // <+456>
+                                    pack = _ShapeStyle_Pack()
+                                }
+                                
+                                let style = pack[.foreground, 0]
+                                return properties.addCustomStyle(style)
+                            } else {
+                                // <+80>
+                                if let fallbackColor = AnyShapeStyle(primaryColor).fallbackColor(in: environment, level: 0) {
+                                    return fallbackColor.provider.resolveHDR(in: environment)
+                                } else {
+                                    // <+224>
+                                    return Color.foreground.provider.resolveHDR(in: environment)
+                                }
+                            }
+                        }
+                    }
+                }
+            }
         }
         
         @inline(always) // 원래 없음
