@@ -110,14 +110,6 @@ extension Font {
         private(set) var shouldRedactContent: Bool // 0x19
         private(set) var effectiveFont: Font // 0x20
         var fontModifiers: [AnyFontModifier] // 0x28
-
-        public static func == (a: Font.Context, b: Font.Context) -> Bool {
-            assertUnimplemented()
-        }
-
-        public func hash(into hasher: inout Hasher) {
-            assertUnimplemented()
-        }
     }
 }
 
@@ -765,14 +757,6 @@ extension Font {
         }
         
         static func unwrap(codingProxy: Font.StyleDefinition) -> Font.TextStyleProvider {
-            assertUnimplemented()
-        }
-        
-        static func == (lhs: Font.TextStyleProvider, rhs: Font.TextStyleProvider) -> Bool {
-            assertUnimplemented()
-        }
-        
-        func hash(into hasher: inout Hasher) {
             assertUnimplemented()
         }
     }

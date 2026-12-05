@@ -46,6 +46,7 @@ CT_EXPORT const CGFloat kCTFontWidthStandard;
 CT_EXPORT const CGFloat kCTFontWidthExpanded;
 
 CT_EXPORT const NSAttributedStringKey NSTextEncapsulationAttributeName;
+CT_EXPORT const CFStringRef kCTFontLanguageAwareLineHeightRatioAttribute;
 
 typedef CF_ENUM(NSInteger, CTFontLegibilityWeight) {
     CTFontLegibilityWeightRegular = 0,
