@@ -7,6 +7,7 @@
 @import _UIKitPrivate;
 #import "Defines.h"
 #import "ViewSystem.h"
+#import "CoreSystem.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
