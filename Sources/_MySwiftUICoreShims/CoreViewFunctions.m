@@ -551,3 +551,7 @@ void CoreViewRequestRemoteEffects(ViewSystem system, id object, NSArray<CARemote
             break;
     }
 }
+
+id _Nullable CoreMakeNSShadowWithCustomStyleIndex(CoreSystem system, CGFloat index) {
+    abort();
+}

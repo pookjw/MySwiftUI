@@ -10,6 +10,7 @@ exports:
     _NSTrackingAttributeName,
     _NSAdaptiveImageGlyphAttributeName ]
     objc-classes:         [ UIFont,
-    NSAdaptiveImageGlyph ]
+    NSAdaptiveImageGlyph,
+    NSParagraphStyle ]
     objc-ivars:           [  ]
 ...

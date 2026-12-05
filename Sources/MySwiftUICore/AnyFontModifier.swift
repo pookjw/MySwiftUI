@@ -2,6 +2,7 @@
 internal import CoreText
 internal import UIFoundation
 private import _CoreTextPrivate
+private import _MySwiftUICoreShims
 
 class AnyFontModifier : Hashable, @unchecked Sendable {
     static func == (lhs: AnyFontModifier, rhs: AnyFontModifier) -> Bool {
@@ -351,7 +352,6 @@ extension Text.Style {
         if let shadow {
             let resolvedColor = shadow.shadow.color.provider.resolveHDR(in: environment)
             
-            // -2.8
             let resolvedStyle = ResolvedShadowStyle(
                 color: resolvedColor,
                 radius: shadow.shadow.radius + shadow.shadow.radius,
@@ -384,11 +384,88 @@ extension Text.Style {
                 let transition
             {
                 // <+6748>
-                assertUnimplemented()
+                if let shadow = CoreMakeNSShadowWithCustomStyleIndex(
+                    .uiKit,
+                    CGFloat(UInt(bitPattern: properties.transitions.count))
+                ) {
+                    result[NSAttributedString.Key.kitShadow] = shadow
+                }
+                
+                // <+6876>
+                properties.transitions.append(
+                    Text.ResolvedProperties.Transition(
+                        transition: transition.resolved.transition
+                    )
+                )
             }
         }
         
         // <+7008>
-        assertUnimplemented()
+        if (includeDefaultAttributes || shouldRedactContent) {
+            result[NSAttributedString.Key.kitParagraphStyle] = properties.paragraph
+                .style(
+                    environment: environment,
+                    alignment: self.alignment,
+                    writingDirection: self.writingDirection,
+                    lineHeight: self.lineHeight
+                )
+        }
+        
+        // <+7148>
+        if !options.contains(.includeAccessibility) || shouldRedactContent {
+            // <+7228>
+        } else {
+            self.resolveAccessibilitySpeechAttributes(
+                into: &result,
+                environment: environment,
+                options: includeDefaultAttributes ? [.includeDefaultAttributes] : []
+            )
+            
+            self.resolveAccessibilityTextAttributes(into: &result, environment: environment)
+        }
+        
+        // <+7228>
+        if !self.customAttributes.isEmpty {
+            result[NSAttributedString.Key.customAttributes] = Text.CustomAttributes(attributes: self.customAttributes)
+        }
+        
+        if
+            self.superscript != nil,
+            let font = result[kitFont]
+        {
+            let ctFont = font as! CTFont
+            
+            let baselineOffset: CGFloat
+            if
+                let value = result[NSAttributedString.Key.kitBaselineOffset],
+                let casted = value as? CGFloat
+            {
+                baselineOffset = casted
+            } else {
+                baselineOffset = 0
+            }
+            
+            let fontDescriptor = CTFontCopyFontDescriptor(ctFont)
+            let height = CTFontGetWeight(ctFont)
+            
+            let scaled = fontDescriptor.scaled(
+                by: 0.65,
+                toMultipleOf: 0.25,
+                maintainedVisualWeight: height
+            )
+            
+            let newFont = CTFontCreateWithFontDescriptor(
+                scaled,
+                0,
+                nil
+            )
+            
+            let capHeight = baselineOffset + (CTFontGetCapHeight(ctFont) - CTFontGetCapHeight(newFont))
+            result[kitFont] = newFont
+            result[NSAttributedString.Key.kitBaselineOffset] = capHeight
+        }
+        
+        // <+7796>
+        return result
     }
 }

@@ -37,6 +37,7 @@ MSUI_EXTERN void CoreViewSetSwiftUIServerResponderID(ViewSystem system, id objec
 MSUI_EXTERN void CoreViewSetCompositingFilter(ViewSystem system, id object, id _Nullable filter);
 MSUI_EXTERN void CoreViewSetSeparatedValue(ViewSystem system, id object, id _Nullable value, NSString *key);
 MSUI_EXTERN void CoreViewRequestRemoteEffects(ViewSystem system, id object, NSArray<CARemoteEffect *> *effects);
+MSUI_EXTERN id _Nullable CoreMakeNSShadowWithCustomStyleIndex(CoreSystem system, CGFloat index);
 
 NS_ASSUME_NONNULL_END
 
