@@ -27,6 +27,10 @@ private import QuartzCore
         return lhs.seconds - rhs.seconds
     }
     
+    package static func - (lhs: Time, rhs: Double) -> Time {
+        return Time(seconds: lhs.seconds - rhs)
+    }
+    
     @_spi(Internal) public static func < (lhs : Time, rhs : Time) -> Bool {
         return lhs.seconds < rhs.seconds
     }

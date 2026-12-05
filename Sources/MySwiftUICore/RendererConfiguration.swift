@@ -137,6 +137,19 @@ package struct RasterizationOptions : Equatable {
             }
         }
     }
+    
+    var alphaOnly: Bool {
+        get {
+            assertUnimplemented()
+        }
+        set {
+            assertUnimplemented()
+        }
+    }
+    
+    var requiresLayer: Bool {
+        assertUnimplemented()
+    }
 }
 
 extension RasterizationOptions {

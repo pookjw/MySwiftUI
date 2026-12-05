@@ -482,3 +482,19 @@ extension Dictionary where Key == NSAttributedString.Key, Value == Any {
         assertUnimplemented()
     }
 }
+
+extension Text.ResolvedProperties.Paragraph {
+    mutating func style(environment: EnvironmentValues, alignment: AttributedString.TextAlignment?, writingDirection: AttributedString.WritingDirection?, lineHeight: AttributedString.LineHeight?) -> NSParagraphStyle {
+        assertUnimplemented()
+    }
+}
+
+extension Text.Style {
+    func resolveAccessibilitySpeechAttributes(into: inout [NSAttributedString.Key: Any], environment: EnvironmentValues, options: AccessibilityCore.TextResolutionOptions) {
+        assertUnimplemented()
+    }
+    
+    func resolveAccessibilityTextAttributes(into: inout [NSAttributedString.Key: Any], environment: EnvironmentValues) {
+        assertUnimplemented()
+    }
+}

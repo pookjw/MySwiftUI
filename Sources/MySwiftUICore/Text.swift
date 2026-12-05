@@ -749,7 +749,7 @@ extension Text {
         var insets: EdgeInsets // 0x0
         var features: Text.ResolvedProperties.Features // 0x20
         var styles: [_ShapeStyle_Pack.Style] // 0x28
-        private(set) var transitions: [Text.ResolvedProperties.Transition] // 0x30
+        var transitions: [Text.ResolvedProperties.Transition] // 0x30
         var suffix: ResolvedTextSuffix // 0x38
         var customAttachments: Text.ResolvedProperties.CustomAttachments // 0x70
         var paragraph: Text.ResolvedProperties.Paragraph // 0x78
@@ -779,7 +779,9 @@ extension Text {
     }
     
     struct Superscript : Hashable {
-        // TODO
+        static var `default`: Text.Superscript {
+            return Text.Superscript()
+        }
     }
     
     struct CustomAttributes : Hashable {
@@ -879,7 +881,7 @@ extension Text.ResolvedProperties {
     }
     
     struct Transition {
-        private var transition: ContentTransition
+        private(set) var transition: ContentTransition
     }
     
     struct Paragraph {
