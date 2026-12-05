@@ -1,5 +1,7 @@
 // 25811D44B7BE5E768C1CBA33158F398B
 internal import CoreText
+private import Foundation
+private import _CoreTextPrivate
 
 extension View {
     nonisolated public func fontDesign(_ design: Font.Design?) -> some View {
@@ -164,5 +166,40 @@ package struct CodableFontWeight : CodableProxy {
     
     package init(from decoder: any Decoder) throws {
         assertUnimplemented()
+    }
+}
+
+struct LanguageAwareLineHeightRatioFontModifier : FontModifier {
+    let ratio: Double
+    
+    func serialize(to encoder: any Encoder) throws {
+        assertUnimplemented()
+    }
+    
+    static func deserialize(from decoder: Decoder) throws -> LanguageAwareLineHeightRatioFontModifier {
+        assertUnimplemented()
+    }
+    
+    var tag: Font.DynamicModifierTag {
+        assertUnimplemented()
+    }
+    
+    func modify(descriptor: inout CTFontDescriptor, in context: Font.Context) {
+        let attributes: [CFString: Any] = [
+            kCTFontLanguageAwareLineHeightRatioAttribute: self.ratio
+        ]
+        
+        descriptor = CTFontDescriptorCreateCopyWithAttributes(descriptor, attributes as NSDictionary)
+    }
+    
+    func modify(traits: inout Font.ResolvedTraits) {
+    }
+    
+    var codingProxy: Double {
+        return self.ratio
+    }
+    
+    static func unwrap(codingProxy: Double) -> LanguageAwareLineHeightRatioFontModifier {
+        return LanguageAwareLineHeightRatioFontModifier(ratio: codingProxy)
     }
 }

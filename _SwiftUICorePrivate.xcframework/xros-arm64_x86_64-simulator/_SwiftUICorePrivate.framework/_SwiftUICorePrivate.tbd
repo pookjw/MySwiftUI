@@ -11,7 +11,12 @@ exports:
     _$s7SwiftUI24CUIDesignLibraryCacheKeyV5PropsVMa,
     _$s7SwiftUI4TextV5StyleV0cD5ColorO7defaultyA2GmFWC,
     _$s7SwiftUI4TextV5StyleV0cD5ColorOMa,
-    _$s7SwiftUI4TextV5StyleV0cD5ColorO8implicityA2GmFWC ]
+    _$s7SwiftUI4TextV5StyleV0cD5ColorO8implicityA2GmFWC,
+    _$s7SwiftUI4TextV5StyleV0cD4FontOMa,
+    _$s7SwiftUI4TextV5StyleV0cD4FontOMn,
+    _$s7SwiftUI4TextV5StyleV0cD4FontO8explicityAgA0E0VcAGmFWC,
+    _$s7SwiftUI4TextV5StyleV0cD4FontO8implicityA2GmFWC,
+    _$s7SwiftUI4TextV5StyleV0cD4FontO7defaultyA2GmFWC ]
     objc-classes:         [  ]
     objc-ivars:           [  ]
 reexported-libraries:

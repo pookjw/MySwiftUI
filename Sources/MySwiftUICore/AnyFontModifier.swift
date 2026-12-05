@@ -54,11 +54,11 @@ final class AnyDynamicFontModifier<T : FontModifier> : AnyFontModifier, @uncheck
     }
     
     override func modify(descriptor: inout CTFontDescriptor, in context: Font.Context) {
-        assertUnimplemented()
+        return self.modifier.modify(descriptor: &descriptor, in: context)
     }
     
     override func modify(traits: inout Font.ResolvedTraits) {
-        assertUnimplemented()
+        return self.modifier.modify(traits: &traits)
     }
     
     override func isEqual(to other: AnyFontModifier) -> Bool {
@@ -70,11 +70,12 @@ final class AnyDynamicFontModifier<T : FontModifier> : AnyFontModifier, @uncheck
     }
     
     override func hash(into hasher: inout Hasher) {
-        assertUnimplemented()
+        hasher.combine(ObjectIdentifier(T.self))
+        self.modifier.hash(into: &hasher)
     }
     
     override var typeID: ObjectIdentifier {
-        assertUnimplemented()
+        return ObjectIdentifier(T.self)
     }
 }
 
@@ -467,5 +468,20 @@ extension Text.Style {
         
         // <+7796>
         return result
+    }
+}
+
+extension TypesettingLanguageAwareLineHeightRatio {
+    var fontModifier: AnyFontModifier? {
+        switch self.storage {
+        case .custom(let value):
+            return AnyDynamicFontModifier(LanguageAwareLineHeightRatioFontModifier(ratio: value))
+        case .automatic:
+            return nil
+        case .disable:
+            return AnyDynamicFontModifier(LanguageAwareLineHeightRatioFontModifier(ratio: 0))
+        case .legacy:
+            return AnyDynamicFontModifier(LanguageAwareLineHeightRatioFontModifier(ratio: 0.33))
+        }
     }
 }

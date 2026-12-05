@@ -15,7 +15,7 @@ package struct TypesettingConfiguration : Equatable {
 }
 
 struct TypesettingLanguageAwareLineHeightRatio {
-    private var storage: TypesettingLanguageAwareLineHeightRatio.Storage
+    private(set) var storage: TypesettingLanguageAwareLineHeightRatio.Storage
     
     static var automatic: TypesettingLanguageAwareLineHeightRatio {
         return TypesettingLanguageAwareLineHeightRatio(storage: .automatic)
@@ -33,10 +33,6 @@ struct TypesettingLanguageAwareLineHeightRatio {
         return TypesettingLanguageAwareLineHeightRatio(
             storage: .custom(min(1, max(0, ratio)))
         )
-    }
-    
-    var fontModifier: AnyFontModifier? {
-        assertUnimplemented()
     }
 }
 

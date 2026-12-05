@@ -379,12 +379,32 @@ final class TextForegroundKeyColorModifier : AnyTextModifier {
 
 extension Text.Style {
     enum TextStyleFont {
-        case explicit(Font)
-        case implicit
-        case `default`
+        case explicit(Font) // Font
+        case implicit // 0
+        case `default`// 1
         
-        func resolve(in environment: EnvironmentValues, includeDefaultAttributes: Bool) -> Font? {
-            assertUnimplemented()
+        func resolve(
+            in environment: EnvironmentValues,
+            includeDefaultAttributes: Bool = true
+        ) -> Font? {
+            switch self {
+            case .explicit(let font):
+                return font
+            case .implicit:
+                guard includeDefaultAttributes else {
+                    return nil
+                }
+                
+                // <+120>
+                return environment.effectiveFont
+            case .default:
+                guard includeDefaultAttributes else {
+                    return nil
+                }
+                
+                // <+44>
+                return environment.defaultFont ?? environment.fallbackFont
+            }
         }
     }
     
