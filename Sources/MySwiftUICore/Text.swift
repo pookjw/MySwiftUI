@@ -776,6 +776,10 @@ extension Text {
         mutating func markParagraphBoundary(at: Int, in: NSAttributedString, environment: EnvironmentValues) {
             assertUnimplemented()
         }
+        
+        func addCustomStyle(_: _ShapeStyle_Pack.Style) -> Color.ResolvedHDR {
+            assertUnimplemented()
+        }
     }
     
     struct Superscript : Hashable {
