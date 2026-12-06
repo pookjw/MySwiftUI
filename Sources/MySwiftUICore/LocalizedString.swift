@@ -323,7 +323,7 @@ extension LocalizedStringKey {
             if options.contains(.includeAccessibility) {
                 // <+1312>
                 let arguments = getArgumentsForInflection(for: localized, in: environmentValues, idiom: container.idiom, with: options, including: container.style)
-                let resolved = unsafe NSAttributedString(swiftUIAttributedStringWithFormat: localized, options: [], locale: environmentValues.locale, arguments: getVaList(arguments.arguments))
+                let resolved = unsafe NSAttributedString(mySwiftUIAttributedStringWithFormat: localized, options: [], locale: environmentValues.locale, arguments: getVaList(arguments.arguments))
                 resolveArguments(from: resolved, into: &container, in: environmentValues, options: options, isUniqueSizeVariant: arguments.isUniqueSizeVariant)
             } else {
                 // <+1496>
