@@ -944,10 +944,10 @@ extension Text.ResolvedProperties {
     }
     
     struct Paragraph {
-        var compositionLanguage: NSCompositionLanguage
-        var languageIdentifiers: Set<String>
-        private(set) var cachedStyle: NSMutableParagraphStyle?
-        private(set) var startIndex: Int
+        var compositionLanguage: NSCompositionLanguage // 0x0
+        var languageIdentifiers: Set<String> // 0x8
+        var cachedStyle: NSMutableParagraphStyle? // 0x10
+        private(set) var startIndex: Int // 0x18
     }
     
     struct Links {
@@ -977,24 +977,6 @@ extension Text {
 @available(iOS 17.0, macOS 14.0, tvOS 17.0, watchOS 10.0, *)
 extension Text {
     public func customAttribute<T>(_ value: T) -> Text where T : TextAttribute { assertUnimplemented() }
-}
-
-@available(iOS 26.0, macOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, *)
-extension Text {
-    public struct WritingDirectionStrategy : Hashable, Sendable {
-        public static let layoutBased: Self = { assertUnimplemented() }()
-        public static let contentBased: Self = { assertUnimplemented() }()
-        public static let `default`: Self = { assertUnimplemented() }()
-    }
-}
-
-@available(iOS 26.0, macOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, *)
-extension Text {
-    public struct AlignmentStrategy : Hashable, Sendable {
-        public static let layoutBased: Self = { assertUnimplemented() }()
-        public static let writingDirectionBased: Self = { assertUnimplemented() }()
-        public static let `default`: Self = { assertUnimplemented() }()
-    }
 }
 
 @available(iOS 14.0, macOS 11.0, tvOS 14.0, watchOS 7.0, *)

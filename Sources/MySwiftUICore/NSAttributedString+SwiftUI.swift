@@ -490,7 +490,37 @@ extension Text.ResolvedProperties.Paragraph {
         writingDirection: AttributedString.WritingDirection?,
         lineHeight: AttributedString.LineHeight?
     ) -> NSParagraphStyle {
-        assertUnimplemented()
+        if let cachedStyle {
+            return cachedStyle
+        }
+        
+        let context = ParagraphStyleResolutionContext(environment)
+        
+        let paragraphStyle = makeParagraphStyle(
+            context: context,
+            alignment: alignment,
+            fallbackAlignment: .layoutBased,
+            writingDirection: writingDirection,
+            fallbackWritingDirection: .contentBased,
+            lineHeight: lineHeight
+        )
+        
+        paragraphStyle.setCompositionLanguage(self.compositionLanguage)
+        
+        if environment.shouldRedactContent {
+            // <+316>
+            paragraphStyle.setFullyJustified(true)
+            
+            if paragraphStyle.baseWritingDirection == .natural {
+                paragraphStyle.baseWritingDirection = (environment.layoutDirection == .rightToLeft) ? .rightToLeft : .leftToRight
+            }
+            
+            // <+436>
+            paragraphStyle.lineBreakMode = .byCharWrapping
+        }
+        
+        self.cachedStyle = paragraphStyle
+        return paragraphStyle
     }
 }
 
