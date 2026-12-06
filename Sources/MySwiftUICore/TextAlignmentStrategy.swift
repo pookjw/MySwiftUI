@@ -3,7 +3,7 @@
 @available(iOS 26.0, macOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, *)
 extension Text {
     public struct AlignmentStrategy : Hashable, Sendable {
-        private var storage: Text.AlignmentStrategy.Storage?
+        private(set) var storage: Text.AlignmentStrategy.Storage?
         
         public static let layoutBased = Text.AlignmentStrategy(storage: .layoutBased)
         public static let writingDirectionBased = Text.AlignmentStrategy(storage: .writingDirectionBased)

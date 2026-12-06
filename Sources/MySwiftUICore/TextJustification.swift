@@ -1,7 +1,7 @@
 // F89CCC57FFF9CABCAC4F565338DE677C
 
 struct TextJustification : Hashable, Sendable, CodableByProxy {
-    private var storage: TextJustification.Storage
+    private(set) var storage: TextJustification.Storage
     
     static var none: TextJustification {
         return TextJustification(storage: .none)
@@ -63,8 +63,8 @@ extension TextJustification {
 
 extension TextJustification {
     struct Full : Hashable, Sendable, Codable {
-        private var allLines: Bool
-        private var flexible: Bool
+        private(set) var allLines: Bool
+        private(set) var flexible: Bool
         
         @inline(always) // 원래 없음
         fileprivate init(allLines: Bool, flexible: Bool) {

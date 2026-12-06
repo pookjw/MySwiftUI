@@ -494,10 +494,8 @@ extension Text.ResolvedProperties.Paragraph {
             return cachedStyle
         }
         
-        let context = ParagraphStyleResolutionContext(environment)
-        
         let paragraphStyle = makeParagraphStyle(
-            context: context,
+            environment: environment,
             alignment: alignment,
             fallbackAlignment: .layoutBased,
             writingDirection: writingDirection,

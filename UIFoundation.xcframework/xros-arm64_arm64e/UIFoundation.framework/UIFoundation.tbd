@@ -11,6 +11,7 @@ exports:
     _NSAdaptiveImageGlyphAttributeName ]
     objc-classes:         [ UIFont,
     NSAdaptiveImageGlyph,
-    NSParagraphStyle ]
+    NSParagraphStyle,
+    NSMutableParagraphStyle ]
     objc-ivars:           [  ]
 ...

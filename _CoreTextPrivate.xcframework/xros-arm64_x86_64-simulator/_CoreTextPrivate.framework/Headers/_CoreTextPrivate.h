@@ -4,3 +4,4 @@
 #import <_CoreTextPrivate/NSTextEncapsulation.h>
 #import <_CoreTextPrivate/CTAdaptiveImageGlyph.h>
 #import <_CoreTextPrivate/CTFont+Private.h>
+#import <_CoreTextPrivate/CTLineHeight.h>
