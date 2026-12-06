@@ -10,10 +10,12 @@ extension CachedEnvironment {
             return transform[keyPath: \.depth]
         } else {
             // <+112>
-            var transaction = inputs.base.transaction
-            if let _transaction = inputs.savedTransactions.first {
+            var copy = inputs
+            var transaction = copy.base.transaction
+            if let _transaction = copy.savedTransactions.first {
                 transaction = _transaction
             }
+            copy.base.transaction = transaction
             
             let pixelLength: Attribute<CGFloat> = self.attribute(id: .pixelLength) { environment in
                 // $s7SwiftUI17CachedEnvironmentV17withAnimatedFrame33_B62A4B04AF9F1325924A089D63071424LL3for4bodyxAA11_ViewInputsV_xAC0fG0VzXEtlF12CoreGraphics7CGFloatVAA0D6ValuesVcfU_
@@ -31,7 +33,7 @@ extension CachedEnvironment {
                 return cache.animatedDepth
             }
             
-            let depth = AnimatedDepth(inputs: inputs, pixelLength: pixelLength, environment: self.environment)
+            let depth = AnimatedDepth(inputs: copy, pixelLength: pixelLength, environment: self.environment)
             self.platformCache = CachedEnvironment.PlatformCache(animatedDepth: depth)
             return depth!.animatedDepth
         }

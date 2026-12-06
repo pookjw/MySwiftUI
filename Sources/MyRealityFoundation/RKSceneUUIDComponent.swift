@@ -2,6 +2,8 @@ private import CoreRE
 
 @available(macOS 10.15, iOS 13.0, macCatalyst 13.0, tvOS 26.0, *)
 public struct __RKSceneUUIDComponent {
+    private var rawUUID: (UInt8, UInt8, UInt8, UInt8, UInt8, UInt8, UInt8, UInt8, UInt8, UInt8, UInt8, UInt8, UInt8, UInt8, UInt8, UInt8)
+    
     @safe @_hasMissingDesignatedInitializers final public class Registration : @unchecked Sendable {
         private nonisolated(unsafe) let introspectionStruct: OpaquePointer
         final public let componentType: OpaquePointer
@@ -77,7 +79,7 @@ public struct __RKSceneUUIDComponent {
         }
     }
     
-    public fileprivate(set) nonisolated(unsafe) static var registration: __RKSceneUUIDComponent.Registration?
+    public nonisolated(unsafe) static var registration: __RKSceneUUIDComponent.Registration?
 }
 
 extension __RKSceneUUIDComponent.Registration {
@@ -95,3 +97,7 @@ extension __RKSceneUUIDComponent : RegisterableComponent {
         assertUnimplemented()
     }
 }
+
+extension __RKSceneUUIDComponent.Registration : InternalComponentRegistryEntry {}
+
+extension __RKSceneUUIDComponent : InternalComponent {}

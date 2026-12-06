@@ -14,7 +14,7 @@ extension UIAccessibilityContrast {
         case .increased:
             self = .high
         @unknown default:
-            self = .unspecified
+            fatalError("Unreachable err")
         }
     }
 }

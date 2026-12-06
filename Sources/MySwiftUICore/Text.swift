@@ -777,7 +777,7 @@ extension Text {
             assertUnimplemented()
         }
         
-        func addCustomStyle(_: _ShapeStyle_Pack.Style) -> Color.ResolvedHDR {
+        func addCustomStyle(_ style: _ShapeStyle_Pack.Style) -> Color.ResolvedHDR {
             assertUnimplemented()
         }
     }

@@ -307,6 +307,7 @@ func printOffsets() {
     printFields("7SwiftUI18ResolvedStyledTextC13StringDrawingC", isClassType: true)
     printFields("7SwiftUI4TextV5StyleV", isClassType: false)
     printFields(SwiftUI::AttributedTextFormatting.ValueConstraint<MyScope, ASKey>.self, isClassType: false)
+    printFields("10RealityKit22__RKSceneUUIDComponentV", isClassType: false)
     
     print(_mangledTypeName(_UIHostingView<AnyView>.self)!)
     print(NSStringFromClass(_UIHostingView<AnyView>.self))
