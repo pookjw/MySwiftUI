@@ -159,7 +159,24 @@ extension Text {
         }
         
         fileprivate mutating func append(_ string: String, with attributes: [NSAttributedString.Key: Any], in environment: EnvironmentValues) {
-            assertUnimplemented()
+            var string = string.caseConvertedIfNeeded(environment)
+            
+            if environment.shouldRedactContent {
+                string = String(repeating: "􀮷", count: string.count)
+            }
+            
+            if environment.sensitiveContent {
+                self.properties.features.formUnion(.sensitive)
+            }
+            
+            if let attributedString {
+                // <+316>
+                let other = NSAttributedString(string: string, attributes: attributes)
+                attributedString.append(other)
+            } else {
+                // <+508>
+                self.attributedString = NSMutableAttributedString(string: string, attributes: attributes)
+            }
         }
         
         func finalized(in environment: EnvironmentValues) -> NSMutableAttributedString? {

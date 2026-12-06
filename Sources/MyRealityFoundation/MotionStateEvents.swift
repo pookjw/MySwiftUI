@@ -1,4 +1,4 @@
-struct MotionStateEvents {
+enum MotionStateEvents {
     // TODO
 }
 

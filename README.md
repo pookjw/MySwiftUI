@@ -17,6 +17,7 @@ Inspired by [OpenSwiftUI](https://github.com/OpenSwiftUIProject/OpenSwiftUI).
 ### SwiftUI
 
 - [`View`](<https://developer.apple.com/documentation/swiftui/view>)
+  - [`modifier(_:)`](<https://developer.apple.com/documentation/swiftui/view/modifier(_:)>)
   - [`frame(width:height:alignment:)`](<https://developer.apple.com/documentation/swiftui/view/frame(width:height:alignment:)>)
   - [`frame(minWidth:idealWidth:maxWidth:minHeight:idealHeight:maxHeight:alignment:)`](<https://developer.apple.com/documentation/swiftui/view/frame(minwidth:idealwidth:maxwidth:minheight:idealheight:maxheight:alignment:)>)
   - [`padding(_ insets:)`](<https://developer.apple.com/documentation/swiftui/view/padding(_:)>)
@@ -65,6 +66,8 @@ Inspired by [OpenSwiftUI](https://github.com/OpenSwiftUIProject/OpenSwiftUI).
   - [`foregroundStyle(_:)`](<https://developer.apple.com/documentation/swiftui/view/foregroundstyle(_:)>)
   - [`transformEnvironment(_:transform:)`](<https://developer.apple.com/documentation/swiftui/view/transformenvironment(_:transform:)>)
   - [`tag(_:includeOptional:)`](<https://developer.apple.com/documentation/swiftui/view/tag(_:includeoptional:)>)
+- [`ViewModifier`](<https://developer.apple.com/documentation/swiftui/viewmodifier>)
+  - [`body(content:)`](<https://developer.apple.com/documentation/swiftui/viewmodifier/body(content:)>)
 - [`EmptyView`](<https://developer.apple.com/documentation/swiftui/emptyview>)
 - [`TimelineView`](<https://developer.apple.com/documentation/swiftui/timelineview>)
   - [`init(_:content:)`](<https://developer.apple.com/documentation/swiftui/timelineview/init(_:content:)-1mlmj>)
