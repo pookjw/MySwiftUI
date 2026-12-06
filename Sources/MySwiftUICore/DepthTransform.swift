@@ -229,9 +229,11 @@ fileprivate struct DepthGeometryTransform : Rule, AsyncAttribute {
         var result = self.transform
         result.depth = self.depthSize
         
+        var pendingTranslation = result.pendingTranslation
         let depth = self.depthPosition.value
         if depth != 0 {
             result.appendDepthTranslation(-depth)
+            pendingTranslation = .zero
             result.pendingTranslation = .zero
         }
         
@@ -259,8 +261,8 @@ fileprivate struct DepthGeometryTransform : Rule, AsyncAttribute {
             
             d0 = d0 - d10
             d1 = d1 - d11
-            d0 = result.pendingTranslation.width - d0
-            d1 = result.pendingTranslation.height - d1
+            d0 = pendingTranslation.width - d0
+            d1 = pendingTranslation.height - d1
             result.pendingTranslation = CGSize(width: d0, height: d1)
             result.positionAdjustment = .zero
         }
