@@ -10,7 +10,7 @@ struct FontDefinitionType : Hashable, CustomDebugStringConvertible, @unchecked S
     }
     
     func hash(into hasher: inout Hasher) {
-        unsafe withUnsafePointer(to: base) { pointer in
+        withUnsafePointer(to: base) { pointer in
             hasher.combine(UInt(bitPattern: pointer))
         }
     }

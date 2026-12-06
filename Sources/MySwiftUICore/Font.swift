@@ -65,6 +65,10 @@ private import _SwiftPrivate
         
         return Font.FontCache.shared[key]
     }
+    
+    static func scaleFactor(textStyle: Font.TextStyle, in: DynamicTypeSize) -> CGFloat {
+        assertUnimplemented()
+    }
 }
 
 @usableFromInline

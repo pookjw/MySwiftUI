@@ -50,11 +50,11 @@ extension Font {
 
 extension Font {
     struct SystemProvider : CodableByProxy, FontProvider {
-        fileprivate private(set) var size: CGFloat
-        fileprivate private(set) var weight: Font.Weight?
-        fileprivate private(set) var design: Font.Design?
-        fileprivate private(set) var textStyle: Font.TextStyle?
-        fileprivate private(set) var maximumSize: CGFloat?
+        fileprivate private(set) var size: CGFloat // 0x0
+        fileprivate private(set) var weight: Font.Weight? // 0x8
+        fileprivate private(set) var design: Font.Design? // 0x11
+        fileprivate private(set) var textStyle: Font.TextStyle? // 0x12
+        fileprivate private(set) var maximumSize: CGFloat? // 0x18
         
         func serialize(to encoder: any Encoder) throws {
             assertUnimplemented()
@@ -69,7 +69,14 @@ extension Font {
         }
         
         func resolveDescriptor(in context: Font.Context) -> CTFontDescriptor {
-            assertUnimplemented()
+            let size = self.effectiveSize(in: context)
+            
+            return context.fontDefinition.base.resolveSystemFont(
+                size: size,
+                design: self.design,
+                weight: self.weight,
+                in: context
+            )
         }
         
         func resolveTraits(in context: Font.Context) -> Font.ResolvedTraits {
@@ -89,7 +96,31 @@ extension Font {
         }
         
         fileprivate func effectiveSize(in context: Font.Context) -> CGFloat {
-            assertUnimplemented()
+            let d9 = self.size
+            
+            guard let textStyle else {
+                return d9
+            }
+            
+            let d8 = self.maximumSize
+            
+            var d0 = Font.scaleFactor(
+                textStyle: textStyle,
+                in: DynamicTypeSize(context.sizeCategory)
+            )
+            
+            d0 = d9 * d0
+            d0.round(.toNearestOrAwayFromZero)
+            
+            if let d8 {
+                if d8 < d0 {
+                    return d8
+                } else {
+                    return d0
+                }
+            } else {
+                return d0
+            }
         }
     }
     

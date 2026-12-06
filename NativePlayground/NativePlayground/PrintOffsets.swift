@@ -310,6 +310,7 @@ func printOffsets() {
     printFields("10RealityKit22__RKSceneUUIDComponentV", isClassType: false)
     printFields("7SwiftUI4TextV18ResolvedPropertiesV9ParagraphV", isClassType: false)
     printFields("7SwiftUI31ParagraphStyleResolutionContextV", isClassType: false)
+    printFields("7SwiftUI4FontV14SystemProviderV", isClassType: false)
     
     print(_mangledTypeName(_UIHostingView<AnyView>.self)!)
     print(NSStringFromClass(_UIHostingView<AnyView>.self))
