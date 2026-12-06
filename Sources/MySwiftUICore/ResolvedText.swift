@@ -289,15 +289,7 @@ extension ResolvedStyledText {
             )
             
             // <+1172>
-            let isVertical: Bool
-            switch self.layoutProperties.writingMode.storage {
-            case .horizontalTopToBottom:
-                isVertical = false
-            case .verticalRightToLeft:
-                isVertical = true
-            }
-            
-            let textContainer = _TextContainer(isVertical)
+            let textContainer = _TextContainer(self.layoutProperties.writingMode == .verticalRightToLeft)
             textContainer.lineFragmentPadding = 0
             textLayoutManager.textContainer = textContainer
             

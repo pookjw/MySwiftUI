@@ -18,4 +18,21 @@ extension Text.AlignmentStrategy {
         case layoutBased
         case writingDirectionBased
     }
+    
+    struct EnvironmentKey : BridgedEnvironmentKey {
+        static var defaultValue: Text.AlignmentStrategy {
+            return .default
+        }
+    }
+}
+
+extension EnvironmentValues {
+    var textAlignment: Text.AlignmentStrategy {
+        get {
+            return self[Text.AlignmentStrategy.EnvironmentKey.self]
+        }
+        set {
+            self[Text.AlignmentStrategy.EnvironmentKey.self] = newValue
+        }
+    }
 }

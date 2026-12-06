@@ -18,3 +18,21 @@ extension Text.WritingDirectionStrategy {
         case contentBased
     }
 }
+
+extension EnvironmentValues {
+    var textWritingDirection: Text.WritingDirectionStrategy {
+        get {
+            return self[EnvironmentValues.__Key_textWritingDirection.self]
+        }
+        set {
+            self[EnvironmentValues.__Key_textWritingDirection.self] = newValue
+        }
+    }
+    
+    // TODO: Entry Macro
+    fileprivate struct __Key_textWritingDirection : EnvironmentKey {
+        static var defaultValue: Text.WritingDirectionStrategy {
+            return .default
+        }
+    }
+}

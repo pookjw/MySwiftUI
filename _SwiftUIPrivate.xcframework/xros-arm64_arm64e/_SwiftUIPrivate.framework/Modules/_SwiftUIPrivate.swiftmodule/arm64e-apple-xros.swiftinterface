@@ -45,3 +45,11 @@ extension SwiftUI.View {
     alignment: SwiftUI.Alignment3D
   ) -> some SwiftUI.View 
 }
+
+@available(visionOS 26.0, *)
+extension SwiftUI.EnvironmentValues {
+  public var textAlignment: SwiftUI.Text.AlignmentStrategy {
+    get
+    set
+  }
+}

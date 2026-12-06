@@ -1547,7 +1547,7 @@ struct ResolvedTextHelper : SizeFittingTextResolver {
         }
         
         let flag: Bool
-        if case .verticalRightToLeft = layoutProperties.writingMode.storage {
+        if layoutProperties.writingMode == .verticalRightToLeft {
             // <+4248>
             flag = true
         } else if !features.intersection([.customRenderer, .useTextLayoutManager, .produceTextLayout, .checkInterpolationStrategy]).isEmpty {
