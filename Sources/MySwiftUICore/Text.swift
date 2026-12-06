@@ -777,8 +777,63 @@ extension Text {
             assertUnimplemented()
         }
         
-        func addCustomStyle(_ style: _ShapeStyle_Pack.Style) -> Color.ResolvedHDR {
-            assertUnimplemented()
+        mutating func addCustomStyle(_ style: _ShapeStyle_Pack.Style) -> Color.ResolvedHDR {
+            /*
+             self -> x20
+             style -> x0 -> x23
+             return pointer -> x8 -> x24
+             */
+            // x27 + 0x180 (sp + 0x210)
+            let copy_1 = style
+            
+            if case .color(var resolved) = copy_1.fill {
+                // <+100>
+                if copy_1.blend == .normal {
+                    // <+328>
+                    if copy_1.effects.isEmpty {
+                        resolved.opacity = copy_1.opacity * resolved.opacity
+                        return resolved
+                    } else {
+                        // <+412>
+                    }
+                } else {
+                    // <+412>
+                }
+            } else {
+                // <+412>
+            }
+            
+            // <+412>
+            for (index, _style) in self.styles.enumerated() {
+                if _style == style {
+                    // <+1260>
+                    return Color.ResolvedHDR(
+                        Color.Resolved(
+                            linearRed: -1,
+                            linearGreen: -1,
+                            linearBlue: Float(UInt(bitPattern: index)) / 1024.0,
+                            opacity: 1
+                        ),
+                        headroom: nil
+                    )
+                }
+            }
+            
+            // <+1084>
+            let count = self.styles.count
+            
+            self.styles.append(style)
+            self.features.insert(.keyColor)
+            
+            return Color.ResolvedHDR(
+                Color.Resolved(
+                    linearRed: -1,
+                    linearGreen: -1,
+                    linearBlue: Float(UInt(bitPattern: count)) / 1024.0,
+                    opacity: 1
+                ),
+                headroom: nil
+            )
         }
     }
     

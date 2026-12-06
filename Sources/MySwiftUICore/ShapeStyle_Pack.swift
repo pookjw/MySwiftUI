@@ -276,7 +276,7 @@ extension _ShapeStyle_Pack {
         }
         
         var blend: GraphicsBlendMode {
-            assertUnimplemented()
+            return self._blend ?? .normal
         }
         
         func applyingOpacity(_ opacity: Float) -> _ShapeStyle_Pack.Style {

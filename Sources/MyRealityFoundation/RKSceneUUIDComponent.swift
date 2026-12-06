@@ -100,4 +100,4 @@ extension __RKSceneUUIDComponent : RegisterableComponent {
 
 extension __RKSceneUUIDComponent.Registration : InternalComponentRegistryEntry {}
 
-extension __RKSceneUUIDComponent : InternalComponent {}
+extension __RKSceneUUIDComponent : @unsafe InternalComponent {}

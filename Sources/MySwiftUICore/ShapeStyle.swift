@@ -398,7 +398,7 @@ struct _ShapeStyle_RenderedShape {
         // sp + 0x3b0
         let copy_1 = style
         // sp + 0x20 / sp + 0x1c
-        let blend = copy_1._blend ?? .normal
+        let blend = copy_1.blend
         // <+176>
         self.blendMode = blend
         // <+208>
@@ -583,24 +583,7 @@ struct _ShapeStyle_RenderedShape {
                     // <+2572>
                     opaqueFill = false
                 } else {
-                    let flag: Bool
-                    
-                    if let blend = copy_1._blend {
-                        if blend == .normal {
-                            flag = true
-                        } else {
-                            flag = false
-                        }
-                    } else {
-                        // <+2660>
-                        if GraphicsBlendMode.normal == GraphicsBlendMode.normal {
-                            flag = true
-                        } else {
-                            flag = false
-                        }
-                    }
-                    
-                    if flag {
+                    if copy_1.blend == .normal {
                         // <+2848>
                         switch copy_1.fill {
                         case .color(let resolvedHDR):
