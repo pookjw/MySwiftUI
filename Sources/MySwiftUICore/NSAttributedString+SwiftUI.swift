@@ -484,7 +484,12 @@ extension Dictionary where Key == NSAttributedString.Key, Value == Any {
 }
 
 extension Text.ResolvedProperties.Paragraph {
-    mutating func style(environment: EnvironmentValues, alignment: AttributedString.TextAlignment?, writingDirection: AttributedString.WritingDirection?, lineHeight: AttributedString.LineHeight?) -> NSParagraphStyle {
+    mutating func style(
+        environment: EnvironmentValues,
+        alignment: AttributedString.TextAlignment?,
+        writingDirection: AttributedString.WritingDirection?,
+        lineHeight: AttributedString.LineHeight?
+    ) -> NSParagraphStyle {
         assertUnimplemented()
     }
 }

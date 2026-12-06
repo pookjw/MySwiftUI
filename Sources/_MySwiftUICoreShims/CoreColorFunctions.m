@@ -56,6 +56,13 @@ BOOL CoreColorPlatformColorGetComponents(CoreSystem system, id color, CGFloat *r
     return [color getRed:red green:green blue:blue alpha:alpha];
 }
 
+NSObject * _Nullable CorePlatformColorForRGBA(CoreSystem system, CGFloat r, CGFloat g, CGFloat b, CGFloat a) NS_RETURNS_RETAINED {
+    Class colorClass = CoreColorClass(system);
+    if (colorClass == nil) return nil;
+    
+    return [[colorClass alloc] initWithRed:r green:g blue:b alpha:a];
+}
+
 
 @implementation MySwiftUI_CoreColor {
     CGColorRef _color;

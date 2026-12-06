@@ -13,6 +13,7 @@ MSUI_EXTERN CGColorRef _Nullable CGColorForCoreColor(CoreSystem system, id<NSObj
 MSUI_EXTERN Class _Nullable CoreColorGetKitColorClass(CoreSystem system);
 MSUI_EXTERN Class _Nullable CoreColorClass(CoreSystem system);
 MSUI_EXTERN BOOL CoreColorPlatformColorGetComponents(CoreSystem system, id color, CGFloat * _Nullable red, CGFloat * _Nullable green, CGFloat * _Nullable blue, CGFloat * _Nullable alpha);
+MSUI_EXTERN NSObject * _Nullable CorePlatformColorForRGBA(CoreSystem system, CGFloat r, CGFloat g, CGFloat b, CGFloat a) NS_RETURNS_RETAINED;
 
 NS_SWIFT_NAME(CoreColor)
 @interface MySwiftUI_CoreColor : NSObject
