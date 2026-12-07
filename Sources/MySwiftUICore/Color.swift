@@ -1055,8 +1055,8 @@ package struct UIKitPlatformColorProvider : PlatformColorProvider, Hashable, Ser
         assertUnimplemented()
     }
     
-    package func opacity(at: Int, environment: EnvironmentValues) -> Float {
-        assertUnimplemented()
+    package func opacity(at index: Int, environment: EnvironmentValues) -> Float {
+        return environment.systemColorDefinition.opacity(at: index, environment: environment)
     }
     
     package func serialize(to encoder: any Encoder) throws {

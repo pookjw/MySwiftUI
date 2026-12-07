@@ -67,11 +67,11 @@ extension PointLightComponent {
             assertUnimplemented()
         }
         
-        enum ClippingPlane : Equatable {
+        enum ShadowClippingPlane : Equatable {
             case automatic
             case fixed(Float)
             
-            static func == (a: PointLightComponent.Shadow.ClippingPlane, b: PointLightComponent.Shadow.ClippingPlane) -> Bool {
+            static func == (a: PointLightComponent.Shadow.ShadowClippingPlane, b: PointLightComponent.Shadow.ShadowClippingPlane) -> Bool {
                 assertUnimplemented()
             }
         }
@@ -94,7 +94,7 @@ extension PointLightComponent {
             }
         }
         
-        var zNear: PointLightComponent.Shadow.ClippingPlane {
+        var zNear: PointLightComponent.Shadow.ShadowClippingPlane {
             get {
                 assertUnimplemented()
             }
@@ -103,7 +103,7 @@ extension PointLightComponent {
             }
         }
         
-        var zFar: PointLightComponent.Shadow.ClippingPlane {
+        var zFar: PointLightComponent.Shadow.ShadowClippingPlane {
             get {
                 assertUnimplemented()
             }

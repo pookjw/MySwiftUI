@@ -3,10 +3,18 @@
 extension EnvironmentValues {
     public var tintColor: Color? {
         get {
-            assertUnimplemented()
+            if let tint = self[TintKey.self] {
+                return tint.fallbackColor(in: self, level: 0)
+            } else {
+                return nil
+            }
         }
         set {
-            assertUnimplemented()
+            if let newValue {
+                self[TintKey.self] = AnyShapeStyle(newValue)
+            } else {
+                self[TintKey.self] = nil
+            }
         }
     }
     

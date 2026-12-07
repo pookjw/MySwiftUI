@@ -19,11 +19,12 @@ public enum ContentSizeCategory : Hashable, CaseIterable, Sendable {
     
     @available(iOS 13.4, macOS 10.15.4, tvOS 13.4, watchOS 6.2, *)
     public var isAccessibilityCategory: Bool {
-        assertUnimplemented()
-    }
-    
-    public static func == (a: ContentSizeCategory, b: ContentSizeCategory) -> Bool {
-        assertUnimplemented()
+        switch self {
+        case .extraSmall, .small, .medium, .large, .extraLarge, .extraExtraLarge, .extraExtraExtraLarge:
+            return false
+        case .accessibilityMedium, .accessibilityLarge, .accessibilityExtraLarge, .accessibilityExtraExtraLarge, .accessibilityExtraExtraExtraLarge:
+            return true
+        }
     }
     
     @available(iOS, introduced: 13.0, deprecated: 100000.0, renamed: "DynamicTypeSize")

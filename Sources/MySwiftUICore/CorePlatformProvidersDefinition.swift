@@ -121,6 +121,8 @@ package protocol ResolvedTextProvider {
 
 extension EnvironmentValues {
     var resolvedTextProvider: (any ResolvedTextProvider.Type)? {
-        assertUnimplemented()
+        return self[EnvironmentValues.CorePlatfromProvidersDefinitionKey.self]
+            .providers
+            .resolvedText
     }
 }

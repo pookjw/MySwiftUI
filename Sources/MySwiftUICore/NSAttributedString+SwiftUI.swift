@@ -531,3 +531,9 @@ extension Text.Style {
         assertUnimplemented()
     }
 }
+
+extension NSParagraphStyle {
+    func textAlignment(for layoutDirection: LayoutDirection) -> TextAlignment? {
+        assertUnimplemented()
+    }
+}

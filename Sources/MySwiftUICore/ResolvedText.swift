@@ -256,8 +256,30 @@ extension Text {
             self.links = Text.ResolvedProperties.Links(ranges: [])
         }
         
-        mutating func markParagraphBoundary(at: Int, in: NSAttributedString, environment: EnvironmentValues) {
-            assertUnimplemented()
+        mutating func markParagraphBoundary(at index: Int, in attributedString: NSAttributedString, environment: EnvironmentValues) {
+            let startIndex = self.paragraph.startIndex
+            
+            guard
+                let paragraghStyle = self.paragraph.markParagraphBoundary(
+                    at: index,
+                    in: attributedString,
+                    environment: environment
+                ),
+                (startIndex == 0 || self.multilineTextAlignment != nil),
+                let textAlignment = paragraghStyle.textAlignment(for: environment.layoutDirection)
+            else {
+                return
+            }
+            
+            if let multilineTextAlignment {
+                if multilineTextAlignment == textAlignment {
+                    self.multilineTextAlignment = textAlignment
+                } else {
+                    self.multilineTextAlignment = nil
+                }
+            } else {
+                self.multilineTextAlignment = textAlignment
+            }
         }
         
         mutating func addCustomStyle(_ style: _ShapeStyle_Pack.Style) -> Color.ResolvedHDR {
@@ -812,5 +834,11 @@ extension EnvironmentValues {
         static var defaultValue: Bool {
             return false
         }
+    }
+}
+
+extension Text.ResolvedProperties.Paragraph {
+    mutating func markParagraphBoundary(at: Int, in: NSAttributedString, environment: EnvironmentValues) -> NSParagraphStyle? {
+        assertUnimplemented()
     }
 }
