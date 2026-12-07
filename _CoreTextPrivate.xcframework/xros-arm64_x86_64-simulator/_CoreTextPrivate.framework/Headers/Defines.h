@@ -40,13 +40,17 @@ CT_EXPORT const CFStringRef kCTFontContentSizeCategoryAccessibilityXXXL;
 
 CT_EXPORT const CFStringRef kCTFontLegibilityWeightAttribute;
 CT_EXPORT const CFStringRef kCTFontTargetEnvironmentAttribute;
+CT_EXPORT const CFStringRef kCTFontLanguageAwareLineHeightRatioAttribute;
+CT_EXPORT const CFStringRef kCTFontUIFontDesignTrait;
+
 CT_EXPORT const CGFloat kCTFontWidthCompressed;
 CT_EXPORT const CGFloat kCTFontWidthCondensed;
 CT_EXPORT const CGFloat kCTFontWidthStandard;
 CT_EXPORT const CGFloat kCTFontWidthExpanded;
 
+CT_EXPORT const CGFloat kCTFontWeightRegular;
+
 CT_EXPORT const NSAttributedStringKey NSTextEncapsulationAttributeName;
-CT_EXPORT const CFStringRef kCTFontLanguageAwareLineHeightRatioAttribute;
 
 typedef CF_ENUM(NSInteger, CTFontLegibilityWeight) {
     CTFontLegibilityWeightRegular = 0,
@@ -59,6 +63,11 @@ typedef CF_ENUM(uint32_t, CTFontTargetEnvironment) {
 
 typedef CF_ENUM(uint32_t, CTCompositionLanguage) {
     CTCompositionLanguageUnknown0 = 0
+};
+
+typedef CF_OPTIONS(unsigned int, CTFontDescriptorOptions) {
+    CTFontDescriptorOptionNone = 0,
+    CTFontDescriptorOptionUnknown10 = 1 << 10
 };
 
 CF_ASSUME_NONNULL_END

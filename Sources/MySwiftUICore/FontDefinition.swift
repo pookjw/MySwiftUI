@@ -152,7 +152,38 @@ enum DefaultFontDefinition : FontDefinition {
     }
     
     static func resolveSystemFont(size: CGFloat, design: Font.Design?, weight: Font.Weight?, in context: Font.Context) -> CTFontDescriptor {
-        assertUnimplemented()
+        let fontDesign: CFString
+        switch design {
+        case .default, nil:
+            // <+104>
+            fontDesign = kCTFontUIFontDesignDefault
+        case .serif:
+            // <+144>
+            fontDesign = kCTFontUIFontDesignSerif
+        case .rounded:
+            // <+124>
+            fontDesign = kCTFontUIFontDesignRounded
+        case .monospaced:
+            // <+80>
+            fontDesign = kCTFontUIFontDesignMonospaced
+        }
+        
+        // <+160>
+        var attributes: [CFString: Any] = [
+            kCTFontTraitsAttribute: [
+                kCTFontWeightTrait: weight?.value ?? kCTFontWeightRegular,
+                kCTFontUIFontDesignTrait: fontDesign
+            ],
+            kCTFontSizeAttribute: size
+        ]
+        
+        attributes[kCTFontTargetEnvironmentAttribute] = CTFontTargetEnvironment.unknown3.rawValue
+        
+        if let legibilityWeight = context.legibilityWeight {
+            attributes[kCTFontLegibilityWeightAttribute] = (legibilityWeight == .bold) ? CTFontLegibilityWeight.bold.rawValue : CTFontLegibilityWeight.regular.rawValue
+        }
+        
+        return CTFontDescriptorCreateWithAttributesAndOptions(attributes as NSDictionary, [.unknown10])
     }
     
     static func resolveCustomFont(name: String, size: CGFloat, textStyle: Font.TextStyle?, in: Font.Context) -> CTFontDescriptor {
