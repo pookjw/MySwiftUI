@@ -1,10 +1,12 @@
 #import <CoreText/CoreText.h>
+#import <_CoreTextPrivate/Defines.h>
 
 CF_IMPLICIT_BRIDGING_ENABLED
 CF_EXTERN_C_BEGIN
 CF_ASSUME_NONNULL_BEGIN
 
 CT_EXPORT CTFontDescriptorRef CTFontDescriptorCreateWithTextStyleAndAttributes(CFStringRef textStyle, CFStringRef textSize, CFDictionaryRef attributes);
+CT_EXPORT CTFontDescriptorRef CTFontDescriptorCreateWithAttributesAndOptions(CFDictionaryRef attributes, CTFontDescriptorOptions options);
 
 CF_ASSUME_NONNULL_END
 CF_EXTERN_C_END
