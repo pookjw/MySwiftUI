@@ -18,6 +18,10 @@ extension NSAttributedString {
         assertUnimplemented()
     }
     
+    final func naturalWritingDirection(in: NSRange) -> AttributedString.WritingDirection? {
+        assertUnimplemented()
+    }
+    
     struct Metrics {
         private var size: CGSize
         private let scale: CGFloat
@@ -528,12 +532,6 @@ extension Text.Style {
     }
     
     func resolveAccessibilityTextAttributes(into: inout [NSAttributedString.Key: Any], environment: EnvironmentValues) {
-        assertUnimplemented()
-    }
-}
-
-extension NSParagraphStyle {
-    func textAlignment(for layoutDirection: LayoutDirection) -> TextAlignment? {
         assertUnimplemented()
     }
 }

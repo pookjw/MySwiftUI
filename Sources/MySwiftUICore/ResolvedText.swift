@@ -838,7 +838,90 @@ extension EnvironmentValues {
 }
 
 extension Text.ResolvedProperties.Paragraph {
-    mutating func markParagraphBoundary(at: Int, in: NSAttributedString, environment: EnvironmentValues) -> NSParagraphStyle? {
-        assertUnimplemented()
+    mutating func markParagraphBoundary(at index: Int, in attributedString: NSAttributedString, environment: EnvironmentValues) -> NSParagraphStyle? {
+        if let cachedStyle {
+            if
+                (cachedStyle.baseWritingDirection == .natural) &&
+                    ((cachedStyle.horizontalAlignment() == .leading) || (cachedStyle.horizontalAlignment() == .trailing))
+            {
+                // <+176>
+                let directions: [AttributedString.WritingDirection?] = self.languageIdentifiers.map { identifier in
+                    let characterDirection = Locale(identifier: identifier)
+                        .language
+                        .characterDirection
+                    
+                    switch characterDirection {
+                    case .unknown:
+                        return nil
+                    case .leftToRight:
+                        return .leftToRight
+                    case .rightToLeft:
+                        return .rightToLeft
+                    case .topToBottom:
+                        return .leftToRight
+                    case .bottomToTop:
+                        return .rightToLeft
+                    @unknown default:
+                        return nil
+                    }
+                }
+                
+                let directionsSet = Set(directions)
+                let direction: AttributedString.WritingDirection
+                if directionsSet.count == 1, let _direction = (directionsSet.first ?? nil) {
+                    // <+388>
+                    direction = _direction
+                } else {
+                    // <+272>
+                    if let _direction = attributedString.naturalWritingDirection(
+                        in: NSRange(location: self.startIndex, length: index - self.startIndex)
+                    ) {
+                        // <+388>
+                        direction = _direction
+                    } else {
+                        // <+308>
+                        let writingMode = environment.writingMode
+                        let layoutDirection = environment.layoutDirection
+                        
+                        if (writingMode == .verticalRightToLeft) || (layoutDirection != .rightToLeft) {
+                            cachedStyle.baseWritingDirection = .leftToRight
+                        } else {
+                            cachedStyle.baseWritingDirection = .rightToLeft
+                        }
+                        
+                        self.cachedStyle = nil
+                        self.languageIdentifiers = []
+                        self.startIndex = index
+                        
+                        return cachedStyle
+                    }
+                }
+                
+                // <+388>
+                if direction == .rightToLeft {
+                    cachedStyle.baseWritingDirection = .rightToLeft
+                } else {
+                    cachedStyle.baseWritingDirection = .leftToRight
+                }
+                
+                self.cachedStyle = nil
+                self.languageIdentifiers = []
+                self.startIndex = index
+                
+                return cachedStyle
+            } else {
+                // <+76>
+                self.cachedStyle = nil
+                self.languageIdentifiers = []
+                self.startIndex = index
+                
+                return cachedStyle
+            }
+        } else {
+            // <+88>
+            self.languageIdentifiers = []
+            self.startIndex = index
+            return nil
+        }
     }
 }

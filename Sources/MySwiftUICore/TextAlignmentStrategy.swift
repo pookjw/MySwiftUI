@@ -1,4 +1,6 @@
 // 8E36682D53697E2727026F5BB0D40D34
+internal import UIFoundation
+private import Foundation
 
 @available(iOS 26.0, macOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, *)
 extension Text {
@@ -34,5 +36,15 @@ extension EnvironmentValues {
         set {
             self[Text.AlignmentStrategy.EnvironmentKey.self] = newValue
         }
+    }
+}
+
+extension NSParagraphStyle {
+    func textAlignment(for layoutDirection: LayoutDirection) -> TextAlignment? {
+        assertUnimplemented()
+    }
+    
+    fileprivate var textAlignment: AttributedString.TextAlignment? {
+        assertUnimplemented()
     }
 }
