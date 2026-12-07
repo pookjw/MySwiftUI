@@ -1,3 +1,4 @@
+// 4072644E22B94B93EBF2298410F7502A
 private import Foundation
 
 final class InteractionNotificationsManager {
@@ -9,7 +10,7 @@ final class InteractionNotificationsManager {
             .default
             .addObserver(
                 self,
-                selector: #selector(InteractionNotificationsManager.notificationTriggerDidPostWithNotification(_:)),
+                selector: #selector(InteractionNotificationsManager.notificationTriggerDidPost(notification:)),
                 name: __RKCustomTriggerNotification.name,
                 object: nil
             )
@@ -21,7 +22,7 @@ final class InteractionNotificationsManager {
             .removeObserver(self, name: __RKCustomTriggerNotification.name, object: nil)
     }
     
-    @objc private func notificationTriggerDidPostWithNotification(_ notification: Notification) {
+    @objc(notificationTriggerDidPostWithNotification:) fileprivate func notificationTriggerDidPost(notification: Notification) {
         assertUnimplemented()
     }
 }

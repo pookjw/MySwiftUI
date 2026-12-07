@@ -30,7 +30,7 @@ extension RemoteScenes {
         }
     }
     
-    protocol Update: Encodable, Decodable {
+    protocol Update: Encodable, Decodable, CustomDebugStringConvertible {
         // TODO
     }
 }
