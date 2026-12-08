@@ -451,7 +451,7 @@ struct ResolvedTextHelper : SizeFittingTextResolver {
     let idiom: AnyInterfaceIdiom // 0x18
     let tracker: PropertyList.Tracker // 0x28
     private(set) var lastText: Text? // 0x30
-    private(set) var nextUpdate: ResolvedTextHelper.NextUpdate // 0x50 (offset field : 0x3c)
+    var nextUpdate: ResolvedTextHelper.NextUpdate // 0x50 (offset field : 0x3c)
     private(set) var sizeVariant: TextSizeVariant // 0x78 (offset field : 0x40)
     
     typealias Input = (text: Text?, env: EnvironmentValues, renderer: TextRendererBoxBase?)
@@ -814,8 +814,32 @@ extension ResolvedTextHelper {
         case recipe(lastTime: Time, lastDate: Date, reduceFrequency: Bool, resolved: ResolvedStyledText)
         case none
         
-        func time() -> Time? {
-            assertUnimplemented()
+        mutating func time() -> Time? {
+            switch self {
+            case .time(let time):
+                // <+536>
+                return time
+            case .recipe(let lastTime, let lastDate, let reduceFrequency, let resolved):
+                // <+280>
+                if let storage = resolved.storage, storage.isDynamic {
+                    let date = storage.updateSchedule.nextEntry(
+                        after: lastDate,
+                        mode: reduceFrequency ? .lowFrequency : .normal,
+                        limit: 60
+                    )
+                    
+                    let time = lastTime + date.timeIntervalSince(lastDate)
+                    self = .time(time)
+                    return time
+                } else {
+                    // <+564>
+                    self = .time(.infinity)
+                    return .infinity
+                }
+            case .none:
+                // <+552>
+                return nil
+            }
         }
     }
 }
