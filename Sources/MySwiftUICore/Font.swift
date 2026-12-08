@@ -2,6 +2,7 @@
 public import CoreText
 private import _CoreTextPrivate
 private import _SwiftPrivate
+private import os.log
 
 @frozen public struct Font : Hashable, Sendable {
     @_hasStorage internal var provider: AnyFontBox
@@ -934,6 +935,27 @@ extension Font.Weight : CodableByProxy {
 
 extension CTFontDescriptor {
     func weight(_ weight: Font.Weight) -> CTFontDescriptor {
-        assertUnimplemented()
+        if CTFontDescriptorIsSystemUIFont(self) {
+            // <+108>
+            return CTFontDescriptorCreateCopyWithAttributes(self, [kCTFontTraitsAttribute as String: [kCTFontWeightTrait as String: weight.value]] as NSDictionary)
+        } else {
+            // <+392>
+            if let familyName = CTFontDescriptorCopyAttribute(self, kCTFontFamilyNameAttribute) {
+                // <+420>
+                var attributes = CTFontDescriptorCopyAttributes(self) as? [String: Any] ?? [:]
+                attributes.removeValue(forKey: kCTFontNameAttribute as String)
+                attributes[kCTFontFamilyNameAttribute as String] = familyName
+                
+                var fontTraits = CTFontDescriptorCopyAttribute(self, kCTFontTraitsAttribute) as? [String: Any] ?? [:]
+                fontTraits[kCTFontWeightTrait as String] = weight.value
+                attributes[kCTFontTraitsAttribute as String] = fontTraits
+                
+                return CTFontDescriptorCreateWithAttributes(attributes as NSDictionary)
+            } else {
+                // <+520>
+                Log.internalWarning("Unable to update Font Descriptor's weight to \(weight):\n\(self)")
+                return self
+            }
+        }
     }
 }
