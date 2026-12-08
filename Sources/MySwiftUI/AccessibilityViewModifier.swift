@@ -642,14 +642,24 @@ extension View {
         return self.modifier(modifier)
     }
     
-    nonisolated func accessibility(_: AccessibilityProperties) -> ModifiedContent<Self, AccessibilityAttachmentModifier> {
-        assertUnimplemented()
+    nonisolated func accessibility(_ properties: AccessibilityProperties) -> ModifiedContent<Self, AccessibilityAttachmentModifier> {
+        return self
+            .accessibility(AccessibilityAttachment.properties(properties))
     }
 }
 
 extension ModifiedContent where Modifier == AccessibilityAttachmentModifier {
-    func accessibilityVisibility(_: AccessibilityNullableOptionSet<AccessibilityVisibility>) -> ModifiedContent<Content, AccessibilityAttachmentModifier> {
-        assertUnimplemented()
+    func accessibilityVisibility(_ visibilities: AccessibilityNullableOptionSet<AccessibilityVisibility>) -> ModifiedContent<Content, AccessibilityAttachmentModifier> {
+        return self.update(isEnabled: true) { properties in
+            // $s7SwiftUI15ModifiedContentVA2A31AccessibilityAttachmentModifierVRs_rlE23accessibilityVisibilityyACyxAEGAA0E17NullableOptionSetVyAA0eI0VGFyAA0E10PropertiesVzXEfU_TA
+            var copy = visibilities
+            
+            if let visibility = properties.visibility {
+                copy.merge(with: visibility)
+            }
+            
+            properties.visibility = copy
+        }
     }
     
     func accessibilityLabel(_: Text) -> ModifiedContent<Content, AccessibilityAttachmentModifier> {
@@ -662,6 +672,14 @@ extension ModifiedContent where Modifier == AccessibilityAttachmentModifier {
     
     func accessibilityAddTraits(_: AccessibilityTraits) -> ModifiedContent<Content, AccessibilityAttachmentModifier> {
         assertUnimplemented()
+    }
+    
+    func update(isEnabled: Bool, body: (inout AccessibilityProperties) -> Void) -> ModifiedContent<Content, AccessibilityAttachmentModifier> {
+        if isEnabled {
+            body(&self.modifier.storage.value.properties)
+        }
+        
+        return self
     }
 }
 

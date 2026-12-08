@@ -5,7 +5,7 @@ package struct AccessibilityAttachment : Equatable, @unchecked Sendable {
         return AccessibilityAttachment(properties: properties)
     }
     
-    var properties = AccessibilityProperties()
+    package var properties = AccessibilityProperties()
     var platformElement: (NSObject & PlatformAccessibilityElementProtocol)? = nil
     
     package init() {

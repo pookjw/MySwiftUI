@@ -220,7 +220,8 @@ package struct AccessibilityNullableOptionSet<T : Codable & Hashable & OptionSet
         assertUnimplemented()
     }
     
-    func merge(with other: AccessibilityNullableOptionSet<T>) -> Bool {
+    @discardableResult
+    package func merge(with other: AccessibilityNullableOptionSet<T>) -> Bool {
         assertUnimplemented()
     }
     

@@ -24,7 +24,12 @@ package struct AccessibilityProperties {
     }
     
     package init(reserving capacity: Int = 0) {
-        assertUnimplemented()
+        self.label = nil
+        self.identifier = nil
+        self.traits = nil
+        self.visibility = nil
+        self.textLayoutProperties = nil
+        self.storage = AccessibilityProperties.CustomPropertyStorage(storage: Dictionary(minimumCapacity: capacity))
     }
     
     var isEmpty: Bool {
