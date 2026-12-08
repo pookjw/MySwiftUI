@@ -5,6 +5,7 @@ CF_EXTERN_C_BEGIN
 CF_ASSUME_NONNULL_BEGIN
 
 CT_EXPORT CGFloat CTFontGetWeight(CTFontRef font);
+CT_EXPORT CFStringRef _Nullable CTFontCopyTallestTextStyleLanguageForString(CFStringRef);
 
 CF_ASSUME_NONNULL_END
 CF_EXTERN_C_END

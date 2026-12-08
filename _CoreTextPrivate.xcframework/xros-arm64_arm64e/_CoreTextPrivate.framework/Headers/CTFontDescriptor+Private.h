@@ -7,6 +7,7 @@ CF_ASSUME_NONNULL_BEGIN
 
 CT_EXPORT CTFontDescriptorRef CTFontDescriptorCreateWithTextStyleAndAttributes(CFStringRef textStyle, CFStringRef textSize, CFDictionaryRef attributes);
 CT_EXPORT CTFontDescriptorRef CTFontDescriptorCreateWithAttributesAndOptions(CFDictionaryRef attributes, CTFontDescriptorOptions options);
+CT_EXPORT BOOL CTFontDescriptorIsSystemUIFont(CTFontDescriptorRef descriptor);
 
 CF_ASSUME_NONNULL_END
 CF_EXTERN_C_END
