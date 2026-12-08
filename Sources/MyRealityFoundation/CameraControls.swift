@@ -31,7 +31,7 @@ public struct CameraControls : Hashable, Sendable {
         }
     }
     
-    public var interactionMode: CameraControls.InteractionMode? {
+    var interactionMode: CameraControls.InteractionMode? {
         get {
             assertUnimplemented()
         }
@@ -40,24 +40,24 @@ public struct CameraControls : Hashable, Sendable {
         }
     }
     
-    public enum InteractionMode : Hashable, CaseIterable {
-        case orbitArcball
-        case orbitTurntable
-        case orbitAngleMapping
-        case orbitCenteredArcball
+    enum InteractionMode : Hashable, CaseIterable {
         case fly
+        case orbitAngleMapping
+        case orbitTurntable
+        case orbitArcball
+        case orbitCenteredArcball
         case pan
         case truck
         
-        public static func == (a: CameraControls.InteractionMode, b: CameraControls.InteractionMode) -> Bool {
+        static func == (a: CameraControls.InteractionMode, b: CameraControls.InteractionMode) -> Bool {
             assertUnimplemented()
         }
         
-        public func hash(into hasher: inout Hasher) {
+        func hash(into hasher: inout Hasher) {
             assertUnimplemented()
         }
         
-        public var hashValue: Int {
+        var hashValue: Int {
             get {
                 assertUnimplemented()
             }

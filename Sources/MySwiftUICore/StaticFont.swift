@@ -56,8 +56,10 @@ extension Font {
         }
     }
     
-    enum StaticModifierTag {
-        // TODO
+    enum StaticModifierTag : Codable {
+        case monospacedDigit
+        case undo(UndoableStaticModifierTag)
+        case `do`(UndoableStaticModifierTag)
     }
     
     struct ItalicModifier: UndoableStaticFontModifier {
@@ -112,7 +114,7 @@ extension Font {
         }
     }
     
-    enum UndoableStaticModifierTag {
+    enum UndoableStaticModifierTag : Codable, Hashable {
         case bold
         case italic
         case monospaced
