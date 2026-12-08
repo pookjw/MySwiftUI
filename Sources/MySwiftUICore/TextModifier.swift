@@ -277,7 +277,18 @@ final class TextDesignModifier : AnyTextModifier {
     private let design: Font.Design?
     
     override func modify(style: inout Text.Style, environment: EnvironmentValues) {
-        assertUnimplemented()
+        if let design {
+            // <+144>
+            let modifier = AnyDynamicFontModifier(Font.DesignModifier(design: design))
+            style.fontModifiers.append(modifier)
+        } else {
+            // <+60>
+            style.fontModifiers.removeAll { modifier in
+                return modifier is AnyDynamicFontModifier<Font.DesignModifier>
+            }
+            
+            style.clearedFontModifiers.insert(ObjectIdentifier(Font.DesignModifier.self))
+        }
     }
     
     override func isEqual(to other: AnyTextModifier) -> Bool {
