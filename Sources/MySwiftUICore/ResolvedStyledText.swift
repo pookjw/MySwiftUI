@@ -166,11 +166,19 @@ package class ResolvedStyledText {
     }
     
     package final var isDynamic: Bool {
-        assertUnimplemented()
+        if let storage {
+            return storage.isDynamic
+        } else {
+            return false
+        }
     }
     
     package final var isEmpty: Bool {
-        assertUnimplemented()
+        if let storage {
+            return storage.length == 0
+        } else {
+            return true
+        }
     }
 }
 
