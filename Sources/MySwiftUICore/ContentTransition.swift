@@ -234,12 +234,16 @@ extension ContentTransition {
     }
     
     struct Style : Hashable, Codable {
-        static func == (lhs: ContentTransition.Style, rhs: ContentTransition.Style) -> Bool {
-            assertUnimplemented()
+        static var `default`: ContentTransition.Style {
+            return ContentTransition.Style(.default)
         }
         
-        func hash(into hasher: inout Hasher) {
-            assertUnimplemented()
+        static var sessionWidget: ContentTransition.Style {
+            return ContentTransition.Style(.sessionWidget)
+        }
+        
+        static var animatedWidget: ContentTransition.Style {
+            return ContentTransition.Style(.animatedWidget)
         }
         
         init(from decoder: any Decoder) throws {

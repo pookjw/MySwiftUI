@@ -66,7 +66,11 @@ extension NSAttributedString {
 
 extension NSMutableAttributedString {
     final func setUpdateSchedule(_ schedule: (any TimelineSchedule)?) {
-        assertUnimplemented()
+        if let schedule {
+            self.addAttribute(.updateSchedule, value: schedule, range: NSRange(location: 0, length: self.length))
+        } else {
+            self.removeAttribute(.updateSchedule, range: NSRange(location: 0, length: self.length))
+        }
     }
 }
 

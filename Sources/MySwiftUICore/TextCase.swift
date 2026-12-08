@@ -97,6 +97,30 @@ extension EnvironmentValues {
         }
     }
     
+    public var minimumScaleFactor: CGFloat {
+        get {
+            return self[MinimumScaleFactorKey.self]
+        }
+        set {
+            let d0 = newValue
+            let d1: CGFloat = 1
+            let d2: CGFloat = 0
+            
+            let d8: CGFloat
+            if !(d0 > d1) {
+                if d0 <= d2 {
+                    d8 = d1
+                } else {
+                    d8 = d0
+                }
+            } else {
+                d8 = d1
+            }
+            
+            self[MinimumScaleFactorKey.self] = d8
+        }
+    }
+    
     @available(iOS 14.0, macOS 11.0, tvOS 14.0, watchOS 7.0, *)
     public var textCase: Text.Case? {
         get {
@@ -253,5 +277,11 @@ fileprivate struct HyphenationDisabledKey : EnvironmentKey {
 fileprivate struct TextAlignmentKey : EnvironmentKey {
     static var defaultValue: TextAlignment? {
         return nil
+    }
+}
+
+struct MinimumScaleFactorKey : EnvironmentKey {
+    static var defaultValue: CGFloat {
+        return 1
     }
 }

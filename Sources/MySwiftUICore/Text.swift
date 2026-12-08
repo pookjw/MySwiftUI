@@ -333,6 +333,18 @@ extension Text {
 
 extension Text {
     struct Sizing {
+        @safe static nonisolated(unsafe) let standard: Text.Sizing = {
+            assertUnimplemented()
+        }()
+        
+        @safe static nonisolated(unsafe) let uniformLineHeight: Text.Sizing = {
+            assertUnimplemented()
+        }()
+        
+        @safe static nonisolated(unsafe) let adjustsForOversizedCharacters: Text.Sizing = {
+            assertUnimplemented()
+        }()
+        
         private var storage: Text.Sizing.Storage
         private var modifiers: [AnyTextSizingModifier]
         
@@ -750,15 +762,75 @@ package struct TextLayoutProperties : Equatable, ProtobufEncodableMessage, Proto
     var flags: TextLayoutProperties.Flags // 0x90
     
     init() {
-        assertUnimplemented()
+        self.lineLimit = nil
+        self.lowerLineLimit = nil
+        self.truncationMode = .tail
+        self.multilineTextAlignment = .leading
+        self.layoutDirection = .leftToRight
+        self.transitionStyle = .default
+        self.minScaleFactor = 1
+        self.lineSpacing = 0
+        self.lineHeightMultiple = 0
+        self.maximumLineHeight = 0
+        self.minimumLineHeight = 0
+        self.hyphenationFactor = 0
+        self.hyphenationDisabled = false
+        self.writingMode = .horizontalTopToBottom
+        self.bodyHeadOutdent = 0
+        self.pixelLength = 1
+        self.textSizing = .standard
+        self.textShape = .bounds
+        self.flags = []
     }
     
     init(from environment: EnvironmentValues) {
-        assertUnimplemented()
+        self.truncationMode = environment.truncationMode
+        
+        if let lineLimit = environment.lineLimit {
+            self.lineLimit = (lineLimit > 0) ? lineLimit : 1
+        } else {
+            self.lineLimit = nil
+        }
+        
+        if let lowerLineLimit = environment.lowerLineLimit {
+            self.lowerLineLimit = (lowerLineLimit > 0) ? lowerLineLimit : 0
+        } else {
+            self.lowerLineLimit = nil
+        }
+        
+        self.pixelLength = environment.pixelLength
+        self.minScaleFactor = environment.minimumScaleFactor
+        self.lineSpacing = environment.lineSpacing
+        self.lineHeightMultiple = environment.lineHeightMultiple
+        self.maximumLineHeight = environment.maximumLineHeight
+        self.minimumLineHeight = environment.minimumLineHeight
+        self.hyphenationFactor = environment.hyphenationFactor
+        self.hyphenationDisabled = environment.hyphenationDisabled
+        self.bodyHeadOutdent = environment.bodyHeadOutdent
+        self.multilineTextAlignment = environment.multilineTextAlignment
+        self.layoutDirection = environment.layoutDirection
+        self.transitionStyle = environment[ContentTransition.State.self].style
+        self.writingMode = environment.writingMode
+        self.textSizing = environment.textSizing
+        self.textShape = environment.textShape
+        self.flags = []
+        
+        switch environment.textJustification.storage {
+        case .none:
+            self.flags = []
+        case .full(let full):
+            if full.flexible {
+                self.flags = [.unknown0]
+            } else {
+                self.flags = []
+            }
+        }
     }
     
     init(_ environment: EnvironmentValues) {
-        assertUnimplemented()
+        self.lineLimit = nil
+        self.lowerLineLimit = nil
+        self = environment.textLayoutProperties
     }
     
     func update(_ environment: inout EnvironmentValues, from properties: TextLayoutProperties) {
