@@ -41,10 +41,59 @@ extension EnvironmentValues {
 
 extension NSParagraphStyle {
     func textAlignment(for layoutDirection: LayoutDirection) -> TextAlignment? {
-        assertUnimplemented()
+        guard let textAlignment else {
+            return nil
+        }
+        
+        switch textAlignment {
+        case .left:
+            return (layoutDirection != .rightToLeft) ? .leading : .trailing
+        case .center:
+            return .center
+        case .right:
+            return (layoutDirection == .leftToRight) ? .trailing : .leading
+        @unknown default:
+            return nil
+        }
     }
     
     fileprivate var textAlignment: AttributedString.TextAlignment? {
-        assertUnimplemented()
+        switch self.horizontalAlignment() {
+        case .leading:
+            // <+136>
+            switch self.baseWritingDirection {
+            case .natural:
+                return nil
+            case .leftToRight:
+                return .left
+            case .rightToLeft:
+                return .right
+            @unknown default:
+                return nil
+            }
+        case .trailing:
+            // <+84>
+            switch self.baseWritingDirection {
+            case .natural:
+                return nil
+            case .leftToRight:
+                return .right
+            case .rightToLeft:
+                return .left
+            @unknown default:
+                return nil
+            }
+        case .left:
+            // <+60>
+            return .left
+        case .right:
+            // <+216>
+            return .right
+        case .center:
+            // <+124>
+            return .center
+        @unknown default:
+            return nil
+        }
     }
 }

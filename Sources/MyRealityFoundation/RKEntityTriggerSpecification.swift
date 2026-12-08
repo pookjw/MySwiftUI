@@ -2,20 +2,20 @@ public import Foundation
 
 @available(macOS 10.15, iOS 13.0, macCatalyst 13.0, tvOS 26.0, *)
 public enum __RKEntityTriggerSpecification : Codable, Equatable {
-    case drag
-    case light
-    case lookAt
-    case placement
     case proximity(target: UUID, distance: Float, type: __RKEntityProximityTrigger.ExitType)
-    case removal
-    case sound
-    case start
     case tapTarget(target: UUID)
-    case timer
     case collision(target: UUID, collidingEntities: [UUID], tags: [String])
     case custom(tag: String)
     case customWithArguments(identifier: String, customArguments: [String : String]?)
     case group(triggers: [__RKEntityTriggerSpecification])
+    case drag
+    case light
+    case lookAt
+    case placement
+    case removal
+    case sound
+    case start
+    case timer
     
     enum TriggerUSDLoadingError : Error {
         case unableToCreateAnyValidTriggerSpecifications
