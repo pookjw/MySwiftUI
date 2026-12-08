@@ -1062,9 +1062,65 @@ struct SizeFittingTextCacheValue<T> {
     var renderer: TextRendererBoxBase?
 }
 
-struct StyledTextLayoutEngine {
-    private var text: ResolvedStyledText
-    private var renderer: TextRendererBoxBase?
+struct StyledTextLayoutEngine : LayoutEngine {
+    fileprivate private(set) var text: ResolvedStyledText
+    fileprivate private(set) var renderer: TextRendererBoxBase?
+    
+    func layoutPriority() -> Double {
+        assertUnimplemented()
+    }
+    
+    func ignoresAutomaticPadding() -> Bool {
+        assertUnimplemented()
+    }
+    
+    func requiresSpacingProjection() -> Bool {
+        assertUnimplemented()
+    }
+    
+    mutating func spacing() -> Spacing {
+        assertUnimplemented()
+    }
+    
+    mutating func sizeThatFits(_ proposedSize: _ProposedSize) -> CGSize {
+        assertUnimplemented()
+    }
+    
+    mutating func lengthThatFits(_ proposedSize: _ProposedSize, in axis: Axis) -> CGFloat {
+        assertUnimplemented()
+    }
+    
+    mutating func childGeometries(at viewSize: ViewSize, origin: CGPoint) -> [ViewGeometry] {
+        assertUnimplemented()
+    }
+    
+    mutating func explicitAlignment(_ alignmentKey: AlignmentKey, at viewSize: ViewSize) -> CGFloat? {
+        assertUnimplemented()
+    }
+    
+    mutating func childPlacement(at viewSize: ViewSize) -> _Placement {
+        assertUnimplemented()
+    }
+    
+    func childPlacement(at viewSize: ViewSize, placementContext: _PositionAwarePlacementContext) -> _Placement {
+        assertUnimplemented()
+    }
+    
+    mutating func depthThatFits(_ proposedSize: _ProposedSize3D) -> CGFloat {
+        assertUnimplemented()
+    }
+    
+    func explicitDepthAlignment(_ alignmentKey: DepthAlignmentKey, at viewSize: ViewSize3D) -> CGFloat? {
+        assertUnimplemented()
+    }
+    
+    func requiresTrueDepthLayout() -> Bool {
+        return false
+    }
+    
+    var debugContentDescription: String? {
+        assertUnimplemented()
+    }
 }
 
 struct TextRendererInput : ViewInput {
@@ -1124,7 +1180,7 @@ class AnyTextSizingModifier {
 
 package struct StyledTextContentView : UnaryView, PrimitiveView, @preconcurrency ShapeStyledLeafView {
     @safe nonisolated(unsafe) var text: ResolvedStyledText
-    var renderer: TextRendererBoxBase?
+    @safe nonisolated(unsafe) var renderer: TextRendererBoxBase?
     var needsDrawingGroup: Bool
     
     init(text: ResolvedStyledText, renderer: TextRendererBoxBase?, needsDrawingGroup: Bool = false) {
@@ -1389,7 +1445,18 @@ fileprivate struct StyledTextLayoutComputer : AsyncAttribute, StatefulRule {
     typealias Value = LayoutComputer
     
     func updateValue() {
-        assertUnimplemented()
+        let engine = StyledTextLayoutEngine(
+            text: self.textView.text,
+            renderer: self.textView.renderer
+        )
+        
+        self.update { _engine in
+            // $s14AttributeGraph12StatefulRuleP7SwiftUIAD14LayoutComputerV5ValueRtzrlE6update2toyqd___tAD0G6EngineRd__lFyqd__zXEfU_AD010StyledTextgH033_641995D812913A47B866B20B88782376LLV_AD0mngL0VTG5TA
+            _engine = engine
+        } create: {
+            // $s14AttributeGraph12StatefulRuleP7SwiftUIAD14LayoutComputerV5ValueRtzrlE6update2toyqd___tAD0G6EngineRd__lFqd__yXEfU0_AD010StyledTextgH033_641995D812913A47B866B20B88782376LLV_AD0mngL0VTG5TA
+            return engine
+        }
     }
 }
 

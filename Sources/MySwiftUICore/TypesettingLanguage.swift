@@ -1,4 +1,5 @@
 public import Foundation
+private import _CoreTextPrivate
 
 package struct TypesettingConfiguration : Equatable {
     package static func == (lhs: TypesettingConfiguration, rhs: TypesettingConfiguration) -> Bool {
@@ -67,8 +68,13 @@ package struct TypesettingConfigurationKey : BridgedEnvironmentKey {
 public struct TypesettingLanguage : Sendable, Equatable {
     public static let automatic = TypesettingLanguage(storage: .automatic)
     
-    static func explicit(from: String) -> TypesettingLanguage {
-        assertUnimplemented()
+    static func explicit(from identifier: String) -> TypesettingLanguage {
+        return TypesettingLanguage(
+            storage: .explicit(
+                Locale.Language(identifier: identifier),
+                []
+            )
+        )
     }
     
     public static func explicit(_ language: Locale.Language) -> TypesettingLanguage {
@@ -111,8 +117,31 @@ extension TypesettingLanguage {
         }
     }
     
-    func resolve(with: (() -> String)?, locale: Locale) -> TypesettingLanguage.Resolved {
-        assertUnimplemented()
+    func resolve(with block: (() -> String)?, locale: Locale) -> TypesettingLanguage.Resolved {
+        switch self.storage {
+        case .explicit(let language, let flags):
+            // <+476>
+            return .explicit(language.maximalIdentifier, flags)
+        case .automatic:
+            // <+652>
+            return .automatic
+        case .contentAware:
+            // <+352>
+            if let block {
+                let identifier = block()
+                
+                if let detected = CTFontCopyTallestTextStyleLanguageForString(identifier as NSString) as NSString? {
+                    return .detected(detected as String)
+                }
+            }
+            
+            // <+556>
+            if let languageCode = locale.language.languageCode {
+                return .explicit(languageCode.identifier, [.modifyFont])
+            } else {
+                return .automatic
+            }
+        }
     }
 }
 
