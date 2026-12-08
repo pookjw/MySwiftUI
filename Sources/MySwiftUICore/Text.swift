@@ -333,17 +333,9 @@ extension Text {
 
 extension Text {
     struct Sizing {
-        @safe static nonisolated(unsafe) let standard: Text.Sizing = {
-            assertUnimplemented()
-        }()
-        
-        @safe static nonisolated(unsafe) let uniformLineHeight: Text.Sizing = {
-            assertUnimplemented()
-        }()
-        
-        @safe static nonisolated(unsafe) let adjustsForOversizedCharacters: Text.Sizing = {
-            assertUnimplemented()
-        }()
+        @safe static nonisolated(unsafe) let standard = Text.Sizing(storage: .standard, modifiers: [])
+        @safe static nonisolated(unsafe) let uniformLineHeight = Text.Sizing(storage: .uniformLineHeight, modifiers: [])
+        @safe static nonisolated(unsafe) let adjustsForOversizedCharacters = Text.Sizing(storage: .adjustsForOversizedCharacters, modifiers: [])
         
         private var storage: Text.Sizing.Storage
         private var modifiers: [AnyTextSizingModifier]

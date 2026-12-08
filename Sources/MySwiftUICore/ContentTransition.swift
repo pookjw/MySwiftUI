@@ -29,9 +29,15 @@ public struct ContentTransition : Equatable, Sendable {
         assertUnimplemented()
     }
     
-    static let `default`: ContentTransition = {
-        assertUnimplemented()
-    }()
+    static let `default` = ContentTransition(
+        storage: .named(
+            ContentTransition.NamedTransition(
+                name: .default,
+                layoutDirection: nil,
+                style: nil
+            )
+        )
+    )
     
     private(set) var storage: ContentTransition.Storage // 0x0
     var isReplaceable: Bool // 0xe
@@ -226,11 +232,9 @@ extension ContentTransition {
             assertUnimplemented()
         }
         
-        func hash(into hasher: inout Hasher) {
-            assertUnimplemented()
-        }
-        
-        // TODO
+        private var effects: [ContentTransition.Effect]
+        private var method: ContentTransition.Method
+        private var layoutDirection: LayoutDirection?
     }
     
     struct Style : Hashable, Codable {
@@ -259,6 +263,14 @@ extension ContentTransition {
         init(_ storage: ContentTransition.Style.Storage) {
             self.storage = storage
         }
+    }
+    
+    struct Effect {
+        // TODO
+    }
+    
+    struct Method {
+        // TODO
     }
     
     struct Options: OptionSet {
