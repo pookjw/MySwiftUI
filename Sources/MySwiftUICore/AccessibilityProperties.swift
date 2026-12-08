@@ -2,11 +2,11 @@ internal import Foundation
 
 package struct AccessibilityProperties {
     private var identifier: AccessibilityIdentifierStorage? // 0x0
-    private var label: AccessibilityLabelStorage? // 0x18
+    package var label: AccessibilityLabelStorage? // 0x18
     package var traits: AccessibilityNullableOptionSet<AccessibilityTraitSet>? // 0x28
     private var value: AccessibilityValueStorage? // 0x40
     package var visibility: AccessibilityNullableOptionSet<AccessibilityVisibility>? // 0x70
-    private var textLayoutProperties: AccessibilityTextLayoutProperties? // 0x80
+    package var textLayoutProperties: AccessibilityTextLayoutProperties? // 0x80
     private var storage: AccessibilityProperties.CustomPropertyStorage // 0x118
     
     package init() {
@@ -202,13 +202,18 @@ extension AccessibilityIdentifierStorage {
     }
 }
 
-struct AccessibilityLabelStorage {
+package struct AccessibilityLabelStorage {
     private var texts: [Text]
     private var placement: AccessibilityLabelStorage.Placement
+    
+    package init(texts: [Text], placement: AccessibilityLabelStorage.Placement = .assign) {
+        self.texts = texts
+        self.placement = placement
+    }
 }
 
 extension AccessibilityLabelStorage {
-    enum Placement : Hashable {
+    package enum Placement : Hashable {
         case prefix
         case suffix
         case assign
@@ -240,19 +245,19 @@ extension AccessibilityIdentifierStorage : Equatable {
 }
 
 extension AccessibilityIdentifierStorage : AccessibilityCombinable {
-    func merge(with other: AccessibilityIdentifierStorage) -> Bool {
+    mutating func merge(with other: AccessibilityIdentifierStorage) -> Bool {
         assertUnimplemented()
     }
 }
 
 extension AccessibilityLabelStorage : Equatable {
-    static func == (lhs: AccessibilityLabelStorage, rhs: AccessibilityLabelStorage) -> Bool {
+    package static func == (lhs: AccessibilityLabelStorage, rhs: AccessibilityLabelStorage) -> Bool {
         assertUnimplemented()
     }
 }
 
 extension AccessibilityLabelStorage : AccessibilityCombinable {
-    func merge(with other: AccessibilityLabelStorage) -> Bool {
+    mutating func merge(with other: AccessibilityLabelStorage) -> Bool {
         assertUnimplemented()
     }
 }
@@ -264,7 +269,7 @@ extension AccessibilityValueStorage : Equatable {
 }
 
 extension AccessibilityValueStorage : AccessibilityCombinable {
-    func merge(with other: AccessibilityValueStorage) -> Bool {
+    mutating func merge(with other: AccessibilityValueStorage) -> Bool {
         assertUnimplemented()
     }
 }

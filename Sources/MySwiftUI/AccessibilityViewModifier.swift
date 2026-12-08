@@ -662,16 +662,43 @@ extension ModifiedContent where Modifier == AccessibilityAttachmentModifier {
         }
     }
     
-    func accessibilityLabel(_: Text) -> ModifiedContent<Content, AccessibilityAttachmentModifier> {
-        assertUnimplemented()
+    func accessibilityLabel(_ text: Text, isEnabled: Bool) -> ModifiedContent<Content, AccessibilityAttachmentModifier> {
+        return self.update(isEnabled: isEnabled) { properties in
+            // $s7SwiftUI15ModifiedContentVA2A31AccessibilityAttachmentModifierVRs_rlE18accessibilityLabel_9isEnabledACyxAEGAA4TextV_SbtFyAA0E10PropertiesVzXEfU_TA
+            let storage = AccessibilityLabelStorage(texts: [text])
+            properties.label = storage
+        }
     }
     
-    func accessibilityTextLayoutProperties(_: AccessibilityTextLayoutProperties) -> ModifiedContent<Content, AccessibilityAttachmentModifier> {
-        assertUnimplemented()
+    func accessibilityLabel(_ text: Text) -> ModifiedContent<Content, AccessibilityAttachmentModifier> {
+        let storage = AccessibilityLabelStorage(texts: [text])
+        
+        return self.update(isEnabled: true) { properties in
+            // $s7SwiftUI15ModifiedContentVA2A31AccessibilityAttachmentModifierVRs_rlE25accessibilityLabelStorageyACyxAEGAA0eiJ0VFyAA0E10PropertiesVzXEfU_TA
+            properties.label = storage
+        }
     }
     
-    func accessibilityAddTraits(_: AccessibilityTraits) -> ModifiedContent<Content, AccessibilityAttachmentModifier> {
-        assertUnimplemented()
+    func accessibilityTextLayoutProperties(_ textLayoutProperties: AccessibilityTextLayoutProperties) -> ModifiedContent<Content, AccessibilityAttachmentModifier> {
+        return self.update(isEnabled: true) { properties in
+            // $s7SwiftUI15ModifiedContentVA2A31AccessibilityAttachmentModifierVRs_rlE33accessibilityTextLayoutPropertiesyACyxAEGAA0eijK0OFyAA0eK0VzXEfU_TA
+            properties.textLayoutProperties = textLayoutProperties
+        }
+    }
+    
+    func accessibilityAddTraits(_ traits: AccessibilityTraits) -> ModifiedContent<Content, AccessibilityAttachmentModifier> {
+        let traitsSet = AccessibilityNullableOptionSet<AccessibilityTraitSet>(adding: traits)
+        
+        return self.update(isEnabled: true) { properties in
+            // $s7SwiftUI15ModifiedContentVA2A31AccessibilityAttachmentModifierVRs_rlE19accessibilityTraitsyACyxAEGAA0E17NullableOptionSetVyAA0e5TraitL0VGFyAA0E10PropertiesVzXEfU_TA
+            var copy = traitsSet
+            
+            if let _traits = properties.traits {
+                copy.merge(with: _traits)
+            }
+            
+            properties.traits = copy
+        }
     }
     
     func update(isEnabled: Bool, body: (inout AccessibilityProperties) -> Void) -> ModifiedContent<Content, AccessibilityAttachmentModifier> {

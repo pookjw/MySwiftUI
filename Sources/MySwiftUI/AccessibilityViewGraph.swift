@@ -317,7 +317,7 @@ struct AccessibilityStaticTextModifier<T : View> : AccessibilityConfigurationMod
     private(set) var configuration: AccessibilityStaticTextModifier<T>.Configuration
     
     var resolvedLayoutProperties: AccessibilityTextLayoutProperties {
-        assertUnimplemented()
+        return .custom(self.configuration.layoutProperties)
     }
     
     func body(content: T) -> some View {
@@ -337,7 +337,7 @@ struct AccessibilityStaticTextModifier<T : View> : AccessibilityConfigurationMod
 extension AccessibilityStaticTextModifier {
     struct Configuration {
         fileprivate private(set) var label: Text
-        fileprivate private(set) var layoutProperties: TextLayoutProperties
+        fileprivate private(set) var layoutProperties: TextLayoutProperties // 0x24 (offset field)
         fileprivate private(set) var isDynamic: Bool // 0x28 (offset field)
         fileprivate private(set) var isEmpty: Bool // 0x2c (offset field)
     }

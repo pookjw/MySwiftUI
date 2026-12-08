@@ -221,7 +221,7 @@ package struct AccessibilityNullableOptionSet<T : Codable & Hashable & OptionSet
     }
     
     @discardableResult
-    package func merge(with other: AccessibilityNullableOptionSet<T>) -> Bool {
+    package mutating func merge(with other: AccessibilityNullableOptionSet<T>) -> Bool {
         assertUnimplemented()
     }
     
@@ -312,7 +312,7 @@ extension AccessibilityNullableOptionSet where T == AccessibilityTraitSet {
 }
 
 protocol AccessibilityCombinable {
-    func merge(with other: Self) -> Bool
+    mutating func merge(with other: Self) -> Bool
 }
 
 extension AccessibilityCombinable {
