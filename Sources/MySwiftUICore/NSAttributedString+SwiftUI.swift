@@ -4,10 +4,18 @@ private import CoreGraphics
 private import UIFoundation
 
 extension NSAttributedString {
+    static let oversizedScalarsWithoutEmoji: CharacterSet = {
+        assertUnimplemented()
+    }()
     @safe fileprivate static nonisolated(unsafe) let emptyString = NSAttributedString()
     
     final var isDynamic: Bool {
-        assertUnimplemented()
+        if self.length < 1 {
+            return false
+        } else {
+            _ = self.length
+            return unsafe self.attribute(.updateSchedule, at: 0, effectiveRange: nil) != nil
+        }
     }
     
     final var updateSchedule: any TimelineSchedule {
@@ -19,6 +27,14 @@ extension NSAttributedString {
     }
     
     final func naturalWritingDirection(in: NSRange) -> AttributedString.WritingDirection? {
+        assertUnimplemented()
+    }
+    
+    final var maxFontMetrics: NSAttributedString.EncodedFontMetrics {
+        assertUnimplemented()
+    }
+    
+    final func oversizedDrawingMargin(from: CharacterSet) -> EdgeInsets {
         assertUnimplemented()
     }
     
@@ -34,11 +50,11 @@ extension NSAttributedString {
     }
     
     struct EncodedFontMetrics {
-        private var capHeight: CGFloat
-        private var ascender: CGFloat
-        private var descender: CGFloat
-        private var leading: CGFloat
-        private var outsets: EdgeInsets
+        private(set) var capHeight: CGFloat // 0x0
+        private(set) var ascender: CGFloat // 0x8
+        private(set) var descender: CGFloat // 0x10
+        private(set) var leading: CGFloat // 0x18
+        private(set) var outsets: EdgeInsets // 0x20
     }
     
     struct MetricsCache {

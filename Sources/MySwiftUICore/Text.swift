@@ -341,11 +341,111 @@ extension Text {
         private var modifiers: [AnyTextSizingModifier]
         
         func layoutMargins(
-            for: NSAttributedString,
+            for attributedString: NSAttributedString,
             metrics: inout NSAttributedString.EncodedFontMetrics?,
             layoutProperties: TextLayoutProperties
         ) -> EdgeInsets {
-            assertUnimplemented()
+            /*
+             self -> x20
+             attributedString -> x0 -> x24
+             metrics -> x1 -> x22
+             layoutProperties -> x2 -> x23
+             */
+            let w25 = layoutProperties.writingMode
+            var d8: CGFloat = 0
+            var d0: CGFloat
+            var d1: CGFloat
+            var d2: CGFloat
+            var d3: CGFloat
+            
+            switch self.storage {
+            case .standard:
+                // <+180>
+                d1 = 0
+                d2 = 0
+                d3 = 0
+                // <+436>
+            case .uniformLineHeight:
+                // <+136>
+                let d12 = layoutProperties.pixelLength
+                metrics = attributedString.maxFontMetrics
+                d0 = unsafe metrics.unsafelyUnwrapped.leading
+                
+                if d0 != 0 {
+                    // <+324>
+                    d2 = unsafe metrics.unsafelyUnwrapped.ascender
+                    d1 = unsafe metrics.unsafelyUnwrapped.descender
+                    d1 = d2 - d1
+                    d2 = 1
+                    let flag = (d12 != d2)
+                    d2 = (d1 / d12)
+                    d2 = ceil(d2)
+                    d2 = d12 * d2
+                    d3 = ceil(d1)
+                    d2 = flag ? d2 : d3
+                    d1 = d1 - d2
+                    d0 = d0 + d1
+                    d1 = 0.5
+                    d2 = d0 * d1
+                    d1 = 0
+                    d3 = d2
+                    // <+436>
+                } else {
+                    d1 = 0
+                    d2 = 0
+                    d3 = 0
+                    // <+436>
+                }
+            case .adjustsForOversizedCharacters:
+                // <+196>
+                let d12 = layoutProperties.pixelLength
+                let margin = attributedString.oversizedDrawingMargin(
+                    from: NSAttributedString.oversizedScalarsWithoutEmoji
+                )
+                
+                let d11 = margin.top
+                let d10 = margin.leading
+                let d9 = margin.bottom
+                d8 = margin.trailing
+                d0 = 1
+                
+                if d12 != d0 {
+                    // <+388>
+                    d0 = d11 / d12
+                    d0 = ceil(d0)
+                    d3 = d12 * d0
+                    d0 = d10 / d12
+                    d0 = ceil(d0)
+                    d1 = d12 * d0
+                    d0 = d9 / d12
+                    d0 = ceil(d0)
+                    d2 = d12 * d0
+                    d0 = d8 / d12
+                    d0 = ceil(d0)
+                    d8 = d12 * d0
+                    // <+436>
+                } else {
+                    d3 = ceil(d11)
+                    d1 = ceil(d10)
+                    d2 = ceil(d9)
+                    d8 = ceil(d8)
+                    // <+436>
+                }
+            }
+            
+            // <+436>
+            d0 = (w25 == .verticalRightToLeft) ? d1 : d3
+            d1 = (w25 == .verticalRightToLeft) ? d2 : d1
+            d2 = (w25 == .verticalRightToLeft) ? d8 : d2
+            d3 = (w25 == .verticalRightToLeft) ? d3 : d8
+            
+            var result = EdgeInsets(top: d0, leading: d1, bottom: d2, trailing: d3)
+            
+            for modifier in self.modifiers.reversed() {
+                modifier.updateLayoutMargins(&result)
+            }
+            
+            return result
         }
     }
 }
