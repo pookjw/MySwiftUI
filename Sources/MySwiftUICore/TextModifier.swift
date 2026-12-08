@@ -209,7 +209,16 @@ final class TextWidthModifier : AnyTextModifier {
     private let width: CGFloat?
     
     override func modify(style: inout Text.Style, environment: EnvironmentValues) {
-        assertUnimplemented()
+        if let width {
+            let modifier = AnyDynamicFontModifier(Font.WidthModifier(width: width))
+            style.fontModifiers.append(modifier)
+        } else {
+            style.fontModifiers.removeAll { modifier in
+                return modifier is AnyDynamicFontModifier<Font.WidthModifier>
+            }
+            
+            style.clearedFontModifiers.insert(ObjectIdentifier(Font.WidthModifier.self))
+        }
     }
     
     override func isEqual(to other: AnyTextModifier) -> Bool {

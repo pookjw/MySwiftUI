@@ -124,7 +124,11 @@ extension Font {
         }
         
         func modify(descriptor: inout CTFontDescriptor, in context: Font.Context) {
-            assertUnimplemented()
+            guard !context.shouldRedactContent else {
+                return
+            }
+            
+            descriptor = descriptor.weight(self.weight)
         }
         
         func modify(traits: inout Font.ResolvedTraits) {
@@ -137,6 +141,38 @@ extension Font {
         
         static func unwrap(codingProxy: CodableFontWeight) -> Font.WeightModifier {
             assertUnimplemented()
+        }
+    }
+    
+    struct WidthModifier : FontModifier {
+        private(set) var width: CGFloat
+        
+        func serialize(to encoder: any Encoder) throws {
+            assertUnimplemented()
+        }
+        
+        static func deserialize(from decoder: Decoder) throws -> Font.WidthModifier {
+            assertUnimplemented()
+        }
+        
+        var tag: Font.DynamicModifierTag {
+            assertUnimplemented()
+        }
+        
+        func modify(descriptor: inout CTFontDescriptor, in context: Font.Context) {
+            assertUnimplemented()
+        }
+        
+        func modify(traits: inout Font.ResolvedTraits) {
+            assertUnimplemented()
+        }
+        
+        var codingProxy: CGFloat {
+            return self.width
+        }
+        
+        static func unwrap(codingProxy: CGFloat) -> Font.WidthModifier {
+            return Font.WidthModifier(width: codingProxy)
         }
     }
 }

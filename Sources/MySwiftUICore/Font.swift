@@ -931,3 +931,9 @@ extension Font.Weight : CodableByProxy {
         assertUnimplemented()
     }
 }
+
+extension CTFontDescriptor {
+    func weight(_ weight: Font.Weight) -> CTFontDescriptor {
+        assertUnimplemented()
+    }
+}
