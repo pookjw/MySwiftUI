@@ -1,5 +1,6 @@
 // DFB0278B603FAE594499C9FBDD2D3073
 public import Foundation
+internal import AVFoundation
 
 @_hasMissingDesignatedInitializers @available(macOS 10.15, iOS 13.0, macCatalyst 13.0, tvOS 26.0, *)
 @preconcurrency @MainActor public class __VideoResource : Resource {
@@ -35,6 +36,37 @@ public import Foundation
         self.addEntity(entity)
         self.removeNilEntries()
     }
+    
+    var coreAsset: __AssetRef {
+        assertUnimplemented()
+    }
+    
+//    var remotePlayer: RERemoteVideoPlayer? {
+//        get {
+//            assertUnimplemented()
+//        }
+//        set {
+//            assertUnimplemented()
+//        }
+//    }
+    
+    var avPlayer: AVPlayer? {
+        get {
+            assertUnimplemented()
+        }
+        set {
+            assertUnimplemented()
+        }
+    }
+    
+    var videoRenderer: AVSampleBufferVideoRenderer? {
+        get {
+            assertUnimplemented()
+        }
+        set {
+            assertUnimplemented()
+        }
+    }
 }
 
 extension __VideoResource {
@@ -60,6 +92,16 @@ extension __VideoResource {
     }
     
     var currentViewingMode: VideoPlaybackController.ViewingMode? {
+        assertUnimplemented()
+    }
+}
+
+extension __VideoResource : RequestLoadable {
+    nonisolated var networkSendBlockingCategory: NetworkSendBlockingCategory {
+        assertUnimplemented()
+    }
+    
+    nonisolated func addToLoadRequest(_ request: __AssetLoadRequest) {
         assertUnimplemented()
     }
 }

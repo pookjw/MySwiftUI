@@ -1,5 +1,6 @@
 // E7640EF181CF36289C575A729C00E55B
 package import CoreGraphics
+internal import Spatial
 private import AttributeGraph
 
 struct ContentPathObservers {
@@ -86,6 +87,34 @@ package struct ContentResponderHelper<T : ContentResponder> {
     var transform = ViewTransform()
     private var observers = ContentPathObservers()
     private var cache = ViewResponder.ContainsPointsCache()
+    
+    var bounds: CGRect {
+        assertUnimplemented()
+    }
+    
+    var bounds3D: Rect3D {
+        assertUnimplemented()
+    }
+    
+    var globalPosition: CGPoint {
+        assertUnimplemented()
+    }
+    
+    var globalPosition3D: Point3D {
+        assertUnimplemented()
+    }
+    
+    func addContentPath(to path: inout Path, kind: ContentShapeKinds, in coordinateSpace: CoordinateSpace, observer: (any ContentPathObserver)?) {
+        assertUnimplemented()
+    }
+    
+    func addAccessibilityGeometry(to geometry: inout AccessibilityGeometry3D, in coordinateSpace: CoordinateSpace) {
+        assertUnimplemented()
+    }
+    
+    func containsGlobalPoints(_ points: [Point3D], cacheKey: UInt32?, options: ViewResponder.ContainsPointsOptions, children: [ViewResponder]) -> ViewResponder.ContainsPointsResult {
+        assertUnimplemented()
+    }
     
     init() {}
     

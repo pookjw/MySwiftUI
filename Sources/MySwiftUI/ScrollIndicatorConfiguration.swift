@@ -43,6 +43,10 @@ extension View {
     nonisolated public func scrollIndicators(_ visibility: ScrollIndicatorVisibility, axes: Axis.Set = [.vertical, .horizontal]) -> some View {
         assertUnimplemented()
     }
+    
+    nonisolated func scrollIndicators(_ visibility: ScrollIndicatorVisibility, options: ScrollIndicatorOptions, axes: Axis.Set = [.vertical, .horizontal]) -> some View {
+        assertUnimplemented()
+    }
 }
 
 extension EnvironmentValues {
@@ -75,6 +79,10 @@ struct ScrollIndicatorConfiguration : Equatable {
 
 struct ScrollIndicatorOptions : OptionSet {
     let rawValue: Int
+    
+    static var revealsInitially: ScrollIndicatorOptions {
+        assertUnimplemented()
+    }
 }
 
 struct ScrollIndicatorStyle : Equatable {

@@ -512,3 +512,13 @@ extension MeshResource : RequestLoadable {
         assertUnimplemented()
     }
 }
+
+extension MeshResource {
+    func replaceAll(with definition: MeshModelDefinition) {
+        assertUnimplemented()
+    }
+    
+    func replaceAll(with definitions: [MeshModelDefinition], instances: [MeshInstanceDefinition], skeletons: [MeshSkeleton]) {
+        assertUnimplemented()
+    }
+}

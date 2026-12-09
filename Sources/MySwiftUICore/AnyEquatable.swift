@@ -57,3 +57,19 @@ fileprivate class _AnyEquatableBox<A: Equatable>: AnyEquatableBox {
         assertUnimplemented()
     }
 }
+
+fileprivate final class HashEquatableBox: AnyEquatableBox {
+    let value: StrongHash
+    
+    init(_ value: StrongHash) {
+        assertUnimplemented()
+    }
+    
+    override var hash: StrongHash? {
+        assertUnimplemented()
+    }
+    
+    override func isEqual(to other: AnyEquatableBox) -> Bool {
+        assertUnimplemented()
+    }
+}

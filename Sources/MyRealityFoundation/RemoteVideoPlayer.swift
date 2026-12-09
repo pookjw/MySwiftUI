@@ -1,0 +1,3 @@
+struct RemoteVideoPlayer {
+    // TODO
+}

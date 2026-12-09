@@ -57,6 +57,7 @@ public enum MeshBuffers {
         case vertex
         case face
         case faceVarying
+        @_spi(Internal) case mesh
         
         public static func == (a: MeshBuffers.Rate, b: MeshBuffers.Rate) -> Bool {
             assertUnimplemented()
@@ -87,6 +88,10 @@ public enum MeshBuffers {
         case simd4Float
         @available(visionOS 1.0, macOS 15.0, iOS 18.0, macCatalyst 18.0, *)
         case jointInfluence
+        
+        var genericAttributeDescriptor: MeshAttributeDescriptor? {
+            assertUnimplemented()
+        }
         
         public static func == (a: MeshBuffers.ElementType, b: MeshBuffers.ElementType) -> Bool {
             assertUnimplemented()

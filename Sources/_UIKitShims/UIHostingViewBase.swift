@@ -1393,7 +1393,11 @@ extension UIHostingViewBase : @preconcurrency ViewGraphHostDelegate {
     }
 }
 
-extension UIHostingViewBase : RootContainerShapeProvider {}
+extension UIHostingViewBase : RootContainerShapeProvider {
+    package func rootContainerShape() -> MySwiftUICore::UnevenRoundedRectangle {
+        assertUnimplemented()
+    }
+}
 
 package protocol UIHostingViewBaseDelegate : AnyObject {
     func baseShouldDisableUIKitAnimationsWhenRendering(_ base: UIHostingViewBase) -> Bool

@@ -68,6 +68,10 @@ package struct TypesettingConfigurationKey : BridgedEnvironmentKey {
 public struct TypesettingLanguage : Sendable, Equatable {
     public static let automatic = TypesettingLanguage(storage: .automatic)
     
+    static let contentAware: TypesettingLanguage = {
+        assertUnimplemented()
+    }()
+    
     static func explicit(from identifier: String) -> TypesettingLanguage {
         return TypesettingLanguage(
             storage: .explicit(

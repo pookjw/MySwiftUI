@@ -15,6 +15,10 @@ extension PubliclyPrimitiveView {
         assertUnimplemented()
     }
     
+    nonisolated static func defaultMakeView(view: _GraphValue<Self>, inputs: _ViewInputs) -> _ViewOutputs {
+        assertUnimplemented()
+    }
+    
     nonisolated public static func _makeViewList(view: _GraphValue<Self>, inputs: _ViewListInputs) -> _ViewListOutputs {
         let makeBody = MakeBody(view: view.value)
         let internalView = _GraphValue(makeBody)

@@ -172,6 +172,58 @@ extension EnvironmentValues {
 }
 
 extension EnvironmentValues {
+    var effectiveSymbolFont: Font {
+        assertUnimplemented()
+    }
+    
+    fileprivate struct EffectiveSymbolFontKey : DerivedEnvironmentKey {
+        static func value(in environment: EnvironmentValues) -> Font {
+            assertUnimplemented()
+        }
+    }
+}
+
+extension EnvironmentValues {
+    var symbolFont: Font? {
+        get {
+            assertUnimplemented()
+        }
+        set {
+            assertUnimplemented()
+        }
+        _modify {
+            assertUnimplemented()
+        }
+    }
+}
+
+fileprivate struct SymbolFontKey : EnvironmentKey {
+    static var defaultValue: Font? {
+        assertUnimplemented()
+    }
+}
+
+extension EnvironmentValues {
+    var defaultSymbolFont: Font? {
+        get {
+            assertUnimplemented()
+        }
+        set {
+            assertUnimplemented()
+        }
+        _modify {
+            assertUnimplemented()
+        }
+    }
+}
+
+fileprivate struct DefaultSymbolFontKey : EnvironmentKey {
+    static var defaultValue: Font? {
+        assertUnimplemented()
+    }
+}
+
+extension EnvironmentValues {
     var defaultBaselineOffset: CGFloat {
         get {
             return self[DefaultBaselineOffsetKey.self]

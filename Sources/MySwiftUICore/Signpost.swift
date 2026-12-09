@@ -419,13 +419,7 @@ fileprivate func MISCDBG_CODE(subClass: UInt32, code: UInt32) -> UInt32 {
 extension CVarArg {
     fileprivate func kdebugValue(_ debueId: UInt32) -> (arg: UInt64, destroy: Bool) {
         if let string = self as? String {
-            if string == Signpost.moduleName {
-                return (0, false)
-            } else {
-                return unsafe string.withCString { pointer in
-                    return unsafe (kdebug_trace_string(debueId & 0xffff0000, 0, pointer), true)
-                }
-            }
+            return string.kdebugValue(debueId)
         } else {
             let encoding = _cVarArgEncoding
             if encoding.count == 1 {
@@ -433,13 +427,7 @@ extension CVarArg {
             } else {
                 let string = String(describing: self)
                 
-                if string == Signpost.moduleName {
-                    return (0, false)
-                } else {
-                    return unsafe string.withCString { pointer in
-                        return unsafe (kdebug_trace_string(debueId & 0xffff0000, 0, pointer), true)
-                    }
-                }
+                return string.kdebugValue(debueId)
             }
         }
     }

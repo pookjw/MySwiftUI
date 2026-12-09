@@ -45,6 +45,10 @@ extension CGPoint {
         return offsetBy(dx: offset.width, dy: offset.height)
     }
     
+    func offset(by offset: EdgeInsets) -> CGPoint {
+        assertUnimplemented()
+    }
+    
     @available(iOS 18.0, macOS 15.0, tvOS 18.0, watchOS 11.0, visionOS 2.0, *)
     @inlinable package func scaledBy(x: CGFloat, y: CGFloat) -> CGPoint {
         return CGPoint(x: self.x * x, y: self.y * y)
@@ -114,6 +118,10 @@ extension CGPoint {
         var point = self
         point.clamp(rect: rect)
         return point
+    }
+    
+    func clamp(min: CGPoint, max: CGPoint) -> CGPoint {
+        assertUnimplemented()
     }
 }
 

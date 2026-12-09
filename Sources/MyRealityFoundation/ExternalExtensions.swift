@@ -196,26 +196,140 @@ extension simd_float4x4 {
 
 @available(macOS 12.0, iOS 15.0, macCatalyst 15.0, tvOS 26.0, *)
 extension Float : AnimatableData {
+    @_spi(Internal) public var __rk_animationIdentity: Self {
+        assertUnimplemented()
+    }
+    
+    @_spi(Internal) public var __rk_animationInverse: Self {
+        assertUnimplemented()
+    }
+    
+    @_spi(Internal) public func __rk_combineForAnimation(with other: Self) -> Self {
+        assertUnimplemented()
+    }
+    
+    @_spi(Internal) public func __rk_animationInterpolation(towards other: Self, t: Double) -> Self {
+        assertUnimplemented()
+    }
+    
+    @_spi(Internal) public func __rk_invertAndCombineForAnimation(with other: Self) -> Self {
+        assertUnimplemented()
+    }
 }
 
 @available(macOS 12.0, iOS 15.0, macCatalyst 15.0, tvOS 26.0, *)
 extension Double : AnimatableData {
+    @_spi(Internal) public var __rk_animationIdentity: Self {
+        assertUnimplemented()
+    }
+    
+    @_spi(Internal) public var __rk_animationInverse: Self {
+        assertUnimplemented()
+    }
+    
+    @_spi(Internal) public func __rk_combineForAnimation(with other: Self) -> Self {
+        assertUnimplemented()
+    }
+    
+    @_spi(Internal) public func __rk_animationInterpolation(towards other: Self, t: Double) -> Self {
+        assertUnimplemented()
+    }
+    
+    @_spi(Internal) public func __rk_invertAndCombineForAnimation(with other: Self) -> Self {
+        assertUnimplemented()
+    }
 }
 
 @available(macOS 12.0, iOS 15.0, macCatalyst 15.0, tvOS 26.0, *)
 extension SIMD2 : AnimatableData where Scalar == Float {
+    @_spi(Internal) public var __rk_animationIdentity: Self {
+        assertUnimplemented()
+    }
+    
+    @_spi(Internal) public var __rk_animationInverse: Self {
+        assertUnimplemented()
+    }
+    
+    @_spi(Internal) public func __rk_combineForAnimation(with other: Self) -> Self {
+        assertUnimplemented()
+    }
+    
+    @_spi(Internal) public func __rk_animationInterpolation(towards other: Self, t: Double) -> Self {
+        assertUnimplemented()
+    }
+    
+    @_spi(Internal) public func __rk_invertAndCombineForAnimation(with other: Self) -> Self {
+        assertUnimplemented()
+    }
 }
 
 @available(macOS 12.0, iOS 15.0, macCatalyst 15.0, tvOS 26.0, *)
 extension SIMD3 : AnimatableData where Scalar == Float {
+    @_spi(Internal) public var __rk_animationIdentity: Self {
+        assertUnimplemented()
+    }
+    
+    @_spi(Internal) public var __rk_animationInverse: Self {
+        assertUnimplemented()
+    }
+    
+    @_spi(Internal) public func __rk_combineForAnimation(with other: Self) -> Self {
+        assertUnimplemented()
+    }
+    
+    @_spi(Internal) public func __rk_animationInterpolation(towards other: Self, t: Double) -> Self {
+        assertUnimplemented()
+    }
+    
+    @_spi(Internal) public func __rk_invertAndCombineForAnimation(with other: Self) -> Self {
+        assertUnimplemented()
+    }
 }
 
 @available(macOS 12.0, iOS 15.0, macCatalyst 15.0, tvOS 26.0, *)
 extension SIMD4 : AnimatableData where Scalar == Float {
+    @_spi(Internal) public var __rk_animationIdentity: Self {
+        assertUnimplemented()
+    }
+    
+    @_spi(Internal) public var __rk_animationInverse: Self {
+        assertUnimplemented()
+    }
+    
+    @_spi(Internal) public func __rk_combineForAnimation(with other: Self) -> Self {
+        assertUnimplemented()
+    }
+    
+    @_spi(Internal) public func __rk_animationInterpolation(towards other: Self, t: Double) -> Self {
+        assertUnimplemented()
+    }
+    
+    @_spi(Internal) public func __rk_invertAndCombineForAnimation(with other: Self) -> Self {
+        assertUnimplemented()
+    }
 }
 
 @available(macOS 12.0, iOS 15.0, macCatalyst 15.0, tvOS 26.0, *)
 extension simd_quatf : AnimatableData {
+    @_spi(Internal) public var __rk_animationIdentity: Self {
+        assertUnimplemented()
+    }
+    
+    @_spi(Internal) public var __rk_animationInverse: Self {
+        assertUnimplemented()
+    }
+    
+    @_spi(Internal) public func __rk_combineForAnimation(with other: Self) -> Self {
+        assertUnimplemented()
+    }
+    
+    @_spi(Internal) public func __rk_animationInterpolation(towards other: Self, t: Double) -> Self {
+        assertUnimplemented()
+    }
+    
+    @_spi(Internal) public func __rk_invertAndCombineForAnimation(with other: Self) -> Self {
+        assertUnimplemented()
+    }
 }
 
 @available(macOS 10.15, iOS 13.0, macCatalyst 13.0, tvOS 26.0, *)

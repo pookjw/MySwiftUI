@@ -22,6 +22,25 @@ extension Transform : _ImplicitlyAnimatableBuiltinComponent {
 
 @available(macOS 12.0, iOS 15.0, macCatalyst 15.0, tvOS 26.0, *)
 extension Transform : AnimatableData {
+    @_spi(Internal) public var __rk_animationIdentity: Self {
+        assertUnimplemented()
+    }
+    
+    @_spi(Internal) public var __rk_animationInverse: Self {
+        assertUnimplemented()
+    }
+    
+    @_spi(Internal) public func __rk_combineForAnimation(with other: Self) -> Self {
+        assertUnimplemented()
+    }
+    
+    @_spi(Internal) public func __rk_animationInterpolation(towards other: Self, t: Double) -> Self {
+        assertUnimplemented()
+    }
+    
+    @_spi(Internal) public func __rk_invertAndCombineForAnimation(with other: Self) -> Self {
+        assertUnimplemented()
+    }
 }
 
 @available(visionOS 26.0, iOS 26.0, tvOS 26.0, macCatalyst 26.0, macOS 26.0, *)

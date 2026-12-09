@@ -41,6 +41,25 @@ public struct VideoMaterial : Material {
             assertUnimplemented()
         }
     }
+    
+    init(remotePlayer: RemoteVideoPlayer) {
+        assertUnimplemented()
+    }
+    
+    var remotePlayer: RemoteVideoPlayer? {
+        get {
+            assertUnimplemented()
+        }
+        set {
+            assertUnimplemented()
+        }
+    }
+}
+
+@_spi(Internal) extension VideoMaterial : CustomReflectable {
+    public var customMirror: Mirror {
+        assertUnimplemented()
+    }
 }
 
 @available(macOS 15.0, iOS 18.0, macCatalyst 18.0, visionOS 2.0, tvOS 26.0, *)

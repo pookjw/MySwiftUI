@@ -66,9 +66,21 @@ extension Entity {
                 assertUnimplemented()
             }
         }
-
+        
         var entity: Entity
-
+        
+        func hasMesh() -> Bool {
+            assertUnimplemented()
+        }
+        
+        func hasRectAreaLight() -> Bool {
+            assertUnimplemented()
+        }
+        
+        func hasVideo() -> Bool {
+            assertUnimplemented()
+        }
+        
         func doSet<T : Component>(_ type: T.Type, newValue: T?, returnStrongReference: Bool) {
             /*
              self -> x20
@@ -431,5 +443,11 @@ extension Entity {
             // <+904>
             return try block()
         }
+    }
+}
+
+@_spi(Internal) extension Entity.ComponentSet : CustomReflectable {
+    public nonisolated var customMirror: Mirror {
+        assertUnimplemented()
     }
 }

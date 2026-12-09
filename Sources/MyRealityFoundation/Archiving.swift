@@ -33,6 +33,38 @@ public struct __Archiving {
             }
         }
     }
+    
+    @unsafe class Operation {
+        let handle: OpaquePointer
+        
+        init(from url: URL) {
+            assertUnimplemented()
+        }
+        
+        func archive(to url: URL) throws {
+            assertUnimplemented()
+        }
+        
+        func unarchive(to url: URL, withReport report: OpaquePointer?) throws {
+            assertUnimplemented()
+        }
+        
+        func set(compressStreams: Bool) {
+            assertUnimplemented()
+        }
+        
+        func set(compressionLevel: Int) {
+            assertUnimplemented()
+        }
+        
+        func set(envelopeVersion: __AssetBundleEnvelopeVersion) -> Bool {
+            assertUnimplemented()
+        }
+        
+        func set(progress: Progress) {
+            assertUnimplemented()
+        }
+    }
 }
 
 @available(macOS 10.15, iOS 13.0, macCatalyst 13.0, tvOS 26.0, *)
