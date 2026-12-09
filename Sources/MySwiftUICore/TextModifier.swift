@@ -324,7 +324,11 @@ final class StrikethroughTextModifier : AnyTextModifier {
     private let lineStyle: Text.LineStyle?
     
     override func modify(style: inout Text.Style, environment: EnvironmentValues) {
-        assertUnimplemented()
+        if let lineStyle {
+            style.strikethrough = .explicit(lineStyle)
+        } else {
+            style.strikethrough = .default
+        }
     }
     
     override func isEqual(to other: AnyTextModifier) -> Bool {

@@ -68,7 +68,13 @@ extension Font {
         }
         
         static func modify(descriptor: inout CTFontDescriptor, in context: Font.Context) {
-            assertUnimplemented()
+            let _descriptor = CTFontDescriptorCreateCopyWithSymbolicTraits(
+                descriptor,
+                .traitItalic,
+                .traitItalic
+            ) ?? descriptor
+            
+            descriptor = _descriptor
         }
         
         static func modify(traits: inout Font.ResolvedTraits) {

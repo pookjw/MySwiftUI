@@ -721,6 +721,10 @@ extension Font {
         private var pointSize: CGFloat
         private var weight: CGFloat
         private var width: CGFloat?
+        
+        init(_: CTFontDescriptor) {
+            assertUnimplemented()
+        }
     }
     
     struct TextStyleProvider : CodableByProxy, FontProvider {

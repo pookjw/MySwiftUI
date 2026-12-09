@@ -111,22 +111,26 @@ extension Font {
         }
         
         func resolveDescriptor(in context: Font.Context) -> CTFontDescriptor {
-            assertUnimplemented()
+            return context.fontDefinition.base.resolveCustomFont(
+                name: self.name,
+                size: self.size,
+                textStyle: self.textStyle,
+                in: context
+            )
         }
         
         func resolveTraits(in context: Font.Context) -> Font.ResolvedTraits {
-            assertUnimplemented()
+            let descriptor = context.fontDefinition.base.resolveCustomFont(
+                name: self.name,
+                size: self.size,
+                textStyle: self.textStyle,
+                in: context
+            )
+            
+            return Font.ResolvedTraits(descriptor)
         }
         
         func removing<T : StaticFontModifier>(modifier: T.Type) -> any FontProvider {
-            assertUnimplemented()
-        }
-        
-        static func == (lhs: Font.NamedProvider, rhs: Font.NamedProvider) -> Bool {
-            assertUnimplemented()
-        }
-        
-        func hash(into hasher: inout Hasher) {
             assertUnimplemented()
         }
     }
