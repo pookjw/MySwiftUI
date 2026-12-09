@@ -341,7 +341,11 @@ final class UnderlineTextModifier : AnyTextModifier {
     private let lineStyle: Text.LineStyle?
     
     override func modify(style: inout Text.Style, environment: EnvironmentValues) {
-        assertUnimplemented()
+        if let lineStyle {
+            style.underline = .explicit(lineStyle)
+        } else {
+            style.underline = .default
+        }
     }
     
     override func isEqual(to other: AnyTextModifier) -> Bool {
@@ -693,7 +697,7 @@ extension Text.Style {
     
     enum LineStyle {
         case explicit(Text.LineStyle)
-        case implicit
-        case `default`
+        case implicit // 0x0, 0x1
+        case `default` // 0x0, 0x2
     }
 }

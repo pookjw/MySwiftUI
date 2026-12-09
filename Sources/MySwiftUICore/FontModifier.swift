@@ -239,3 +239,18 @@ struct LanguageAwareLineHeightRatioFontModifier : FontModifier {
         return LanguageAwareLineHeightRatioFontModifier(ratio: codingProxy)
     }
 }
+
+extension AnyFontModifier {
+    fileprivate static nonisolated(unsafe) var staticModifiers: [ObjectIdentifier: AnyFontModifier] = [:]
+    
+    static func `static`<T : StaticFontModifier>(_ type: T.Type) -> AnyFontModifier {
+        if let cached = unsafe AnyFontModifier.staticModifiers[ObjectIdentifier(type)] {
+            return cached
+        }
+        
+        let modifier = AnyStaticFontModifier<T>()
+        unsafe AnyFontModifier.staticModifiers[ObjectIdentifier(type)] = modifier
+        
+        return modifier
+    }
+}

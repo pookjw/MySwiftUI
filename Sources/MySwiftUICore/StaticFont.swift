@@ -9,23 +9,23 @@ protocol StaticFontModifier {
 
 final class AnyStaticFontModifier<T : StaticFontModifier> : AnyFontModifier, @unchecked Sendable {
     override func modify(descriptor: inout CTFontDescriptor, in context: Font.Context) {
-        assertUnimplemented()
+        T.modify(descriptor: &descriptor, in: context)
     }
 
     override func modify(traits: inout Font.ResolvedTraits) {
-        assertUnimplemented()
+        T.modify(traits: &traits)
     }
 
     override func isEqual(to other: AnyFontModifier) -> Bool {
-        assertUnimplemented()
+        return other is Self
     }
 
     override func hash(into hasher: inout Hasher) {
-        assertUnimplemented()
+        hasher.combine(ObjectIdentifier(T.self))
     }
     
     override var typeID: ObjectIdentifier {
-        assertUnimplemented()
+        return ObjectIdentifier(T.self)
     }
 }
 

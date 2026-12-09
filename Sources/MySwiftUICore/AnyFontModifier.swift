@@ -9,10 +9,6 @@ class AnyFontModifier : Hashable, @unchecked Sendable {
         return lhs.isEqual(to: rhs)
     }
     
-    static func `static`<T : StaticFontModifier>(_ type: T.Type) -> AnyFontModifier {
-        assertUnimplemented()
-    }
-    
     func modify(descriptor: inout CTFontDescriptor, in context: Font.Context) {
         // noop
     }
