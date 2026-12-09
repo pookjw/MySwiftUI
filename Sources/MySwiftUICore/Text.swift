@@ -1067,15 +1067,15 @@ struct StyledTextLayoutEngine : LayoutEngine {
     fileprivate private(set) var renderer: TextRendererBoxBase?
     
     func layoutPriority() -> Double {
-        assertUnimplemented()
+        return 0
     }
     
     func ignoresAutomaticPadding() -> Bool {
-        assertUnimplemented()
+        return false
     }
     
     func requiresSpacingProjection() -> Bool {
-        assertUnimplemented()
+        return false
     }
     
     mutating func spacing() -> Spacing {
@@ -1083,11 +1083,32 @@ struct StyledTextLayoutEngine : LayoutEngine {
     }
     
     mutating func sizeThatFits(_ proposedSize: _ProposedSize) -> CGSize {
-        assertUnimplemented()
+        if let renderer {
+            return renderer.sizeThatFits(
+                proposal: ProposedViewSize(proposedSize),
+                text: TextProxy(text: self.text)
+            )
+        } else {
+            if proposedSize == .zero {
+                return .zero
+            } else {
+                return self.text.sizeThatFits(proposedSize)
+            }
+        }
     }
     
     mutating func lengthThatFits(_ proposedSize: _ProposedSize, in axis: Axis) -> CGFloat {
-        assertUnimplemented()
+        if axis == .horizontal, proposedSize.width == 0 {
+            return 0
+        }
+        
+        let size = self.sizeThatFits(proposedSize)
+        
+        if axis == .horizontal {
+            return size.width
+        } else {
+            return size.height
+        }
     }
     
     mutating func childGeometries(at viewSize: ViewSize, origin: CGPoint) -> [ViewGeometry] {
@@ -1394,10 +1415,26 @@ package struct StyledTextContentView : UnaryView, PrimitiveView, @preconcurrency
 }
 
 class TextRendererBoxBase {
-    let environment: EnvironmentValues
+    final let environment: EnvironmentValues
     
-    init() {
-        assertUnimplemented()
+    init(environment: EnvironmentValues) {
+        self.environment = environment
+    }
+    
+    func draw(layout: Text.Layout, in context: inout GraphicsContext) {
+        fatalError("abstract")
+    }
+    
+    func textLayoutBounds(size: CGSize, text: TextProxy) -> CGRect {
+        fatalError("abstract")
+    }
+    
+    func sizeThatFits(proposal: ProposedViewSize, text: TextProxy) -> CGSize {
+        fatalError("abstract")
+    }
+    
+    var displayPadding: EdgeInsets {
+        fatalError("abstract")
     }
 }
 
