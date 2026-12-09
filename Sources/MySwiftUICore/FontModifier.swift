@@ -75,7 +75,7 @@ extension Font {
         }
         
         func modify(descriptor: inout CTFontDescriptor, in context: Font.Context) {
-            assertUnimplemented()
+            descriptor = descriptor.design(self.design)
         }
         
         func modify(traits: inout Font.ResolvedTraits) {

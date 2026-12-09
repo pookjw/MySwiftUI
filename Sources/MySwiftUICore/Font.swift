@@ -937,7 +937,10 @@ extension CTFontDescriptor {
     func weight(_ weight: Font.Weight) -> CTFontDescriptor {
         if CTFontDescriptorIsSystemUIFont(self) {
             // <+108>
-            return CTFontDescriptorCreateCopyWithAttributes(self, [kCTFontTraitsAttribute as String: [kCTFontWeightTrait as String: weight.value]] as NSDictionary)
+            return CTFontDescriptorCreateCopyWithAttributes(
+                self,
+                [kCTFontTraitsAttribute as String: [kCTFontWeightTrait as String: weight.value]] as NSDictionary
+            )
         } else {
             // <+392>
             if let familyName = CTFontDescriptorCopyAttribute(self, kCTFontFamilyNameAttribute) {
@@ -957,5 +960,34 @@ extension CTFontDescriptor {
                 return self
             }
         }
+    }
+    
+    func design(_ design: Font.Design?) -> CTFontDescriptor {
+        var fontTraits = CTFontDescriptorCopyAttribute(self, kCTFontTraitsAttribute) as? [String: Any] ?? [:]
+        
+        // <+168>
+        switch design {
+        case .default:
+            // <+220>
+            fontTraits[kCTFontUIFontDesignTrait as String] = kCTFontUIFontDesignDefault
+        case .serif:
+            // <+336>
+            fontTraits[kCTFontUIFontDesignTrait as String] = kCTFontUIFontDesignSerif
+        case .rounded:
+            // <+240>
+            fontTraits[kCTFontUIFontDesignTrait as String] = kCTFontUIFontDesignRounded
+        case .monospaced:
+            // <+196>
+            fontTraits[kCTFontUIFontDesignTrait as String] = kCTFontUIFontDesignMonospaced
+        case nil:
+            // <+260>
+            fontTraits.removeValue(forKey: kCTFontUIFontDesignTrait as String)
+        }
+        
+        // <+564>
+        return CTFontDescriptorCreateCopyWithAttributes(
+            self,
+            [kCTFontTraitsAttribute as String: fontTraits] as NSDictionary
+        )
     }
 }
