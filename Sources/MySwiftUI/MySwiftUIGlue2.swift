@@ -28,7 +28,13 @@ private import CoreRE
     }
     
     override var systemDefaultDynamicTypeSize: DynamicTypeSize {
-        assertUnimplemented()
+        let sizeCategory = _UIApplicationDefaultContentSizeCategory()
+        
+        if let size = DynamicTypeSize(uiSizeCategory: sizeCategory) {
+            return size
+        }
+        
+        return .large
     }
     
 //    override var codableAttachmentCellType: CoreGlue2.CodableAttachmentCellTypeResult {

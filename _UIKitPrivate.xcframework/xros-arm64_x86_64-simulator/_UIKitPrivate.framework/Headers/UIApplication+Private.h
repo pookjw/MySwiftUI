@@ -3,6 +3,7 @@
 NS_HEADER_AUDIT_BEGIN(nullability, sendability)
 
 UIKIT_EXTERN const UIApplication * _Nullable UIApp NS_SWIFT_UI_ACTOR;
+UIKIT_EXTERN UIContentSizeCategory _UIApplicationDefaultContentSizeCategory(void);
 
 @interface UIApplication (Private)
 - (void)_performBlockAfterCATransactionCommits:(void (^)(void))block NS_SWIFT_NAME(_performBlockAfterCATransactionCommits(_:));
