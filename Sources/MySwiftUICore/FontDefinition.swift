@@ -24,7 +24,7 @@ protocol FontDefinition {
     static func resolveTextStyleFont(textStyle: Font.TextStyle, design: Font.Design?, weight: Font.Weight?, in context: Font.Context) -> CTFontDescriptor
     static func resolveTextStyleFontInfo(textStyle: Font.TextStyle, design: Font.Design?, weight: Font.Weight?, in context: Font.Context) -> Font.ResolvedTraits
     static func resolveSystemFont(size: CGFloat, design: Font.Design?, weight: Font.Weight?, in context: Font.Context) -> CTFontDescriptor
-    static func resolveCustomFont(name: String, size: CGFloat, textStyle: Font.TextStyle?, in: Font.Context) -> CTFontDescriptor
+    static func resolveCustomFont(name: String, size: CGFloat, textStyle: Font.TextStyle?, in context: Font.Context) -> CTFontDescriptor
     static func resolvePrivateTextStyleFont(textStyle: CFString, design: CFString?, weight: Font.Weight?, in context: Font.Context) -> CTFontDescriptor
     static func resolvePrivateTextStyleFontInfo(textStyle: CFString, design: CFString?, weight: Font.Weight?, in context: Font.Context) -> Font.ResolvedTraits
     static func resolvePrivateSystemDesignFont(size: CGFloat, design: CFString, weight: Font.Weight, in context: Font.Context) -> CTFontDescriptor
@@ -186,8 +186,21 @@ enum DefaultFontDefinition : FontDefinition {
         return CTFontDescriptorCreateWithAttributesAndOptions(attributes as NSDictionary, [.unknown10])
     }
     
-    static func resolveCustomFont(name: String, size: CGFloat, textStyle: Font.TextStyle?, in: Font.Context) -> CTFontDescriptor {
-        assertUnimplemented()
+    static func resolveCustomFont(name: String, size: CGFloat, textStyle: Font.TextStyle?, in context: Font.Context) -> CTFontDescriptor {
+        var size = size
+        
+        if isLinkedOnOrAfter(.v2), let textStyle {
+            // <+220>
+            let factor = Font.scaleFactor(
+                textStyle: textStyle,
+                in: DynamicTypeSize(context.sizeCategory)
+            )
+            
+            size = size * factor
+            size = size.rounded(.toNearestOrAwayFromZero)
+        }
+        
+        return CTFontDescriptorCreateWithNameAndSize(name as NSString, size)
     }
     
     static func resolvePrivateTextStyleFont(textStyle: CFString, design: CFString?, weight: Font.Weight?, in context: Font.Context) -> CTFontDescriptor {

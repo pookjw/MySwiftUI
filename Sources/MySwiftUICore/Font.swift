@@ -67,8 +67,41 @@ private import os.log
         return Font.FontCache.shared[key]
     }
     
-    static func scaleFactor(textStyle: Font.TextStyle, in: DynamicTypeSize) -> CGFloat {
-        assertUnimplemented()
+    fileprivate static nonisolated(unsafe) var ratioCache: [Font.RatioKey: CGFloat] = [:]
+    
+    static func scaleFactor(textStyle: Font.TextStyle, in category: DynamicTypeSize) -> CGFloat {
+        let key = Font.RatioKey(textStyle: textStyle, category: category)
+        
+        if let cached = unsafe Font.ratioCache[key] {
+            return cached
+        }
+        
+        // <+136>
+        var values: (CGFloat, CGFloat) = (0, 0)
+        
+        unsafe CTFontDescriptorGetTextStyleSize(
+            textStyle.ctTextStyle,
+            unsafeBitCast(category.ctTextSize, to: UnsafeRawPointer.self),
+            .invalid,
+            nil,
+            &values.1
+        )
+        
+        unsafe CTFontDescriptorGetTextStyleSize(
+            textStyle.ctTextStyle,
+            unsafeBitCast(
+                CoreGlue2.shared.systemDefaultDynamicTypeSize.ctTextSize,
+                to: UnsafeRawPointer.self
+            ),
+            .invalid,
+            nil,
+            &values.0
+        )
+        
+        let d8 = values.1 / values.0
+        unsafe Font.ratioCache[key] = d8
+        
+        return d8
     }
 }
 
@@ -701,6 +734,11 @@ extension Font {
             
             return CTFontCreateWithFontDescriptor(descriptor, 0, nil)
         }
+    }
+    
+    fileprivate struct RatioKey : Hashable {
+        private(set) var textStyle: Font.TextStyle
+        private(set) var category: DynamicTypeSize
     }
 }
 

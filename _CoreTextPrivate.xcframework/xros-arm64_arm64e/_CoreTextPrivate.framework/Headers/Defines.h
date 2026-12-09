@@ -70,6 +70,10 @@ typedef CF_OPTIONS(unsigned int, CTFontDescriptorOptions) {
     CTFontDescriptorOptionUnknown10 = 1 << 10
 };
 
+typedef CF_ENUM(int32_t, CTFontTextStylePlatform) {
+    CTFontTextStylePlatformInvalid = -1
+};
+
 CF_ASSUME_NONNULL_END
 CF_EXTERN_C_END
 CF_IMPLICIT_BRIDGING_DISABLED
