@@ -990,4 +990,32 @@ extension CTFontDescriptor {
             [kCTFontTraitsAttribute as String: fontTraits] as NSDictionary
         )
     }
+    
+    func width(_ width: CGFloat) -> CTFontDescriptor {
+        if CTFontDescriptorIsSystemUIFont(self) {
+            // <+56>
+            return CTFontDescriptorCreateCopyWithAttributes(
+                self,
+                [kCTFontTraitsAttribute as String: [kCTFontWidthTrait as String: width]] as NSDictionary
+            )
+        } else {
+            // <+404>
+            if let familyName = CTFontDescriptorCopyAttribute(self, kCTFontFamilyNameAttribute) {
+                // <+432>
+                var attributes = CTFontDescriptorCopyAttributes(self) as? [String: Any] ?? [:]
+                attributes.removeValue(forKey: kCTFontNameAttribute as String)
+                attributes[kCTFontFamilyNameAttribute as String] = familyName
+                
+                var fontTraits = CTFontDescriptorCopyAttribute(self, kCTFontTraitsAttribute) as? [String: Any] ?? [:]
+                fontTraits[kCTFontWidthTrait as String] = width
+                attributes[kCTFontTraitsAttribute as String] = fontTraits
+                
+                return CTFontDescriptorCreateWithAttributes(attributes as NSDictionary)
+            } else {
+                // <+548>
+                Log.internalWarning("Unable to update Font Descriptor's width to \(width):\n\(self)")
+                return self
+            }
+        }
+    }
 }
