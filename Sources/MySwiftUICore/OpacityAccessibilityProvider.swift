@@ -28,6 +28,5 @@ extension _GraphInputs {
 
 struct EmptyOpacityAccessibilityProvider : OpacityAccessibilityProvider {
     static func makeOpacity(effect: @autoclosure () -> Attribute<_OpacityEffect>, inputs: _ViewInputs, outputs: inout _ViewOutputs) {
-        assertUnimplemented()
     }
 }

@@ -6,7 +6,7 @@ private import _MySwiftUICoreShims
 
 package class ResolvedStyledText {
     package private(set) final var layoutProperties: TextLayoutProperties // 0x10
-    private var layoutMargins: EdgeInsets // 0xa8
+    private(set) final var layoutMargins: EdgeInsets // 0xa8
     private var scaleFactorOverride: CGFloat? // 0xc8
     final let storage: NSAttributedString? // 0xd8
     private let stylePadding: EdgeInsets // 0xe0

@@ -39,7 +39,7 @@ extension NSAttributedString {
     }
     
     struct Metrics {
-        private var size: CGSize
+        fileprivate private(set) var size: CGSize
         private let scale: CGFloat
         private var firstBaseline: CGFloat
         private var lastBaseline: CGFloat
@@ -243,7 +243,16 @@ extension ResolvedStyledText {
         }
         
         override func sizeThatFits(_ size: _ProposedSize) -> CGSize {
-            assertUnimplemented()
+            let metrics = self.cache.metrics(
+                requestedSize: size.fixingUnspecifiedDimensions(
+                    at: CGSize(width: CGFloat.infinity, height: CGFloat.infinity)
+                ),
+                layoutMargins: self.layoutMargins,
+                wantsNumberOfLineFragments: false,
+                context: .shared
+            )
+            
+            return metrics.size
         }
         
         override func resetCache() {
