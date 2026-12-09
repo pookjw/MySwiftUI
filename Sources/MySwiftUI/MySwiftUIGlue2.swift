@@ -5,6 +5,7 @@ internal import CoreText
 internal import QuartzCore
 private import _UIKitPrivate
 private import CoreRE
+private import _MySwiftUIShims
 
 @_objcRuntimeName(MySwiftUIGlue2) final class MySwiftUIGlue2 : CoreGlue2 {
     override func initializeTestApp() {
