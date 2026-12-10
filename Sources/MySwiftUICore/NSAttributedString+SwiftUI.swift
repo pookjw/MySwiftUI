@@ -38,15 +38,23 @@ extension NSAttributedString {
         assertUnimplemented()
     }
     
+    final func limitedFontHeight(by: Int) -> CGFloat? {
+        assertUnimplemented()
+    }
+    
     struct Metrics {
         fileprivate private(set) var size: CGSize
-        private let scale: CGFloat
-        private var firstBaseline: CGFloat
-        private var lastBaseline: CGFloat
-        private var baselineAdjustment: CGFloat
-        private var requestedWidth: CGFloat
-        private var numberOfLines: UInt?
-        private var hasTruncatedRanges: Bool
+        fileprivate let scale: CGFloat
+        fileprivate private(set) var firstBaseline: CGFloat
+        fileprivate private(set) var lastBaseline: CGFloat
+        fileprivate private(set) var baselineAdjustment: CGFloat
+        fileprivate private(set) var requestedWidth: CGFloat
+        fileprivate private(set) var numberOfLines: UInt?
+        fileprivate private(set) var hasTruncatedRanges: Bool
+        
+        mutating func update(layoutMargins: EdgeInsets, pixelLength: CGFloat) {
+            assertUnimplemented()
+        }
     }
     
     struct EncodedFontMetrics {
@@ -70,11 +78,396 @@ extension NSAttributedString {
         let isCollapsible: Bool // 0x4a
         private(set) var entries: [(CGSize, NSAttributedString.Metrics)] // 0x50
         
-        fileprivate func findMetrics(requestedSize: CGSize, wantsNumberOfLineFragments: Bool) -> NSAttributedString.Metrics? {
-            assertUnimplemented()
+        mutating func metrics(
+            requestedSize: CGSize,
+            layoutMargins: EdgeInsets,
+            wantsNumberOfLineFragments: Bool,
+            context: TextDrawingContext
+        ) -> NSAttributedString.Metrics {
+            /*
+             wantsNumberOfLineFragments -> w0 -> w28
+             context -> x1 -> x19 + 0x80
+             */
+            var d10 = layoutMargins.trailing
+            var d8 = layoutMargins.bottom
+            var d11 = layoutMargins.leading
+            var d13 = layoutMargins.top
+            var d15 = requestedSize.height
+            var d12 = requestedSize.width
+            // x29 - 0xf0
+            let copy_1 = self
+            
+            // x19 + 0xf8
+            if let metrics = copy_1.findMetrics(
+                requestedSize: CGSize(width: d12, height: d15),
+                wantsNumberOfLineFragments: wantsNumberOfLineFragments
+            ) {
+                if let recorder = unsafe LayoutTrace.recorder {
+                    recorder.cacheLookup = (
+                        proposal: _ProposedSize(width: d12, height: d15),
+                        hit: true
+                    )
+                }
+                
+                return metrics
+            }
+            
+            // <+228>
+            if let recorder = unsafe LayoutTrace.recorder {
+                recorder.cacheLookup = (
+                    proposal: _ProposedSize(width: d12, height: d15),
+                    hit: false
+                )
+            }
+            
+            // <+296>
+            var d14 = d11 + d10
+            var d0 = d12 - d14
+            var d1: CGFloat = 1
+            var d9 = (d0 >= 0) ? d0 : d1
+            d11 = d13 + d8
+            d0 = d15 - d11
+            d0 = (d0 >= 0) ? d0 : d1
+            let x190x78 = d0
+            d8 = copy_1.minScaleFactor
+            d0 = copy_1.bodyHeadOutdent
+            let x190x88 = d0
+            
+            var x190xc7 = false
+            
+            unsafe copy_1.string.enumerateAttribute(
+                .kitLink,
+                in: NSRange(location: 0, length: copy_1.string.length),
+                options: []
+            ) { value, range, stop in
+                // $sSo18NSAttributedStringC7SwiftUIE17hasLinkAttributesSbvgyypSg_So8_NSRangeVSpy10ObjectiveC8ObjCBoolVGtXEfU_TA.18
+                guard URL(urlValue: value) != nil else {
+                    return
+                }
+                
+                // <+732>
+                x190xc7 = true
+                unsafe stop.pointee = true
+            }
+            
+            let x190x20 = d11
+            
+            // <+692>
+            var x190x18: CGFloat!
+            var x190x28: CGFloat!
+            var x190x30: CGFloat!
+            var x190x38: CGFloat!
+            var x190x80: CGFloat!
+            
+            let (numberOfLines, hasTruncatedRanges): (UInt?, Bool) = context.$ctx.access { ctx in
+                d0 = 1
+                var flag = (d8 >= d0)
+                d0 = 0
+                d0 = flag ? d0 : d8
+                d1 = CGFloat.leastNonzeroMagnitude
+                d0 = !(d8 > 0) ? d1 : d0
+                ctx.minimumScaleFactor = d0
+                d0 = 0
+                ctx.scaledLineHeight = d0
+                d0 = 0
+                ctx.scaledBaselineOffset = d0
+                
+                if let lineLimit = copy_1.lineLimit {
+                    ctx.maximumNumberOfLines = UInt((lineLimit > 1) ? lineLimit : 1)
+                } else {
+                    ctx.maximumNumberOfLines = 0
+                }
+                
+                ctx.cachesLayout = true
+                ctx.layout = copy_1.kitCache
+                ctx.wantsNumberOfLineFragments = false
+                ctx.activeRenderers = x190xc7 ? 8 : 0
+                
+                ctx.linkTextAttributesProvider = { attributes, _ in
+                    // $s7SwiftUI18TextDrawingContextC010withStringdE014minScaleFactor9lineLimit8kitCache18useNSLayoutManager2dox12CoreGraphics7CGFloatV_SiSgyXlSgSbxSo08NSStringdE0CXEtlFxAPzXEfU_SDySo012NSAttributedG3KeyaypGSgAT_SitcfU0_
+                    var attributes = attributes ?? [:]
+                    attributes.removeValue(forKey: .kitBackgroundColor)
+                    return attributes
+                }
+                
+                d0 = x190x88
+                
+                if wantsNumberOfLineFragments || !(d0 <= 0) {
+                    ctx.wantsNumberOfLineFragments = true
+                }
+                
+                // <+988>
+                d0 = x190x88
+                var d3 = d9 + d0
+                d11 = 0
+                x190x80 = d3
+                x190x30 = d12
+                x190x38 = d15
+                x190x28 = d14
+                x190x18 = d13
+                
+                if
+                    let lowerLineLimit = copy_1.lowerLineLimit,
+                    !(lowerLineLimit < 1)
+                {
+                    // <+1044>
+                    let length = copy_1.string.length
+                    
+                    if length < 1 {
+                        // <+1100>
+                    } else {
+                        if let height = copy_1.string.limitedFontHeight(by: length) {
+                            d11 = height
+                        } else {
+                            d11 = 0
+                        }
+                        
+                        // <+1100>
+                    }
+                } else {
+                    // <+1100>
+                }
+                
+                // <+1100>
+                d0 = .infinity
+                d1 = .greatestFiniteMagnitude
+                var d2 = (d3 == d0) ? d1 : d3
+                flag = !(d3 > 0)
+                d3 = .leastNonzeroMagnitude
+                d10 = flag ? d3 : d2
+                d2 = x190x78
+                d0 = (d2 == d0) ? d1 : d2
+                d0 = !(d2 > 0) ? d3 : d0
+                d1 = !(d11 > d0) ? d0 : d11
+                d0 = d10
+                
+                let rect = copy_1.string.boundingRect(
+                    with: CGSize(width: d0, height: d1),
+                    context: ctx
+                )
+                
+                d8 = rect.origin.x
+                d13 = rect.origin.y
+                d15 = rect.size.width
+                d14 = rect.size.height
+                
+                self.kitCache = ctx.layout as AnyObject
+                ctx.layout = nil
+                
+                d0 = ctx.scaledLineHeight
+                d12 = d0
+                
+                if d0 != 0 {
+                    // <+1404>
+                    d9 = d8
+                    d0 = ctx.scaledLineHeight
+                    // <+1416>
+                } else {
+                    d9 = d8
+                    d0 = d8
+                    d1 = d13
+                    d2 = d15
+                    d3 = d14
+                    d0 = CGRect(x: d0, y: d1, width: d2, height: d3).height
+                    // <+1416>
+                }
+                
+                // <+1416>
+                d8 = d0
+                d0 = x190x88
+                
+                if d0 <= 0 {
+                    // <+1700>
+                } else {
+                    // <+1432>
+                    let flag: Bool
+                    
+                    if ctx.numberOfLineFragments == 1 {
+                        // <+1664>
+                        flag = true
+                    } else {
+                        // <+1448>
+                        let components = copy_1.string.string
+                            .components(separatedBy: CharacterSet.newlines)
+                        
+                        let count: Int
+                        if let last = components.last {
+                            count = last.isEmpty ? (components.count &- 1) : components.count
+                        } else {
+                            count = 0
+                        }
+                        
+                        // <+1620>
+                        let limit: Int
+                        if let lowerLineLimit = copy_1.lowerLineLimit {
+                            limit = (count < lowerLineLimit) ? count : lowerLineLimit
+                        } else {
+                            limit = count
+                        }
+                        
+                        if limit != ctx.numberOfLineFragments {
+                            // <+1700>
+                            flag = false
+                        } else {
+                            // <+1664>
+                            flag = true
+                        }
+                    }
+                    
+                    if flag {
+                        // <+1664>
+                        d0 = d9
+                        d1 = d13
+                        d2 = d15
+                        d3 = d14
+                        d0 = CGRect(x: d0, y: d1, width: d2, height: d3).width
+                        d1 = x190x88
+                        d0 = d1 + d0
+                        d15 = d10 < d0 ? d10 : d0
+                    }
+                    
+                    // <+1700>
+                }
+                
+                // <+1700>
+                d1 = x190x80
+                d0 = CGFloat.leastNonzeroMagnitude
+                d10 = 0
+                d8 = (d8 == d0) ? d10 : d8
+                d0 = d1
+                
+                if copy_1.widthIsFlexible {
+                    // <+1796>
+                } else {
+                    // <+1736>
+                    d0 = d9
+                    d1 = d13
+                    d2 = d15
+                    d3 = d14
+                    d0 = CGRect(x: d0, y: d1, width: d2, height: d3).width
+                    d1 = CGFloat.leastNonzeroMagnitude
+                    let flag = d0 == d1
+                    d0 = 0
+                    
+                    if flag {
+                        // <+1796>
+                    } else {
+                        // <+1776>
+                        d0 = d9
+                        d1 = d13
+                        d2 = d15
+                        d3 = d14
+                        d0 = CGRect(x: d0, y: d1, width: d2, height: d3).width
+                        // <+1796>
+                    }
+                    
+                    // <+1796>
+                }
+                
+                // <+1796>
+                let w8 = copy_1.isCollapsible
+                d1 = x190x78
+                let w9 = (d1 < d8)
+                d14 = (w8 && w9) ? d10 : d0
+                d0 = (w8 && w9) ? d10 : d8
+                d13 = !(d0 > d11) ? d11 : d0
+                
+                let hasTruncatedRanges = ctx.hasTruncatedRanges
+                d0 = ctx.actualScaleFactor
+                d11 = d0
+                d0 = ctx.firstBaselineOffset
+                d8 = d0
+                
+                if d12 != 0 {
+                    d0 = ctx.scaledBaselineOffset
+                } else {
+                    d0 = ctx.baselineOffset
+                }
+                d10 = d0
+                
+                // <+1896>
+                d15 = x190x38
+                
+                let numberOfLines: UInt?
+                if !ctx.wantsNumberOfLineFragments {
+                    // <+1936>
+                    numberOfLines = nil
+                } else {
+                    let numberOfLineFragments = ctx.numberOfLineFragments
+                    assert(numberOfLineFragments <= UInt(Int.max))
+                    numberOfLines = numberOfLineFragments
+                }
+                
+                d12 = copy_1.pixelLength
+                return (numberOfLines, hasTruncatedRanges)
+            }
+            
+            // <+1984>
+            d0 = 1
+            
+            var d2: CGFloat
+            
+            if d12 != d0 {
+                // <+2040>
+                d0 = d14 / d12
+                d0.round(.up)
+                d0 = d12 * d0
+                d1 = d13 / d12
+                d1.round(.up)
+                d13 = d12 * d1
+                d9 = x190x18
+                d1 = d9 + d8
+                d2 = d1 / d12
+                d2.round(.toNearestOrAwayFromZero)
+                d8 = d12 * d2
+                d2 = d9 + d10
+                d10 = d8 - d1
+                d1 = d2 + d10
+                d1 = d1 / d12
+                d1.round(.up)
+                d9 = d12 * d1
+                // <+2112>
+            } else {
+                // <+1996>
+                d0 = d14.rounded(.up)
+                d13.round(.up)
+                d9 = x190x18
+                d1 = d9 + d8
+                d8 = d1.rounded(.toNearestOrAwayFromZero)
+                d2 = d9 + d10
+                d10 = d8 - d1
+                d1 = d10 + d2
+                d9 = d1.rounded(.up)
+                // <+2112>
+            }
+            
+            // <+2112>
+            d1 = x190x88
+            d14 = d0 - d1
+            
+            d1 = x190x20
+            d0 = x190x28
+            d13 = d1 + d13
+            d14 = d0 + d14
+            d0 = x190x30
+            d1 = x190x80
+            
+            let metrics = NSAttributedString.Metrics(
+                size: CGSize(width: d14, height: d13),
+                scale: d11,
+                firstBaseline: d8,
+                lastBaseline: d9,
+                baselineAdjustment: d10,
+                requestedWidth: d1,
+                numberOfLines: numberOfLines,
+                hasTruncatedRanges: hasTruncatedRanges
+            )
+            
+            self.entries.append((CGSize(width: d0, height: d15), metrics))
+            return metrics
         }
         
-        func metrics(requestedSize: CGSize, layoutMargins: EdgeInsets, wantsNumberOfLineFragments: Bool, context: TextDrawingContext) -> NSAttributedString.Metrics {
+        fileprivate func findMetrics(requestedSize: CGSize, wantsNumberOfLineFragments: Bool) -> NSAttributedString.Metrics? {
             assertUnimplemented()
         }
     }

@@ -4,7 +4,7 @@ internal import CoreGraphics
 final class TextDrawingContext {
     @safe static nonisolated(unsafe) let shared = TextDrawingContext()
     
-    @AtomicBox private var ctx: NSStringDrawingContext
+    @AtomicBox private(set) var ctx: NSStringDrawingContext
     
     init() {
         let ctx = NSStringDrawingContext()
