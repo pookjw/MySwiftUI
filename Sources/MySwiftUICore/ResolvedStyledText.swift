@@ -16,7 +16,7 @@ package class ResolvedStyledText {
     private let styles: [_ShapeStyle_Pack.Style] // 0x108
     private let transitions: [Text.ResolvedProperties.Transition] // 0x110
     private let links: Text.ResolvedProperties.Links // 0x118
-    private var _computedMaxFontMetrics: NSAttributedString.EncodedFontMetrics? // 0x120
+    final var _computedMaxFontMetrics: NSAttributedString.EncodedFontMetrics? // 0x120
     
     func resetCache() {
         assertUnimplemented()

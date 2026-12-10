@@ -715,7 +715,74 @@ extension ResolvedStyledText {
         }
         
         override func explicitAlignment(_ key: AlignmentKey, at size: CGSize) -> CGFloat? {
-            assertUnimplemented()
+            if key == VerticalAlignment.lastTextBaseline.key {
+                // <+76>
+                let metrics = self.cache.metrics(
+                    requestedSize: size,
+                    layoutMargins: self.layoutMargins,
+                    wantsNumberOfLineFragments: false,
+                    context: .shared
+                )
+                
+                return metrics.lastBaseline
+            }
+            
+            // <+208>
+            if key == VerticalAlignment.firstTextBaseline.key {
+                let metrics = self.cache.metrics(
+                    requestedSize: size,
+                    layoutMargins: self.layoutMargins,
+                    wantsNumberOfLineFragments: false,
+                    context: .shared
+                )
+                
+                return metrics.firstBaseline
+            }
+            
+            // <+372>
+            if key == VerticalAlignment._firstTextLineCenter.key {
+                let metrics = self.cache.metrics(
+                    requestedSize: size,
+                    layoutMargins: self.layoutMargins,
+                    wantsNumberOfLineFragments: false,
+                    context: .shared
+                )
+                
+                var d0: CGFloat
+                if let _computedMaxFontMetrics {
+                    // <+640>
+                    d0 = _computedMaxFontMetrics.capHeight
+                } else if let storage {
+                    let maxFontMetrics = storage.maxFontMetrics
+                    d0 = maxFontMetrics.capHeight
+                    self._computedMaxFontMetrics = maxFontMetrics
+                } else {
+                     d0 = 0
+                    
+                    self._computedMaxFontMetrics = NSAttributedString.EncodedFontMetrics(
+                        capHeight: 0,
+                        ascender: 0,
+                        descender: 0,
+                        leading: 0,
+                        outsets: .zero
+                    )
+                }
+                
+                // <+716>
+                let d1 = metrics.firstBaseline
+                let d2: CGFloat = -0.5
+                d0 = d0 * d2
+                d0 = d1 + d0
+                return d0
+            }
+            
+            // <+576>
+            if key == HorizontalAlignment.leadingText.key {
+                return self.layoutMargins.leading
+            }
+            
+            // <+648>
+            return nil
         }
         
         override func draw(in: CGRect, with: CGSize, applyingMarginOffsets: Bool, containsResolvable: Bool, context: TextDrawingContext, renderer: TextRendererBoxBase?) {
