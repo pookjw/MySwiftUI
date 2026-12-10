@@ -1078,11 +1078,11 @@ struct StyledTextLayoutEngine : LayoutEngine {
         return false
     }
     
-    mutating func spacing() -> Spacing {
+    func spacing() -> Spacing {
         assertUnimplemented()
     }
     
-    mutating func sizeThatFits(_ proposedSize: _ProposedSize) -> CGSize {
+    func sizeThatFits(_ proposedSize: _ProposedSize) -> CGSize {
         if let renderer {
             return renderer.sizeThatFits(
                 proposal: ProposedViewSize(proposedSize),
@@ -1097,7 +1097,7 @@ struct StyledTextLayoutEngine : LayoutEngine {
         }
     }
     
-    mutating func lengthThatFits(_ proposedSize: _ProposedSize, in axis: Axis) -> CGFloat {
+    func lengthThatFits(_ proposedSize: _ProposedSize, in axis: Axis) -> CGFloat {
         if axis == .horizontal, proposedSize.width == 0 {
             return 0
         }
@@ -1111,15 +1111,15 @@ struct StyledTextLayoutEngine : LayoutEngine {
         }
     }
     
-    mutating func childGeometries(at viewSize: ViewSize, origin: CGPoint) -> [ViewGeometry] {
+    func childGeometries(at viewSize: ViewSize, origin: CGPoint) -> [ViewGeometry] {
         assertUnimplemented()
     }
     
-    mutating func explicitAlignment(_ alignmentKey: AlignmentKey, at viewSize: ViewSize) -> CGFloat? {
+    func explicitAlignment(_ alignmentKey: AlignmentKey, at viewSize: ViewSize) -> CGFloat? {
         return self.text.explicitAlignment(alignmentKey, at: viewSize.value)
     }
     
-    mutating func childPlacement(at viewSize: ViewSize) -> _Placement {
+    func childPlacement(at viewSize: ViewSize) -> _Placement {
         assertUnimplemented()
     }
     
@@ -1127,8 +1127,8 @@ struct StyledTextLayoutEngine : LayoutEngine {
         assertUnimplemented()
     }
     
-    mutating func depthThatFits(_ proposedSize: _ProposedSize3D) -> CGFloat {
-        assertUnimplemented()
+    func depthThatFits(_ proposedSize: _ProposedSize3D) -> CGFloat {
+        return 0
     }
     
     func explicitDepthAlignment(_ alignmentKey: DepthAlignmentKey, at viewSize: ViewSize3D) -> CGFloat? {

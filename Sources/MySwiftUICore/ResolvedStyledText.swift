@@ -196,7 +196,7 @@ extension ResolvedStyledText : InterpolatableContent {
     }
     
     final var addsDrawingGroup: Bool {
-        assertUnimplemented()
+        return self.features.contains(.customRenderer)
     }
     
     final func modifyTransition(state: inout ContentTransition.State, to other: ResolvedStyledText) {

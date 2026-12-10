@@ -21,17 +21,10 @@ extension HorizontalAlignment {
 }
 
 extension HorizontalAlignment {
-    public static let listRowSeparatorLeading: HorizontalAlignment = {
-        assertUnimplemented()
-    }()
-    
-    public static let listRowSeparatorTrailing: HorizontalAlignment = {
-        assertUnimplemented()
-    }()
-    
-    package static let leadingText: HorizontalAlignment = {
-        assertUnimplemented()
-    }()
+    package static let leadingText = HorizontalAlignment(HorizontalAlignment.LeadingText.self)
+    public static let listRowSeparatorLeading = HorizontalAlignment(HorizontalAlignment.LeadingListSeparator.self)
+    public static let listRowSeparatorTrailing = HorizontalAlignment(HorizontalAlignment.TrailingListSeparator.self)
+    static let formDetailLeading = HorizontalAlignment(HorizontalAlignment.FormDetailLeading.self)
 }
 
 extension HorizontalAlignment {
