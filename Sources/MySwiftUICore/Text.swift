@@ -1116,7 +1116,7 @@ struct StyledTextLayoutEngine : LayoutEngine {
     }
     
     mutating func explicitAlignment(_ alignmentKey: AlignmentKey, at viewSize: ViewSize) -> CGFloat? {
-        assertUnimplemented()
+        return self.text.explicitAlignment(alignmentKey, at: viewSize.value)
     }
     
     mutating func childPlacement(at viewSize: ViewSize) -> _Placement {
