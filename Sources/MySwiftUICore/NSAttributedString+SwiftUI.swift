@@ -43,14 +43,14 @@ extension NSAttributedString {
     }
     
     struct Metrics {
-        fileprivate private(set) var size: CGSize
-        fileprivate let scale: CGFloat
-        fileprivate private(set) var firstBaseline: CGFloat
-        fileprivate private(set) var lastBaseline: CGFloat
-        fileprivate private(set) var baselineAdjustment: CGFloat
-        fileprivate private(set) var requestedWidth: CGFloat
-        fileprivate private(set) var numberOfLines: UInt?
-        fileprivate private(set) var hasTruncatedRanges: Bool
+        fileprivate private(set) var size: CGSize // 0x0
+        fileprivate let scale: CGFloat // 0x10
+        fileprivate private(set) var firstBaseline: CGFloat // 0x18
+        fileprivate private(set) var lastBaseline: CGFloat // 0x20
+        fileprivate private(set) var baselineAdjustment: CGFloat // 0x28
+        fileprivate private(set) var requestedWidth: CGFloat // 0x30
+        fileprivate private(set) var numberOfLines: UInt? // 0x38
+        fileprivate private(set) var hasTruncatedRanges: Bool // 0x41
         
         mutating func update(layoutMargins: EdgeInsets, pixelLength: CGFloat) {
             assertUnimplemented()
@@ -123,7 +123,7 @@ extension NSAttributedString {
             // <+296>
             var d14 = d11 + d10
             var d0 = d12 - d14
-            var d1: CGFloat = 1
+            var d1: CGFloat = 0
             var d9 = (d0 >= 0) ? d0 : d1
             d11 = d13 + d8
             d0 = d15 - d11
@@ -468,7 +468,45 @@ extension NSAttributedString {
         }
         
         fileprivate func findMetrics(requestedSize: CGSize, wantsNumberOfLineFragments: Bool) -> NSAttributedString.Metrics? {
-            assertUnimplemented()
+            let d0 = requestedSize.width
+            let d1 = requestedSize.height
+            
+            for entry in self.entries {
+                var d4 = entry.0.width
+                let v3_0 = entry.1.size.width
+                let v3_1 = entry.1.size.height
+                
+                if wantsNumberOfLineFragments && (entry.1.numberOfLines == nil) {
+                    continue
+                }
+                
+                var d5 = (v3_0 < d4) ? v3_0 : d4
+                if !(d5 <= d0) {
+                    continue
+                }
+                
+                d5 = entry.0.height
+                let d6 = v3_1
+                let d7 = (d5 <= d6) ? d6 : d5
+                d5 = (d6 < d5) ? d6 : d5
+                d4 = (d4 <= v3_0) ? v3_0 : d4
+                
+                if d0 <= d4 {
+                    if d5 <= d1 {
+                        if !(d1 <= d7) {
+                            continue
+                        } else {
+                            return entry.1
+                        }
+                    } else {
+                        continue
+                    }
+                } else {
+                    continue
+                }
+            }
+            
+            return nil
         }
     }
 }
