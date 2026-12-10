@@ -528,9 +528,7 @@ struct PlatformViewControllerRepresentableAdaptor<Base : UIViewControllerReprese
         }
         let d8 = d1
         
-        if d0 <= 0 {
-            // <+76>
-        } else {
+        if d0 > 0 {
             // <+44>
             let d9 = d0
             traits.idealSize.width = d9
@@ -538,9 +536,7 @@ struct PlatformViewControllerRepresentableAdaptor<Base : UIViewControllerReprese
         }
         
         // <+76>
-        if d8 <= 0 {
-            // <+112>
-        } else {
+        if d8 > 0 {
             traits.idealSize.height = d8
             // <+112>
         }

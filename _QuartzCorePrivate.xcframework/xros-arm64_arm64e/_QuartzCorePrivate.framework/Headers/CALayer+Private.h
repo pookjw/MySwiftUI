@@ -13,6 +13,7 @@ CA_EXTERN CALayerContentsFormat const kCAContentsFormatA8 NS_SWIFT_NAME (a8);
 @interface CALayer (Private)
 @property BOOL allowsDisplayCompositing;
 @property BOOL allowsGroupBlending;
+@property BOOL allowsHitTesting;
 @property (getter=isSeparated) BOOL separated;
 @property (copy) NSArray<CAPresentationModifier *> *presentationModifiers;
 @property BOOL allowsEdgeAntialiasing;

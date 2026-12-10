@@ -10,8 +10,8 @@ private import AttributeGraph
     func updateAppFocus<Content : View>(view: _UIHostingView<Content>) {
         // view -> x20 -> x29 - >0x98
         // <+680>
-        // w20
-        let isActive = view.sceneActivationState == .foregroundActive
+        let sceneActivationState = view.sceneActivationState
+        let isActive = sceneActivationState == .foregroundActive || sceneActivationState == .foregroundInactive
         
         // <+724>
         guard

@@ -267,6 +267,10 @@ extension UITraitCollection {
         }
         
         // <+796>
+        if array.count < 2 {
+            return modified
+        }
+        
         return UITraitCollection(traitsFrom: array)
     }
 }
