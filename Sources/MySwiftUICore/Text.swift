@@ -1223,11 +1223,11 @@ package struct StyledTextContentView : UnaryView, PrimitiveView, @preconcurrency
     }
     
     static var animatesSize: Bool {
-        assertUnimplemented()
+        return false
     }
     
     func mustUpdate(data: Self.ShapeUpdateData, position: Attribute<CGPoint>, environment: Attribute<EnvironmentValues>) -> Bool {
-        assertUnimplemented()
+        return false
     }
     
     func shape(in size: CGSize) -> (shape: _ShapeStyle_RenderedShape.Shape, frame: CGRect) {
@@ -1235,7 +1235,7 @@ package struct StyledTextContentView : UnaryView, PrimitiveView, @preconcurrency
     }
     
     static var hasBackground: Bool {
-        assertUnimplemented()
+        return false
     }
     
     func backgroundShape(in size: CGSize) -> (shape: _ShapeStyle_RenderedShape.Shape, frame: CGRect) {
