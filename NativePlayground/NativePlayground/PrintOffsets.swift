@@ -312,6 +312,7 @@ func printOffsets() {
     printFields("7SwiftUI31ParagraphStyleResolutionContextV", isClassType: false)
     printFields("7SwiftUI4FontV14SystemProviderV", isClassType: false)
     printFields("So18NSAttributedStringC7SwiftUIE7MetricsV", isClassType: false)
+    printFields("7SwiftUI11DisplayListV17InterpolatorLayerV", isClassType: false)
     
     print(_mangledTypeName(_UIHostingView<AnyView>.self)!)
     print(NSStringFromClass(_UIHostingView<AnyView>.self))

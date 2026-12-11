@@ -91,6 +91,7 @@ exports:
     RBAnimation,
     RBDevice,
     RBLayer,
-    RBDisplayListInterpolator ]
+    RBDisplayListInterpolator,
+    RBTransition ]
     objc-ivars:           [  ]
 ...

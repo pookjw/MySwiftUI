@@ -1134,7 +1134,6 @@ final class AnimatorState<Value : VectorArithmetic> {
 }
 
 class AnimationBoxBase {
-    
     var base: (any CustomAnimation) {
         fatalError() // abstract
     }

@@ -1,6 +1,6 @@
 // 25C7EE19F64B0E53EE4CB01B5E3710EB
-package import CoreGraphics
-package import RenderBox
+internal import CoreGraphics
+private import RenderBox
 
 extension DisplayList {
     package struct InterpolatorAnimation {
@@ -9,13 +9,13 @@ extension DisplayList {
     }
     
     struct InterpolatorLayer {
-        private var contents: DisplayList.InterpolatorLayer.Contents
-        private var removed: [DisplayList.InterpolatorLayer.Removed]
-        private var time: Time
-        private var renderer: DisplayList.GraphicsRenderer?
-        private var contentSeed: DisplayList.Seed
-        private var supportsVFD: Bool
-        private var needsUpdate: Bool
+        private var contents: DisplayList.InterpolatorLayer.Contents // 0x0
+        private var removed: [DisplayList.InterpolatorLayer.Removed] // 0x38
+        private var time: Time // 0x40
+        private var renderer: DisplayList.GraphicsRenderer? // 0x48
+        private(set) var contentSeed: DisplayList.Seed // 0x50
+        private var supportsVFD: Bool // 0x52
+        private var needsUpdate: Bool // 0x53
         
         mutating func setDisplayList(_ list: DisplayList, origin: CGPoint) {
             assertUnimplemented()
@@ -36,12 +36,78 @@ extension DisplayList {
         fileprivate mutating func remove(prefix: Int) {
             assertUnimplemented()
         }
+        
+        @inline(always) // 원래 없음
+        mutating func apply(
+            contentSeed: DisplayList.Seed,
+            transition: ContentTransition,
+            animation: Animation?,
+            listener: AnimationListener?,
+            supportsVFD: Bool
+        ) {
+            if
+                self.contentSeed != contentSeed,
+                let animation
+            {
+                if let last = self.removed.last {
+                    if case .pending = last.phase {
+                        if let listener = self.removed.removeLast().listener {
+                            listener.animationWasRemoved()
+                        }
+                    } else if self.removed.count < 8 {
+                    } else {
+                        self.remove(prefix: 0)
+                    }
+                }
+                
+                let contents = self.contents
+                let tbTransition = transition.rbTransition
+                
+                let rbAnimation = RBAnimation()
+                animation.function.apply(to: rbAnimation)
+                
+                let removed = DisplayList.InterpolatorLayer.Removed(
+                    contents: contents,
+                    interpolator: nil,
+                    transition: tbTransition,
+                    animation: rbAnimation,
+                    listener: listener,
+                    begin: .zero,
+                    duration: -.infinity,
+                    phase: .pending
+                )
+                
+                self.removed.append(removed)
+                
+                if let listener {
+                    listener.animationWasAdded()
+                }
+                
+                self.needsUpdate = true
+            }
+            
+            self.contentSeed = contentSeed
+            self.supportsVFD = supportsVFD
+            self.contents.numericValue = transition.numericValue
+        }
+        
+        @inline(always) // 원래 없음
+        var isEmpty: Bool {
+            return self.removed.isEmpty
+        }
     }
 }
 
 extension DisplayList.InterpolatorLayer {
     fileprivate struct Removed {
-        // TODO
+        private(set) var contents: DisplayList.InterpolatorLayer.Contents
+        private(set) var interpolator: RBDisplayListInterpolator?
+        private(set) var transition: RBTransition?
+        private(set) var animation: RBAnimation
+        private(set) var listener: AnimationListener?
+        private(set) var begin: Time
+        private(set) var duration: Double
+        private(set) var phase: DisplayList.InterpolatorLayer.Phase
     }
     
     fileprivate enum Phase : Hashable {
@@ -52,7 +118,11 @@ extension DisplayList.InterpolatorLayer {
     }
     
     fileprivate struct Contents {
-        // TODO
+        private var list: DisplayList
+        private var origin: CGPoint
+        private var rbList: RBDisplayList
+        private var nextTime: Time
+        var numericValue: Float?
         
         func render(at time: Time, renderer: inout DisplayList.GraphicsRenderer?, storage: inout RBDisplayList?, contentsScale: Float) -> Bool {
             assertUnimplemented()

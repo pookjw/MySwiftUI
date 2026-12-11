@@ -1,6 +1,7 @@
 // 3890C65F12EA82A4BC5FBD33046B67FA
 internal import CoreGraphics
 internal import AttributeGraph
+private import RenderBox
 
 public protocol ShapeStyle : Sendable {
     @available(*, deprecated, message: "obsolete")
@@ -206,8 +207,51 @@ final class _ShapeStyle_InterpolatorGroup : DisplayList.InterpolatorGroup {
         assertUnimplemented()
     }
     
-    override func update(contentSeed: DisplayList.Seed, transition: ContentTransition, animation: Animation?, listener: AnimationListener?, contentsScale: Float, rasterizationOptions: RasterizationOptions, supportsVFD: Bool) {
-        assertUnimplemented()
+    override func update(
+        contentSeed: DisplayList.Seed,
+        transition: ContentTransition,
+        animation: Animation?,
+        listener: AnimationListener?,
+        contentsScale: Float,
+        rasterizationOptions: RasterizationOptions,
+        supportsVFD: Bool
+    ) {
+        let oldContentsScale = self.contentsScale
+        
+        if !(oldContentsScale == contentsScale) {
+            self.contentsScale = contentsScale
+        }
+        
+        var index = self.layers.startIndex
+        
+        while self.layers.indices.contains(index) {
+            // <+292>
+            // inlined
+            self.layers[index].state.apply(
+                contentSeed: contentSeed,
+                transition: transition,
+                animation: animation,
+                listener: listener,
+                supportsVFD: supportsVFD
+            )
+            
+            if self.layers[index].isRemoved && self.layers[index].state.isEmpty {
+                // <+1268>
+                self.layers.remove(at: index)
+            } else {
+                // <+1068>
+                if oldContentsScale == contentsScale {
+                } else {
+                    // <+1076>
+                    // inlined
+                    self.layers[index].state.invalidateContentsScale()
+                }
+                
+                self.layers.indices.formIndex(after: &index)
+            }
+        }
+        
+        self.rasterizationOptions = rasterizationOptions
     }
     
     override func rewriteInterpolation(serial: UInt32, list: inout DisplayList, time: Attribute<Time>, frame: CGRect, contentOrigin: CGPoint, contentOffset: CGSize, version: DisplayList.Version) -> Bool {
@@ -231,11 +275,15 @@ final class _ShapeStyle_InterpolatorGroup : DisplayList.InterpolatorGroup {
 
 extension _ShapeStyle_InterpolatorGroup {
     fileprivate struct Layer {
-        private let id: _ShapeStyle_LayerID
-        let serial: UInt32
-        private(set) var style: _ShapeStyle_Pack.Style?
-        private var state: DisplayList.InterpolatorLayer
-        fileprivate var isRemoved: Bool
+        private let id: _ShapeStyle_LayerID // 0x0
+        let serial: UInt32 // 0x14
+        private(set) var style: _ShapeStyle_Pack.Style? // 0x18
+        var state: DisplayList.InterpolatorLayer // 0x90
+        fileprivate var isRemoved: Bool // 0xe4
+        
+        mutating func addLayer(id: _ShapeStyle_LayerID, style: _ShapeStyle_Pack.Style?) -> _ShapeStyle_InterpolatorGroup.AddLayerResult {
+            assertUnimplemented()
+        }
     }
     
     // nominal type descriptor가 없음

@@ -1,6 +1,7 @@
 // 91D8F0C7DA490950AB41112E50631DCA
 internal import CoreGraphics
 internal import AttributeGraph
+internal import RenderBox
 
 @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
 public struct ContentTransition : Equatable, Sendable {
@@ -48,6 +49,14 @@ public struct ContentTransition : Equatable, Sendable {
     }
     
     mutating func applyEnvironmentValues(style: ContentTransition.Style, layoutDirection: LayoutDirection) {
+        assertUnimplemented()
+    }
+    
+    var rbTransition: RBTransition {
+        assertUnimplemented()
+    }
+    
+    var numericValue: Float? {
         assertUnimplemented()
     }
 }
