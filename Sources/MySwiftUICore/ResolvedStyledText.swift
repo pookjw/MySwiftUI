@@ -137,8 +137,24 @@ package class ResolvedStyledText {
         assertUnimplemented()
     }
     
-    var needsStyledRendering: Bool {
-        assertUnimplemented()
+    final var needsStyledRendering: Bool {
+        if self.features.contains(.keyColor) {
+            return true
+        }
+        
+        if !self.features.contains(.attachments) {
+            return false
+        }
+        
+        if self.archiveOptions.flags.contains(.isArchived) {
+            if let storage {
+                return !storage.isDynamic
+            } else {
+                return true
+            }
+        } else {
+            return false
+        }
     }
     
     final func draw(

@@ -187,6 +187,10 @@ extension CGRect {
         return result
     }
     
+    func outset(by insets: EdgeInsets) -> CGRect {
+        assertUnimplemented()
+    }
+    
     init(cornerPoints: ArraySlice<CGPoint>) {
         var index = cornerPoints.startIndex
         

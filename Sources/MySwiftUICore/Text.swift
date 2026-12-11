@@ -1231,7 +1231,17 @@ package struct StyledTextContentView : UnaryView, PrimitiveView, @preconcurrency
     }
     
     func shape(in size: CGSize) -> (shape: _ShapeStyle_RenderedShape.Shape, frame: CGRect) {
-        assertUnimplemented()
+        let frame: CGRect
+        
+        if let renderer {
+            let padding = renderer.displayPadding
+            frame = CGRect(origin: .zero, size: size)
+                .outset(by: padding)
+        } else {
+            frame = CGRect(origin: .zero, size: size)
+        }
+        
+        return (shape: .text(self), frame: frame)
     }
     
     static var hasBackground: Bool {
