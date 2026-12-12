@@ -11,6 +11,8 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic) CGFloat deviceScale;
 @property (nonatomic, readonly) CGRect boundingRect;
 @property (nonatomic) RBColorSpace defaultColorSpace;
+- (CGContextRef)beginCGContextWithAlpha:(float)alpha;
+- (void)endCGContext;
 - (id<RBDisplayListContents>)moveContents NS_RETURNS_RETAINED;
 - (void)translateByX:(CGFloat)x Y:(CGFloat)y;
 - (void)drawDisplayList:(id<RBDisplayListContents>)contents;

@@ -198,8 +198,42 @@ package class ResolvedStyledText {
         }
     }
     
-    final func makeRBDisplayList(for: CGSize, renderer: TextRendererBoxBase?, deviceScale: CGFloat) -> RBDisplayListContents {
-        assertUnimplemented()
+    final func makeRBDisplayList(
+        for size: CGSize,
+        renderer: TextRendererBoxBase?
+        , deviceScale: CGFloat
+    ) -> RBDisplayListContents {
+        let list = RBDisplayList()
+        list.defaultColorSpace = .unknown1
+        list.deviceScale = deviceScale
+        
+        let cgContext = unsafe list.beginCGContext(withAlpha: 1)
+            .takeUnretainedValue()
+        let context = CoreGraphicsContext(cgContext: cgContext)
+        
+        context.push()
+        
+        let textContext = TextDrawingContext.shared
+        let containsResolvable: Bool
+        if let storage {
+            containsResolvable = storage.isDynamic
+        } else {
+            containsResolvable = false
+        }
+        
+        self.draw(
+            in: CGRect(origin: .zero, size: size),
+            with: size,
+            applyingMarginOffsets: true,
+            containsResolvable: containsResolvable,
+            context: textContext,
+            renderer: renderer
+        )
+        
+        context.pop()
+        list.endCGContext()
+        
+        return list.moveContents()
     }
 }
 
