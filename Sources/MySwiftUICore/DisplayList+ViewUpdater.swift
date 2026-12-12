@@ -4495,7 +4495,7 @@ extension DisplayList.ViewUpdater {
             for _index in (index..<Int(bitPattern: count)).reversed() {
                 // sp, #0x68
                 var outSystem = system
-                let subview = unsafe unsafeBitCast(CoreViewSubviewAtIndex(system, rootView, Int(_index), &outSystem), to: AnyObject.self)
+                let subview = unsafe CoreViewSubviewAtIndex(system, rootView, Int(_index), &outSystem) as AnyObject
                 
                 guard system == outSystem else {
                     continue
