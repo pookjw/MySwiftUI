@@ -751,7 +751,7 @@ extension Scene {
         }
         
         func receive<S>(subscriber: S) where S : Subscriber, S.Failure == Never, T == S.Input {
-            self.dispatcher.subscribe(subscriber)
+            self.dispatcher.subscribe(Inner(downstream: subscriber))
         }
     }
 }
@@ -761,7 +761,7 @@ extension Scene.CorePublisher {
         typealias Input = T
         typealias Failure = Never
         
-        private let downstream: U
+        fileprivate let downstream: U
         
         var combineIdentifier: CombineIdentifier {
             assertUnimplemented()

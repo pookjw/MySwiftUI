@@ -78,7 +78,9 @@ exports:
     _RBDrawingStateClipShape2,
     _RBPathStorageGetBezierOrder,
     _RBImageMakeCGImage,
-    _RBImageMakeIOSurface ]
+    _RBImageMakeIOSurface,
+    _RBColorWhite,
+    _RBColorInvalidComponent ]
     objc-classes:         [ RBDisplayList,
     RBShape,
     RBFill,
@@ -91,6 +93,7 @@ exports:
     RBAnimation,
     RBDevice,
     RBLayer,
-    RBDisplayListInterpolator ]
+    RBDisplayListInterpolator,
+    RBTransition ]
     objc-ivars:           [  ]
 ...

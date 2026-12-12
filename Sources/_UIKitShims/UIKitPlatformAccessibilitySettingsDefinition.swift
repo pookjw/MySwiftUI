@@ -60,6 +60,8 @@ final class UIKitPlatformAccessibilitySettingsDefinition : PlatformAccessibility
 #else
 #error("TODO")
 #endif
+        case .reduceHighlightingEffects:
+            return unsafe AccessibilitySettings.isReduceHighlightingEffectsEnabled
         @unknown default:
             return false
         }
@@ -116,6 +118,8 @@ final class UIKitPlatformAccessibilitySettingsDefinition : PlatformAccessibility
             return unsafe AccessibilitySettings._commandAndControlEnabledDidChangeNotification
         case .hoverText:
             return unsafe AccessibilitySettings._hoverTextEnabledNotification
+        case .reduceHighlightingEffects:
+            return unsafe AccessibilitySettings.reduceHighlightingEffectsEnabledDidChangeNotification
         @unknown default:
             return nil
         }

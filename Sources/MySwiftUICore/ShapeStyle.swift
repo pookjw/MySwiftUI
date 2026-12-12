@@ -411,13 +411,224 @@ struct _ShapeStyle_RenderedShape {
         assertUnimplemented()
     }
     
-    fileprivate func renderKeyedText(
-        _: StyledTextContentView,
+    fileprivate mutating func renderKeyedText(
+        _ contentView: StyledTextContentView,
         style: _ShapeStyle_Pack.Style,
         name: _ShapeStyle_Name,
         layers: inout _ShapeStyle_RenderedLayers
     ) {
-        assertUnimplemented()
+        // sp + 0x18, x27, x25
+        let textLayers = contentView.layers(
+            for: self.frame.size,
+            renderer: contentView.renderer,
+            deviceScale: self.environment.displayScale
+        )
+        
+        var d8: CGFloat
+        var d9: CGFloat
+        let drawingMargins = contentView.text.drawingMargins
+        d8 = drawingMargins.top
+        d9 = drawingMargins.leading
+        
+        var d10 = contentView.text.layoutMargins.top
+        var d0 = contentView.text.layoutMargins.leading
+        d0 = d9 - d0
+        var d15 = -d0
+        
+        if contentView.text.layoutProperties.layoutDirection == .leftToRight {
+            d0 = contentView.text.layoutProperties.bodyHeadOutdent
+            d15 = d15 - d0
+        }
+        
+        var rbColor = RBColor.white
+        d0 = d8 - d10
+        let sp0x60 = d0
+        
+        var flags: RasterizationOptions.Flags = contentView.needsDrawingGroup ? [.isAccelerated] : []
+        if contentView.renderer != nil {
+            flags.formUnion(.highRes)
+        }
+        
+        if let contents_2 = textLayers.unknown2 {
+            let boundingRect = contents_2.boundingRect
+            let rect = (boundingRect.isNull ? CGRect.zero : boundingRect).integral
+            d10 = rect.origin.x
+            let d11 = rect.origin.y
+            d8 = rect.size.width
+            d9 = rect.size.height
+            
+            // sp + 0x200
+            let item = DisplayList.Item(
+                .content(
+                    DisplayList.Content(
+                        .drawing(
+                            contents_2,
+                            CGPoint(x: d10, y: d11),
+                            RasterizationOptions(
+                                colorMode: .nonLinear,
+                                allowedDynamicRange: nil,
+                                flags: RasterizationOptions.Flags.defaultFlags
+                                    .union(flags)
+                            )
+                        ),
+                        seed: self.contentSeed
+                    )
+                ),
+                frame: CGRect(
+                    x: d15 + d10,
+                    y: d11 - sp0x60,
+                    width: d8,
+                    height: d9
+                ),
+                identity: .none,
+                version: self.item.version
+            )
+            
+            layers.beginLayer(
+                id: .unstyled,
+                style: nil,
+                shape: &self
+            )
+            
+            self.item.value = item.value
+            self.item.frame = CGRect(
+                origin: self.item.frame.origin + item.frame.origin,
+                size: item.frame.size
+            )
+            
+            layers.endLayer(shape: &self)
+            rbColor = .white
+        }
+        
+        // <+804>
+        let transform = RBDisplayListTransform()
+        
+        if !textLayers.unknown1.isEmpty {
+            for value in textLayers.unknown1 {
+                let style = contentView.text.styles[value.0]
+                
+                transform.removeAll()
+                
+                transform.addColorReplacement(
+                    from: RBColor(
+                        red: -1,
+                        green: -1,
+                        blue: Float(value.0) / 1024,
+                        alpha: RBColor.invalidComponent
+                    ),
+                    to: rbColor,
+                    colorSpace: .unknown2
+                )
+                
+                let newContents = transform.copyApplying(toDisplayList: value.1)
+                
+                var rect = newContents.boundingRect
+                if rect.isNull {
+                    rect = .zero
+                }
+                
+                rect = rect.integral
+                
+                // sp + 0x140
+                let item = DisplayList.Item(
+                    .content(
+                        DisplayList.Content(
+                            .drawing(
+                                newContents,
+                                rect.origin,
+                                RasterizationOptions(
+                                    colorMode: .nonLinear,
+                                    allowedDynamicRange: nil,
+                                    flags: RasterizationOptions.Flags.defaultFlags
+                                        .union(flags)
+                                        .union([.alphaOnly])
+                                )
+                            ),
+                            seed: self.contentSeed
+                        )
+                    ),
+                    frame: CGRect(
+                        origin: CGPoint(
+                            x: d15 + rect.origin.x,
+                            y: rect.origin.y - sp0x60
+                        ),
+                        size: rect.size
+                    ),
+                    identity: .none,
+                    version: self.item.version
+                )
+                
+                layers.beginLayer(
+                    id: .customStyle(UInt32(truncatingIfNeeded: value.0)),
+                    style: style,
+                    shape: &self
+                )
+                
+                self.shape = .alphaMask(item, alphaOnly: true)
+                self.render(style: style)
+                layers.endLayer(shape: &self)
+            }
+        }
+        
+        // <+1720>
+        if let unknown0 = textLayers.unknown0 {
+            transform.removeAll()
+            
+            transform.addColorReplacement(
+                from: .foregroundKeyColorAnyAlpha,
+                to: rbColor,
+                colorSpace: .unknown2
+            )
+            
+            let newContents = transform.copyApplying(toDisplayList: unknown0)
+            
+            var rect = newContents.boundingRect
+            if rect.isNull {
+                rect = .zero
+            }
+            
+            rect = rect.integral
+            
+            let item = DisplayList.Item(
+                .content(
+                    DisplayList.Content(
+                        .drawing(
+                            newContents,
+                            rect.origin,
+                            RasterizationOptions(
+                                colorMode: .nonLinear,
+                                allowedDynamicRange: nil,
+                                flags: RasterizationOptions.Flags.defaultFlags
+                                    .union(flags)
+                                    .union([.alphaOnly])
+                            )
+                        ),
+                        seed: self.contentSeed
+                    )
+                ),
+                frame: CGRect(
+                    origin: CGPoint(
+                        x: d15 + rect.origin.x,
+                        y: rect.origin.y - sp0x60
+                    ),
+                    size: rect.size
+                ),
+                identity: .none,
+                version: self.item.version
+            )
+            
+            layers.beginLayer(
+                id: .styled(name, 0),
+                style: style,
+                shape: &self
+            )
+            
+            self.shape = .alphaMask(item, alphaOnly: true)
+            self.render(style: style)
+            layers.endLayer(shape: &self)
+        }
+        
+        // <+2348>
     }
     
     fileprivate func renderUnstyledImage(

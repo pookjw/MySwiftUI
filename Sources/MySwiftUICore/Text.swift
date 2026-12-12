@@ -1260,6 +1260,77 @@ package struct StyledTextContentView : UnaryView, PrimitiveView, @preconcurrency
         assertUnimplemented()
     }
     
+    nonisolated func layers(for size: CGSize, renderer: TextRendererBoxBase?, deviceScale: CGFloat) -> ResolvedStyledText.Layers {
+        let contents = self.text
+            .makeRBDisplayList(for: size, renderer: renderer, deviceScale: deviceScale)
+        
+        guard self.text.needsStyledRendering else {
+            // <+144>
+            assertUnimplemented()
+        }
+        
+        // <+48>
+        let predicate = RBDisplayListPredicate()
+        
+        predicate.addCondition(
+            withFill: .foregroundKeyColorAnyAlpha,
+            colorSpace: .unknown2
+        )
+        
+        let newContents_1: RBDisplayListContents?
+        do {
+            let newContents = predicate.copyFilteredDisplayList(contents)
+            newContents_1 = newContents.isEmpty ? nil : newContents
+        }
+        
+        var array: [(Int, RBDisplayListContents)] = []
+        
+        // <+176>
+        for index in self.text.styles.indices {
+            predicate.removeAll()
+            
+            predicate.addCondition(
+                withFill: RBColor(
+                    red: -1,
+                    green: -1,
+                    blue: Float(index) / 1024,
+                    alpha: RBColor.invalidComponent
+                ),
+                colorSpace: .unknown2
+            )
+            
+            let newContents = predicate.copyFilteredDisplayList(contents)
+            
+            guard !newContents.isEmpty else {
+                continue
+            }
+            
+            array.append((index, newContents))
+        }
+        
+        // <+412>
+        predicate.removeAll()
+        
+        predicate.addCondition(
+            withFill: .keyColorAnyAlpha,
+            colorSpace: .unknown2
+        )
+        
+        predicate.invertsResult = true
+        
+        let newContents_2: RBDisplayListContents?
+        do {
+            let newContents = predicate.copyFilteredDisplayList(contents)
+            newContents_2 = newContents.isEmpty ? nil : newContents
+        }
+        
+        return ResolvedStyledText.Layers(
+            unknown0: newContents_1,
+            unknown1: array,
+            unknown2: newContents_2
+        )
+    }
+    
     package nonisolated static func _makeView(view: _GraphValue<StyledTextContentView>, inputs: _ViewInputs) -> _ViewOutputs {
         let modifier = LinksHoverEffectOverlayModifier.ModifierRule(text: view.value.text)
         

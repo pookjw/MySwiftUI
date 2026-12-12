@@ -3,6 +3,7 @@ internal import Foundation
 internal import CoreGraphics
 internal import UIKit
 private import _MySwiftUICoreShims
+internal import RenderBox
 
 package class ResolvedStyledText {
     package private(set) final var layoutProperties: TextLayoutProperties // 0x10
@@ -13,7 +14,7 @@ package class ResolvedStyledText {
     final let archiveOptions: ArchivedViewInput.Value // 0x100
     private let isCollapsible: Bool // 0x102
     private let features: Text.ResolvedProperties.Features // 0x104
-    private let styles: [_ShapeStyle_Pack.Style] // 0x108
+    final let styles: [_ShapeStyle_Pack.Style] // 0x108
     private let transitions: [Text.ResolvedProperties.Transition] // 0x110
     private let links: Text.ResolvedProperties.Links // 0x118
     final var _computedMaxFontMetrics: NSAttributedString.EncodedFontMetrics? // 0x120
@@ -196,6 +197,10 @@ package class ResolvedStyledText {
             return true
         }
     }
+    
+    final func makeRBDisplayList(for: CGSize, renderer: TextRendererBoxBase?, deviceScale: CGFloat) -> RBDisplayListContents {
+        assertUnimplemented()
+    }
 }
 
 extension ResolvedStyledText : InterpolatableContent {
@@ -227,6 +232,15 @@ extension ResolvedStyledText : InterpolatableContent {
 extension ResolvedStyledText : CustomStringConvertible {
     package var description: String {
         assertUnimplemented()
+    }
+}
+
+extension ResolvedStyledText {
+    // nominal type descriptor가 없음
+    struct Layers {
+        let unknown0: RBDisplayListContents?
+        let unknown1: [(Int, RBDisplayListContents)]
+        let unknown2: RBDisplayListContents?
     }
 }
 
