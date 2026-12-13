@@ -41,11 +41,26 @@ static IMP _Nullable _popContextIMP = NULL;
 }
 
 - (void)pop {
-    abort();
+    _current = self->_next;
+    
+    IMP _Nullable pushContextIMP = _pushContextIMP;
+    IMP _Nullable popContextIMP = _popContextIMP;
+    
+    if ((pushContextIMP != NULL) && (popContextIMP != NULL)) {
+        ((void (*)(id _Nullable, SEL, id))popContextIMP)(nil, @selector(popContext:), self);
+    }
 }
 
 - (void)push {
-    abort();
+    self->_next = _current;
+    _current = self;
+    
+    IMP _Nullable pushContextIMP = _pushContextIMP;
+    IMP _Nullable popContextIMP = _popContextIMP;
+    
+    if ((pushContextIMP != NULL) && (popContextIMP != NULL)) {
+        ((void (*)(id _Nullable, SEL, id))pushContextIMP)(nil, @selector(pushContext:), self);
+    }
 }
 
 @end
