@@ -74,8 +74,88 @@ package class ResolvedStyledText {
         }
     }
     
-    func lineHeightScalingAdjustment(lineHeightMultiple: CGFloat, maximumLineHeight: CGFloat, minimumLineHeight: CGFloat) -> CGFloat {
-        assertUnimplemented()
+    func lineHeightScalingAdjustment(
+        lineHeightMultiple: CGFloat,
+        maximumLineHeight: CGFloat,
+        minimumLineHeight: CGFloat
+    ) -> CGFloat {
+        var d0 = lineHeightMultiple
+        var d1 = maximumLineHeight
+        let d2 = minimumLineHeight
+        let d8 = d0
+        var flag = (d0 != 0)
+        d0 = 1
+        
+        if flag {
+            flag = d8 < d0
+        }
+        
+        d0 = 0
+        
+        guard flag || (d1 != 0) || !(d2 == 0) else {
+            return d0
+        }
+        
+        var d4: CGFloat
+        var d3: CGFloat
+        
+        if let _computedMaxFontMetrics {
+            d4 = _computedMaxFontMetrics.ascender
+            d3 = _computedMaxFontMetrics.descender
+            // <+208>
+        } else {
+            // <+80>
+            let metrics: NSAttributedString.EncodedFontMetrics
+            if let storage {
+                metrics = storage.maxFontMetrics
+            } else {
+                metrics = NSAttributedString.EncodedFontMetrics(
+                    capHeight: 0,
+                    ascender: 0,
+                    descender: 0,
+                    leading: 0,
+                    outsets: .zero
+                )
+            }
+            
+            self._computedMaxFontMetrics = metrics
+            d4 = metrics.ascender
+            d3 = metrics.descender
+        }
+        
+        // <+208>
+        d3 = d4 - d3
+        var d5: CGFloat
+        
+        if d8 != 0 {
+            // <+300>
+            d4 = d8 * d3
+            d5 = d4
+        } else {
+            // <+220>
+            d4 = d3
+            d5 = d3
+        }
+        
+        if d1 == 0 {
+            // <+244>
+        } else {
+            // <+236>
+            d5 = d4
+            d4 = d1
+            // <+244>
+        }
+        
+        // <+244>
+        d1 = (d2 <= d5) ? d5 : d2
+        d1 = (d4 < d1) ? d4 : d1
+        
+        if !(d1 < d3) {
+        } else {
+            d0 = d3 - d1
+        }
+        
+        return d0
     }
     
     var majorAxis: Axis {
