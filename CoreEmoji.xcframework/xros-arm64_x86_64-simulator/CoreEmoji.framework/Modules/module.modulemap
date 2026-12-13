@@ -1,0 +1,5 @@
+framework module CoreEmoji {
+    umbrella header "CoreEmoji.h"
+    export *
+    module * { export * }
+}

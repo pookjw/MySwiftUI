@@ -207,7 +207,8 @@ let package = Package(
                 .byName(name: "_UIKitPrivate"),
                 .byName(name: "_DarwinPrivate"),
                 .byName(name: "_QuartzCorePrivate"),
-                .byName(name: "_FoundationPrivate")
+                .byName(name: "_FoundationPrivate"),
+                .byName(name: "CoreEmoji")
             ],
             cSettings: [
                 .unsafeFlags(["-fno-objc-arc", "-std=gnu23"])
@@ -424,6 +425,10 @@ let package = Package(
         .binaryTarget(
             name: "CoreMaterial",
             path: "CoreMaterial.xcframework"
+        ),
+        .binaryTarget(
+            name: "CoreEmoji",
+            path: "CoreEmoji.xcframework"
         ),
         .target(
             name: "MySwiftUITestUtils"

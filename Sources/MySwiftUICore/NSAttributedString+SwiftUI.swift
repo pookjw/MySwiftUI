@@ -7,13 +7,8 @@ private import _MySwiftUICoreShims
 private import RenderBox
 
 extension NSAttributedString {
-    static let oversizedScalarsWithoutEmoji: CharacterSet = {
-        assertUnimplemented()
-    }()
-    
-    static let oversizedScalars: CharacterSet = {
-        assertUnimplemented()
-    }()
+    static let oversizedScalarsWithoutEmoji = NSAttributedString.oversizedScalars.subtracting(NSCharacterSet.mySwiftUI_ic_emoji() as CharacterSet)
+    static let oversizedScalars: CharacterSet = (CTFontCopySystemUIFontExcessiveLineHeightCharacterSet() as CharacterSet?) ?? CharacterSet()
     
     @safe fileprivate static nonisolated(unsafe) let emptyString = NSAttributedString()
     

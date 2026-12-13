@@ -1,4 +1,4 @@
-#import "include/NSAttributedString+MySwiftUI.h"
+#import "include/NSAttributedString+SwiftUI.h"
 
 @implementation NSAttributedString (SPI)
 

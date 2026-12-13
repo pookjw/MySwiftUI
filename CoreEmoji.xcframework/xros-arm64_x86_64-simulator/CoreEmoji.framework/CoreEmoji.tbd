@@ -1,0 +1,11 @@
+--- !tapi-tbd
+tbd-version:     4
+targets:         [ x86_64-xros-simulator, arm64-xros-simulator ]
+install-name:    '/System/Library/PrivateFrameworks/CoreEmoji.framework/CoreEmoji'
+swift-abi-version: 7
+exports:
+  - targets:         [ x86_64-xros-simulator, arm64-xros-simulator ]
+    symbols:         [ _CEMGetSharedEmojiCharacterSet ]
+    objc-classes:         [  ]
+    objc-ivars:           [  ]
+...
