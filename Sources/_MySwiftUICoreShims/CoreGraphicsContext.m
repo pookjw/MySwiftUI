@@ -37,7 +37,7 @@ static IMP _Nullable _popContextIMP = NULL;
 }
 
 - (BOOL)__createsImages {
-    abort();
+    return NO;
 }
 
 - (void)pop {

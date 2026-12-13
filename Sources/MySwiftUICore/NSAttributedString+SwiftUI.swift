@@ -672,7 +672,75 @@ extension ResolvedStyledText {
         }
         
         override var drawingMargins: EdgeInsets {
-            assertUnimplemented()
+            let outsets: EdgeInsets
+            
+            if let _computedMaxFontMetrics {
+                outsets = _computedMaxFontMetrics.outsets
+            } else if let storage {
+                let metrics = storage.maxFontMetrics
+                self._computedMaxFontMetrics = metrics
+                outsets = metrics.outsets
+            } else {
+                let metrics = NSAttributedString.EncodedFontMetrics(
+                    capHeight: 0,
+                    ascender: 0,
+                    descender: 0,
+                    leading: 0,
+                    outsets: .zero
+                )
+                self._computedMaxFontMetrics = metrics
+                outsets = metrics.outsets
+            }
+            
+            var v0_0 = self.lineHeightScalingAdjustment(
+                lineHeightMultiple: self.layoutProperties.lineHeightMultiple,
+                maximumLineHeight: self.layoutProperties.maximumLineHeight,
+                minimumLineHeight: self.layoutProperties.minimumLineHeight
+            )
+            
+            var v2_0 = outsets.top
+            var v2_1 = outsets.leading
+            v0_0 = v2_0 + v0_0
+            v2_0 = v0_0
+            var v1_0 = self.stylePadding.top
+            var v1_1 = self.stylePadding.leading
+            v0_0 = self.stylePadding.bottom
+            var v0_1 = self.stylePadding.trailing
+            v1_0 = v2_0 + v1_0
+            v1_1 = v2_1 + v1_1
+            v2_0 = outsets.bottom
+            v2_1 = outsets.trailing
+            v2_0 = v2_0 + v0_0
+            v2_1 = v2_1 + v0_1
+            v0_0 = self.layoutProperties.pixelLength
+            var v3_0: CGFloat = 1
+            
+            if v0_0 != v3_0 {
+                // <+196>
+                v3_0 = v0_0
+                let v3_1 = v0_0
+                v2_0 = v2_0 / v3_0
+                v2_1 = v2_1 / v3_1
+                v1_0 = v1_0 / v3_0
+                v1_1 = v1_1 / v3_1
+                v1_0.round(.up)
+                v1_1.round(.up)
+                v2_0.round(.up)
+                v2_1.round(.up)
+                v2_0 = v2_0 * v0_0
+                v2_1 = v2_1 * v0_0
+                v0_1 = v1_1 * v0_0
+                v0_0 = v1_0 * v0_0
+            } else {
+                // <+184>
+                v0_0 = v1_0.rounded(.up)
+                v0_1 = v1_1.rounded(.up)
+                v2_0.round(.up)
+                v2_1.round(.up)
+            }
+            
+            // <+224>
+            return EdgeInsets(top: v0_0, leading: v0_1, bottom: v2_0, trailing: v2_1)
         }
         
         override func sizeThatFits(_ size: _ProposedSize) -> CGSize {

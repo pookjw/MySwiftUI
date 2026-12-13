@@ -10,7 +10,7 @@ package class ResolvedStyledText {
     private(set) final var layoutMargins: EdgeInsets // 0xa8
     private(set) final var scaleFactorOverride: CGFloat? // 0xc8
     final let storage: NSAttributedString? // 0xd8
-    private let stylePadding: EdgeInsets // 0xe0
+    final let stylePadding: EdgeInsets // 0xe0
     final let archiveOptions: ArchivedViewInput.Value // 0x100
     private let isCollapsible: Bool // 0x102
     private let features: Text.ResolvedProperties.Features // 0x104

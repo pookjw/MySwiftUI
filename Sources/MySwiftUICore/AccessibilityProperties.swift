@@ -27,6 +27,7 @@ package struct AccessibilityProperties {
         self.label = nil
         self.identifier = nil
         self.traits = nil
+        self.value = nil
         self.visibility = nil
         self.textLayoutProperties = nil
         self.storage = AccessibilityProperties.CustomPropertyStorage(storage: Dictionary(minimumCapacity: capacity))
