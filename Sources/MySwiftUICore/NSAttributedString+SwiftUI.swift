@@ -1,6 +1,7 @@
 // 68D51D45BC7225E72FB030F887E5A492
 internal import UIKit
 private import CoreGraphics
+private import _CoreTextPrivate
 private import UIFoundation
 private import _MySwiftUICoreShims
 private import RenderBox
@@ -9,6 +10,11 @@ extension NSAttributedString {
     static let oversizedScalarsWithoutEmoji: CharacterSet = {
         assertUnimplemented()
     }()
+    
+    static let oversizedScalars: CharacterSet = {
+        assertUnimplemented()
+    }()
+    
     @safe fileprivate static nonisolated(unsafe) let emptyString = NSAttributedString()
     
     final var isDynamic: Bool {
@@ -33,7 +39,180 @@ extension NSAttributedString {
     }
     
     final var maxFontMetrics: NSAttributedString.EncodedFontMetrics {
-        assertUnimplemented()
+        let range = self.string.rangeOfCharacter(
+            from: NSAttributedString.oversizedScalars,
+            options: [],
+            range: nil
+        )
+        
+        var x290x78: CGFloat = 0
+        var x290x80: CGFloat = 0
+        var x290x88: CGFloat = 0
+        var x290x98: CGFloat? = nil
+        let w25 = (range != nil)
+        let w24 = isLinkedOnOrAfter(.v5)
+        var x26 = EdgeInsets.zero
+        
+        unsafe self.enumerateAttribute(
+            .kitFont,
+            in: NSRange(location: 0, length: self.length),
+            options: .longestEffectiveRangeNotRequired
+        ) { attribute, _, _ in
+            // $sSo18NSAttributedStringC7SwiftUIE14maxFontMetricsAbCE07EncodedfG0VvgyypSg_So8_NSRangeVSpy10ObjectiveC8ObjCBoolVGtXEfU_TA
+            /*
+             attribute -> x0
+             x290x78 -> x4 -> x23
+             x290x80 -> x5 -> x22
+             x290x88 -> x6 -> x21
+             x290x98 -> x7 -> x20
+             w25 -> w8 -> x29 + 0x10 -> w25
+             w24 -> w9 -> x29 + 0x11
+             x26 -> x10 -> x29 + 0x18 -> x24
+             */
+            guard let attribute else {
+                return
+            }
+            
+            let ctFont = attribute as! CTFont
+            let d9 = CTFontGetAscent(ctFont)
+            let d8 = CTFontGetDescent(ctFont)
+            var d10 = x290x78
+            var d0 = CTFontGetCapHeight(ctFont)
+            d0 = (d10 <= d0) ? d0 : d10
+            x290x78 = d0
+            d0 = x290x80
+            d0 = (d0 <= d9) ? d9 : d0
+            x290x80 = d0
+            d0 = x290x88
+            d0 = (d0 <= d8) ? d8 : d0
+            x290x88 = d0
+            
+            if let x290x98 {
+                d10 = x290x98
+                d0 = CTFontGetLeading(ctFont)
+                d0 = (d10 <= d0) ? d0 : d10
+            } else {
+                d0 = CTFontGetLeading(ctFont)
+            }
+            
+            // <+336>
+            x290x98 = d0
+            
+            var sp0x20: CGFloat = 0
+            var sp0x28: CGFloat = 0
+            var sp0x10: CGFloat = 0
+            var sp0x18: CGFloat = 0
+            
+            let flag: Bool
+            if !w25 {
+                let traits = CTFontGetSymbolicTraits(ctFont)
+                
+                if traits.contains(.italicTrait) {
+                    // <+428>
+                    flag = true
+                } else {
+                    d0 = CTFontGetWeight(ctFont)
+                    let d1 = CGFloat(bitPattern: 0x3fe1eb8520000000)
+                    
+                    if d1 < d0 {
+                        // <+428>
+                        flag = true
+                    } else {
+                        let w8 = (traits.rawValue & 0xf0000000)
+                        if w8 == 0xa0000000 {
+                            // <+428>
+                            flag = true
+                        } else if w8 == 0x90000000 {
+                            // <+428>
+                            flag = true
+                        } else {
+                            // <+540>
+                            flag = false
+                        }
+                    }
+                }
+            } else {
+                // <+428>
+                flag = true
+            }
+            
+            if flag {
+                // <+428>
+                let result = unsafe CTFontGetLanguageAwareOutsets(
+                    ctFont,
+                    &sp0x20,
+                    &sp0x28,
+                    &sp0x10,
+                    &sp0x18
+                )
+                
+                if result {
+                    // <+456>
+                    d0 = sp0x20
+                    var d2 = x26.top
+                    var d1 = x26.leading
+                    d0 = (d1 <= d0) ? d0 : d1
+                    d1 = sp0x10
+                    let d4 = x26.bottom
+                    var d3 = x26.trailing
+                    d1 = (d3 <= d1) ? d1 : d3
+                    d3 = sp0x28
+                    d2 = (d2 <= d3) ? d3 : d2
+                    x26.top = d2
+                    x26.leading = d0
+                    d0 = sp0x18
+                    d0 = (d4 <= d0) ? d0 : d4
+                    x26.trailing = d1
+                    x26.bottom = d0
+                    return
+                } else {
+                    // <+540>
+                }
+            } else {
+                // <+540>
+            }
+            
+            // <+540>
+            guard w24 && !CTFontIsSystemUIFont(ctFont) else {
+                return
+            }
+            
+            var sp = d8
+            var sp0x8 = d9
+            let result = unsafe CTFontGetClippingMetrics(ctFont, &sp0x8, &sp)
+            
+            guard result else {
+                return
+            }
+            
+            d0 = x26.top
+            var d1 = sp0x8
+            d1 = d1 - d9
+            let d2: CGFloat = 0
+            d1 = (d1 >= 0) ? d1 : d2
+            d0 = (d0 <= d1) ? d1 : d0
+            x26.top = d0
+            d0 = x26.bottom
+            d1 = sp
+            d1 = d1 - d8
+            d1 = (d1 >= 0) ? d1 : d2
+            d0 = (d0 <= d1) ? d1 : d0
+            x26.bottom = d0
+        }
+        
+        // <+732>
+        let d9 = x290x80
+        let d8 = x290x78
+        let d10 = x290x88
+        let d11 = x290x98
+        
+        return NSAttributedString.EncodedFontMetrics(
+            capHeight: d8,
+            ascender: d9,
+            descender: -d10,
+            leading: d11 ?? 0,
+            outsets: x26
+        )
     }
     
     final func oversizedDrawingMargin(from: CharacterSet) -> EdgeInsets {

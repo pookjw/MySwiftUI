@@ -6,6 +6,9 @@ CF_ASSUME_NONNULL_BEGIN
 
 CT_EXPORT CGFloat CTFontGetWeight(CTFontRef font);
 CT_EXPORT CFStringRef _Nullable CTFontCopyTallestTextStyleLanguageForString(CFStringRef);
+CT_EXPORT BOOL CTFontGetLanguageAwareOutsets(CTFontRef font, CGFloat * _Nullable, CGFloat * _Nullable, CGFloat * _Nullable, CGFloat * _Nullable);
+CT_EXPORT BOOL CTFontIsSystemUIFont(CTFontRef font);
+CT_EXPORT BOOL CTFontGetClippingMetrics(CTFontRef font, CGFloat * _Nullable, CGFloat * _Nullable);
 
 CF_ASSUME_NONNULL_END
 CF_EXTERN_C_END
