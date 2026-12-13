@@ -9,13 +9,13 @@ extension DisplayList {
     }
     
     struct InterpolatorLayer {
-        private var contents: DisplayList.InterpolatorLayer.Contents // 0x0
-        private var removed: [DisplayList.InterpolatorLayer.Removed] // 0x38
-        private var time: Time // 0x40
-        private var renderer: DisplayList.GraphicsRenderer? // 0x48
-        private(set) var contentSeed: DisplayList.Seed // 0x50
-        private var supportsVFD: Bool // 0x52
-        private var needsUpdate: Bool // 0x53
+        private var contents = DisplayList.InterpolatorLayer.Contents() // 0x0
+        private var removed: [DisplayList.InterpolatorLayer.Removed] = [] // 0x38
+        private var time = Time.zero // 0x40
+        private var renderer: DisplayList.GraphicsRenderer? = nil // 0x48
+        private(set) var contentSeed = DisplayList.Seed() // 0x50
+        private var supportsVFD: Bool = false // 0x52
+        private var needsUpdate: Bool = false // 0x53
         
         mutating func setDisplayList(_ list: DisplayList, origin: CGPoint) {
             assertUnimplemented()
@@ -118,11 +118,11 @@ extension DisplayList.InterpolatorLayer {
     }
     
     fileprivate struct Contents {
-        private var list: DisplayList
-        private var origin: CGPoint
-        private var rbList: RBDisplayList
-        private var nextTime: Time
-        var numericValue: Float?
+        private var list = DisplayList()
+        private var origin = CGPoint.zero
+        private var rbList: (any RBDisplayListContents)? = nil
+        private var nextTime = Time.infinity
+        var numericValue: Float? = nil
         
         func render(at time: Time, renderer: inout DisplayList.GraphicsRenderer?, storage: inout RBDisplayList?, contentsScale: Float) -> Bool {
             assertUnimplemented()

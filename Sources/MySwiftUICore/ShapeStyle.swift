@@ -188,7 +188,48 @@ final class _ShapeStyle_InterpolatorGroup : DisplayList.InterpolatorGroup {
     fileprivate var cursor: Int32 // 0x38
     
     fileprivate func addLayer(id: _ShapeStyle_LayerID, style: _ShapeStyle_Pack.Style?) -> _ShapeStyle_InterpolatorGroup.AddLayerResult {
-        assertUnimplemented()
+        let cursor = self.cursor
+        self.cursor = cursor &+ 1
+        
+        if self.layers.endIndex <= Int(cursor) {
+            // <+580>
+            let serial = self.serial
+            self.serial &+= 1
+            
+            let layer = _ShapeStyle_InterpolatorGroup.Layer(
+                id: id,
+                serial: serial,
+                style: style,
+                state: DisplayList.InterpolatorLayer(),
+                isRemoved: false
+            )
+            
+            self.layers.append(layer)
+            
+            return .unknown0((group: self, serial: serial))
+        } else {
+            // <+140>
+            let serial = self.layers[Int(cursor)].serial
+            
+            if self.layers[Int(cursor)].id == id {
+                // <+252>
+                self.layers[Int(cursor)].style = style
+                self.layers[Int(cursor)].isRemoved = false
+                
+                return .unknown0((group: self, serial: serial))
+            } else {
+                // <+932>
+                self.layers[Int(cursor)].isRemoved = true
+                
+                return .unknown1(
+                    style: self.layers[Int(cursor)].style,
+                    interpolatorData: (
+                        group: self,
+                        serial: serial
+                    )
+                )
+            }
+        }
     }
     
     override func reset() {
@@ -275,15 +316,11 @@ final class _ShapeStyle_InterpolatorGroup : DisplayList.InterpolatorGroup {
 
 extension _ShapeStyle_InterpolatorGroup {
     fileprivate struct Layer {
-        private let id: _ShapeStyle_LayerID // 0x0
+        let id: _ShapeStyle_LayerID // 0x0
         let serial: UInt32 // 0x14
-        private(set) var style: _ShapeStyle_Pack.Style? // 0x18
+        var style: _ShapeStyle_Pack.Style? // 0x18
         var state: DisplayList.InterpolatorLayer // 0x90
-        fileprivate var isRemoved: Bool // 0xe4
-        
-        mutating func addLayer(id: _ShapeStyle_LayerID, style: _ShapeStyle_Pack.Style?) -> _ShapeStyle_InterpolatorGroup.AddLayerResult {
-            assertUnimplemented()
-        }
+        var isRemoved: Bool // 0xe4
     }
     
     // nominal type descriptor가 없음
@@ -1427,7 +1464,7 @@ extension _ShapeStyle_RenderedLayers {
     }
 }
 
-enum _ShapeStyle_LayerID {
+enum _ShapeStyle_LayerID : Equatable {
     case styled(_ShapeStyle_Name, UInt16)
     case customStyle(UInt32)
     case named(String?)
