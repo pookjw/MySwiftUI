@@ -80,7 +80,11 @@ exports:
     _RBImageMakeCGImage,
     _RBImageMakeIOSurface,
     _RBColorWhite,
-    _RBColorInvalidComponent ]
+    _RBColorInvalidComponent,
+    _RBDrawingStateFromCGContext,
+    _RBDrawingStateGetTransition,
+    _RBDrawingStateSetTransition,
+    _RBDrawingStateSetAttribute ]
     objc-classes:         [ RBDisplayList,
     RBShape,
     RBFill,

@@ -7,9 +7,7 @@ struct PopoverPresentation {
 
 extension PopoverPresentation {
     struct Key : HostPreferenceKey {
-        static var defaultValue: [PopoverPresentation] {
-            return []
-        }
+        static let defaultValue: [PopoverPresentation] = []
         
         static func reduce(value: inout [PopoverPresentation], nextValue: () -> [PopoverPresentation]) {
             assertUnimplemented()

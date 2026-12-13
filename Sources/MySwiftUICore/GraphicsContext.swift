@@ -32,8 +32,8 @@ internal import _QuartzCorePrivate
             let shared = other.shared
             
             if shared.colorSpace != state.defaultColorSpace {
-                self.shared = GraphicsContext.Storage.Shared(
-                    list: state.displayList,
+                self.shared = unsafe GraphicsContext.Storage.Shared(
+                    list: state.displayList.unsafelyUnwrapped,
                     environment: other.environmentOverride ?? shared._environment
                 )
             } else {
@@ -52,8 +52,8 @@ internal import _QuartzCorePrivate
             let shared = other.shared
             
             if shared.colorSpace != state.defaultColorSpace {
-                self.shared = GraphicsContext.Storage.Shared(
-                    list: state.displayList,
+                self.shared = unsafe GraphicsContext.Storage.Shared(
+                    list: state.displayList.unsafelyUnwrapped,
                     environment: other.environmentOverride ?? shared._environment
                 )
             } else {

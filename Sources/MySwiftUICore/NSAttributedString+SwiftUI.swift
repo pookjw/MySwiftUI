@@ -2,6 +2,8 @@
 internal import UIKit
 private import CoreGraphics
 private import UIFoundation
+private import _MySwiftUICoreShims
+private import RenderBox
 
 extension NSAttributedString {
     static let oversizedScalarsWithoutEmoji: CharacterSet = {
@@ -785,8 +787,257 @@ extension ResolvedStyledText {
             return nil
         }
         
-        override func draw(in: CGRect, with: CGSize, applyingMarginOffsets: Bool, containsResolvable: Bool, context: TextDrawingContext, renderer: TextRendererBoxBase?) {
-            assertUnimplemented()
+        override func draw(
+            in rect: CGRect,
+            with size: CGSize,
+            applyingMarginOffsets: Bool,
+            containsResolvable: Bool,
+            context: TextDrawingContext,
+            renderer: TextRendererBoxBase?
+        ) {
+            guard let storage else {
+                return
+            }
+            
+            var d9 = size.height
+            var d10 = size.width
+            var d11 = rect.origin.y
+            var d8 = rect.origin.x
+            
+            var d13 = self.layoutMargins.top
+            let d14 = self.layoutMargins.leading
+            let d15 = self.layoutMargins.bottom
+            var d12 = self.layoutMargins.trailing
+            
+            // sp + 0xd0
+            let metrics = self.cache.metrics(
+                requestedSize: CGSize(width: d10, height: d9),
+                layoutMargins: EdgeInsets(
+                    top: d13,
+                    leading: d14,
+                    bottom: d15,
+                    trailing: d12
+                ),
+                wantsNumberOfLineFragments: false,
+                context: .shared
+            )
+            
+            if let scaleFactorOverride {
+                d9 = scaleFactorOverride
+            } else {
+                let d0 = self.layoutProperties.minScaleFactor
+                d9 = 1
+                
+                if !(d0 == d9) {
+                    d9 = metrics.scale
+                }
+            }
+            
+            // <+296>
+            var d0: CGFloat = 1
+            var kitCache: AnyObject? = nil
+            
+            if !(d9 != d0) && !containsResolvable {
+                // <+316>
+                kitCache = self.cache.kitCache
+            }
+            
+            d12 = metrics.size.width
+            d10 = metrics.size.height
+            d0 = metrics.baselineAdjustment
+            d11 = d11 + d0
+            
+            d0 = self.layoutProperties.bodyHeadOutdent
+            d13 = d12 + d0
+            
+            if applyingMarginOffsets {
+                let rect = CGRect(x: d8, y: d11, width: d13, height: d10)
+                    .inset(by: self.layoutMargins)
+                d8 = rect.origin.x
+                d11 = rect.origin.y
+                d13 = rect.size.width
+                d10 = rect.size.height
+                var d1 = self.drawingMargins.leading
+                d0 = self.layoutMargins.leading
+                d0 = d1 - d0
+                d8 = d8 + d0
+                d0 = self.drawingMargins.top
+                d1 = self.layoutMargins.top
+                d0 = d0 - d1
+                d11 = d11 + d0
+            }
+            
+            // <+452>
+            if !self.cache.drawWithRequestedWidth || !(metrics.requestedWidth != .infinity) {
+                // <+484>
+                d12 = d13
+                // <+488>
+            } else {
+                d12 = metrics.requestedWidth
+                
+                // <+1540>
+                let w9 = self.layoutProperties.multilineTextAlignment
+                let w8 = self.layoutProperties.layoutDirection
+                
+                if w9 == .leading {
+                    // <+1588>
+                    d0 = 0
+                    
+                    if w8 != .rightToLeft {
+                        // <+1604>
+                    } else {
+                        d0 = d13 - d12
+                    }
+                    
+                    // <+1604>
+                } else if w9 != .center {
+                    // <+1612>
+                    d0 = 0
+                    if w8 != .leftToRight {
+                        // <+1604>
+                    } else {
+                        d0 = d13 - d12
+                    }
+                    
+                    // <+1604>
+                } else {
+                    d0 = d13 - d12
+                    let d1: CGFloat = 0.5
+                    d0 = d0 * d1
+                    // <+1604>
+                }
+                
+                // <+1604>
+                d8 = d8 + d0
+                // <+488>
+            }
+            
+            let displayList: RBDisplayList?
+            let handler: ((RBDrawingState, Int) -> Void)?
+            if
+                let context = CoreGraphicsContext.current(),
+                let cgContext = context.cgContext,
+                let drawingState = unsafe RBDrawingState.fromCGContext(cgContext, nil, nil),
+                let _displayList = drawingState.displayList
+            {
+                // <+608>
+                handler = _displayList.cgStyleHandler
+                displayList = _displayList
+                
+                // <+1628>
+                let transitions = self.transitions
+                if !transitions.isEmpty {
+                    let layoutDirection = self.layoutProperties.layoutDirection
+                    let transitionStyle = self.layoutProperties.transitionStyle
+                    
+                    let handler: (RBDrawingState, Int) -> Void = { drawingState, index in
+                        // $s7SwiftUI18ResolvedStyledTextC14cgStyleHandlerySo14RBDrawingStatea_SitcSgvgyAF_SitcfU_TA
+                        guard transitions.indices.contains(index) else {
+                            return
+                        }
+                        
+                        var transition = transitions[index].transition
+                        
+                        transition.applyEnvironmentValues(
+                            style: transitionStyle,
+                            layoutDirection: layoutDirection
+                        )
+                        
+                        let rbTransition = transition.rbTransition
+                        RBDrawingStateSetTransition(drawingState, rbTransition)
+                        
+                        // <+192>
+                        if
+                            case .named(let namedTransition) = transition.storage,
+                            case .numericText(let configuration) = namedTransition.name,
+                            case .automatic(let value) = configuration.direction
+                        {
+                            drawingState.setAttribute(value: value as NSNumber, type: .unknown0)
+                        }
+                    }
+                    
+                    _displayList.cgStyleHandler = handler
+                } else {
+                    _displayList.cgStyleHandler = nil
+                }
+                
+                // <+684>
+            } else {
+                displayList = nil
+                handler = nil
+                // <+684>
+            }
+            
+            // <+684>
+            let lineLimit = self.layoutProperties.lineLimit
+            var sp0x6f = false
+            
+            unsafe storage.enumerateAttribute(
+                .kitLink,
+                in: NSRange(location: 0, length: storage.length),
+                options: []
+            ) { attribute, _, stop in
+                // $sSo18NSAttributedStringC7SwiftUIE17hasLinkAttributesSbvgyypSg_So8_NSRangeVSpy10ObjectiveC8ObjCBoolVGtXEfU_TA
+                /*
+                 attribute -> x0 -> x28
+                 sp0x6f -> x29 - 0x80
+                 stop -> x29 - 0x78
+                 */
+                // <+308>
+                if URL(urlValue: attribute) != nil {
+                    sp0x6f = true
+                    unsafe stop.pointee = true
+                }
+            }
+            
+            // <+984>
+            context.$ctx.access { ctx in
+                ctx.minimumScaleFactor = 0
+                ctx.scaledLineHeight = 0
+                ctx.scaledBaselineOffset = 0
+                
+                if let lineLimit {
+                    ctx.maximumNumberOfLines = UInt((lineLimit > 1) ? lineLimit : 1)
+                } else {
+                    ctx.maximumNumberOfLines = 0
+                }
+                
+                ctx.cachesLayout = true
+                ctx.layout = kitCache
+                ctx.wantsNumberOfLineFragments = false
+                ctx.activeRenderers = sp0x6f ? 8 : 0
+                
+                ctx.linkTextAttributesProvider = { attributes, index in
+                    // $s7SwiftUI18TextDrawingContextC010withStringdE014minScaleFactor9lineLimit8kitCache18useNSLayoutManager2dox12CoreGraphics7CGFloatV_SiSgyXlSgSbxSo08NSStringdE0CXEtlFxAPzXEfU_SDySo012NSAttributedG3KeyaypGSgAT_SitcfU0_
+                    var attributes = attributes ?? [:]
+                    attributes.removeValue(forKey: .kitForegroundColor)
+                    return attributes
+                }
+                
+                d0 = 1
+                
+                let _stroage: NSAttributedString
+                if d9 == d0 {
+                    _stroage = storage
+                } else {
+                    // <+1220>
+                    _stroage = storage._ui_attributedSubstring(
+                        from: NSRange(location: 0, length: storage.length),
+                        scaledByScaleFactor: d9
+                    )
+                }
+                
+                // <+1264>
+                _stroage.draw(
+                    with: CGRect(x: d8, y: d11, width: d12, height: d10),
+                    options: NSStringDrawingOptions(rawValue: 0x00100001),
+                    context: ctx
+                )
+            }
+            
+            if let displayList {
+                displayList.cgStyleHandler = handler
+            }
         }
         
         override func linkURL(at location: CGPoint, in size: CGSize) -> URL? {

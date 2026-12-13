@@ -6,13 +6,14 @@
 #import <RenderBox/RBPlaceholderStyle.h>
 #import <RenderBox/RBAnimation.h>
 #import <RenderBox/RBShape.h>
+#import <RenderBox/RBTransition.h>
 
 NS_ASSUME_NONNULL_BEGIN
 
 RB_EXTERN void RBDrawingStateTranslateCTM(RBDrawingState, CGFloat tx, CGFloat ty) NS_SWIFT_NAME(RBDrawingState.translateCTM(self:tx:ty:));
 RB_EXTERN RBDrawingState RBDrawingStateInit(RBDrawingState) NS_SWIFT_NAME(RBDrawingState.initialize(_:));
 RB_EXTERN RBColorSpace RBDrawingStateGetDefaultColorSpace(RBDrawingState) NS_SWIFT_NAME(getter:RBDrawingState.defaultColorSpace(self:));
-RB_EXTERN RBDisplayList * RBDrawingStateGetDisplayList(RBDrawingState) NS_SWIFT_NAME(getter:RBDrawingState.displayList(self:));
+RB_EXTERN RBDisplayList * _Nullable RBDrawingStateGetDisplayList(RBDrawingState) NS_SWIFT_NAME(getter:RBDrawingState.displayList(self:));
 RB_EXTERN void RBDrawingStateScaleCTM(RBDrawingState, CGFloat sx, CGFloat sy) NS_SWIFT_NAME(RBDrawingState.scaleCTM(self:sx:sy:));
 RB_EXTERN void RBDrawingStateDrawShape(RBDrawingState, RBShape *, RBFill *, RBBlendMode, float) NS_SWIFT_NAME(RBDrawingState.drawShape(self:shape:fill:blendMode:opacity:));
 RB_EXTERN void RBDrawingStateClipShape(RBDrawingState, RBShape *, RBRenderingMode) NS_SWIFT_NAME(RBDrawingState.clipShape(self:_:renderingMode:));
@@ -57,5 +58,10 @@ RB_EXTERN void RBDrawingStateAddPlaceholderStyle(RBDrawingState, id<RBPlaceholde
 RB_EXTERN void RBDrawingStateAddAnimationStyle(RBDrawingState, RBAnimation * _Nullable, RBUUID) NS_SWIFT_NAME(RBDrawingState.addAnimationStyle(self:_:uuid:));
 RB_EXTERN void RBDrawingStateAddAffineTransformStyle(RBDrawingState, const CGAffineTransform *) NS_SWIFT_NAME(RBDrawingState.addAffineTransformStyle(self:transform:));
 RB_EXTERN void RBDrawingStateClipShape2(RBDrawingState, RBShape *, RBClipFlags, float opacity) NS_SWIFT_NAME(RBDrawingState.clipShape2(self:shape:flags:opacity:));
+RB_EXTERN RBDrawingState _Nullable RBDrawingStateFromCGContext(CGContextRef, float * _Nullable , RBBlendMode * _Nullable) NS_SWIFT_NAME(RBDrawingState.fromCGContext(_:_:_:));
+RB_EXTERN RBTransition * _Nullable RBDrawingStateGetTransition(RBDrawingState) NS_SWIFT_NAME(getter:RBDrawingState.transition(self:));
+// nonmutating set 정의가 안 되어 NS_SWIFT_NAME로 표기할 수 없음
+RB_EXTERN void RBDrawingStateSetTransition(RBDrawingState, RBTransition * _Nullable);
+RB_EXTERN void RBDrawingStateSetAttribute(RBDrawingState, id _Nullable, RBDrawingStateAttributeType) NS_SWIFT_NAME(RBDrawingState.setAttribute(self:value:type:));
 
 NS_ASSUME_NONNULL_END

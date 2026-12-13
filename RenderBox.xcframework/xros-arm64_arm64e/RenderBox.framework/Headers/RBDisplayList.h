@@ -11,6 +11,7 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic) CGFloat deviceScale;
 @property (nonatomic, readonly) CGRect boundingRect;
 @property (nonatomic) RBColorSpace defaultColorSpace;
+@property (copy, nonatomic, nullable) void (^CGStyleHandler)(RBDrawingState, NSInteger);
 - (CGContextRef)beginCGContextWithAlpha:(float)alpha;
 - (void)endCGContext;
 - (id<RBDisplayListContents>)moveContents NS_RETURNS_RETAINED;

@@ -399,6 +399,10 @@ typedef NS_OPTIONS(unsigned int, RBCustomShaderFlags) {
     RBCustomShaderFlagsUnknown1 = (1 << 1)
 };
 
+typedef NS_ENUM(unsigned int, RBDrawingStateAttributeType) {
+    RBDrawingStateAttributeTypeUnknown0 = 0
+};
+
 typedef struct RBImage {
     const uint32_t type;
     const void * _Nullable data;

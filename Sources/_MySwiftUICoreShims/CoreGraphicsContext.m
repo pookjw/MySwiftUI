@@ -1,19 +1,39 @@
 #import "include/CoreGraphicsContext.h"
+#include <objc/runtime.h>
+#include "include/CoreTextGraphicsContextProvider.h"
 
 static thread_local MySwiftUI_CoreGraphicsContext * _Nullable _current = nil;
+static IMP _Nullable _pushContextIMP = NULL;
+static IMP _Nullable _popContextIMP = NULL;
 
 @implementation MySwiftUI_CoreGraphicsContext {
     MySwiftUI_CoreGraphicsContext * _Nullable _next;
-    CGContextRef _ctx;
+    CGContextRef _Nullable _ctx;
 }
 @synthesize CGContext = _ctx;
 
-+ (MySwiftUI_CoreGraphicsContext *)current {
++ (MySwiftUI_CoreGraphicsContext * _Nullable)current {
     return _current;
 }
 
 - (instancetype)initWithCGContext:(CGContextRef)context {
-    abort();
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+        Class rendererCls = NSClassFromString(@"UIGraphicsRenderer");
+        if (rendererCls == Nil) {
+            [MySwiftUI_CoreTextGraphicsContextProvider sharedProvider];
+            return;
+        }
+        
+        _pushContextIMP = [rendererCls instanceMethodForSelector:@selector(pushContext:)];
+        _popContextIMP = [rendererCls instanceMethodForSelector:@selector(popContext:)];
+    });
+    
+    if (self = [super init]) {
+        self->_ctx = context;
+    }
+    
+    return self;
 }
 
 - (BOOL)__createsImages {

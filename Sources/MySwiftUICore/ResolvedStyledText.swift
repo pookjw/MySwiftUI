@@ -8,14 +8,14 @@ internal import RenderBox
 package class ResolvedStyledText {
     package private(set) final var layoutProperties: TextLayoutProperties // 0x10
     private(set) final var layoutMargins: EdgeInsets // 0xa8
-    private var scaleFactorOverride: CGFloat? // 0xc8
+    private(set) final var scaleFactorOverride: CGFloat? // 0xc8
     final let storage: NSAttributedString? // 0xd8
     private let stylePadding: EdgeInsets // 0xe0
     final let archiveOptions: ArchivedViewInput.Value // 0x100
     private let isCollapsible: Bool // 0x102
     private let features: Text.ResolvedProperties.Features // 0x104
     final let styles: [_ShapeStyle_Pack.Style] // 0x108
-    private let transitions: [Text.ResolvedProperties.Transition] // 0x110
+    final let transitions: [Text.ResolvedProperties.Transition] // 0x110
     private let links: Text.ResolvedProperties.Links // 0x118
     final var _computedMaxFontMetrics: NSAttributedString.EncodedFontMetrics? // 0x120
     
@@ -126,7 +126,7 @@ package class ResolvedStyledText {
         assertUnimplemented()
     }
     
-    func draw(in: CGRect, with: CGSize, applyingMarginOffsets: Bool, containsResolvable: Bool, context: TextDrawingContext, renderer: TextRendererBoxBase?) {
+    func draw(in rect: CGRect, with size: CGSize, applyingMarginOffsets: Bool, containsResolvable: Bool, context: TextDrawingContext, renderer: TextRendererBoxBase?) {
         assertUnimplemented()
     }
     
