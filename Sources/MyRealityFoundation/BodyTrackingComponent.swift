@@ -81,6 +81,10 @@ public struct BodyTrackingComponent : Component, Equatable {
     }
 }
 
+@available(iOS 13.0, macCatalyst 14.0, *)
+@available(macOS, unavailable, introduced: 26.0)
+@available(visionOS, unavailable, introduced: 1.0)
+@available(tvOS, unavailable, introduced: 26.0)
 @_spi(Internal) extension BodyTrackingComponent : CustomReflectable {
     public var customMirror: Mirror {
         assertUnimplemented()

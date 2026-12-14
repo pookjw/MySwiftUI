@@ -9,13 +9,13 @@ package struct TypesettingConfiguration : Equatable {
     package internal(set) var language: TypesettingLanguage = .automatic // 0x0
     private(set) var languageAwareLineHeightRatio: TypesettingLanguageAwareLineHeightRatio = .automatic // 0x14 (offset field)
     
-    init(language: TypesettingLanguage = .automatic, languageAwareLineHeightRatio: TypesettingLanguageAwareLineHeightRatio = .automatic) {
+    package init(language: TypesettingLanguage = .automatic, languageAwareLineHeightRatio: TypesettingLanguageAwareLineHeightRatio = .automatic) {
         self.language = language
         self.languageAwareLineHeightRatio = languageAwareLineHeightRatio
     }
 }
 
-struct TypesettingLanguageAwareLineHeightRatio {
+package struct TypesettingLanguageAwareLineHeightRatio {
     private(set) var storage: TypesettingLanguageAwareLineHeightRatio.Storage
     
     static var automatic: TypesettingLanguageAwareLineHeightRatio {

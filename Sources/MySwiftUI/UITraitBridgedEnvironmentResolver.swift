@@ -6,6 +6,7 @@ package import UIKit
 
 struct UITraitBridgedEnvironmentResolver : BridgedEnvironmentResolver {
     static func read<T : EnvironmentKey>(for key: T.Type, from environment: EnvironmentValues) -> T.Value {
+        // Casting 오류가 뜬다면 그 Type에 UITraitBridgedEnvironmentKey의 conform 누락
         let casted = key as! (any _UIKitShims::UITraitBridgedEnvironmentKey.Type)
         return environment.getBridgedValue(for: casted) as! T.Value
     }
@@ -59,11 +60,41 @@ extension PointScaleKey : _UIKitShims::UITraitBridgedEnvironmentKey {
     }
 }
 
+extension TypesettingConfigurationKey : _UIKitShims::UITraitBridgedEnvironmentKey {
+    package static func read(from traitCollection: UITraitCollection) -> TypesettingConfiguration {
+        if let language = traitCollection.typesettingLanguage {
+            // <+324>
+            let typesettingLanguage = TypesettingLanguage.explicit(language)
+            return TypesettingConfiguration(language: typesettingLanguage)
+        } else {
+            // <+280>
+            return TypesettingConfiguration(language: .automatic)
+        }
+    }
+    
+    package static func write(to traits: inout UIMutableTraits, value: TypesettingConfiguration) {
+        /*
+         traits -> x0 -> x29 - 0x58
+         value -> x1 -> x20
+         */
+        // <+264>
+        switch value.language.storage {
+        case .explicit(let language, _):
+            traits.typesettingLanguage = language
+        case .automatic, .contentAware:
+            traits.typesettingLanguage = nil
+        }
+    }
+}
+
 fileprivate struct UITraitBridgedEnvironmentPropertyKeyLookup<T : _UIKitShims::UITraitBridgedEnvironmentKey> : PropertyKeyLookup {
     typealias Primary = EnvironmentPropertyKey<T>
     typealias Secondary = EnvironmentPropertyKey<InheritedTraitCollectionKey>
     
     static func lookup(in value: UITraitCollection?) -> Primary.Value? {
-        return value.map { T.read(from: $0) }
+        return value.map { traitCollection in
+            // $s7SwiftUI42UITraitBridgedEnvironmentPropertyKeyLookup33_859636D0EA4E0B7C4D7D1B41B613A4D5LLV6lookup2in5ValueQzSgSo0C10CollectionCSg_tFZAhKcfu_TA
+            return T.read(from: traitCollection)
+        }
     }
 }
