@@ -406,15 +406,15 @@ extension Material {
     }
     
     package static var modal: Material {
-        fatalError()
+        fatalError("unsupported platform")
     }
     
     package static var toolbarButton: Material {
-        fatalError()
+        fatalError("unsupported platform")
     }
     
     package static func _intelligenceLightSource(prefersAudioReactivity: Bool) -> Material {
-        fatalError()
+        return Material(.intelligenceLightSource_Unreactive)
     }
 }
 

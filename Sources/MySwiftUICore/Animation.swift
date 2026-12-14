@@ -1030,9 +1030,6 @@ final class AnimatorState<Value : VectorArithmetic> {
          isLogicallyComplete -> w0 -> w20
          environment -> x1 -> x28
          */
-        let d0 = time
-        let d8 = d0
-        
         // <+180>
         if !self.isLogicallyComplete && isLogicallyComplete {
             // <+200>

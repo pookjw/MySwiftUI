@@ -79,6 +79,19 @@ extension EnvironmentValues {
         return provider.providers.fallbackFont ?? DefaultFallbackFontProvider.self
     }
     
+    var bridgedEnvironmentResolver: (any BridgedEnvironmentResolver.Type)? {
+        assertUnimplemented()
+    }
+    
+    subscript<K>(key: K.Type) -> K.Value where K : BridgedEnvironmentKey {
+        get {
+            assertUnimplemented()
+        }
+        set {
+            assertUnimplemented()
+        }
+    }
+    
     fileprivate struct CorePlatfromProvidersDefinitionKey : EnvironmentKey {
         static let defaultValue: CorePlatformProvidersDefinition.Type = CorePlatformProvidersDefinition.self
     }

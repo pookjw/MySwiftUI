@@ -21,31 +21,8 @@ internal import UIKit
         assertUnimplemented()
     }
     
-    init(host: (any ViewRendererHost)?, isShown: Bool, seed: VersionSeed, alertController: PlatformAlertController?, lastEnvironment: EnvironmentValues, lastPresentation: T?, isChangingIdentity: Bool, style: UIAlertController.Style) {
-        self.host = host
-        self.isShown = isShown
-        self.seed = seed
-        self.alertController = alertController
-        self.lastEnvironment = lastEnvironment
-        self.lastPresentation = lastPresentation
-        self.isChangingIdentity = isChangingIdentity
-        self.style = style
-        super.init()
-    }
-    
     func addPreferences(to viewGraph: ViewGraph) {
         if style == .actionSheet {
-            viewGraph.addPreference(ActionSheet.Presentation.Key.self)
-        } else {
-            viewGraph.addPreference(Alert.Presentation.Key.self)
-        }
-    }
-    
-    // inlined from $s7SwiftUI14_UIHostingViewC04rootD0ACyxGx_tcfcTf4gn_n
-    // 원래 없음
-    @inlinable
-    func addPreferences(to viewGraph: ViewGraph, isActionSheet: Bool) {
-        if isActionSheet {
             viewGraph.addPreference(ActionSheet.Presentation.Key.self)
         } else {
             viewGraph.addPreference(Alert.Presentation.Key.self)
@@ -58,6 +35,7 @@ internal import UIKit
         
         if
             let lastPresentation,
+            !isChangingIdentity,
             let alertController
         {
             alertController.update(for: lastPresentation, with: environment, environmentChanged: true)

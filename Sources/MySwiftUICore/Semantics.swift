@@ -102,6 +102,17 @@ extension Semantics {
             }
         }
         
+        static func setTestEnabled(_ enabled: Bool) {
+            let defaults = EnableUnifiedLayoutFeature.defaults
+            EnableUnifiedLayoutFeature.cachedValue = nil
+            
+            if enabled {
+                defaults.setValue(true, forKey: EnableUnifiedLayoutFeature.key)
+            } else {
+                defaults.removeObject(forKey: EnableUnifiedLayoutFeature.key)
+            }
+        }
+        
         package init() {}
         
         // TODO
