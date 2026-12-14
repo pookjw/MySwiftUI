@@ -1,3 +1,5 @@
+private import _DarwinFoundation1
+
 @available(iOS 15.0, macOS 12.0, tvOS 15.0, watchOS 8.0, *)
 @frozen public struct ColorMatrix : Equatable {
     public var r1: Float = 1, r2: Float = 0, r3: Float = 0, r4: Float = 0, r5: Float = 0
@@ -127,7 +129,139 @@ extension _ColorMatrix {
     }
     
     init(colorMultiply color: Color.Resolved, premultiplied: Bool = false) {
-        assertUnimplemented()
+        var s0 = color.linearRed
+        var s1 = color.linearGreen
+        var s2 = color.linearBlue
+        var s3 = color.opacity
+        let s8 = s3
+        let s9 = s2
+        let s11 = s1
+        let s10 = s0
+        
+        s0 = -s0
+        s0 = (s10 > 0) ? s10 : s0
+        s1 = Float(bitPattern: 0x3b4d2e1c)
+        
+        var s12: Float
+        if s0 <= s1 {
+            // <+144>
+            s1 = Float(bitPattern: 0x414eb852)
+            s12 = s0 * s1
+            // <+160>
+        } else {
+            // <+80>
+            s12 = 1
+            
+            if s0 == s12 {
+                // <+160>
+            } else {
+                // <+92>
+                s1 = Float(bitPattern: 0x3ed55555)
+                s0 = powf(s0, s1)
+                s1 = Float(bitPattern: 0x3f870a3d)
+                s0 = s0 * s1
+                s1 = Float(bitPattern: 0xbd6147ae)
+                s12 = s0 + s1
+                // <+160>
+            }
+            
+            // <+160>
+        }
+        
+        // <+160>
+        s0 = -s11
+        s0 = (s11 > 0) ? s11 : s0
+        s1 = Float(bitPattern: 0x3b4d2e1c)
+        
+        var s13: Float
+        if s0 <= s1 {
+            // <+256>
+            s1 = Float(bitPattern: 0x414eb852)
+            s13 = s0 * s1
+            // <+272>
+        } else {
+            // <+192>
+            s13 = 1
+            
+            if s0 == s13 {
+                // <+272>
+            } else {
+                // <+204>
+                s1 = Float(bitPattern: 0x3ed55555)
+                s0 = powf(s0, s1)
+                s1 = Float(bitPattern: 0x3f870a3d)
+                s0 = s0 * s1
+                s1 = Float(bitPattern: 0xbd6147ae)
+                s13 = s0 + s1
+                // <+272>
+            }
+            
+            // <+272>
+        }
+        
+        // <+272>
+        s0 = -s9
+        s0 = (s9 > 0) ? s9 : s0
+        s1 = Float(bitPattern: 0x3b4d2e1c)
+        
+        if s0 <= s1 {
+            // <+368>
+            s1 = Float(bitPattern: 0x414eb852)
+            s1 = s0 * s1
+            // <+384>
+        } else {
+            // <+304>
+            s1 = 1
+            
+            if s0 == s1 {
+                // <+384>
+            } else {
+                s1 = Float(bitPattern: 0x3ed55555)
+                s0 = powf(s0, s1)
+                s1 = Float(bitPattern: 0x3f870a3d)
+                s0 = s0 * s1
+                s1 = Float(bitPattern: 0xbd6147ae)
+                s1 = s0 + s1
+                // <+384>
+            }
+            
+            // <+384>
+        }
+        
+        // <+384>
+        s0 = -s13
+        s0 = (s11 > 0) ? s13 : s0
+        s2 = -s12
+        s2 = (s10 > 0) ? s12 : s2
+        s3 = -s1
+        s1 = (s9 > 0) ? s1 : s3
+        s3 = s8 * s2
+        let s4 = s8 * s0
+        s0 = premultiplied ? s4 : s0
+        s2 = premultiplied ? s3 : s2
+        
+        self.m11 = s2
+        self.m12 = 0
+        self.m13 = 0
+        self.m14 = 0
+        self.m15 = 0
+        self.m21 = 0
+        self.m22 = s0
+        self.m23 = 0
+        self.m24 = 0
+        self.m25 = 0
+        self.m31 = 0
+        self.m32 = 0
+        s0 = s8 * s1
+        s0 = premultiplied ? s0 : s1
+        self.m33 = s0
+        self.m34 = 0
+        self.m35 = 0
+        self.m41 = 0
+        self.m42 = 0
+        self.m43 = 0
+        self.m44 = s8
+        self.m45 = 0
     }
     
     init(alphaMultiply color: Color.Resolved, premultiplied: Bool = false) {

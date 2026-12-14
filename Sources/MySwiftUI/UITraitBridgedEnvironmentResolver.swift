@@ -42,6 +42,7 @@ extension EnvironmentValues {
     
     fileprivate mutating func setBridgedValue<T : _UIKitShims::UITraitBridgedEnvironmentKey>(value: T.Value, for type: T.Type) {
         var keys = self.bridgedEnvironmentKeys
+        
         if !keys.contains(where: { $0 == type }) {
             keys.append(type)
             self.bridgedEnvironmentKeys = keys
