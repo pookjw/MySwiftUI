@@ -80,15 +80,25 @@ extension EnvironmentValues {
     }
     
     var bridgedEnvironmentResolver: (any BridgedEnvironmentResolver.Type)? {
-        assertUnimplemented()
+        return self[CorePlatfromProvidersDefinitionKey.self]
+            .providers
+            .bridgedEnvironment
     }
     
     subscript<K>(key: K.Type) -> K.Value where K : BridgedEnvironmentKey {
         get {
-            assertUnimplemented()
+            if let resolver = self.bridgedEnvironmentResolver {
+                return resolver.read(for: key, from: self)
+            } else {
+                return self.getValue(for: key)
+            }
         }
         set {
-            assertUnimplemented()
+            if let resolver = self.bridgedEnvironmentResolver {
+                resolver.write(for: key, to: &self, value: newValue)
+            } else {
+                self.setValue(newValue, for: key)
+            }
         }
     }
     

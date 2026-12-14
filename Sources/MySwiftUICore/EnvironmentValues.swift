@@ -75,7 +75,7 @@ public struct EnvironmentValues : CustomStringConvertible {
         }
     }
     
-    mutating func setValue<K : EnvironmentKey>(_ value: K.Value, for type: K.Type) {
+    package mutating func setValue<K : EnvironmentKey>(_ value: K.Value, for type: K.Type) {
         _set(value, for: type)
     }
     
@@ -99,6 +99,14 @@ public struct EnvironmentValues : CustomStringConvertible {
         
         if (oldElements?.id ?? .invalid) != (result.elements?.id ?? .invalid) {
             self.plist = result
+        }
+    }
+    
+    package func valueWithSecondaryLookup<T : PropertyKeyLookup>(_ type: T.Type) -> T.Primary.Value {
+        if let tracker {
+            return tracker.valueWithSecondaryLookup(self.plist, secondaryLookupHandler: type)
+        } else {
+            return self.plist.valueWithSecondaryLookup(type)
         }
     }
 }
@@ -128,12 +136,12 @@ extension EnvironmentKey where Self.Value : Equatable {
   }
 }
 
-struct EnvironmentPropertyKey<T : EnvironmentKey>: PropertyKey {
-    static var defaultValue: T.Value {
+package struct EnvironmentPropertyKey<T : EnvironmentKey>: PropertyKey {
+    package static var defaultValue: T.Value {
         return T.defaultValue
     }
     
-    static func valuesEqual(_ lhs: T.Value, _ rhs: T.Value) -> Bool {
+    package static func valuesEqual(_ lhs: T.Value, _ rhs: T.Value) -> Bool {
         return T._valuesEqual(lhs, rhs)
     }
 }

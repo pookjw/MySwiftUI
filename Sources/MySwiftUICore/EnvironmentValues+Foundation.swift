@@ -27,13 +27,13 @@ extension EnvironmentValues {
     
     public var timeZone: TimeZone {
         get {
-            return self[TimezoneKey.self]
+            return self[TimeZoneKey.self]
         }
         set {
-            self[TimezoneKey.self] = newValue
+            self[TimeZoneKey.self] = newValue
         }
         _modify {
-            yield &self[TimezoneKey.self]
+            yield &self[TimeZoneKey.self]
         }
     }
     
@@ -55,7 +55,7 @@ fileprivate struct CalendarKey : EnvironmentKey {
     static let defaultValue = Calendar.autoupdatingCurrent
 }
 
-fileprivate struct TimezoneKey : EnvironmentKey {
+fileprivate struct TimeZoneKey : EnvironmentKey {
     static let defaultValue = TimeZone.autoupdatingCurrent
 }
 

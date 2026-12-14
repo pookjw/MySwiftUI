@@ -3,7 +3,7 @@ public import _MySwiftUIShims
 // FAF0B683EB49BE9BABC9009857940A1E
 public import UIKit
 @_spi(Internal) public import MySwiftUICore
-@_spi(Internal) internal import _UIKitShims
+@_spi(Internal) package import _UIKitShims
 public import _UIKitPrivate
 private import notify
 internal import MRUIKit
@@ -2027,7 +2027,7 @@ extension _UIHostingView : @preconcurrency UIHostingViewProvider {
 }
 
 extension _UIHostingView : @preconcurrency UICoreViewControllerProvider {
-    final var coreUIViewController: UIViewController? {
+    package final var coreUIViewController: UIViewController? {
         return viewController
     }
 }
@@ -2039,15 +2039,15 @@ extension _UIHostingView : @preconcurrency HostingViewProtocol {
 }
 
 extension _UIHostingView : @preconcurrency UIHostingViewBaseDelegate {
-    final func baseShouldDisableUIKitAnimationsWhenRendering(_ base: _UIKitShims::UIHostingViewBase) -> Bool {
+    package final func baseShouldDisableUIKitAnimationsWhenRendering(_ base: _UIKitShims::UIHostingViewBase) -> Bool {
         return shouldDisableUIKitAnimation
     }
     
-    final func baseDidMoveToScene(_ base: _UIKitShims::UIHostingViewBase, oldScene: UIScene?, newScene: UIScene?) {
+    package final func baseDidMoveToScene(_ base: _UIKitShims::UIHostingViewBase, oldScene: UIScene?, newScene: UIScene?) {
         updateImmersiveSpaceAuthorityNotifications(oldScene: oldScene, newScene: newScene)
     }
     
-    final func baseSceneActivationStateDidChange(_ base: _UIKitShims::UIHostingViewBase, oldState: UIScene.ActivationState?, newState: UIScene.ActivationState?) {
+    package final func baseSceneActivationStateDidChange(_ base: _UIKitShims::UIHostingViewBase, oldState: UIScene.ActivationState?, newState: UIScene.ActivationState?) {
         guard let newState else {
             return
         }
@@ -2065,11 +2065,11 @@ extension _UIHostingView : @preconcurrency UIHostingViewBaseDelegate {
         }
     }
     
-    final func baseKeyboardSafeAreaDidChange(_ base: _UIKitShims::UIHostingViewBase, oldHeight: CGFloat, newHeight: CGFloat) {
+    package final func baseKeyboardSafeAreaDidChange(_ base: _UIKitShims::UIHostingViewBase, oldHeight: CGFloat, newHeight: CGFloat) {
         assertUnimplemented()
     }
     
-    final func baseSceneBecameKey(_ base: _UIKitShims::UIHostingViewBase) {
+    package final func baseSceneBecameKey(_ base: _UIKitShims::UIHostingViewBase) {
         guard let rootViewDelegate else {
             return
         }
@@ -2079,11 +2079,11 @@ extension _UIHostingView : @preconcurrency UIHostingViewBaseDelegate {
         }
     }
     
-    final func baseSceneResignedKey(_ base: _UIKitShims::UIHostingViewBase) {
+    package final func baseSceneResignedKey(_ base: _UIKitShims::UIHostingViewBase) {
         assertUnimplemented()
     }
     
-    final func baseShouldAllowKeyboardSafeAreaAnimations(_ base: _UIKitShims::UIHostingViewBase) -> Bool {
+    package final func baseShouldAllowKeyboardSafeAreaAnimations(_ base: _UIKitShims::UIHostingViewBase) -> Bool {
         assertUnimplemented()
     }
 }

@@ -13,8 +13,6 @@ extension UIUserInterfaceSizeClass {
             self = .compact
         case .regular:
             self = .regular
-        @unknown default:
-            self = .unspecified
         }
     }
 }

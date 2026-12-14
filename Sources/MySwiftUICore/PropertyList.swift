@@ -235,7 +235,24 @@ private import AttributeGraph
     }
     
     package func valueWithSecondaryLookup<T : PropertyKeyLookup>(_ type: T.Type) -> T.Primary.Value {
-        assertUnimplemented()
+        return withExtendedLifetime(self.elements) {
+            // $s7SwiftUI12PropertyListV24valueWithSecondaryLookupy7Primary_5ValueQZxmAA0c3KeyH0RzlFAGyXEfU_TA
+            let elements: Unmanaged<PropertyList.Element>?
+            if let _elements = self.elements {
+                unsafe elements = .passUnretained(_elements)
+            } else {
+                unsafe elements = nil
+            }
+            
+            let value = unsafe findValueWithSecondaryLookup(
+                elements,
+                secondaryLookupHandler: type,
+                filter: BloomFilter(type: T.Primary.self),
+                secondaryFilter: BloomFilter(type: T.Secondary.self)
+            )
+            
+            return value ?? T.Primary.defaultValue
+        }
     }
     
     package subscript<T : DerivedPropertyKey>(_ type: T.Type) -> T.Value {
@@ -561,7 +578,7 @@ package protocol PropertyKeyLookup {
     associatedtype Primary : PropertyKey
     associatedtype Secondary : PropertyKey
     
-    static func lookup(in: Secondary.Value) -> Primary.Value?
+    static func lookup(in value: Secondary.Value) -> Primary.Value?
 } 
 
 package protocol PropertyKey {

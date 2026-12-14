@@ -80,3 +80,9 @@ public struct BodyTrackingComponent : Component, Equatable {
         assertUnimplemented()
     }
 }
+
+@_spi(Internal) extension BodyTrackingComponent : CustomReflectable {
+    public var customMirror: Mirror {
+        assertUnimplemented()
+    }
+}

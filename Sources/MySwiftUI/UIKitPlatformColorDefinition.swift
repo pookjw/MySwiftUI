@@ -211,8 +211,8 @@ extension UITraitCollection {
             // x29 - 0x58
             let keys = environment[BridgedEnvironmentKeysKey.self]
             
-            func copyValueToMutableTraits<T : MySwiftUI.UITraitBridgedEnvironmentKey>(for type: T.Type) {
-                assertUnimplemented()
+            func copyValueToMutableTraits<T : _UIKitShims::UITraitBridgedEnvironmentKey>(for type: T.Type) {
+                T.write(to: &traits, value: environment[T.self])
             }
             
             for key in keys {
@@ -276,7 +276,7 @@ extension UITraitCollection {
 }
 
 extension MySwiftUICore::EnvironmentValues {
-    var bridgedEnvironmentKeys: [any MySwiftUI.UITraitBridgedEnvironmentKey.Type] {
+    var bridgedEnvironmentKeys: [any _UIKitShims::UITraitBridgedEnvironmentKey.Type] {
         get {
             return self[BridgedEnvironmentKeysKey.self]
         }
@@ -287,10 +287,10 @@ extension MySwiftUICore::EnvironmentValues {
 }
 
 fileprivate struct BridgedEnvironmentKeysKey : MySwiftUICore::EnvironmentKey {
-    @safe static nonisolated(unsafe) let defaultValue: [any UITraitBridgedEnvironmentKey.Type] = []
+    @safe static nonisolated(unsafe) let defaultValue: [any _UIKitShims::UITraitBridgedEnvironmentKey.Type] = []
 }
 
-extension AppearsActiveKey : UITraitBridgedEnvironmentKey {
+extension AppearsActiveKey : _UIKitShims::UITraitBridgedEnvironmentKey {
     public static func read(from traitCollection: UITraitCollection) -> Bool {
         return traitCollection.activeAppearance != .inactive
     }

@@ -262,8 +262,8 @@ package struct PointScale {
     }
 }
 
-struct PointScaleKey : BridgedEnvironmentKey {
-    static var defaultValue: PointScale {
+package struct PointScaleKey : BridgedEnvironmentKey {
+    package static var defaultValue: PointScale {
         return PointScale(pointsPerMeter: 1360)
     }
 } 
