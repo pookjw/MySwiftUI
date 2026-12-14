@@ -87,6 +87,36 @@ extension TypesettingConfigurationKey : _UIKitShims::UITraitBridgedEnvironmentKe
     }
 }
 
+extension Text.AlignmentStrategy.EnvironmentKey : _UIKitShims::UITraitBridgedEnvironmentKey {
+    package static func read(from traitCollection: UITraitCollection) -> Text.AlignmentStrategy {
+        if let direction = traitCollection[UITraitResolvesNaturalAlignmentWithBaseWritingDirection.self] {
+            if direction {
+                return .writingDirectionBased
+            } else {
+                return .layoutBased
+            }
+        } else {
+            return .default
+        }
+    }
+    
+    package static func write(to mutableTraits: inout any UIMutableTraits, value: Text.AlignmentStrategy) {
+        let direction: Bool?
+        if let storage = value.storage {
+            switch storage {
+            case .layoutBased:
+                direction = false
+            case .writingDirectionBased:
+                direction = true
+            }
+        } else {
+            direction = nil
+        }
+        
+        mutableTraits[UITraitResolvesNaturalAlignmentWithBaseWritingDirection.self] = direction
+    }
+}
+
 fileprivate struct UITraitBridgedEnvironmentPropertyKeyLookup<T : _UIKitShims::UITraitBridgedEnvironmentKey> : PropertyKeyLookup {
     typealias Primary = EnvironmentPropertyKey<T>
     typealias Secondary = EnvironmentPropertyKey<InheritedTraitCollectionKey>

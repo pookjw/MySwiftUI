@@ -342,7 +342,44 @@ extension PropertyList {
         }
         
         package func valueWithSecondaryLookup<T : PropertyKeyLookup>(_ other: PropertyList, secondaryLookupHandler: T.Type) -> T.Primary.Value {
-            assertUnimplemented()
+            return self.$data.access { data in
+                let flag: Bool
+                if let elements = other.elements {
+                    if data.plistID == elements.id {
+                        // <+220>
+                        flag = true
+                    } else {
+                        // <+356>
+                        flag = false
+                    }
+                } else {
+                    // <+352>
+                    if data.plistID == .invalid {
+                        // <+220>
+                        flag = true
+                    } else {
+                        // <+356>
+                        flag = false
+                    }
+                }
+                
+                if flag {
+                    // <+220>
+                    if let trackedValue = data.values[ObjectIdentifier(T.Primary.self)] {
+                        return trackedValue.unwrap()
+                    } else {
+                        // <+392>
+                        let value = other.valueWithSecondaryLookup(secondaryLookupHandler)
+                        let trackedValue = SecondaryLookupTrackedValue<T>(value)
+                        data.values[ObjectIdentifier(T.Primary.self)] = trackedValue
+                        return value
+                    }
+                } else {
+                    // <+356>
+                    data.unrecordedDependencies = true
+                    return other.valueWithSecondaryLookup(secondaryLookupHandler)
+                }
+            }
         }
         
         package func value<T : PropertyKey>(_ other: PropertyList, for type: T.Type) -> T.Value {
@@ -926,5 +963,21 @@ fileprivate struct DerivedValue<T : DerivedPropertyKey> : AnyTrackedValue {
     func hasMatchingValue(in propertyList: PropertyList) -> Bool {
         let incoming = T.value(in: propertyList)
         return self.value == incoming
+    }
+}
+
+fileprivate struct SecondaryLookupTrackedValue<T : PropertyKeyLookup> : AnyTrackedValue {
+    private var value: T.Primary.Value
+    
+    init(_ value: T.Primary.Value) {
+        self.value = value
+    }
+    
+    func unwrap<Value>() -> Value {
+        assertUnimplemented()
+    }
+    
+    func hasMatchingValue(in propertyList: PropertyList) -> Bool {
+        assertUnimplemented()
     }
 }
