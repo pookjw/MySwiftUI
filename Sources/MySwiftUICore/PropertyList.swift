@@ -974,10 +974,11 @@ fileprivate struct SecondaryLookupTrackedValue<T : PropertyKeyLookup> : AnyTrack
     }
     
     func unwrap<Value>() -> Value {
-        assertUnimplemented()
+        return unsafe unsafeBitCast(self.value, to: Value.self)
     }
     
     func hasMatchingValue(in propertyList: PropertyList) -> Bool {
-        assertUnimplemented()
+        let value = propertyList.valueWithSecondaryLookup(T.self)
+        return T.Primary.valuesEqual(self.value, value)
     }
 }
