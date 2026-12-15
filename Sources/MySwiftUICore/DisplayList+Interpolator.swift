@@ -95,6 +95,24 @@ extension DisplayList {
         var isEmpty: Bool {
             return self.removed.isEmpty
         }
+        
+        @inline(always) // 원래 없음
+        var features: DisplayList.Features {
+            let features = self.contents.list.features
+            
+            return self.removed.reduce(features) { partialResult, incoming in
+                return partialResult.union(incoming.contents.list.features)
+            }
+        }
+        
+        @inline(always) // 원래 없음
+        var properties: DisplayList.Properties {
+            let properties = self.contents.list.properties
+            
+            return self.removed.reduce(properties) { partialResult, incoming in
+                return partialResult.union(incoming.contents.list.properties)
+            }
+        }
     }
 }
 
@@ -118,7 +136,7 @@ extension DisplayList.InterpolatorLayer {
     }
     
     fileprivate struct Contents {
-        private var list = DisplayList()
+        private(set) var list = DisplayList()
         private var origin = CGPoint.zero
         private var rbList: (any RBDisplayListContents)? = nil
         private var nextTime = Time.infinity

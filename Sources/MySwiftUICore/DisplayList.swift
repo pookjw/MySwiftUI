@@ -29,8 +29,8 @@ package import RenderBox
         switch item.value {
         case .empty:
             items = []
-            features = DisplayList.Features(rawValue: 0)
-            properties = DisplayList.Properties(rawValue: 0)
+            features = []
+            properties = []
         default:
             items = [item]
             features = item.features
@@ -39,7 +39,15 @@ package import RenderBox
     }
     
     init(_ items: [DisplayList.Item]) {
-        assertUnimplemented()
+        self.items = items
+        
+        self.features = items.reduce([]) { partialResult, incoming in
+            return partialResult.union(incoming.features)
+        }
+        
+        self.properties = items.reduce([]) { partialResult, incoming in
+            return partialResult.union(incoming.properties)
+        }
     }
     
     package mutating func append(_ item: DisplayList.Item) {
@@ -189,7 +197,7 @@ extension DisplayList {
                     assertUnimplemented()
                 default:
                     // <+120>
-                    return DisplayList.Properties(rawValue: 0)
+                    return []
                 }
             case .effect(let effect, let displayList):
                 // <+132>
@@ -200,9 +208,9 @@ extension DisplayList {
                 case .mask(_, _):
                     // <+384>
                     assertUnimplemented()
-                case .interpolatorLayer(_, _):
+                case .interpolatorLayer(let group, _):
                     // <+176>
-                    assertUnimplemented()
+                    return displayList.properties.union(group.properties)
                 default:
                     return displayList.properties
                 }
@@ -211,7 +219,7 @@ extension DisplayList {
                 assertUnimplemented()
             case .empty:
                 // <+120>
-                return DisplayList.Properties(rawValue: 0)
+                return []
             }
         }
         
@@ -664,14 +672,14 @@ extension DisplayList {
                     self.value = .effect(effect, displayList)
                     return
                 }
-            case .effect(let effect, let list):
+            case .effect(_, _): 
                 // <+188>
-                assertUnimplemented()
+                let displayList = DisplayList(copy)
                 // <+288>
-                assertUnimplemented()
+                self.value = .effect(effect, displayList)
             case .states(_):
                 // <+188>
-                assertUnimplemented()
+                let displayList = DisplayList(copy)
                 // <+784>
                 assertUnimplemented()
             case .empty:
@@ -1369,9 +1377,9 @@ extension DisplayList {
             case .interpolatorRoot(_, _, _):
                 assertUnimplemented()
                 // <+524>
-            case .interpolatorLayer(_, _):
+            case .interpolatorLayer(let group, _):
                 // <+76>
-                assertUnimplemented()
+                return group.features.union([.required, .interpolatorLayers])
             case .interpolatorAnimation(_):
                 // <+536>
                 return []

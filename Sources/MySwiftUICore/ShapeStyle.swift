@@ -241,11 +241,25 @@ final class _ShapeStyle_InterpolatorGroup : DisplayList.InterpolatorGroup {
     }
     
     override var features: DisplayList.Features {
-        assertUnimplemented()
+        var features: DisplayList.Features = []
+        
+        for layer in self.layers {
+            // inlined
+            features.formUnion(layer.state.features)
+        }
+        
+        return features
     }
     
     override var properties: DisplayList.Properties {
-        assertUnimplemented()
+        var properties: DisplayList.Properties = []
+        
+        for layer in self.layers {
+            // inlined
+            properties.formUnion(layer.state.properties)
+        }
+        
+        return properties
     }
     
     override func update(
