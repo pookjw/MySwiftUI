@@ -1732,8 +1732,8 @@ extension DisplayList {
     }
     
     package class InterpolatorGroup {
-        private var maxDuration: Double // 0x10
-
+        final private(set) var maxDuration: Double // 0x10
+        
         deinit {
             self.reset()
         }

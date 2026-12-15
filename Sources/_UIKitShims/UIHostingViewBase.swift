@@ -1023,7 +1023,8 @@ package final class UIHostingViewBase : NSObject {
         var names: [Notification.Name] = [
             Notification.Name(rawValue: CFNotificationName.cfLocaleCurrentLocaleDidChange!.rawValue as String),
             Notification.Name(rawValue: CFNotificationName.cfTimeZoneSystemTimeZoneDidChange!.rawValue as String),
-            .NSProcessInfoPowerStateDidChange
+            .NSProcessInfoPowerStateDidChange,
+            Notification.Name(rawValue: "UIViewGlassLegibilityDidChangeNotification")
         ]
         names.append(PlatformAccessibilitySettingsDefinition.notification)
         

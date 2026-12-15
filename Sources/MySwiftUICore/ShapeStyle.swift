@@ -309,8 +309,85 @@ final class _ShapeStyle_InterpolatorGroup : DisplayList.InterpolatorGroup {
         self.rasterizationOptions = rasterizationOptions
     }
     
-    override func rewriteInterpolation(serial: UInt32, list: inout DisplayList, time: Attribute<Time>, frame: CGRect, contentOrigin: CGPoint, contentOffset: CGSize, version: DisplayList.Version) -> Bool {
-        assertUnimplemented()
+    override func rewriteInterpolation(
+        serial: UInt32,
+        list: inout DisplayList,
+        time: Attribute<Time>,
+        frame: CGRect,
+        contentOrigin: CGPoint,
+        contentOffset: CGSize,
+        version: DisplayList.Version
+    ) -> Bool {
+        /*
+         self -> x20 -> x19
+         serial -> w0 -> w20
+         list -> x1 -> x21
+         time -> w2 -> w23
+         version -> x3 -> x26
+         */
+        let d0 = frame.origin.x
+        let d1 = frame.origin.y
+        let d2 = frame.size.width
+        let d3 = frame.size.height
+        let d4 = contentOrigin.x
+        let d5 = contentOrigin.y
+        let d6 = contentOffset.width
+        let d7 = contentOffset.height
+        let d8 = d7
+        let d9 = d6
+        let d14 = d5
+        let d15 = d4
+        let d10 = d3
+        let d11 = d2
+        let d12 = d1
+        let d13 = d0
+        
+        for index in self.layers.indices {
+            guard self.layers[index].serial == serial else {
+                continue
+            }
+            
+            // <+208>
+            self.layers[index].state.setDisplayList(list, origin: CGPoint(x: d15, y: d14))
+            
+            guard !self.layers[index].state.isEmpty else {
+                return false
+            }
+            
+            var d0 = time.value
+            let d1 = self.layers[index].state.time
+            
+            if !(d0 == d1) {
+                self.layers[index].state.time = d0
+                self.layers[index].state.needsUpdate = true
+            }
+            
+            // <+340>
+            let graph = ViewGraph.current
+            let d14 = time.value
+            d0 = graph.nextUpdate.views.time
+            
+            if !(d14 < d0) {
+            } else {
+                graph.nextUpdate.views.time = d14
+            }
+            
+            self.layers[index].state.updateInterpolators(
+                contentsScale: self.contentsScale,
+                maxDuration: self.maxDuration
+            )
+            
+            return self.layers[index].state.updateOutput(
+                list: &list,
+                frame: CGRect(x: d13, y: d12, width: d11, height: d10),
+                contentOffset: CGSize(width: d9, height: d8),
+                version: version,
+                rasterizationOptions: self.rasterizationOptions
+            )
+        }
+        
+        list = DisplayList()
+        return false
     }
     
     override init() {

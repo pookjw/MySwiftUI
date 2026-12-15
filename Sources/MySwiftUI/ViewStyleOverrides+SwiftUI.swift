@@ -6,7 +6,7 @@ extension ViewStyleOverrides {
     }
     
     package mutating func registerStyleOverride<T : AnyDefaultStyle & ToggleStyle, U : ToggleStyle>(_ : T.Type, for: U.Type) {
-        registerStyleOverride(U.self, style: ToggleStyleModifier<T>.self)
+        registerStyleOverride(ToggleStyleModifier<T>.self, style: U.self)
     }
     
     package mutating func registerDefaultButtonStyleType<T : AnyDefaultStyle & PrimitiveButtonStyle>(_: T.Type) {
@@ -14,12 +14,12 @@ extension ViewStyleOverrides {
     }
     
     package mutating func registerStyleOverride<T : AnyDefaultStyle & ButtonStyleConvertible & PrimitiveButtonStyle, U : ButtonStyleConvertible & PrimitiveButtonStyle>(_: T.Type, for: U.Type) where T.ButtonStyleRepresentation : AnyDefaultStyle {
-        registerStyleOverride(U.self, style: ButtonStyleModifier<T>.self)
-        registerStyleOverride(U.self, style: UIKitButtonStyleModifier<T>.self)
+        registerStyleOverride(ButtonStyleModifier<T>.self, style: U.self)
+        registerStyleOverride(UIKitButtonStyleModifier<T.ButtonStyleRepresentation>.self, style: U.ButtonStyleRepresentation.self)
     }
     
     package mutating func registerStyleOverride<T : AnyDefaultStyle & PrimitiveButtonStyle, U : PrimitiveButtonStyle>(_: T.Type, for: U.Type) {
-        registerStyleOverride(U.self, style: ButtonStyleModifier<T>.self)
+        registerStyleOverride(ButtonStyleModifier<T>.self, style: U.self)
     }
     
     package mutating func registerDefaultButtonBehaviorStyleType<T : AnyDefaultStyle & ButtonBehaviorStyle>(_: T.Type) {
@@ -43,6 +43,6 @@ extension ViewStyleOverrides {
     }
     
     mutating func registerStyleOverride<T : AnyDefaultStyle & HelpStyle, U : HelpStyle>(_: T.Type, for: U.Type) {
-        registerStyleOverride(U.self, style: HelpStyleModifier<T>.self)
+        registerStyleOverride(HelpStyleModifier<T>.self, style: U.self)
     }
 }

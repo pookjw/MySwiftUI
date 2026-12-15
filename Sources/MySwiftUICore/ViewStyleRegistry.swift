@@ -6,7 +6,7 @@ package enum ViewStyleRegistry : Sendable {
     package static func registerOverrides(_ overrides: ViewStyleOverrides, for idiom: ViewStyleRegistry.InterfaceIdiom) {
         if var existing = unsafe registries[idiom.idiom] {
             existing.merge(with: overrides)
-            registries[idiom.idiom] = existing
+            unsafe registries[idiom.idiom] = existing
         } else {
             unsafe registries[idiom.idiom] = overrides
         }
@@ -107,8 +107,8 @@ package struct ViewStyleOverrides : Sendable {
         assertUnimplemented()
     }
     
-    package mutating func registerStyleOverride<T, U : StyleModifier>(_: T.Type, style: U.Type) where U.Style : AnyDefaultStyle {
-        registeredStyleOverrides[ObjectIdentifier(U.self)] = T.self
+    package mutating func registerStyleOverride<T, U : StyleModifier>(_: U.Type, style: T.Type) where U.Style : AnyDefaultStyle {
+        registeredStyleOverrides[ObjectIdentifier(T.self)] = AnyStyleOverrideModifier<U, T>.self
     }
 }
 
@@ -116,8 +116,7 @@ package protocol AnyDefaultStyle {
     init()
 }
 
-protocol DefaultStyleModifier : StyleModifier, AnyDefaultStyle {
-    associatedtype Style : AnyDefaultStyle
+protocol DefaultStyleModifier : StyleModifier where Style : AnyDefaultStyle {
 }
 
 extension DefaultStyleModifier {
@@ -127,11 +126,29 @@ extension DefaultStyleModifier {
 }
 
 protocol StyleOverrideModifier : DefaultStyleModifier {
+    associatedtype OriginalStyle
+    associatedtype OverrideStyleModifier : StyleModifier
     nonisolated static func injectStyleOverride(in: inout _ViewInputs)
 }
 
+fileprivate struct AnyStyleOverrideModifier<Modifier : StyleModifier, Original> : StyleOverrideModifier where Modifier.Style : AnyDefaultStyle {
+    typealias OriginalStyle = Original
+    typealias OverrideStyleModifier = Modifier
+
+    var style: Modifier.Style
+    @safe private nonisolated(unsafe) let styleModifier: Modifier
+
+    init(style: Modifier.Style) {
+        assertUnimplemented()
+    }
+
+    nonisolated func styleBody(configuration: Modifier.StyleConfiguration) -> some View {
+        self.styleModifier.styleBody(configuration: configuration)
+    }
+}
+
 extension StyleOverrideModifier {
-    nonisolated static func injectStyleOverride(in: inout _ViewInputs) {
+    nonisolated static func injectStyleOverride(in inputs: inout _ViewInputs) {
         assertUnimplemented()
     }
 }

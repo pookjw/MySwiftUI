@@ -11,11 +11,11 @@ extension DisplayList {
     struct InterpolatorLayer {
         private var contents = DisplayList.InterpolatorLayer.Contents() // 0x0
         private var removed: [DisplayList.InterpolatorLayer.Removed] = [] // 0x38
-        private var time = Time.zero // 0x40
+        var time = Time.zero // 0x40
         private var renderer: DisplayList.GraphicsRenderer? = nil // 0x48
         private(set) var contentSeed = DisplayList.Seed() // 0x50
         private var supportsVFD: Bool = false // 0x52
-        private var needsUpdate: Bool = false // 0x53
+        var needsUpdate: Bool = false // 0x53
         
         mutating func setDisplayList(_ list: DisplayList, origin: CGPoint) {
             assertUnimplemented()
