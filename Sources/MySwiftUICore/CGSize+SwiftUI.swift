@@ -208,7 +208,7 @@ extension CGSize {
 extension CGSize {
     package static let invalidValue = CGSize(width: -.infinity, height: -.infinity)
     
-    func inset(by insets: EdgeInsets) -> CGSize {
+    package func inset(by insets: EdgeInsets) -> CGSize {
         var d0 = insets.top
         var d1 = insets.leading
         let d2 = insets.bottom
