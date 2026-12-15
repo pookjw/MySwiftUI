@@ -56,8 +56,8 @@ package struct ViewStyleOverrides : Sendable {
     
     package init() {}
     
-    func registerStyleOverride<T, U : StyleModifier>(_: U.Type, style: T.Type) where U.Style : AnyDefaultStyle {
-        assertUnimplemented()
+    package mutating func registerStyleOverride<T, U : StyleModifier>(_: U.Type, style: T.Type) where U.Style : AnyDefaultStyle {
+        self.registeredStyleOverrides[ObjectIdentifier(T.self)] = AnyStyleOverrideModifier<U, T>.self
     }
     
     package func register(in inputs: inout _ViewInputs) {
@@ -105,10 +105,6 @@ package struct ViewStyleOverrides : Sendable {
     
     fileprivate mutating func merge(with: ViewStyleOverrides) {
         assertUnimplemented()
-    }
-    
-    package mutating func registerStyleOverride<T, U : StyleModifier>(_: U.Type, style: T.Type) where U.Style : AnyDefaultStyle {
-        registeredStyleOverrides[ObjectIdentifier(T.self)] = AnyStyleOverrideModifier<U, T>.self
     }
 }
 
