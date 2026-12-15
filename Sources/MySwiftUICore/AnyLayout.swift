@@ -128,7 +128,7 @@ final class _AnyLayoutBox<L : Layout> : AnyLayoutBox, @unchecked Sendable {
     
     init(_ layout: L) {
         self.layout = layout
-        super.init(layout3DBox: DefaultLayoutBox3D())
+        super.init(layout3DBox: DefaultLayoutBox3D.shared)
         
         if let layout3D = layout as? (any Layout3D) {
             func project<T : Layout3D>(_ layout3D: T) {
@@ -264,6 +264,8 @@ fileprivate final class _AnyLayout3DBox<L : Layout3D> : AnyLayout3DBox {
 }
 
 fileprivate final class DefaultLayoutBox3D : AnyLayout3DBox {
+    @safe nonisolated(unsafe) static let shared = DefaultLayoutBox3D()
+
     override var depthProperties: LayoutDepthProperties {
         assertUnimplemented()
     }

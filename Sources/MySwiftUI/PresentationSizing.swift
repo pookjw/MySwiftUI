@@ -295,7 +295,7 @@ fileprivate struct SharedBuiltinSheetMetrics {
                 }
             } else {
                 // <+384>
-                return ProposedViewSize(sheetSize)
+                return ProposedViewSize(width: sheetSize.width + 0, height: sheetSize.height)
             }
         case .page:
             // <+36>
@@ -329,7 +329,7 @@ fileprivate struct SharedBuiltinSheetMetrics {
                 }
             } else {
                 // <+384>
-                return ProposedViewSize(sheetSize)
+                return ProposedViewSize(width: sheetSize.width + 0, height: sheetSize.height)
             }
         case .content:
             // <+296>

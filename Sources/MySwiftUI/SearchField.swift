@@ -12,7 +12,12 @@ public struct SearchFieldPlacement : Sendable {
     @available(iOS 15.0, macOS 12.0, *)
     @available(tvOS, unavailable)
     @available(watchOS, unavailable)
-    @safe public internal(set) static nonisolated(unsafe) var toolbarPrincipal = SearchFieldPlacement(role: .toolbarPrincipal)
+    @safe public internal(set) static nonisolated(unsafe) var toolbarPrincipal: SearchFieldPlacement {
+        get {
+            return SearchFieldPlacement(role: .toolbarPrincipal)
+        }
+        set {}
+    }
     
     @available(tvOS, unavailable)
     @available(watchOS, unavailable)

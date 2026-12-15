@@ -61,6 +61,7 @@ void _UIKitAddSubview(UIView *fromView, UIView *toView, NSInteger index) {
             // <+272>
             fromLayer = sublayers[index];
             assert(fromLayer != nil);
+            index = count;
         }
     }
     

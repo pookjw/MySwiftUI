@@ -664,7 +664,7 @@ extension DisplayList {
                     self.value = .effect(effect, displayList)
                     return
                 }
-            case .effect(_, _):
+            case .effect(let effect, let list):
                 // <+188>
                 assertUnimplemented()
                 // <+288>

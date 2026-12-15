@@ -1,7 +1,7 @@
 internal import CoreGraphics
 internal import Spatial
 
-protocol DerivedLayout : Layout {
+protocol DerivedLayout : Layout where Cache == Base.Cache {
     associatedtype Base : Layout
     
     var base: Base { get }

@@ -31,7 +31,7 @@ private let blocklist: Set<String> = [
 
 private let implicitButtonStyleSensoryFeedback: Bool = {
     if UserDefaults.standard.bool(forKey: "com.apple.SwiftUI.ImplicitButtonStyleSensoryFeedback_BypassAppCheck") {
-        unsafe os_log(.info, log: OSLog.stopwatchSupport, "Implicit ButtonStyle feedback: Bypass app checks default set, enabled.")
+        unsafe os_log(.info, log: OSLog.cadenza, "Implicit ButtonStyle feedback: Bypass app checks default set, enabled.")
         return true
     }
     
@@ -40,7 +40,7 @@ private let implicitButtonStyleSensoryFeedback: Bool = {
         let infoDictionary = Bundle.main.infoDictionary,
         let boolValue = infoDictionary["SupportsImplicitButtonStyleSensoryFeedback"] as? Bool
     {
-        unsafe os_log(.info, log: OSLog.stopwatchSupport, "Implicit ButtonStyle feedback: App explicitly specified support as %{bool}d.", boolValue)
+        unsafe os_log(.info, log: OSLog.cadenza, "Implicit ButtonStyle feedback: App explicitly specified support as %{bool}d.", boolValue)
         return boolValue
     }
     
@@ -50,14 +50,14 @@ private let implicitButtonStyleSensoryFeedback: Bool = {
             let bundleIdentifier = Bundle.main.bundleIdentifier,
             blocklist.contains(bundleIdentifier)
         {
-            unsafe os_log(.info, log: OSLog.stopwatchSupport, "Implicit ButtonStyle feedback: Disabled due to system blocklist.")
+            unsafe os_log(.info, log: OSLog.cadenza, "Implicit ButtonStyle feedback: Disabled due to system blocklist.")
             return false
         } else {
-            unsafe os_log(.info, log: OSLog.stopwatchSupport, "Implicit ButtonStyle feedback: Passed app checks, enabled.")
+            unsafe os_log(.info, log: OSLog.cadenza, "Implicit ButtonStyle feedback: Passed app checks, enabled.")
             return true
         }
     } else {
-        unsafe os_log(.info, log: OSLog.stopwatchSupport, "Implicit ButtonStyle feedback: Disabled due to old SDK version.")
+        unsafe os_log(.info, log: OSLog.cadenza, "Implicit ButtonStyle feedback: Disabled due to old SDK version.")
         return false
     }
 }()
@@ -71,7 +71,14 @@ func applyVisualStyles() {
     didAppliedVisualStyles = true
 }
 
+private let bundleIdentifier = Bundle.main.bundleIdentifier
+private let isWebKitProcess = bundleIdentifier?.starts(with: "com.apple.WebKit.") ?? false
+
 private func _applyVisualStyles() {
+    guard !isWebKitProcess else {
+        return
+    }
+    
     // <+236>
     var overrides = ViewStyleOverrides()
     overrides.registerDefaultToggleStyleType(_StopwatchSupportShims.ToggleStyle.self)

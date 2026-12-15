@@ -944,8 +944,8 @@ package final class UIHostingViewBase : NSObject {
         insets.xFlipIfRightToLeft { .leftToRight }
         
         let bounds = uiView.bounds
-        let result = bounds.inset(by: insets)
-        viewGraph.setContainerSize(result.size)
+        let result = bounds.size.inset(by: insets)
+        viewGraph.setContainerSize(result)
     }
     
     @MainActor package func updateTransformWithoutGeometryObservation() {
