@@ -80,8 +80,15 @@ package import RenderBox
         }
     }
     
-    mutating func translate(by: CGSize, version: DisplayList.Version) {
-        assertUnimplemented()
+    mutating func translate(by size: CGSize, version: DisplayList.Version) {
+        for index in self.items.indices {
+            var origin = self.items[index].frame.origin
+            origin.x = size.width + origin.x
+            origin.y = size.height + origin.y
+            self.items[index].frame.origin = origin
+            
+            self.items[index].version = max(version, self.items[index].version)
+        }
     }
 }
 

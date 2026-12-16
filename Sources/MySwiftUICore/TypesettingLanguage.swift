@@ -2,10 +2,6 @@ public import Foundation
 private import _CoreTextPrivate
 
 package struct TypesettingConfiguration : Equatable {
-    package static func == (lhs: TypesettingConfiguration, rhs: TypesettingConfiguration) -> Bool {
-        assertUnimplemented()
-    }
-    
     package internal(set) var language: TypesettingLanguage = .automatic // 0x0
     private(set) var languageAwareLineHeightRatio: TypesettingLanguageAwareLineHeightRatio = .automatic // 0x14 (offset field)
     
@@ -15,7 +11,7 @@ package struct TypesettingConfiguration : Equatable {
     }
 }
 
-package struct TypesettingLanguageAwareLineHeightRatio {
+package struct TypesettingLanguageAwareLineHeightRatio : Equatable {
     private(set) var storage: TypesettingLanguageAwareLineHeightRatio.Storage
     
     static var automatic: TypesettingLanguageAwareLineHeightRatio {
@@ -38,7 +34,7 @@ package struct TypesettingLanguageAwareLineHeightRatio {
 }
 
 extension TypesettingLanguageAwareLineHeightRatio {
-    enum Storage {
+    enum Storage : Equatable {
         case custom(Double) // value, 0x0
         case automatic // 0x0, 0x1
         case disable // 0x1, 0x1

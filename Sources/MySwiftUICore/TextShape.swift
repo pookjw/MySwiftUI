@@ -1,7 +1,7 @@
 // 0B075DB77A31A3DA949C6F4F810CBA16
 internal import CoreGraphics
 
-struct TextShape {
+struct TextShape : Equatable {
     static var bounds: TextShape {
         return TextShape(exclusion: nil)
     }
@@ -34,7 +34,7 @@ extension TextShape {
         }
     }
     
-    fileprivate enum Exclusion {
+    fileprivate enum Exclusion : Equatable {
         case excludeTop(HorizontalEdge, CGSize) // 0, 1 (2 = nil)
     }
 }

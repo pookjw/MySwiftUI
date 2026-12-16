@@ -332,7 +332,7 @@ extension Text {
 }
 
 extension Text {
-    struct Sizing {
+    struct Sizing : Equatable {
         @safe static nonisolated(unsafe) let standard = Text.Sizing(storage: .standard, modifiers: [])
         @safe static nonisolated(unsafe) let uniformLineHeight = Text.Sizing(storage: .uniformLineHeight, modifiers: [])
         @safe static nonisolated(unsafe) let adjustsForOversizedCharacters = Text.Sizing(storage: .adjustsForOversizedCharacters, modifiers: [])
@@ -451,7 +451,7 @@ extension Text {
 }
 
 extension Text.Sizing {
-    enum Storage {
+    enum Storage : UInt8, Hashable {
         case standard
         case uniformLineHeight
         case adjustsForOversizedCharacters
@@ -829,10 +829,6 @@ extension Text {
 }
 
 package struct TextLayoutProperties : Equatable, ProtobufEncodableMessage, ProtobufDecodableMessage {
-    package static func == (lhs: TextLayoutProperties, rhs: TextLayoutProperties) -> Bool {
-        assertUnimplemented()
-    }
-    
     var lineLimit: Int? // 0x0
     var lowerLineLimit: Int? // 0x10
     var truncationMode: Text.TruncationMode // 0x19
@@ -1187,7 +1183,11 @@ fileprivate struct TextChildQuery<T : TextAccessibilityProvider> : ScrapeableAtt
     }
 }
 
-class AnyTextSizingModifier {
+class AnyTextSizingModifier : TextSizingModifier {
+    static func == (lhs: AnyTextSizingModifier, rhs: AnyTextSizingModifier) -> Bool {
+        return lhs.isEqual(to: rhs)
+    }
+    
     func updateLayoutMargins(_ insets: inout EdgeInsets) {
         assertUnimplemented()
     }
@@ -1940,4 +1940,8 @@ extension Text {
             assertUnimplemented()
         }
     }
+}
+
+protocol TextSizingModifier : Equatable {
+    func updateLayoutMargins(_ insets: inout EdgeInsets)
 }
