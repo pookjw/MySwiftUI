@@ -102,3 +102,80 @@ extension RBDrawingView : @preconcurrency PlatformDrawable {
         assertUnimplemented()
     }
 }
+
+final class CGDrawingView : _UIGraphicsView {
+    var options: PlatformDrawableOptions {
+        didSet {
+            if !(oldValue == self.options) {
+                self.isOpaque = self.options.isOpaque
+                self.layer.contentsFormat = self.options.caLayerContentsFormat
+            }
+        }
+    }
+    
+    init(options: PlatformDrawableOptions) {
+        self.options = options
+        super.init(frame: .zero)
+        self.isOpaque = self.options.isOpaque
+        self.layer.contentsFormat = self.options.caLayerContentsFormat
+    }
+    
+    override class var layerClass: AnyClass {
+        return CGDrawingLayer.self
+    }
+    
+    required init?(coder: NSCoder) {
+        assertUnimplemented()
+    }
+    
+    override init(frame: CGRect) {
+        assertUnimplemented()
+    }
+    
+    deinit {
+        assertUnimplemented()
+    }
+}
+
+extension CGDrawingView : @preconcurrency PlatformDrawable {
+    static var allowsContentsMultiplyColor: Bool {
+        assertUnimplemented()
+    }
+    
+    func update(content: PlatformDrawableContent?, required: Bool) -> Bool {
+        assertUnimplemented()
+    }
+    
+    func makeAsyncUpdate(content: PlatformDrawableContent, required: Bool, layer: CALayer, bounds: CGRect) -> (() -> Void)? {
+        assertUnimplemented()
+    }
+    
+    func setContentsScale(_ contentsScale: CGFloat) {
+        assertUnimplemented()
+    }
+    
+    func drawForTesting(in displayList: RBDisplayList) {
+        assertUnimplemented()
+    }
+}
+
+fileprivate final class CGDrawingLayer : CALayer {
+    private var content: PlatformDrawableContent
+    private var state: PlatformDrawableContent.State
+    
+    override func draw(in ctx: CGContext) {
+        assertUnimplemented()
+    }
+    
+    override init() {
+        assertUnimplemented()
+    }
+    
+    override init(layer: Any) {
+        assertUnimplemented()
+    }
+    
+    required init?(coder: NSCoder) {
+        assertUnimplemented()
+    }
+}

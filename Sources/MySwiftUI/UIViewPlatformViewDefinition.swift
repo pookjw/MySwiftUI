@@ -25,10 +25,7 @@ final class UIViewPlatformViewDefinition : PlatformViewDefinition {
         if options.isAccelerated && RBDevice.isSupported {
             drawingView = RBDrawingView(options: options)
         } else {
-            let _drawingView = CGDrawingView(options: options)
-            _drawingView.isOpaque = _drawingView.options.isOpaque
-            _drawingView.layer.contentsFormat = _drawingView.options.caLayerContentsFormat
-            drawingView = _drawingView
+            drawingView = CGDrawingView(options: options)
         }
         
         drawingView.contentMode = .topLeft

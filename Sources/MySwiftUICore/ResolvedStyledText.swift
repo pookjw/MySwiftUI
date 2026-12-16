@@ -407,7 +407,7 @@ extension ResolvedStyledText : InterpolatableContent {
     }
     
     final var appliesTransitionsForSizeChanges: Bool {
-        assertUnimplemented()
+        return true
     }
     
     final var addsDrawingGroup: Bool {
