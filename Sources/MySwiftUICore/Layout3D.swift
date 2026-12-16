@@ -158,7 +158,7 @@ struct ViewLayoutEngine3D<L : Layout3D>: DefaultAlignmentFunction3D, LayoutEngin
         return LayoutSubviews3D(storage: self.base.subviews)
     }
     
-    func spacing() -> Spacing {
+    mutating func spacing() -> Spacing {
         return self.base.spacing()
     }
     

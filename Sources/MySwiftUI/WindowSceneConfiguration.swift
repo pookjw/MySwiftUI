@@ -166,7 +166,7 @@ struct ImmersiveSpaceConfigurationAttributes : WindowSceneConfigurationAttribute
         return []
     } // 0x88
     
-    typealias RootModifier = ViewInputFlagModifier<IsInVolumetricContext>
+    typealias RootModifier = ImmersiveSpaceRootModifier
     
     init<Data, Content>(
         from content: PresentedContent<Data, PresentedImmersiveSpaceContent<Content>>
@@ -215,8 +215,8 @@ struct ImmersiveSpaceConfigurationAttributes : WindowSceneConfigurationAttribute
         return .immersiveSpace(configuration)
     }
     
-    var rootModifier: ViewInputFlagModifier<IsInVolumetricContext> {
-        return ViewInputFlagModifier(flag: IsInVolumetricContext())
+    var rootModifier: ImmersiveSpaceRootModifier {
+        return ImmersiveSpaceRootModifier()
     }
     
     func customizeSceneActivationRequestOptions(_ options: _MRUIImmersiveSpaceSceneActivationRequestOptions, isInternalScene: Bool) {

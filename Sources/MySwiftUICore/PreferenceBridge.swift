@@ -182,8 +182,7 @@ internal import AttributeGraph
         hostPreferencesCombiner.mutateBody(as: HostPreferencesCombiner.self, invalidating: true) { combiner in
             // $s7SwiftUI16PreferenceBridgeC16removeHostValues3for14isInvalidatingy14AttributeGraph0K0VyAA0C4KeysVG_SbtFyAA0F19PreferencesCombinerVzXEfU_TA.7
             for index in combiner.children.indices {
-                // AGWeakAttributeGetAttribute를 호출하지 않고 있음 바로 Attribute를 가져오는 것으로 보임
-                if combiner.children[index]._keys.base.attribute == keys.identifier {
+                if combiner.children[index]._keys.base.identifier == keys.identifier {
                     combiner.children.remove(at: index)
                     result = true
                     return

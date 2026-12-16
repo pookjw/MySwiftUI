@@ -8,7 +8,7 @@ public import MySwiftUICore
     
     @available(*, unavailable, message: "Provide at leas one scene")
     public static func buildBlock() -> some Scene {
-        return _TupleScene(())
+        return _EmptyScene()
     }
     
     public static func buildBlock<Content>(_ content: Content) -> Content where Content : Scene {
