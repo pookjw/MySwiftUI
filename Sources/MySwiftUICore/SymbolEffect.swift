@@ -4,6 +4,8 @@ struct _SymbolEffect {
 
 extension _SymbolEffect {
     struct ReplaceConfiguration {
-        // TODO
+//        private var flags: RBSymbolAnimationReplaceFlags
+        private var layered: Bool
+        private(set) var speed: Float
     }
 }

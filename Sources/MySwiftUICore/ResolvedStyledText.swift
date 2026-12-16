@@ -440,7 +440,7 @@ extension ResolvedStyledText : InterpolatableContent {
                 case .named(var transition):
                     // <+404>
                     switch transition.name {
-                    case .text(let different):
+                    case .text(_):
                         // <+420>
                         transition.name = .text(different: true)
                         state.transition.storage = .named(transition)
@@ -497,7 +497,7 @@ extension ResolvedStyledText : InterpolatableContent {
     }
     
     final func defaultAnimation(to other: ResolvedStyledText) -> Animation? {
-        assertUnimplemented()
+        return nil
     }
 }
 

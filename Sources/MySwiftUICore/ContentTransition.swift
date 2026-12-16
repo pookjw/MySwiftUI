@@ -49,7 +49,29 @@ public struct ContentTransition : Equatable, Sendable {
     }
     
     mutating func applyEnvironmentValues(style: ContentTransition.Style, layoutDirection: LayoutDirection) {
-        assertUnimplemented()
+        switch self.storage {
+        case .named(var transition):
+            // <+88>
+            if transition.style == nil {
+                transition.style = style
+            }
+            
+            if transition.layoutDirection == nil {
+                transition.layoutDirection = layoutDirection
+            }
+            
+            self.storage = .named(transition)
+        case .custom(var transition):
+            // <+56>
+            if transition.layoutDirection == nil {
+                transition.layoutDirection = layoutDirection
+            }
+            
+            self.storage = .custom(transition)
+        case .symbolReplace(_):
+            // <+164>
+            break
+        }
     }
     
     var rbTransition: RBTransition {
@@ -57,7 +79,22 @@ public struct ContentTransition : Equatable, Sendable {
     }
     
     var numericValue: Float? {
-        assertUnimplemented()
+        switch self.storage {
+        case .named(let transition):
+            switch transition.name {
+            case .numericText(let configuration):
+                switch configuration.direction {
+                case .fixed(_):
+                    return nil
+                case .automatic(let value):
+                    return value
+                }
+            default:
+                return nil
+            }
+        default:
+            return nil
+        }
     }
 }
 
@@ -82,8 +119,8 @@ extension ContentTransition {
         }
         
         var name: ContentTransition.NamedTransition.Name // 0x0
-        private var layoutDirection: LayoutDirection? // 0xb
-        private var style: ContentTransition.Style? // 0xc
+        var layoutDirection: LayoutDirection? // 0xb
+        var style: ContentTransition.Style? // 0xc
         
         init(
             name: ContentTransition.NamedTransition.Name = .default,
@@ -243,7 +280,7 @@ extension ContentTransition {
         
         private var effects: [ContentTransition.Effect]
         private var method: ContentTransition.Method
-        private var layoutDirection: LayoutDirection?
+        var layoutDirection: LayoutDirection?
     }
     
     struct Style : Hashable, Codable {
