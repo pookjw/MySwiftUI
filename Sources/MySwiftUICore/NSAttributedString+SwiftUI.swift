@@ -1285,6 +1285,7 @@ extension ResolvedStyledText {
         override func linkURL(at location: CGPoint, in size: CGSize) -> URL? {
             assertUnimplemented()
         }
+        
         override func linksHoverEffectViewConfiguration() -> TextLinksHoverEffectViewConfiguration? {
             assertUnimplemented()
         }

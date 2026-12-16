@@ -13,7 +13,7 @@ package class ResolvedStyledText {
     final let stylePadding: EdgeInsets // 0xe0
     final let archiveOptions: ArchivedViewInput.Value // 0x100
     private let isCollapsible: Bool // 0x102
-    private let features: Text.ResolvedProperties.Features // 0x104
+    private final let features: Text.ResolvedProperties.Features // 0x104
     final let styles: [_ShapeStyle_Pack.Style] // 0x108
     final let transitions: [Text.ResolvedProperties.Transition] // 0x110
     private let links: Text.ResolvedProperties.Links // 0x118
@@ -319,11 +319,91 @@ package class ResolvedStyledText {
 
 extension ResolvedStyledText : InterpolatableContent {
     static var defaultTransition: ContentTransition {
-        assertUnimplemented()
+        if isLinkedOnOrAfter(.v4) {
+            return ContentTransition(
+                storage: .named(
+                    ContentTransition.NamedTransition(
+                        name: .text(different: false),
+                        layoutDirection: nil,
+                        style: nil
+                    )
+                )
+            )
+        } else {
+            return .identity
+        }
     }
     
     final func requiresTransition(to other: ResolvedStyledText) -> Bool {
-        assertUnimplemented()
+        guard self !== other else {
+            return false
+        }
+        
+        guard
+            self.features.contains(.checkInterpolationStrategy),
+            let storage_1 = self.storage, // x22
+            let storage_2 = other.storage // x23
+        else {
+            return true
+        }
+        
+        var sp0x38 = 0
+        
+        unsafe storage_1.enumerateAttributes(
+            in: NSRange(location: 0, length: storage_1.length),
+            options: []
+        ) { attributes_1, range, stop in
+            // $s7SwiftUI18ResolvedStyledTextC18requiresTransition2toSbAC_tFySDySo21NSAttributedStringKeyaypG_So8_NSRangeVSpy10ObjectiveC8ObjCBoolVGtXEfU_TA
+            /*
+             attributes_1 -> x0 -> x20
+             range.location -> x1 -> x25
+             range.length -> x2 -> x29 - 0xa0
+             stop -> x3 -> x23
+             sp0x38 -> x4 -> x19
+             storage_2 -> x5 -> x22
+             storage_1 -> x6 -> x29 - 0x98
+             */
+            if sp0x38 >= storage_2.length {
+                unsafe stop.pointee = true
+                return
+            }
+            
+            // stop -> x23 -> x29 - 0xa8
+            // x29 - 0x88
+            var effectiveRange = NSRange(location: 0, length: 0)
+            let attributes_2 = unsafe storage_2.attributes(at: sp0x38, effectiveRange: &effectiveRange)
+            // x28
+            let container_2 = AttributeContainer(attributes_2)
+            // x27
+            let container_1 = AttributeContainer(attributes_1)
+            
+            guard container_2 == container_1 else {
+                unsafe stop.pointee = true
+                return
+            }
+            
+            if
+                let value = attributes_1[NSAttributedString.Key(rawValue: AttributeScopes.MySwiftUIAttributes.InterpolationStrategy.name)],
+                let casted = value as? AttributeScopes.MySwiftUIAttributes.InterpolationStrategy,
+                casted == .unanimated
+            {
+                // <+720>
+                sp0x38 += effectiveRange.length
+                return
+            }
+            
+            // <+508>
+            let string_1 = storage_1.attributedSubstring(from: range).string
+            let string_2 = storage_2.attributedSubstring(from: effectiveRange).string
+            
+            if string_1 == string_2 {
+                sp0x38 += effectiveRange.length
+            } else {
+                unsafe stop.pointee = true
+            }
+        }
+        
+        return sp0x38 != storage_2.length
     }
     
     final var appliesTransitionsForSizeChanges: Bool {
