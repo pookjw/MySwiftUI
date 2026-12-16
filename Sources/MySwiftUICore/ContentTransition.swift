@@ -40,7 +40,7 @@ public struct ContentTransition : Equatable, Sendable {
         )
     )
     
-    private(set) var storage: ContentTransition.Storage // 0x0
+    var storage: ContentTransition.Storage // 0x0
     var isReplaceable: Bool // 0xe
     
     init(storage: ContentTransition.Storage) {
@@ -81,7 +81,7 @@ extension ContentTransition {
             assertUnimplemented()
         }
         
-        private(set) var name: ContentTransition.NamedTransition.Name // 0x0
+        var name: ContentTransition.NamedTransition.Name // 0x0
         private var layoutDirection: LayoutDirection? // 0xb
         private var style: ContentTransition.Style? // 0xc
         
@@ -363,13 +363,13 @@ extension ContentTransition.NamedTransition {
             assertUnimplemented()
         }
         
-        case text(different: Bool)
+        case text(different: Bool) // 0x0 / 0x1
         case numericText(ContentTransition.NumericTextConfiguration)
-        case `default`
-        case identity
-        case opacity
-        case diff
-        case fadeIfDifferent
+        case `default` // 0x8000000000
+        case identity // 0x8000000001
+        case opacity // 0x8000000002
+        case diff // 0x8000000003
+        case fadeIfDifferent // 0x8000000004
     }
 }
 

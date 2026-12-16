@@ -159,7 +159,7 @@ package class ResolvedStyledText {
     }
     
     var majorAxis: Axis {
-        assertUnimplemented()
+        fatalError("Abstract")
     }
     
     func drawingScale(size: CGSize) -> CGFloat {
@@ -415,7 +415,85 @@ extension ResolvedStyledText : InterpolatableContent {
     }
     
     final func modifyTransition(state: inout ContentTransition.State, to other: ResolvedStyledText) {
-        assertUnimplemented()
+        if state.options.contains(.animatesDifferentContent) {
+            // <+264>
+        } else {
+            let string_1: String?
+            if let storage {
+                string_1 = storage.string
+            } else {
+                string_1 = nil
+            }
+            
+            let string_2: String?
+            if let storage = other.storage {
+                string_2 = storage.string
+            } else {
+                string_2 = nil
+            }
+            
+            if string_1 == string_2 {
+                // <+264>
+            } else {
+                // <+208>
+                switch state.transition.storage {
+                case .named(var transition):
+                    // <+404>
+                    switch transition.name {
+                    case .text(let different):
+                        // <+420>
+                        transition.name = .text(different: true)
+                        state.transition.storage = .named(transition)
+                        // <+264>
+                    case .numericText(_):
+                        // <+264>
+                        break
+                    case .default, .diff, .fadeIfDifferent:
+                        // <+232>
+                        state.transition.storage = .named(
+                            ContentTransition.NamedTransition(
+                                name: .fadeIfDifferent,
+                                layoutDirection: nil,
+                                style: nil
+                            )
+                        )
+                        // <+264>
+                    case .identity, .opacity:
+                        // <+264>
+                        break
+                    }
+                default:
+                    // <+232>
+                    state.transition.storage = .named(
+                        ContentTransition.NamedTransition(
+                            name: .fadeIfDifferent,
+                            layoutDirection: nil,
+                            style: nil
+                        )
+                    )
+                    // <+264>
+                }
+                
+                // <+264>
+            }
+            
+            // <+264>
+        }
+        
+        // <+264>
+        guard
+            case .named(var transition) = state.transition.storage,
+            case .numericText(var configuration) = transition.name,
+            configuration.axis == nil
+        else {
+            return
+        }
+        
+        // <+292>
+        let majorAxis = self.majorAxis
+        configuration.axis = majorAxis.otherAxis
+        transition.name = .numericText(configuration)
+        state.transition.storage = .named(transition)
     }
     
     final func defaultAnimation(to other: ResolvedStyledText) -> Animation? {
