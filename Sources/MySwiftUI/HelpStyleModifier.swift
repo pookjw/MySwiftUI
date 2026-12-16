@@ -1,14 +1,14 @@
 internal import MySwiftUICore
 
 struct HelpStyleModifier<Style> : StyleModifier {
-    var style: Style
+    @safe nonisolated(unsafe) var style: Style
     
-    init(style: Style) {
+    nonisolated init(style: Style) {
         self.style = style
     }
     
     func styleBody(configuration: HelpStyleConfiguration) -> some View {
-        assertUnimplemented()
+        __MSUI_UnimplementedView<Self>()
     }
 }
 

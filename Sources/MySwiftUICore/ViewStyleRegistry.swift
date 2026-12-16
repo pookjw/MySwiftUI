@@ -130,22 +130,17 @@ protocol StyleOverrideModifier : DefaultStyleModifier {
 fileprivate struct AnyStyleOverrideModifier<Modifier : StyleModifier, Original> : StyleOverrideModifier where Modifier.Style : AnyDefaultStyle {
     typealias OriginalStyle = Original
     typealias OverrideStyleModifier = Modifier
-
-    var style: Modifier.Style
+    
+    @safe nonisolated(unsafe) var style: Modifier.Style
     @safe private nonisolated(unsafe) let styleModifier: Modifier
-
-    init(style: Modifier.Style) {
-        assertUnimplemented()
+    
+    nonisolated init(style: Modifier.Style) {
+        self.style = style
+        self.styleModifier = Modifier.init(style: style)
     }
-
+    
     nonisolated func styleBody(configuration: Modifier.StyleConfiguration) -> some View {
         self.styleModifier.styleBody(configuration: configuration)
-    }
-}
-
-extension StyleOverrideModifier {
-    nonisolated static func injectStyleOverride(in inputs: inout _ViewInputs) {
-        assertUnimplemented()
     }
 }
 

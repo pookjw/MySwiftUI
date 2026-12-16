@@ -205,9 +205,9 @@ struct SectionActionsTraitKey : _ViewTraitKey {
 }
 
 struct SectionStyleModifier<Style : SectionStyle> : StyleModifier {
-    var style: Style
+    @safe nonisolated(unsafe) var style: Style
     
-    init(style: Style) {
+    nonisolated init(style: Style) {
         self.style = style
     }
     

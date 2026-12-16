@@ -241,7 +241,7 @@ package protocol StyleModifier : MultiViewModifier, PrimitiveViewModifier {
     associatedtype StyleBody : View
     
     var style: Self.Style { get set }
-    init(style: Self.Style)
+    nonisolated init(style: Self.Style)
     @ViewBuilder nonisolated func styleBody(configuration: Self.StyleConfiguration) -> Self.StyleBody
 }
 
@@ -265,6 +265,15 @@ extension StyleModifier {
     
     nonisolated package static func _makeView(modifier: _GraphValue<Self>, inputs: _ViewInputs, body: @escaping (_Graph, _ViewInputs) -> _ViewOutputs) -> _ViewOutputs {
         assertUnimplemented()
+    }
+}
+
+extension StyleOverrideModifier {
+    nonisolated static func injectStyleOverride(in inputs: inout _ViewInputs) {
+        inputs[StyleOverrideInput<Self.OriginalStyle>.self] = AnyStyleModifier(
+            value: Attribute(value: Self.init(style: Self.Style())).identifier,
+            _type: Self.self
+        )
     }
 }
 
