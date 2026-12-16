@@ -18,7 +18,24 @@ extension DisplayList {
         var needsUpdate: Bool = false // 0x53
         
         mutating func setDisplayList(_ list: DisplayList, origin: CGPoint) {
-            assertUnimplemented()
+            guard (self.contents.origin != origin) || (self.contents.list != list) else {
+                return
+            }
+            
+            // <+100>
+            self.contents = DisplayList.InterpolatorLayer.Contents(
+                list: list,
+                origin: origin,
+                rbList: nil,
+                nextTime: .infinity,
+                numericValue: self.contents.numericValue
+            )
+            
+            self.needsUpdate = true
+            
+            if let lastIndex = self.removed.indices.last {
+                self.removed[lastIndex].interpolator = nil
+            }
         }
         
         mutating func updateInterpolators(contentsScale: Float, maxDuration: Double) {
@@ -118,14 +135,14 @@ extension DisplayList {
 
 extension DisplayList.InterpolatorLayer {
     fileprivate struct Removed {
-        private(set) var contents: DisplayList.InterpolatorLayer.Contents
-        private(set) var interpolator: RBDisplayListInterpolator?
-        private(set) var transition: RBTransition?
-        private(set) var animation: RBAnimation
-        private(set) var listener: AnimationListener?
-        private(set) var begin: Time
-        private(set) var duration: Double
-        private(set) var phase: DisplayList.InterpolatorLayer.Phase
+        private(set) var contents: DisplayList.InterpolatorLayer.Contents // 0x0
+        var interpolator: RBDisplayListInterpolator? // 0x38
+        private(set) var transition: RBTransition? // 0x40
+        private(set) var animation: RBAnimation // 0x48
+        private(set) var listener: AnimationListener? // 0x50
+        private(set) var begin: Time // 0x58
+        private(set) var duration: Double // 0x60
+        private(set) var phase: DisplayList.InterpolatorLayer.Phase // 0x68
     }
     
     fileprivate enum Phase : Hashable {
@@ -136,11 +153,11 @@ extension DisplayList.InterpolatorLayer {
     }
     
     fileprivate struct Contents {
-        private(set) var list = DisplayList()
-        private var origin = CGPoint.zero
-        private var rbList: (any RBDisplayListContents)? = nil
-        private var nextTime = Time.infinity
-        var numericValue: Float? = nil
+        private(set) var list = DisplayList() // 0x0
+        private(set) var origin = CGPoint.zero // 0x10
+        private(set) var rbList: (any RBDisplayListContents)? = nil // 0x20
+        private(set) var nextTime = Time.infinity // 0x28
+        var numericValue: Float? = nil // 0x30
         
         func render(at time: Time, renderer: inout DisplayList.GraphicsRenderer?, storage: inout RBDisplayList?, contentsScale: Float) -> Bool {
             assertUnimplemented()
