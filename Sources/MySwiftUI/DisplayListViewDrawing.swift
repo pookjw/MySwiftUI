@@ -12,7 +12,7 @@ final class RBDrawingView: RenderBoxView {
         }
     }
     
-    @AtomicBox private var state: RBDrawingView.State
+    @AtomicBox private var state = RBDrawingView.State()
     
     fileprivate func updateOptions() {
         self.isOpaque = self.options.isOpaque
@@ -21,7 +21,6 @@ final class RBDrawingView: RenderBoxView {
     }
     
     init(options: PlatformDrawableOptions) {
-        self._state = AtomicBox(wrappedValue: RBDrawingView.State())
         self.options = options
         super.init(frame: .zero)
         self.updateOptions()
@@ -32,15 +31,7 @@ final class RBDrawingView: RenderBoxView {
     }
     
     required init?(coder: NSCoder) {
-        assertUnimplemented()
-    }
-    
-    override init(frame: CGRect) {
-        assertUnimplemented()
-    }
-    
-    deinit {
-        assertUnimplemented()
+        fatalError()
     }
     
     fileprivate func draw(in displayList: RBDisplayList, size: CGSize) {
