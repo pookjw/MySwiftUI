@@ -290,4 +290,8 @@ package struct HoverLeafEffect {
     func canMergeWithTransform(item: DisplayList.Item) -> Bool {
         assertUnimplemented()
     }
+    
+    func canInheritShadowOrFilters(item: DisplayList.Item) -> Bool {
+        assertUnimplemented()
+    }
 }

@@ -284,7 +284,156 @@ extension DisplayList.Item {
     }
     
     var canInheritShadowOrFilters: Bool {
-        assertUnimplemented()
+        switch self.value {
+        case .content(let content):
+            // <+56>
+            switch content.value {
+            case .backdrop, .color, .chameleonColor, .image, .shape, .sdfShape, .sdfMask:
+                return true
+            case .shadow, .platformView, .platformLayer:
+                return false
+            case .text, .flattened, .drawing, .view, .placeholder:
+                return true
+            }
+        case .effect(let effect, _):
+            // <+124>
+            switch effect {
+            case .backdropGroup(_):
+                return true
+            case .archive(_):
+                return true
+            case .properties(_):
+                return true
+            case .platformGroup(_):
+                return false
+            case .opacity(_):
+                return true
+            case .blendMode(let blendMode):
+                // <+396>
+                switch blendMode {
+                case .blendMode(let blendMode):
+                    return blendMode == .normal
+                case .caFilter(_):
+                    return false
+                }
+            case .clip(_, _, _):
+                return false
+            case .mask(_, _):
+                return false
+            case .sdfShape(_):
+                return false
+            case .transform(let transform):
+                // <+432>
+                switch transform {
+                case .affine(let transform):
+                    // <+1108>
+                    let d10 = transform.a
+                    let d8 = transform.b
+                    let d9 = transform.c
+                    let d11 = transform.d
+                    
+                    if (d8 != 0) || (d9 != 0) {
+                        // <+1216>
+                        if (d10 != 0) || (d11 != 0) || (d10 != d11) {
+                            return false
+                        } else {
+                            // <+1244>
+                            return d8 == d9
+                        }
+                    } else if d10 == d11 {
+                        // <+1244>
+                        return d8 == d9
+                    } else {
+                        return false
+                    }
+                case .projection(_):
+                    // <+1172>
+                    return false
+                case .affine3D(_):
+                    // <+1196>
+                    return true
+                case .rotation(let data):
+                    // <+560>
+                    var d8 = data.angle.radians
+                    var d9 = data.anchor.x
+                    var d10 = data.anchor.y
+                    
+                    let transform = CGAffineTransform(translationX: d9, y: d10)
+                        .rotated(by: d8)
+                        .translatedBy(x: -d9, y: -d10)
+                    
+                    d10 = transform.a
+                    d8 = transform.b
+                    d9 = transform.c
+                    let d11 = transform.d
+                    
+                    // <+1124>
+                    if (d8 != 0) || (d9 != 0) {
+                        // <+1216>
+                        if (d10 != 0) || (d11 != 0) || (d10 != d11) {
+                            return false
+                        } else {
+                            // <+1244>
+                            return d8 == d9
+                        }
+                    } else if d10 == d11 {
+                        // <+1244>
+                        return d8 == d9
+                    } else {
+                        return false
+                    }
+                case .rotation3D(_):
+                    // <+1172>
+                    return false
+                }
+            case .filter(let filter):
+                // <+232>
+                if case .shadow(_) = filter {
+                    return false
+                } else {
+                    return true
+                }
+            case .animation(_):
+                // <+1252>
+                fatalError()
+            case .contentTransition(_):
+                return true
+            case .view(_):
+                // <+1252>
+                fatalError()
+            case .accessibility(_):
+                return true
+            case .platform(let effect):
+                // <+708>
+                if case .customHoverEffect(let effect) = effect {
+                    // <+876>
+                    return effect.canInheritShadowOrFilters(item: self)
+                } else {
+                    // <+1064>
+                    return true
+                }
+            case .state(_):
+                return true
+            case .interpolatorRoot(_, _, _):
+                return true
+            case .interpolatorLayer(_, _):
+                return true
+            case .interpolatorAnimation(_):
+                return true
+            case .identity:
+                return true
+            case .geometryGroup:
+                return true
+            case .compositingGroup:
+                return true
+            }
+        case .states(_):
+            // <+1264>
+            fatalError()
+        case .empty:
+            // <+84>
+            return true
+        }
     }
     
     fileprivate mutating func rewriteVibrancyFilterAsBackdrop(_: GraphicsFilter.VibrantColorMatrix, list: DisplayList) {
@@ -446,7 +595,9 @@ extension DisplayList.ViewUpdater.Model {
         
         // <+1284>
         if unsafe !requirements.contains(.unknown1) && ((state.shadow != nil) || (!state.filters.isEmpty)) {
-            assertUnimplemented()
+            if !item.canInheritShadowOrFilters {
+                requirements.formUnion(.unknown1)
+            }
         }
         
         if unsafe !requirements.contains(.unknown1) && state.properties.contains(.ignoresEvents) {
