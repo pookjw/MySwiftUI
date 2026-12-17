@@ -66,7 +66,7 @@ Inspired by [OpenSwiftUI](https://github.com/OpenSwiftUIProject/OpenSwiftUI).
 
 - [`default`](<https://developer.apple.com/documentation/swiftui/animation/default>)
 - [`init(_:)`](<https://developer.apple.com/documentation/swiftui/animation/init(_:)>)
-- [`withAnimation(_:)`](<https://developer.apple.com/documentation/swiftui/withanimation(_:)>)
+- [`withAnimation(_:_:)`](<https://developer.apple.com/documentation/swiftui/withanimation(_:_:)>)
 - [`withAnimation(_:completionCriteria:_:completion:)`](<https://developer.apple.com/documentation/swiftui/withanimation(_:completioncriteria:_:completion:)>)
 
 </details>
@@ -89,6 +89,9 @@ Inspired by [OpenSwiftUI](https://github.com/OpenSwiftUIProject/OpenSwiftUI).
 
 <details>
 <summary><a href="https://developer.apple.com/documentation/swiftui/anylayout"><code>AnyLayout</code></a></summary>
+
+- [`init(_:)`](<https://developer.apple.com/documentation/swiftui/anylayout/init(_:)>)
+
 </details>
 
 <details>
@@ -1062,7 +1065,7 @@ Inspired by [OpenSwiftUI](https://github.com/OpenSwiftUIProject/OpenSwiftUI).
 - [`content`](<https://developer.apple.com/documentation/swiftui/sectionconfiguration/content>)
 - [`footer`](<https://developer.apple.com/documentation/swiftui/sectionconfiguration/footer>)
 - [`header`](<https://developer.apple.com/documentation/swiftui/sectionconfiguration/header>)
-- [`id`](<https://developer.apple.com/documentation/swiftui/sectionconfiguration/id>)
+- [`id`](<https://developer.apple.com/documentation/swiftui/sectionconfiguration/id-swift.property>)
 
 </details>
 
@@ -1459,8 +1462,8 @@ Inspired by [OpenSwiftUI](https://github.com/OpenSwiftUIProject/OpenSwiftUI).
 - [`sheet(isPresented:onDismiss:content:)`](<https://developer.apple.com/documentation/swiftui/view/sheet(ispresented:ondismiss:content:)>)
 - [`sheet(item:onDismiss:content:)`](<https://developer.apple.com/documentation/swiftui/view/sheet(item:ondismiss:content:)>)
 - [`tag(_:includeOptional:)`](<https://developer.apple.com/documentation/swiftui/view/tag(_:includeoptional:)>)
-- [`task(id:priority:_:)`](<https://developer.apple.com/documentation/swiftui/view/task(id:priority:_:)>)
-- [`task(priority:_:)`](<https://developer.apple.com/documentation/swiftui/view/task(priority:_:)>)
+- [`task(id:name:priority:file:line:_:)`](<https://developer.apple.com/documentation/swiftui/view/task(id:name:priority:file:line:_:)>)
+- [`task(name:priority:file:line:_:)`](<https://developer.apple.com/documentation/swiftui/view/task(name:priority:file:line:_:)>)
 - [`transaction(_:)`](<https://developer.apple.com/documentation/swiftui/view/transaction(_:)>)
 - [`transformEnvironment(_:transform:)`](<https://developer.apple.com/documentation/swiftui/view/transformenvironment(_:transform:)>)
 - [`transformPreference(_:transform:)`](<https://developer.apple.com/documentation/swiftui/view/transformpreference(_:_:)>)
