@@ -43,7 +43,7 @@ extension DisplayList.ViewUpdater {
             private var backdropAwareColorMatrices: Bool = false // 0x6d
             private(set) var compositingGroup: Bool = false // 0x6e
             private var backdropGroupID: BackdropGroupID? = nil // 0x70
-            private var stateHashes: [StrongHash] = [] // 0x78
+            fileprivate var stateHashes: [StrongHash] = [] // 0x78
             var platformState = DisplayList.ViewUpdater.Model.PlatformState() // 0x80
             var versions = DisplayList.ViewUpdater.Model.State.Versions() // 0x118
             
@@ -287,7 +287,7 @@ extension DisplayList.Item {
         assertUnimplemented()
     }
     
-    private func rewriteVibrancyFilterAsBackdrop(_: GraphicsFilter.VibrantColorMatrix, list: DisplayList) {
+    fileprivate mutating func rewriteVibrancyFilterAsBackdrop(_: GraphicsFilter.VibrantColorMatrix, list: DisplayList) {
         assertUnimplemented()
     }
     
@@ -339,28 +339,86 @@ extension DisplayList.ViewUpdater.Model {
         index: DisplayList.Index,
         into state: inout DisplayList.ViewUpdater.Model.State
     ) -> DisplayList.ViewUpdater.Model.MergedViewRequirements {
-        if case .states = item.value {
-            assertUnimplemented()
+        /*
+         item -> x0 -> x21
+         index -> x1 -> sp + 0x20
+         state -> x2 -> x19
+         */
+        if case .states(let states) = item.value {
+            // <+80>
+            if unsafe state.stateHashes.isEmpty {
+                item.value = .effect(.identity, DisplayList())
+            } else {
+                let last = unsafe state.stateHashes.removeLast()
+                
+                if let match = states.first(where: { $0.0 == last }) {
+                    item.value = .effect(.identity, match.1)
+                } else {
+                    item.value = .effect(.identity, DisplayList())
+                }
+            }
         }
         
-        if unsafe state.opacity == 1 || state.blend == .normal {
-            if unsafe state.rewriteVibrantColorMatrix {
-                assertUnimplemented()
+        // <+352>
+        var flag: Bool
+        
+        if unsafe !(state.opacity == 1) {
+            // <+484>
+            if unsafe state.blend == .normal {
+                // <+376>
+                flag = true
             } else {
-                if let filter = unsafe state.filters.first {
-                    switch filter {
-                    case .colorMultiply(_):
-                        assertUnimplemented()
-                    default:
-                        assertUnimplemented()
+                // <+696>
+                flag = false
+            }
+        } else {
+            flag = true
+        }
+        
+        if flag {
+            // <+376>
+            if unsafe state.rewriteVibrantColorMatrix {
+                // <+696>
+                flag = false
+            } else {
+                // <+384>
+                
+                for filter in unsafe state.filters {
+                    if case .colorMultiply(_) = filter {
+                        continue
+                    } else {
+                        // <+696>
+                        flag = false
+                        break
                     }
                 }
             }
-        } else {
-            // <+696>
-            assertUnimplemented()
         }
         
+        if !flag {
+            // <+696>
+            if case .effect(let effect, let list) = item.value {
+                if case .filter(let filter) = effect {
+                    // <+736>
+                    if case .vibrantColorMatrix(let matrix) = filter {
+                        item.rewriteVibrancyFilterAsBackdrop(matrix, list: list)
+                        // <+1024>
+                    } else {
+                        // <+992>
+                        // <+1024>
+                    }
+                } else {
+                    // <+936>
+                    // <+1024>
+                }
+            } else {
+                // <+1024>
+            }
+        } else {
+            // <+1024>
+        }
+        
+        // <+1024>
         let copy_2 = item
         
         let result = unsafe copy_2.discardContainingClips(state: &state)
