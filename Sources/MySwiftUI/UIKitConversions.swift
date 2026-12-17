@@ -337,7 +337,7 @@ extension BarAppearanceBridge {
             
             if let role = role1 ?? role2 {
                 let style: UINavigationItem.ItemStyle
-                switch role.role {
+                switch role {
                 case .navigationStack:
                     style = .navigator
                 case .browser:

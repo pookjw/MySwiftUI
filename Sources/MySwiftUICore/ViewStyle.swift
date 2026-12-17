@@ -103,7 +103,7 @@ extension StyleableView {
 }
 
 fileprivate struct StyleableViewContextInput : ViewInput {
-    static var defaultValue: (any StyleableView.Type)? {
+    static var defaultValue: Any.Type? {
         return nil
     }
 }

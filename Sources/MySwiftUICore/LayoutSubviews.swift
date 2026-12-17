@@ -526,7 +526,7 @@ struct ViewLayoutEngine<L : Layout>: LayoutEngine {
             // sp + 0x108
             let copy_1 = subviews
             // <+952>
-            layout.updateCache(&cache, subviews: copy_1)
+            layout.updateCache(&_cache!, subviews: copy_1)
         }
     }
     

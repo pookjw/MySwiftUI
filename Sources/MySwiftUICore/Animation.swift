@@ -528,7 +528,7 @@ struct AnimatableAttributeHelper<T : Animatable> {
         
         if didEnd {
             // <+5384>
-            CustomEventTrace.animationEnd(attribute: .current)
+            CustomEventTrace.animationEnd(.current)
             // <+5512>
             let attribute = AnyAttribute.current!
             Signpost.animationState.traceEvent(

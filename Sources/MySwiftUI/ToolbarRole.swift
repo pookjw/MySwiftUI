@@ -44,11 +44,11 @@ extension View {
 }
 
 struct ToolbarRoleKey : HostPreferenceKey {
-    static var defaultValue: ToolbarRole? {
+    static var defaultValue: ToolbarRole.Role? {
         return nil
     }
     
-    static func reduce(value: inout ToolbarRole?, nextValue: () -> ToolbarRole?) {
+    static func reduce(value: inout ToolbarRole.Role?, nextValue: () -> ToolbarRole.Role?) {
         assertUnimplemented()
     }
     
@@ -63,7 +63,7 @@ struct ToolbarRoleKey : HostPreferenceKey {
 
 extension EnvironmentValues {
     @inline(always)
-    var toolbarRole: ToolbarRole? {
+    var toolbarRole: ToolbarRole.Role? {
         get {
             return self[EnvironmentValues.DefaultToolbarRoleKey.self]
         }
@@ -73,7 +73,7 @@ extension EnvironmentValues {
     }
     
     fileprivate struct DefaultToolbarRoleKey : EnvironmentKey {
-        static var defaultValue: ToolbarRole? {
+        static var defaultValue: ToolbarRole.Role? {
             return nil
         }
     }

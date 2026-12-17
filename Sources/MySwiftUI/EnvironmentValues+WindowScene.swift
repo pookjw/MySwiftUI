@@ -25,7 +25,7 @@ extension EnvironmentValues {
             return windowScene.session
         }
         set {
-            unsafe os_log(.fault, log: .runtimeIssuesLog, "Setting the scene session is not supported.")
+            unsafe os_log(.fault, log: Log.runtimeIssuesLog, "Setting the scene session is not supported.")
         }
     }
 }

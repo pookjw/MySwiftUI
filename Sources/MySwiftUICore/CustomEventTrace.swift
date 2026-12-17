@@ -257,7 +257,7 @@ package import AttributeGraph
         unsafe recorder.graph.addTraceEvent(cefOp, value: (attribute, propertyType, d0, d1, d2, d3))
     }
     
-    package static func animationEnd(attribute: AnyAttribute?) {
+    package static func animationEnd(_ attribute: AnyAttribute?) {
         guard
             unsafe enabledCategories[Int(CustomEventCategory.animation.rawValue)],
             let recorder = unsafe recorder
