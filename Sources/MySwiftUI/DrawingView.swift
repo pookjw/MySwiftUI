@@ -139,7 +139,7 @@ final class CGDrawingView : _UIGraphicsView {
 
 extension CGDrawingView : @preconcurrency PlatformDrawable {
     static var allowsContentsMultiplyColor: Bool {
-        assertUnimplemented()
+        return true
     }
     
     func update(content: PlatformDrawableContent?, required: Bool) -> Bool {
@@ -171,7 +171,12 @@ fileprivate final class CGDrawingLayer : CALayer {
     private var state: PlatformDrawableContent.State
     
     override func draw(in ctx: CGContext) {
-        assertUnimplemented()
+        self.content.draw(
+            in: ctx,
+            size: self.bounds.size,
+            contentsScale: self.contentsScale,
+            state: &self.state
+        )
     }
     
     override init() {

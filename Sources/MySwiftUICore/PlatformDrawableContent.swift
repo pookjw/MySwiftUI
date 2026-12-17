@@ -96,7 +96,11 @@ private import _MySwiftUICoreShims
                 environment: EnvironmentValues()
             )
         }
-    } 
+    }
+    
+    package func draw(in context: CGContext, size: CGSize, contentsScale: CGFloat, state: inout PlatformDrawableContent.State) {
+        assertUnimplemented()
+    }
 }
 
 extension PlatformDrawableContent {
