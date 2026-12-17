@@ -143,7 +143,14 @@ extension CGDrawingView : @preconcurrency PlatformDrawable {
     }
     
     func update(content: PlatformDrawableContent?, required: Bool) -> Bool {
-        assertUnimplemented()
+        let layer = self.layer
+        
+        if let content {
+            unsafe unsafeDowncast(layer, to: CGDrawingLayer.self).content = content
+        }
+        
+        layer.setNeedsDisplay()
+        return true
     }
     
     func makeAsyncUpdate(content: PlatformDrawableContent, required: Bool, layer: CALayer, bounds: CGRect) -> (() -> Void)? {
@@ -151,7 +158,7 @@ extension CGDrawingView : @preconcurrency PlatformDrawable {
     }
     
     func setContentsScale(_ contentsScale: CGFloat) {
-        assertUnimplemented()
+        self.layer.contentsScale = contentsScale
     }
     
     func drawForTesting(in displayList: RBDisplayList) {
@@ -160,7 +167,7 @@ extension CGDrawingView : @preconcurrency PlatformDrawable {
 }
 
 fileprivate final class CGDrawingLayer : CALayer {
-    private var content: PlatformDrawableContent
+    var content: PlatformDrawableContent
     private var state: PlatformDrawableContent.State
     
     override func draw(in ctx: CGContext) {
@@ -168,14 +175,20 @@ fileprivate final class CGDrawingLayer : CALayer {
     }
     
     override init() {
-        assertUnimplemented()
+        self.content = PlatformDrawableContent()
+        self.state = PlatformDrawableContent.State()
+        super.init()
     }
     
     override init(layer: Any) {
-        assertUnimplemented()
+        self.content = PlatformDrawableContent()
+        self.state = PlatformDrawableContent.State()
+        super.init(layer: layer)
     }
     
     required init?(coder: NSCoder) {
-        assertUnimplemented()
+        self.content = PlatformDrawableContent()
+        self.state = PlatformDrawableContent.State()
+        super.init(coder: coder)
     }
 }
