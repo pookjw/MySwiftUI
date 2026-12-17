@@ -416,6 +416,9 @@ typedef struct RBArgument {
     const RBColorSpace colorSpace; // 0x18
 } RBArgument;
 
+typedef NSString * RBDisplayListRenderKey NS_TYPED_EXTENSIBLE_ENUM;
+RB_EXTERN RBDisplayListRenderKey const RBDisplayListRenderRasterizationScale;
+
 NS_ASSUME_NONNULL_END
 
 #endif

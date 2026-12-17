@@ -99,7 +99,64 @@ private import _MySwiftUICoreShims
     }
     
     package func draw(in context: CGContext, size: CGSize, contentsScale: CGFloat, state: inout PlatformDrawableContent.State) {
-        assertUnimplemented()
+        switch self.storage {
+        case .graphicsCallback(let callback):
+            // <+388>
+            GraphicsContext.renderingTo(
+                cgContext: context,
+                environment: EnvironmentValues(),
+                deviceScale: contentsScale
+            ) { context in
+                callback(&context, size)
+            }
+        case .platformCallback(let callback):
+            // <+84>
+            let context = CoreGraphicsContext(cgContext: context)
+            context.push()
+            callback(size)
+            context.pop()
+        case .displayList(let list, let point, let time):
+            // <+772>
+            GraphicsContext.renderingTo(
+                cgContext: context,
+                environment: EnvironmentValues(),
+                deviceScale: contentsScale
+            ) { context in
+                context.translateBy(x: -point.x, y: -point.y)
+                
+                let renderer: DisplayList.GraphicsRenderer
+                if let _renderer = state._renderer {
+                    renderer = _renderer
+                } else {
+                    renderer = DisplayList.GraphicsRenderer(platformViewMode: state.mode)
+                    state._renderer = renderer
+                }
+                
+                renderer.renderDisplayList(list, at: time, in: &context)
+            }
+        case .rbDisplayList(let contents, let point):
+            // <+528>
+            context.translateBy(x: -point.x, y: -point.y)
+            contents.render(
+                in: context,
+                options: [
+                    RBDisplayListRenderKey.rasterizationScale: contentsScale
+                ]
+            )
+        case .rbInterpolator(let interpolator, let value, let point):
+            // <+244>
+            GraphicsContext.renderingTo(
+                cgContext: context,
+                environment: EnvironmentValues(),
+                deviceScale: contentsScale
+            ) { context in
+                context.translateBy(x: -point.x, y: -point.y)
+                interpolator.draw(in: context.storage.state, by: value)
+            }
+        case .empty:
+            // <+1992>
+            break
+        }
     }
 }
 
