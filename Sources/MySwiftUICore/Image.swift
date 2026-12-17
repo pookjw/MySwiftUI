@@ -107,7 +107,7 @@ extension Image {
         public static let constrainedHigh: Image.DynamicRange = Image.DynamicRange(storage: .constrainedHigh)
         public static let high: Image.DynamicRange = Image.DynamicRange(storage: .high)
         
-        private(set) var storage: Image.DynamicRange.Storage
+        package private(set) var storage: Image.DynamicRange.Storage
         
         init(storage: Image.DynamicRange.Storage) {
             self.storage = storage
@@ -140,12 +140,12 @@ extension Image.Orientation : BitwiseCopyable {}
 @available(iOS 17.0, macOS 14.0, tvOS 17.0, *)
 @available(watchOS, unavailable)
 extension Image.DynamicRange {
-    enum Storage : UInt8, Comparable {
+    package enum Storage : UInt8, Comparable {
         case standard
         case constrainedHigh
         case high
         
-        static func < (lhs: Storage, rhs: Storage) -> Bool {
+        package static func < (lhs: Image.DynamicRange.Storage, rhs: Image.DynamicRange.Storage) -> Bool {
             return lhs.rawValue < rhs.rawValue
         }
     }

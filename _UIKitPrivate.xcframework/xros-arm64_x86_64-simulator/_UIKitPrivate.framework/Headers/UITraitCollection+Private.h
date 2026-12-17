@@ -36,6 +36,7 @@ UIKIT_EXTERN const CGFloat _UITraitCollectionDisplayCornerRadiusUnspecified NS_S
 + (id _Nullable)_existingTraitTokenReservingPlaceholderIfNecessaryWithName:(NSString *)name identifier:(NSString *)identifier;
 + (BOOL)_isPlaceholderTraitToken:(id<_UITraitTokenProtocol>)token;
 @property (nonatomic, readonly, nullable) NSObject *_environmentWrapper;
+@property (readonly, nonatomic) _UIHDRHeadroomUsage _headroomUsage;
 - (CGFloat)_pointsPerMeter;
 - (UITraitCollection *)_traitCollectionByRemovingEnvironmentWrapper;
 - (void)_setEnvironmentWrapper:(NSObject * _Nullable)wrapper;

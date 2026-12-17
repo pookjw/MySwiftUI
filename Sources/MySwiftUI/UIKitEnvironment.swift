@@ -118,6 +118,31 @@ extension Text.AlignmentStrategy.EnvironmentKey : _UIKitShims::UITraitBridgedEnv
     }
 }
 
+extension EnvironmentValues.MaxAllowedDynamicRangeKey : _UIKitShims::UITraitBridgedEnvironmentKey {
+    package static func read(from traitCollection: UITraitCollection) -> Image.DynamicRange? {
+        if traitCollection._headroomUsage == .unknown0 {
+            return .standard
+        } else {
+            return nil
+        }
+    }
+    
+    package static func write(to mutableTraits: inout any UIMutableTraits, value: Image.DynamicRange?) {
+        if let value {
+            switch value.storage {
+            case .standard:
+                mutableTraits._headroomUsage = .unknown0
+            case .constrainedHigh, .high:
+                mutableTraits._headroomUsage = .unknown1
+            @unknown default:
+                fatalError("Unreachable err")
+            }
+        } else {
+            mutableTraits._headroomUsage = .unknown1
+        }
+    }
+}
+
 fileprivate struct UITraitBridgedEnvironmentPropertyKeyLookup<T : _UIKitShims::UITraitBridgedEnvironmentKey> : PropertyKeyLookup {
     typealias Primary = EnvironmentPropertyKey<T>
     typealias Secondary = EnvironmentPropertyKey<InheritedTraitCollectionKey>

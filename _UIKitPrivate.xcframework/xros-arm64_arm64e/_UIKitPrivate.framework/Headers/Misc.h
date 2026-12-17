@@ -21,4 +21,9 @@ typedef NS_ENUM(NSInteger, _UIUserInterfacePresentationSemanticContext) {
     _UIUserInterfacePresentationSemanticContextPopover = 3
 };
 
+typedef NS_ENUM(NSInteger, _UIHDRHeadroomUsage) {
+    _UIHDRHeadroomUsageUnknown0 = 0,
+    _UIHDRHeadroomUsageUnknown1 = 1
+};
+
 NS_HEADER_AUDIT_END(nullability, sendability)

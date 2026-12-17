@@ -39,8 +39,8 @@ extension EnvironmentValues {
         }
     }
     
-    struct MaxAllowedDynamicRangeKey : BridgedEnvironmentKey {
-        static var defaultValue: Image.DynamicRange? {
+    package struct MaxAllowedDynamicRangeKey : BridgedEnvironmentKey {
+        package static var defaultValue: Image.DynamicRange? {
             return nil
         }
     }
