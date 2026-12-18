@@ -1,5 +1,3 @@
-// 96A6D9E0D6EA43C386EBC45EDA3A548B
-
 @usableFromInline
 package class AnyImageProviderBox : @unchecked Sendable {
     func resolve(in context: ImageResolutionContext) -> Image.Resolved {
@@ -88,22 +86,7 @@ extension Image {
     }
 }
 
-protocol ImageProvider : Equatable {
+package protocol ImageProvider : Equatable {
     func resolve(in context: ImageResolutionContext) -> Image.Resolved
     func resolveNamedImage(in context: ImageResolutionContext) -> Image.NamedResolved?
-}
-
-enum AccessibilityImageLabel {
-    case text(Text)
-    case systemSymbol(String)
-}
-
-extension AccessibilityImageLabel {
-    fileprivate final class SystemSymbolTextStorage {
-        private var symbolName: String
-        
-        init() {
-            assertUnimplemented()
-        }
-    }
 }

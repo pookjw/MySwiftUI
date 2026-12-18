@@ -2,7 +2,6 @@
 public import CoreGraphics
 public import Foundation
 public import DeveloperToolsSupport
-public import UIKit
 public import CoreTransferable
 private import RenderBox
 internal import AttributeGraph
@@ -13,6 +12,10 @@ internal import AttributeGraph
     public static func == (lhs: Image, rhs: Image) -> Bool {
         assertUnimplemented()
     }
+    
+    package init<T : ImageProvider>(_ provider: T) {
+        self.provider = ImageProviderBox(provider)
+    } 
 }
 
 extension Image : View {
@@ -98,12 +101,10 @@ extension Image {
     
     public func resizable(capInsets: EdgeInsets = EdgeInsets(), resizingMode: Image.ResizingMode = .stretch) -> Image {
         return Image(
-            provider: ImageProviderBox(
-                ResizableProvider(
-                    base: self,
-                    capInsets: capInsets,
-                    resizingMode: resizingMode
-                )
+            ResizableProvider(
+                base: self,
+                capInsets: capInsets,
+                resizingMode: resizingMode
             )
         )
     }
@@ -267,7 +268,7 @@ extension Image {
     }
     
     public init(_ name: String, bundle: Bundle? = nil, label: Text) {
-        self.provider = ImageProviderBox(
+        self.init(
             Image.NamedImageProvider(
                 name: name,
                 value: nil,
@@ -285,7 +286,16 @@ extension Image {
     
     @available(macOS 11.0, *)
     public init(systemName: String) {
-        assertUnimplemented()
+        self.init(
+            Image.NamedImageProvider(
+                name: systemName,
+                value: nil,
+                location: .system,
+                label: .systemSymbol(systemName),
+                decorative: false,
+                backupLocation: nil
+            )
+        )
     }
     
     @available(iOS 14.0, macOS 11.0, tvOS 14.0, watchOS 7.0, *)
@@ -364,12 +374,6 @@ extension Image {
     }
     
     public func antialiased(_ isAntialiased: Bool) -> Image {
-        assertUnimplemented()
-    }
-}
-
-extension Image {
-    public func renderingMode(_ renderingMode: Image.TemplateRenderingMode?) -> Image {
         assertUnimplemented()
     }
 }
@@ -509,14 +513,6 @@ extension Image {
         case bundle(Bundle)
         case system // 0x0
         case privateSystem // 0x1
-    }
-}
-
-@available(iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-@available(macOS, unavailable)
-extension Image {
-    public init(uiImage: UIImage) {
-        assertUnimplemented()
     }
 }
 
