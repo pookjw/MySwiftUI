@@ -313,6 +313,7 @@ func printOffsets() {
     printFields("7SwiftUI4FontV14SystemProviderV", isClassType: false)
     printFields("So18NSAttributedStringC7SwiftUIE7MetricsV", isClassType: false)
     printFields("7SwiftUI11DisplayListV17InterpolatorLayerV", isClassType: false)
+    printFields("7SwiftUI5ImageV05NamedC8ProviderV", isClassType: false)
     
     print(_mangledTypeName(_UIHostingView<AnyView>.self)!)
     print(NSStringFromClass(_UIHostingView<AnyView>.self))
@@ -337,4 +338,14 @@ fileprivate struct MyScope : AttributeScope {
 fileprivate struct ASKey : AttributedStringKey {
     typealias Value = CGFloat
     static let name: String = "test"
+}
+
+extension UnsafePointer {
+    fileprivate var raw: UnsafeRawPointer {
+        return UnsafeRawPointer(self)
+    }
+    
+    fileprivate func `as`<T>(type: T.Type = T.self) -> UnsafePointer<T> {
+        return self.raw.assumingMemoryBound(to: T.self)
+    }
 }

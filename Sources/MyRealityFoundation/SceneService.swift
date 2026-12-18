@@ -86,7 +86,7 @@ private import Observation
         }
         
         guard result else {
-            assertionFailure("Failed to create type info for custom component.")
+            fatalError("Failed to create type info for custom component.")
         }
         
         // <+344>
@@ -94,7 +94,7 @@ private import Observation
         
         // x27
         guard let introspectionStruct = builder.registerIntrospectionStruct() else {
-            assertionFailure("Failed to register type info for custom component.")
+            fatalError("Failed to register type info for custom component.")
         }
         
         // <+388>
@@ -200,7 +200,7 @@ private import Observation
                 return withUnsafePointer(to: info) { pointer_3 in
                     // x23
                     guard let componentClass = unsafe CoreRE::Component.ClassPtr.createCustomComponentType(pointer_3, isTransient: flag_3) else {
-                        assertionFailure("Could not create custom component type.")
+                        fatalError("Could not create custom component type.")
                     }
                     
                     unsafe componentClass.setCloneCallback { p1 in

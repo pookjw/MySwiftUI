@@ -6,8 +6,8 @@ internal import AttributeGraph
     @safe public nonisolated(unsafe) var disappear: (() -> Void)?
     
     @inlinable public nonisolated init(appear: (() -> Void)? = nil, disappear: (() -> Void)? = nil) {
-        unsafe self.appear = appear
-        unsafe self.disappear = disappear
+        self.appear = appear
+        self.disappear = disappear
     }
     
     nonisolated public static func _makeView(modifier: _GraphValue<_AppearanceActionModifier>, inputs: _ViewInputs, body: @escaping (_Graph, _ViewInputs) -> _ViewOutputs) -> _ViewOutputs {

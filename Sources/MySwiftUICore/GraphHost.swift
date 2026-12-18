@@ -169,11 +169,11 @@ nonisolated(unsafe) fileprivate var blockedGraphHosts: [Unmanaged<GraphHost>] = 
             }
         }
         
-        guard let context = unsafe graph?.context else {
+        guard let graph else {
             fatalError("no current graph host")
         }
         
-        return unsafe unsafeBitCast(context, to: GraphHost.self)
+        return unsafe unsafeBitCast(graph.context!, to: GraphHost.self)
     }
     
     package final var globalSubgraph: Subgraph {

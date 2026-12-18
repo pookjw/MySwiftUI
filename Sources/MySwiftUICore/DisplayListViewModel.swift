@@ -153,7 +153,7 @@ extension DisplayList.ViewUpdater {
                 d1 = abs(d1)
                 let d2: CGFloat = 0.001
                 
-                guard !(d1 <= d2) else {
+                guard d1 > d2 else {
                     return
                 }
                 

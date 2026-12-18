@@ -35,16 +35,18 @@ package struct LayoutComputer : @unchecked Sendable {
         Update.assertIsLocked()
         
         if EnableLayoutDepthStashing.isEnabled {
-            var proposedSize = proposedSize
+            var data = LayoutDepthData(depthProposal: proposedSize.depth)
             // x19
             let old = unsafe _threadLayoutDepthData()
-            unsafe _setThreadLayoutDepthData(&proposedSize.depth)
             
             // proposedSize -> sp + 0x28
             
-            let depth = box.depthThatFits(proposedSize)
-            unsafe _setThreadLayoutDepthData(old)
-            return depth
+            return withUnsafeMutablePointer(to: &data) { pointer in
+                unsafe _setThreadLayoutDepthData(pointer)
+                let depth = box.depthThatFits(proposedSize)
+                unsafe _setThreadLayoutDepthData(old)
+                return depth
+            }
         } else {
             // <+232>
             // sp + 0x28
@@ -537,15 +539,17 @@ extension DepthStashingLayoutComputer {
         }
         
         func sizeThatFits(_ proposedSize: _ProposedSize) -> CGSize {
-            var depthProposal = depthProposal
+            var data = LayoutDepthData(depthProposal: depthProposal)
             
             if EnableLayoutDepthStashing.isEnabled {
                 // <+80>
                 let old = unsafe _threadLayoutDepthData()
-                unsafe _setThreadLayoutDepthData(&depthProposal)
-                let size = base.sizeThatFits(proposedSize)
-                unsafe _setThreadLayoutDepthData(old)
-                return size
+                return withUnsafeMutablePointer(to: &data) { pointer in
+                    unsafe _setThreadLayoutDepthData(pointer)
+                    let size = base.sizeThatFits(proposedSize)
+                    unsafe _setThreadLayoutDepthData(old)
+                    return size
+                }
             } else {
                 // <+240>
                 let size = base.sizeThatFits(proposedSize)
@@ -562,14 +566,16 @@ extension DepthStashingLayoutComputer {
         }
         
         func childGeometries(at viewSize: ViewSize, origin: CGPoint) -> [ViewGeometry] {
-            var depthProposal = depthProposal
+            var data = LayoutDepthData(depthProposal: depthProposal)
             
             if EnableLayoutDepthStashing.isEnabled {
                 let old = unsafe _threadLayoutDepthData()
-                unsafe _setThreadLayoutDepthData(&depthProposal)
-                let size = base.childGeometries(at: viewSize, origin: origin)
-                unsafe _setThreadLayoutDepthData(old)
-                return size
+                return withUnsafeMutablePointer(to: &data) { pointer in
+                    unsafe _setThreadLayoutDepthData(pointer)
+                    let size = base.childGeometries(at: viewSize, origin: origin)
+                    unsafe _setThreadLayoutDepthData(old)
+                    return size
+                }
             } else {
                 let size = base.childGeometries(at: viewSize, origin: origin)
                 return size
@@ -577,15 +583,17 @@ extension DepthStashingLayoutComputer {
         }
         
         func childPlacement(at viewSize: ViewSize) -> _Placement {
-            var depthProposal = depthProposal
+            var data = LayoutDepthData(depthProposal: depthProposal)
             
             if EnableLayoutDepthStashing.isEnabled {
                 // <+72>
                 let old = unsafe _threadLayoutDepthData()
-                unsafe _setThreadLayoutDepthData(&depthProposal)
-                let placement = base.childPlacement(at: viewSize)
-                unsafe _setThreadLayoutDepthData(old)
-                return placement
+                return withUnsafeMutablePointer(to: &data) { pointer in
+                    unsafe _setThreadLayoutDepthData(pointer)
+                    let placement = base.childPlacement(at: viewSize)
+                    unsafe _setThreadLayoutDepthData(old)
+                    return placement
+                }
             } else {
                 // <+220>
                 return base.childPlacement(at: viewSize)

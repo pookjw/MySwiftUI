@@ -2909,7 +2909,7 @@ extension DisplayList {
                 return nil
             }
             
-            func updateItemAsync(oldState: inout DisplayList.ViewUpdater.Model.State, newState: inout DisplayList.ViewUpdater.Model.State) -> Time? {
+            func updateItemAsync(oldState: inout DisplayList.ViewUpdater.Model.State, newState: inout DisplayList.ViewUpdater.Model.State, requirements_1: DisplayList.ViewUpdater.Model.MergedViewRequirements, copy_7: DisplayList.Item, copy_3: DisplayList.Item) -> Time? {
                 /*
                  oldState -> x0 -> sp + 0xd0
                  newState -> x1 -> sp + 0xd8
@@ -3007,6 +3007,7 @@ extension DisplayList {
                                 // <+1704>
                                 // sp + 0x94
                                 let oldIndex = self.viewCache.index.enter(identity: item_4.identity)
+                                let enteredIndex = self.viewCache.index
                                 
                                 // <+1784>
                                 var d0 = unsafe self.viewCache.prepare(
@@ -3015,7 +3016,7 @@ extension DisplayList {
                                     parentState: &oldState
                                 )
                                 d8 = (d0 < d8) ? d0 : d8
-                                self.viewCache.index = oldIndex
+                                self.viewCache.index = enteredIndex
                                 
                                 // <+1868>
                                 d0 = unsafe self.viewCache.prepare(
@@ -3071,9 +3072,9 @@ extension DisplayList {
                                     // sp + 0x148
                                     guard var result = unsafe self.viewCache.updateAsync(
                                         oldItem: copy_13,
-                                        oldState: &copy_15,
+                                        oldState: &oldState,
                                         newItem: copy_18,
-                                        newState: &copy_20,
+                                        newState: &newState,
                                         tag: .inherited,
                                         platform: platform
                                     ) else {
@@ -3098,7 +3099,7 @@ extension DisplayList {
                                         // <+3536>
                                     } else {
                                         // <+3144>
-                                        guard let nextTime = unsafe updateItemAsync(oldState: &copy_15, newState: &copy_20) else {
+                                        guard let nextTime = unsafe updateItemAsync(oldState: &copy_15, newState: &copy_20, requirements_1: requirements_2, copy_7: copy_18, copy_3: copy_13) else {
                                             // <+5740>
                                             self.viewCache.index.leave(index: oldIndex)
                                             return nil
@@ -3112,7 +3113,7 @@ extension DisplayList {
                                     
                                     // <+3536>
                                 } else {
-                                    if let _d8 = unsafe updateItemAsync(oldState: &copy_15, newState: &copy_20) {
+                                    if let _d8 = unsafe updateItemAsync(oldState: &copy_15, newState: &copy_20, requirements_1: requirements_2, copy_7: copy_18, copy_3: copy_13) {
                                         d8 = _d8
                                         // <+3536>
                                     } else {
@@ -3172,7 +3173,7 @@ extension DisplayList {
             // <+476>
             guard requirements_1.contains(.unknown1) else {
                 // <+484>
-                return unsafe updateItemAsync(oldState: &copy_5, newState: &copy_9)
+                return unsafe updateItemAsync(oldState: &copy_5, newState: &copy_9, requirements_1: requirements_1, copy_7: copy_7, copy_3: copy_3)
             }
             
             // <+604>
@@ -3180,9 +3181,9 @@ extension DisplayList {
             // inlined
             guard var result = unsafe self.viewCache.updateAsync(
                 oldItem: copy_3,
-                oldState: &copy_5,
+                oldState: oldParentState,
                 newItem: copy_7,
-                newState: &copy_9,
+                newState: newParentState,
                 tag: .inherited,
                 platform: platform
             ) else {
@@ -3203,7 +3204,7 @@ extension DisplayList {
                 return result.nextUpdate
             }
             
-            guard let time = unsafe updateItemAsync(oldState: &copy_5, newState: &copy_9) else {
+            guard let time = unsafe updateItemAsync(oldState: &copy_5, newState: &copy_9, requirements_1: requirements_1, copy_7: copy_7, copy_3: copy_3) else {
                 return nil
             }
             

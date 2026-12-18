@@ -8,7 +8,7 @@ private import _MySwiftUICoreShims
     private var arguments: [LocalizedStringKey.FormatArgument]
     
     public init(_ value: String) {
-        assertUnimplemented()
+        self.init(stringLiteral: value)
     }
     
     @_semantics("swiftui.localized_string_key.init_literal")
@@ -266,7 +266,7 @@ extension Text {
     }
 }
 
-fileprivate final class LocalizedTextStorage : AnyTextStorage {
+fileprivate final class LocalizedTextStorage : AnyTextStorage, @unchecked Sendable {
     let key: LocalizedStringKey
     let table: String?
     let bundle: Bundle?

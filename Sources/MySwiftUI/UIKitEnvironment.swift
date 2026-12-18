@@ -84,6 +84,8 @@ extension TypesettingConfigurationKey : _UIKitShims::UITraitBridgedEnvironmentKe
             traits.typesettingLanguage = language
         case .automatic, .contentAware:
             traits.typesettingLanguage = nil
+        @unknown default:
+            fatalError("Unreachable err")
         }
     }
 }

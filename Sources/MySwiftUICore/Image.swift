@@ -72,23 +72,6 @@ extension Image {
     }
 }
 
-@usableFromInline
-package class AnyImageProviderBox : @unchecked Sendable {
-    func resolve(in context: ImageResolutionContext) -> Image.Resolved {
-        fatalError("abstract")
-    }
-    
-    func resolveNamedImage(in context: ImageResolutionContext) -> Image.NamedResolved? {
-        fatalError("abstract")
-    }
-    
-    func isEqual(to other: AnyImageProviderBox) -> Bool {
-        fatalError("abstract")
-    }
-    
-    init() {}
-}
-
 extension Image {
     @frozen public enum Orientation : UInt8, CaseIterable, Hashable {
         case up = 0
@@ -263,11 +246,29 @@ extension Image {
 
 extension Image {
     public init(_ name: String, bundle: Bundle? = nil) {
-        assertUnimplemented()
+        self.init(
+            name,
+            bundle: bundle,
+            label: Text(
+                LocalizedStringKey(name),
+                tableName: nil,
+                bundle: bundle,
+                comment: nil
+            )
+        )
     }
     
     public init(_ name: String, bundle: Bundle? = nil, label: Text) {
-        assertUnimplemented()
+        self.provider = ImageProviderBox(
+            Image.NamedImageProvider(
+                name: name,
+                value: nil,
+                location: .bundle(bundle ?? .main),
+                label: .text(label),
+                decorative: false,
+                backupLocation: nil
+            )
+        )
     }
     
     public init(decorative name: String, bundle: Bundle? = nil) {
@@ -498,8 +499,8 @@ extension ImageResolutionContext {
 extension Image {
     package enum Location {
         case bundle(Bundle)
-        case system
-        case privateSystem
+        case system // 0x0
+        case privateSystem // 0x1
     }
 }
 
@@ -521,6 +522,10 @@ extension Image : Transferable {
 }
 
 extension Image {
+    package static let redacted: Image = {
+        assertUnimplemented()
+    }()
+    
     struct WriteIconTrait : Rule {
         @OptionalAttribute var traits: ViewTraitCollection?
         

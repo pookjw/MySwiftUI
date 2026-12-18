@@ -341,7 +341,7 @@ extension NSAttributedString {
                 d0 = 0
                 d0 = flag ? d0 : d8
                 d1 = CGFloat.leastNonzeroMagnitude
-                d0 = !(d8 > 0) ? d1 : d0
+                d0 = d8 <= 0 ? d1 : d0
                 ctx.minimumScaleFactor = d0
                 d0 = 0
                 ctx.scaledLineHeight = d0
@@ -368,7 +368,7 @@ extension NSAttributedString {
                 
                 d0 = x190x88
                 
-                if wantsNumberOfLineFragments || !(d0 <= 0) {
+                if wantsNumberOfLineFragments || d0 > 0 {
                     ctx.wantsNumberOfLineFragments = true
                 }
                 
@@ -392,7 +392,7 @@ extension NSAttributedString {
                     if length < 1 {
                         // <+1100>
                     } else {
-                        if let height = copy_1.string.limitedFontHeight(by: length) {
+                        if let height = copy_1.string.limitedFontHeight(by: lowerLineLimit) {
                             d11 = height
                         } else {
                             d11 = 0
@@ -408,13 +408,13 @@ extension NSAttributedString {
                 d0 = .infinity
                 d1 = .greatestFiniteMagnitude
                 var d2 = (d3 == d0) ? d1 : d3
-                flag = !(d3 > 0)
+                flag = d3 <= 0
                 d3 = .leastNonzeroMagnitude
                 d10 = flag ? d3 : d2
                 d2 = x190x78
                 d0 = (d2 == d0) ? d1 : d2
-                d0 = !(d2 > 0) ? d3 : d0
-                d1 = !(d11 > d0) ? d0 : d11
+                d0 = d2 <= 0 ? d3 : d0
+                d1 = d11 <= d0 ? d0 : d11
                 d0 = d10
                 
                 let rect = copy_1.string.boundingRect(
@@ -452,7 +452,7 @@ extension NSAttributedString {
                 d8 = d0
                 d0 = x190x88
                 
-                if d0 <= 0 {
+                if !(d0 > 0) {
                     // <+1700>
                 } else {
                     // <+1432>
@@ -475,8 +475,8 @@ extension NSAttributedString {
                         
                         // <+1620>
                         let limit: Int
-                        if let lowerLineLimit = copy_1.lowerLineLimit {
-                            limit = (count < lowerLineLimit) ? count : lowerLineLimit
+                        if let lineLimit = copy_1.lineLimit {
+                            limit = (count < lineLimit) ? count : lineLimit
                         } else {
                             limit = count
                         }
@@ -546,7 +546,7 @@ extension NSAttributedString {
                 let w9 = (d1 < d8)
                 d14 = (w8 && w9) ? d10 : d0
                 d0 = (w8 && w9) ? d10 : d8
-                d13 = !(d0 > d11) ? d11 : d0
+                d13 = d0 <= d11 ? d11 : d0
                 
                 let hasTruncatedRanges = ctx.hasTruncatedRanges
                 d0 = ctx.actualScaleFactor

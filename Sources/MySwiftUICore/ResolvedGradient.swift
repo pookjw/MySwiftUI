@@ -181,7 +181,7 @@ extension ResolvedGradient {
                 }
                 
                 // <+676>
-                if v2 <= 0 {
+                if !(v2 > 0) {
                     v2 = -v1
                 } else {
                     v2 = v1
