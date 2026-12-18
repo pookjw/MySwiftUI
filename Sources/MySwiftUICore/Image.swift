@@ -170,7 +170,32 @@ extension Image {
         inputs: _ViewInputs,
         outputs: inout _ViewOutputs
     ) {
-        assertUnimplemented()
+        let child = Image.ImageViewChild<T>(
+            view: image,
+            environment: inputs.environment,
+            transaction: inputs.transaction,
+            position: inputs.position,
+            size: inputs.size,
+            transform: inputs.transform,
+            options: options,
+            parentID: inputs.scrapeableParentID,
+            symbolAnimator: nil,
+            symbolEffects: _SymbolEffect.Phase()
+        )
+        
+        let body = Attribute(child)
+        
+        if inputs.base.options.contains(.viewNeedsGeometry) && inputs.preferences.contains(DisplayList.Key.self) {
+            body.flags = inputs.base.options.contains([.doNotScrape]) ? [.unknown0] : [.unknown0, .unknown3]
+        } else {
+            body.flags = [.unknown0]
+        }
+        
+        // <+620>
+        var inputs = inputs
+        inputs.base.options.formUnion(.doNotScrape)
+        
+        outputs = T.Body.makeDebuggableView(view: _GraphValue(body), inputs: inputs)
     }
 }
 
@@ -287,34 +312,6 @@ extension Image.DynamicRange : ProtobufEnum {
     
     package init?(protobufValue: UInt) {
         assertUnimplemented()
-    }
-}
-
-extension Image {
-    package struct Resolved {
-        private(set) var image: GraphicsImage { // 0x0
-            didSet {
-                assertUnimplemented()
-            }
-        }
-        //        private var label: AccessibilityImageLabel? // 0x70
-        //        private var _basePlatformItemImage: EquatableOptionalObject<AnyObject> // 0x90
-        //        private var _layoutMetrics: IndirectOptional<Image.LayoutMetrics> // 0x98
-        private var decorative: Bool // 0xa0
-        //        private var backgroundShape: SymbolVariants.Shape? // 0xa1
-        private var backgroundCornerRadius: Float? // 0xa4
-        private var styleResolverMode: _ShapeStyle_ResolverMode // 0xb0
-    }
-}
-
-extension Image {
-    package struct NamedResolved {
-        private var name: String
-        //        private var location: Image.Location
-        private var value: Float?
-        //        private var symbolRenderingMode: SymbolRenderingMode.Storage?
-        private var isTemplate: Bool
-        private var environment: EnvironmentValues
     }
 }
 
@@ -648,6 +645,45 @@ extension Image {
         @Attribute var environment: EnvironmentValues
         
         var value: PlatformNamedImageRepresentableContext {
+            assertUnimplemented()
+        }
+    }
+    
+    fileprivate struct ImageViewChild<T : ImageAccessibilityProvider> : ScrapeableAttribute, AsyncAttribute, StatefulRule {
+        @Attribute private var view: Image
+        @Attribute var environment: EnvironmentValues
+        @Attribute private var transaction: Transaction
+        @Attribute private var position: CGPoint
+        @Attribute private var size: ViewSize
+        @Attribute private var transform: ViewTransform
+        private let options: ImageResolutionContext.Options
+        private let parentID: ScrapeableID
+        private let tracker: PropertyList.Tracker
+        private var symbolAnimator: RBSymbolAnimator?
+        private var symbolEffects: _SymbolEffect.Phase
+        
+        static func scrapeContent(from attribute: AnyAttribute) -> ScrapeableContent.Item? {
+            assertUnimplemented()
+        }
+        
+        init(
+            view: Attribute<Image>,
+            environment: Attribute<EnvironmentValues>,
+            transaction: Attribute<Transaction>,
+            position: Attribute<CGPoint>,
+            size: Attribute<ViewSize>,
+            transform: Attribute<ViewTransform>,
+            options: ImageResolutionContext.Options,
+            parentID: ScrapeableID,
+            symbolAnimator: RBSymbolAnimator?,
+            symbolEffects: _SymbolEffect.Phase
+        ) {
+            assertUnimplemented()
+        }
+        
+        typealias Value = T.Body
+        
+        func updateValue() {
             assertUnimplemented()
         }
     }

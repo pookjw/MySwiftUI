@@ -169,7 +169,9 @@ struct SwiftUITextAccessibilityProvider : TextAccessibilityProvider {
 }
 
 struct SwiftUIImageAccessibilityProvider : ImageAccessibilityProvider {
-    
+    static func makeView(resolved: Image.Resolved, configuration: AccessibilityImageConfiguration) -> Image.Resolved {
+        assertUnimplemented()
+    }
 }
 
 struct SwiftUIPrivacyReductionAccessibilityProvider : PrivacyReductionAccessibilityProvider {

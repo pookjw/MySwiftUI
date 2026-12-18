@@ -37,9 +37,6 @@ extension _ViewInputs {
         set {
             self[_ViewInputs.ScrapeableParentID.self] = newValue
         }
-        _modify {
-            yield &self[_ViewInputs.ScrapeableParentID.self]
-        }
     }
     
     fileprivate struct ScrapeableParentID : ViewInput {

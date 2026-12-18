@@ -1,6 +1,13 @@
-
 package protocol ImageAccessibilityProvider {
-    
+    associatedtype Body : View
+    static func makeView(resolved: Image.Resolved, configuration: AccessibilityImageConfiguration) -> Self.Body
+}
+
+package struct AccessibilityImageConfiguration {
+    private var image: Image
+    private var label: AccessibilityImageLabel?
+    private var isDecorative: Bool
+    private var isHidden: Bool
 }
 
 extension _GraphInputs {
@@ -19,5 +26,7 @@ extension _GraphInputs {
 }
 
 struct EmptyImageAccessibilityProvider : ImageAccessibilityProvider {
-    
+    static func makeView(resolved: Image.Resolved, configuration: AccessibilityImageConfiguration) -> Image.Resolved {
+        assertUnimplemented()
+    }
 }
