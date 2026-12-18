@@ -419,6 +419,18 @@ typedef struct RBArgument {
 typedef NSString * RBDisplayListRenderKey NS_TYPED_EXTENSIBLE_ENUM;
 RB_EXTERN RBDisplayListRenderKey const RBDisplayListRenderRasterizationScale;
 
+typedef NS_ENUM(uint32_t, RBSymbolScaleLevel) {
+    RBSymbolScaleLevelUnknown0 = 0
+};
+
+typedef NS_OPTIONS(uint32_t, RBSymbolAnimationAppearDisappearFlags) {
+    RBSymbolAnimationAppearDisappearFlagsNone = 0
+};
+
+typedef NS_OPTIONS(uint32_t, RBSymbolAnimationDrawOnOffFlags) {
+    RBSymbolAnimationDrawOnOffFlagsNone = 0
+};
+
 NS_ASSUME_NONNULL_END
 
 #endif

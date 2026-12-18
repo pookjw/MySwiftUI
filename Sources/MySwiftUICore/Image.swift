@@ -650,17 +650,17 @@ extension Image {
     }
     
     fileprivate struct ImageViewChild<T : ImageAccessibilityProvider> : ScrapeableAttribute, AsyncAttribute, StatefulRule {
-        @Attribute private var view: Image
-        @Attribute var environment: EnvironmentValues
-        @Attribute private var transaction: Transaction
-        @Attribute private var position: CGPoint
-        @Attribute private var size: ViewSize
-        @Attribute private var transform: ViewTransform
-        private let options: ImageResolutionContext.Options
-        private let parentID: ScrapeableID
-        private let tracker: PropertyList.Tracker
-        private var symbolAnimator: RBSymbolAnimator?
-        private var symbolEffects: _SymbolEffect.Phase
+        @Attribute private var view: Image // 0x0
+        @Attribute private var environment: EnvironmentValues // 0x4
+        @Attribute private var transaction: Transaction // 0x8
+        @Attribute private var position: CGPoint // 0xc
+        @Attribute private var size: ViewSize // 0x10
+        @Attribute private var transform: ViewTransform // 0x14
+        private let options: ImageResolutionContext.Options // 0x18
+        private let parentID: ScrapeableID // 0x1c
+        private let tracker: PropertyList.Tracker // 0x20
+        private var symbolAnimator: RBSymbolAnimator? // 0x28
+        private var symbolEffects: _SymbolEffect.Phase // 0x30
         
         static func scrapeContent(from attribute: AnyAttribute) -> ScrapeableContent.Item? {
             assertUnimplemented()
@@ -678,7 +678,17 @@ extension Image {
             symbolAnimator: RBSymbolAnimator?,
             symbolEffects: _SymbolEffect.Phase
         ) {
-            assertUnimplemented()
+            self._view = view
+            self._environment = environment
+            self._transaction = transaction
+            self._position = position
+            self._size = size
+            self._transform = transform
+            self.options = options
+            self.parentID = parentID
+            self.tracker = PropertyList.Tracker()
+            self.symbolAnimator = symbolAnimator
+            self.symbolEffects = symbolEffects
         }
         
         typealias Value = T.Body

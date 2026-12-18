@@ -556,7 +556,7 @@ extension DisplayList {
                     context.fillSDF(
                         of: shape.path,
                         with: shape.style,
-                        ovalization: shape.ovalization,
+                        ovalization: 0,
                         bounds: nil,
                         context: { context in
                             // $s7SwiftUI11DisplayListV16GraphicsRendererC6render4item2inyAC4ItemV_AA0E7ContextVztFyALzcfU8_TA

@@ -22,6 +22,18 @@ extension Image {
         private var backgroundCornerRadius: Float? // 0xa4
         private var styleResolverMode: _ShapeStyle_ResolverMode // 0xb0
         
+        package nonisolated static func _makeView(view: _GraphValue<Image.Resolved>, inputs: _ViewInputs) -> _ViewOutputs {
+            assertUnimplemented()
+        }
+        
+        package nonisolated static func _makeViewList(view: _GraphValue<Image.Resolved>, inputs: _ViewListInputs) -> _ViewListOutputs {
+            return .unaryViewList(view: view, inputs: inputs)
+        }
+        
+        package nonisolated static func _viewListCount(inputs: _ViewListCountInputs) -> Int? {
+            return 1
+        }
+        
         package func contains(points: UnsafeBufferPointer<Point3D>, size: CGSize) -> BitVector64 {
             assertUnimplemented()
         }
