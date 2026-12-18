@@ -68,6 +68,24 @@ extension Image {
             assertUnimplemented()
         }
     }
+    
+    struct ResizableProvider : ImageProvider {
+        var base: Image
+        var capInsets: EdgeInsets
+        var resizingMode: Image.ResizingMode
+        
+        static func == (lhs: Image.ResizableProvider, rhs: Image.ResizableProvider) -> Bool {
+            assertUnimplemented()
+        }
+        
+        func resolve(in context: ImageResolutionContext) -> Image.Resolved {
+            assertUnimplemented()
+        }
+        
+        func resolveNamedImage(in context: ImageResolutionContext) -> Image.NamedResolved? {
+            assertUnimplemented()
+        }
+    }
 }
 
 protocol ImageProvider : Equatable {

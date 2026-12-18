@@ -95,9 +95,17 @@ extension Image {
         case tile
         case stretch
     }
-
+    
     public func resizable(capInsets: EdgeInsets = EdgeInsets(), resizingMode: Image.ResizingMode = .stretch) -> Image {
-        assertUnimplemented()
+        return Image(
+            provider: ImageProviderBox(
+                ResizableProvider(
+                    base: self,
+                    capInsets: capInsets,
+                    resizingMode: resizingMode
+                )
+            )
+        )
     }
 }
 
@@ -143,7 +151,7 @@ extension Image {
             }
         }
     }
-
+    
     @available(iOS 17.0, macOS 14.0, tvOS 17.0, *)
     @available(watchOS, unavailable)
     public func allowedDynamicRange(_ range: Image.DynamicRange?) -> Image {
