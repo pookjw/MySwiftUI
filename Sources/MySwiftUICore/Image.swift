@@ -1,3 +1,4 @@
+// BE2D783904D422377BBEBAC3C942583C
 public import CoreGraphics
 public import Foundation
 public import DeveloperToolsSupport
@@ -16,23 +17,58 @@ internal import AttributeGraph
 
 extension Image : View {
     nonisolated public static func _makeView(view: _GraphValue<Image>, inputs: _ViewInputs) -> _ViewOutputs {
-        assertUnimplemented()
+        if inputs[ShouldAttachScrollEdgeEffectTag.self] && !inputs[UsingGraphicsRenderer.self] {
+            // <+148>
+            let outputs = PlatformScrollEdgeEffectTagDefinition.apply(inputs: inputs) { graph, inputs in
+                // $s7SwiftUI5ImageV9_makeView4view6inputsAA01_E7OutputsVAA11_GraphValueVyACG_AA01_E6InputsVtFZAhA01_I0V_AMtcfU_TA
+                return Image.makeImageAttributes(view: view, inputs: inputs)
+            }
+            
+            if let outputs {
+                return outputs
+            } else {
+                return Image.makeImageAttributes(view: view, inputs: inputs)
+            }
+        } else {
+            // <+68>
+            return Image.makeImageAttributes(view: view, inputs: inputs)
+        }
     }
     
     nonisolated public static func _makeViewList(view: _GraphValue<Image>, inputs: _ViewListInputs) -> _ViewListOutputs {
-        assertUnimplemented()
+        if inputs[RequestedLeafContentType.self] {
+            // <+68>
+            var inputs = inputs
+            
+            if var traitKeys = inputs.traitKeys {
+                traitKeys.insert(LeafContentType.TraitKey.self)
+                inputs.traitKeys = traitKeys
+            }
+            
+            let traits = Image.WriteIconTrait(traits: OptionalAttribute(inputs.$traits))
+            inputs.$traits = Attribute(traits)
+            
+            return .unaryViewList(view: view, inputs: inputs)
+        } else {
+            // <+300>
+            return .unaryViewList(view: view, inputs: inputs)
+        }
     }
     
     @available(iOS 14.0, macOS 11.0, tvOS 14.0, watchOS 7.0, *)
     nonisolated public static func _viewListCount(inputs: _ViewListCountInputs) -> Int? {
-        assertUnimplemented()
+        return 1
     }
     
     @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
-    // public typealias Body = Never
-    
-    public var body: some View {
-        __MSUI_UnimplementedView<Self>()
+    public typealias Body = Never
+}
+
+extension Image : PrimitiveView {}
+
+extension Image {
+    fileprivate static func makeImageAttributes(view: _GraphValue<Image>, inputs: _ViewInputs) -> _ViewOutputs {
+        assertUnimplemented()
     }
 }
 
@@ -481,5 +517,15 @@ extension Image : Transferable {
         ProxyRepresentation(exporting: { (_: Image) -> Data in
             assertUnimplemented()
         })
+    }
+}
+
+extension Image {
+    struct WriteIconTrait : Rule {
+        @OptionalAttribute var traits: ViewTraitCollection?
+        
+        var value: ViewTraitCollection {
+            assertUnimplemented()
+        }
     }
 }

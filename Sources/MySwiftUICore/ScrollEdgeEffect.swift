@@ -1,4 +1,3 @@
 struct ShouldAttachScrollEdgeEffectTag : ViewInputBoolFlag {
     init() {}
 }
-
