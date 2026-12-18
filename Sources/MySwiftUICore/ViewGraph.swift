@@ -498,9 +498,9 @@ private import Spatial
         
         var result: (list: DisplayList, version: DisplayList.Version)? = nil
         
-        self.data.graph!.withMainThreadHandler { _ in
+        self.data.graph!.withMainThreadHandler { handler in
             // $s7SwiftUI9ViewGraphC18updateOutputsAsync2atAA11DisplayListV4list_AG7VersionV7versiontSgAA4TimeV_tFyyyXEXEfU_
-            assertUnimplemented()
+            Update.syncMain(handler)
         } do: {
             // $s7SwiftUI9ViewGraphC18updateOutputsAsync2atAA11DisplayListV4list_AG7VersionV7versiontSgAA4TimeV_tFyyXEfU0_TA
             /*

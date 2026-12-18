@@ -54,16 +54,13 @@ final class TimelineViewController: UIViewController {
                 do {
                     switch scene {
                     case .garden:
-//                        try await Task.sleep(for: .seconds(24))
-                        try await Task.sleep(for: .seconds(1))
+                        try await Task.sleep(for: .seconds(24))
                         next = .forestDrive
                     case .forestDrive:
-//                        try await Task.sleep(for: .seconds(24))
-                        try await Task.sleep(for: .seconds(1))
+                        try await Task.sleep(for: .seconds(24))
                         next = .glassAtrium
                     case .glassAtrium:
-//                        try await Task.sleep(for: .seconds(10))
-                        try await Task.sleep(for: .seconds(1))
+                        try await Task.sleep(for: .seconds(10))
                         next = .garden
                     }
                 } catch {

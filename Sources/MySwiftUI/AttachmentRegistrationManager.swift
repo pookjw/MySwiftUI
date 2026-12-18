@@ -326,13 +326,13 @@ fileprivate struct ReentrancyGuard {
         .shared
         .registerExternalAttachment(
             Registration(
-                setGuts: { (_: inout T, _: AttachmentComponentGuts) in
+                setGuts: { (component: inout T, guts: AttachmentComponentGuts) in
                     // $s7SwiftUI12RegistrationV7setGuts03getE0ACyxz_AA019AttachmentComponentE0Vtc_AGSgxctc10RealityKit0H0RzlufcAhI6EntityCcfU_TA
-                    assertUnimplemented()
+                    setGuts(&component, guts)
                 },
-                getGuts: { (_: T) in
+                getGuts: { (component: T) in
                     // $s7SwiftUI12RegistrationV7setGuts03getE0ACyxz_AA019AttachmentComponentE0Vtc_AGSgxctc10RealityKit0H0RzlufcyAI6EntityC_AGtcfU0_TA
-                    assertUnimplemented()
+                    return getGuts(component)
                 }
             )
         )

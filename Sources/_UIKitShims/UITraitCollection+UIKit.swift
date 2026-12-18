@@ -324,7 +324,7 @@ extension UITraitCollection {
                 
                 if isContainedInPlatter || (newBackgroundMaterial != nil) {
                     // <+1856>
-                    if (traits._vibrancy.rawValue == -1) || (traits._vibrancy == .unknown0) {
+                    if (traits._vibrancy == .invalid) || (traits._vibrancy == .unknown0) {
                         traits._vibrancy = .unknown1
                     }
                 }

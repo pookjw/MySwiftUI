@@ -29,7 +29,7 @@ fileprivate struct ContentView : UIViewControllerRepresentable {
     func makeUIViewController(context: Context) -> UINavigationController {
         let navigationController = UINavigationController()
 //        navigationController.viewControllers = [PushViewController(), ViewController()]
-        navigationController.viewControllers = [TextViewController(), TimelineViewController()]
+        navigationController.viewControllers = [PushViewController(), ImageViewController()]
         return navigationController
     }
     

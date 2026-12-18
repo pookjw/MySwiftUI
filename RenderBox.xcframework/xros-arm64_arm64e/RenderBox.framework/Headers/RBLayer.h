@@ -11,6 +11,7 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic) NSInteger maxDrawableCount;
 @property (nonatomic) BOOL allowsPackedDrawable;
 - (void)setPromotesFramebuffer:(BOOL)promotesFramebuffer;
+- (void)waitUntilAsyncRenderingCompleted;
 @end
 
 NS_ASSUME_NONNULL_END

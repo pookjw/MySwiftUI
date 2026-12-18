@@ -3,6 +3,7 @@
 NS_HEADER_AUDIT_BEGIN(nullability, sendability)
 
 typedef NS_ENUM(NSInteger, _UIUserInterfaceVibrancy) {
+    _UIUserInterfaceVibrancyInvalid = -1,
     _UIUserInterfaceVibrancyUnknown0 = 0,
     _UIUserInterfaceVibrancyUnknown1 = 1,
     _UIUserInterfaceVibrancyUnknown2 = 2,

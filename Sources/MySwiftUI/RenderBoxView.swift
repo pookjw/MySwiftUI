@@ -15,7 +15,8 @@ class RenderBoxView: _UIGraphicsView, RBLayerDelegate {
     }
     
     deinit {
-        assertUnimplemented()
+        unsafe unsafeDowncast(self.layer, to: RBLayer.self)
+            .waitUntilAsyncRenderingCompleted()
     }
     
     override var isOpaque: Bool {

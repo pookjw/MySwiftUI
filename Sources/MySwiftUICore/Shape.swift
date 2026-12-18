@@ -533,7 +533,7 @@ struct ShapeStyleResolver<T : ShapeStyle> : StatefulRule, AsyncAttribute, Observ
     }
     
     func destroy() {
-        assertUnimplemented()
+        self.helper.removeListeners()
     }
 }
 

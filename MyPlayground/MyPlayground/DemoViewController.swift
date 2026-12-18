@@ -41,7 +41,7 @@ final class DemoViewController : UICollectionViewController {
         navigationItem.rightBarButtonItem = activateSceneBarButtonItem
         
 //        let item = DemoViewController.Item.allCases.last!
-        let item = DemoViewController.Item.timelineView
+        let item = DemoViewController.Item.imageView
         pushToItem(item)
         
 //        Task {
@@ -90,6 +90,7 @@ extension DemoViewController {
         case anyEmptyView
         case colorsView
         case textView
+        case imageView
         case circleView
         case cgColorView
         case uiColorView
@@ -183,6 +184,8 @@ extension DemoViewController {
                 return _typeName(ColorsViewController.self, qualified: false)
             case .textView:
                 return _typeName(TextViewController.self, qualified: false)
+            case .imageView:
+                return _typeName(ImageViewController.self, qualified: false)
             case .circleView:
                 return _typeName(CircleViewController.self, qualified: false)
             case .cgColorView:
@@ -360,6 +363,8 @@ extension DemoViewController {
                 return ColorsViewController()
             case .textView:
                 return TextViewController()
+            case .imageView:
+                return ImageViewController()
             case .circleView:
                 return CircleViewController()
             case .cgColorView:
