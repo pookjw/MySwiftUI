@@ -95,12 +95,11 @@ extension Image {
                     if inputs[UsingGraphicsRenderer.self] {
                         options.formUnion([.preservesVectors])
                     }
-                    // <+408>
                 } else {
-                    // <+408>
+                    if inputs[UsingGraphicsRenderer.self] {
+                        options = [.isArchived, .useCatalogReferences, .preservesVectors]
+                    }
                 }
-                
-                // <+408>
             } else {
                 // <+356>
                 if inputs.base.options.contains(.animationsDisabled) {
@@ -110,16 +109,14 @@ extension Image {
                     if inputs[UsingGraphicsRenderer.self] {
                         options.formUnion([.preservesVectors])
                     }
-                    // <+408>
                 } else {
                     options = [.isArchived, .preservesVectors]
-                    // <+408>
+                    
+                    if inputs[UsingGraphicsRenderer.self] {
+                        options = [.isArchived, .preservesVectors]
+                    }
                 }
-                
-                // <+408>
             }
-            
-            // <+408>
         } else {
             // <+300>
             if inputs.base.options.contains(.animationsDisabled) {
@@ -129,21 +126,15 @@ extension Image {
                 if inputs[UsingGraphicsRenderer.self] {
                     options.formUnion([.preservesVectors])
                 }
-                
-                // <+408>
             } else {
                 options = []
                 
                 if inputs[UsingGraphicsRenderer.self] {
                     options.formUnion([.preservesVectors])
                 }
-                // <+408>
             }
-            
-            // <+408>
         }
         
-        // <+408>
         var outputs = _ViewOutputs()
         
         Image.makeImageViewChild(
