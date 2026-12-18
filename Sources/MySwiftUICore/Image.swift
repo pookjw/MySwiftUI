@@ -71,6 +71,114 @@ extension Image : PrimitiveView {}
 
 extension Image {
     fileprivate static func makeImageAttributes(view: _GraphValue<Image>, inputs: _ViewInputs) -> _ViewOutputs {
+        var inputs = inputs
+        
+        if let last = inputs.base.popLast(Image.Style.self) {
+            return last._makeImageView(view: view, inputs: inputs)
+        }
+        
+        // <+240>
+        let archivedViewInput = inputs[ArchivedViewInput.self]
+        var options: ImageResolutionContext.Options
+        if archivedViewInput.flags.contains(.isArchived) {
+            // <+344>
+            options = [.isArchived, .preservesVectors]
+            
+            if archivedViewInput.flags.contains(.assetCatalogRefences) {
+                // <+376>
+                options = [.isArchived, .useCatalogReferences, .preservesVectors]
+                
+                if inputs.base.options.contains(.animationsDisabled) {
+                    // <+388>
+                    options = [.isArchived, .useCatalogReferences, .animationsDisabled, .preservesVectors]
+                    
+                    if inputs[UsingGraphicsRenderer.self] {
+                        options.formUnion([.preservesVectors])
+                    }
+                    // <+408>
+                } else {
+                    // <+408>
+                }
+                
+                // <+408>
+            } else {
+                // <+356>
+                if inputs.base.options.contains(.animationsDisabled) {
+                    // <+396>
+                    options = [.isArchived, .animationsDisabled, .preservesVectors]
+                    
+                    if inputs[UsingGraphicsRenderer.self] {
+                        options.formUnion([.preservesVectors])
+                    }
+                    // <+408>
+                } else {
+                    options = [.isArchived, .preservesVectors]
+                    // <+408>
+                }
+                
+                // <+408>
+            }
+            
+            // <+408>
+        } else {
+            // <+300>
+            if inputs.base.options.contains(.animationsDisabled) {
+                // <+368>
+                options = [.animationsDisabled]
+                
+                if inputs[UsingGraphicsRenderer.self] {
+                    options.formUnion([.preservesVectors])
+                }
+                
+                // <+408>
+            } else {
+                options = []
+                
+                if inputs[UsingGraphicsRenderer.self] {
+                    options.formUnion([.preservesVectors])
+                }
+                // <+408>
+            }
+            
+            // <+408>
+        }
+        
+        // <+408>
+        var outputs = _ViewOutputs()
+        
+        Image.makeImageViewChild(
+            inputs.base.imageAccessibilityProvider,
+            image: view.value,
+            options: options,
+            inputs: inputs,
+            outputs: &outputs
+        )
+        
+        guard
+            let rep = inputs.base.requestedNamedImageRepresentation,
+            rep.shouldMakeRepresentation(inputs: inputs)
+        else {
+            return outputs
+        }
+        
+        let context = Attribute(Image.MakeRepresentableContext(image: view.value, environment: inputs.environment))
+        
+        rep.makeRepresentation(
+            inputs: inputs,
+            context: context,
+            outputs: &outputs
+        )
+        
+        return outputs
+    }
+    
+    fileprivate static func makeImageViewChild<T : ImageAccessibilityProvider>(
+        _: T.Type,
+        image: Attribute<Image>,
+        options: ImageResolutionContext.Options,
+        inputs: _ViewInputs,
+        outputs: inout _ViewOutputs
+    ) {
         assertUnimplemented()
     }
 }
@@ -537,4 +645,23 @@ extension Image {
             assertUnimplemented()
         }
     }
+    
+    struct Style : ViewInput {
+        static var defaultValue: Stack<any ImageStyleProtocol.Type> {
+            return Stack()
+        }
+    }
+    
+    fileprivate struct MakeRepresentableContext : AsyncAttribute, Rule {
+        @Attribute var image: Image
+        @Attribute var environment: EnvironmentValues
+        
+        var value: PlatformNamedImageRepresentableContext {
+            assertUnimplemented()
+        }
+    }
+}
+
+protocol ImageStyleProtocol {
+    static func _makeImageView(view: _GraphValue<Image>, inputs: _ViewInputs) -> _ViewOutputs
 }

@@ -6,18 +6,15 @@ package protocol ImageAccessibilityProvider {
 extension _GraphInputs {
     var imageAccessibilityProvider: (any ImageAccessibilityProvider.Type) {
         get {
-            return self[ImageAccessibilityProviderKey.self]
+            return self[_GraphInputs.ImageAccessibilityProviderKey.self]
         }
         set {
-            self[ImageAccessibilityProviderKey.self] = newValue
-        }
-        _modify {
-            yield &self[ImageAccessibilityProviderKey.self]
+            self[_GraphInputs.ImageAccessibilityProviderKey.self] = newValue
         }
     }
     
     fileprivate struct ImageAccessibilityProviderKey : GraphInput {
-        static let defaultValue: (any ImageAccessibilityProvider.Type) = EmptyImageAccessibilityProvider.self
+        @safe nonisolated(unsafe) static let defaultValue: (any ImageAccessibilityProvider.Type) = EmptyImageAccessibilityProvider.self
     }
 }
 
