@@ -555,6 +555,7 @@ final class ForEachState<Data : RandomAccessCollection, ID : Hashable, Content :
                                         
                                         // evictedIDs -> x19 + 0x90 -> x24
                                         if !resolvedItem.isRemoved {
+                                            value_1 = x190x168
                                             // <+5312>
                                             if evictedIDs.contains(resolvedKey) {
                                                 // <+4624>

@@ -104,17 +104,19 @@ extension WindowSceneList {
             // self -> x20 -> x23
             // <+216>
             // x28
-            let allowedImmersionStyles = self.allowedImmersionStyles
+            var allowedImmersionStyles = self.allowedImmersionStyles
             // x29 - 0x90
             var immersionStyleSelection = self.immersionStyleSelection
             // x25
-            let sceneUpdateTransitionAnimation = self.sceneUpdateTransitionAnimation
+            var sceneUpdateTransitionAnimation = self.sceneUpdateTransitionAnimation
             // x19 + 0x90
             let remoteDesiredClientOptions = self.remoteDesiredClientOptions
             
             if let remoteDesiredClientOptions {
                 // <+276>
+                allowedImmersionStyles = remoteDesiredClientOptions.allowedStyles
                 immersionStyleSelection = Binding.constant(remoteDesiredClientOptions.selectedStyle)
+                sceneUpdateTransitionAnimation = remoteDesiredClientOptions.sceneUpdateTransitionAnimation
                 
                 if let remoteScenes = Log.remoteScenes {
                     remoteScenes.log(level: .debug, "Using remote overrides for ImmersiveSpace Selected Style: \(String(describing: immersionStyleSelection)) from allowed styles: \(String(describing: allowedImmersionStyles))")

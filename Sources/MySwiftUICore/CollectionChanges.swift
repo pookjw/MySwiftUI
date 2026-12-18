@@ -284,8 +284,15 @@ package struct CollectionChanges<A : Comparable, B : Comparable>: RandomAccessCo
     }
     
     fileprivate func changedOffsets<T, U>(from: T, to: U, limit: Int) -> ([Int], [Int])? where A == T.Index, B == U.Index, T : BidirectionalCollection, U : BidirectionalCollection, T.Element : Hashable, T.Element == U.Element {
-        return from.withContiguousStorageIfAvailable { fromBuffer -> ([Int], [Int])? in
-            return to.withContiguousStorageIfAvailable { toBuffer -> ([Int], [Int])? in
+        func withContiguousStorage<C: Collection, Result>(_ collection: C, _ body: (UnsafeBufferPointer<C.Element>) -> Result) -> Result {
+            if let result = collection.withContiguousStorageIfAvailable(body) {
+                return result
+            }
+            return ContiguousArray(collection).withUnsafeBufferPointer(body)
+        }
+
+        return withContiguousStorage(from) { fromBuffer -> ([Int], [Int])? in
+            return withContiguousStorage(to) { toBuffer -> ([Int], [Int])? in
                 // $s7SwiftUI17CollectionChangesV14changedOffsets33_FC193EF4CDDE14447FC4651D4987AA15LL4from2to5limitSaySiG_AItSgqd___qd_0_SitSKRd__SKRd_0_SH7ElementRpd__AKQyd_0_ALRSr0_lFAJSRyALGXEfU_AjNXEfU_TA
                 /*
                  toBuffer -> x0 -> sp + 0x230 (x29 - 0x90)
@@ -408,6 +415,7 @@ package struct CollectionChanges<A : Comparable, B : Comparable>: RandomAccessCo
                                                     // toIndex -> x27
                                                     removalIndices.append(x22)
                                                     x22 &+= 1
+                                                    x8 = x290xc8
                                                 } else {
                                                     // <+2648>
                                                     let x9_2 = toIndex &- x22
@@ -427,6 +435,7 @@ package struct CollectionChanges<A : Comparable, B : Comparable>: RandomAccessCo
                                                             // <+2580>
                                                             removalIndices.append(x22)
                                                             x22 &+= 1
+                                                            x8 = x290xc8
                                                         }
                                                     }
                                                 }
@@ -434,6 +443,7 @@ package struct CollectionChanges<A : Comparable, B : Comparable>: RandomAccessCo
                                                 // <+2764>
                                                 let w10 = x8 < toEndIndex
                                                 x290xc0 = w10
+                                                x290xc8 = x8
                                                 if x22 >= fromEndIndex {
                                                     x9 = x8
                                                 }
@@ -451,6 +461,7 @@ package struct CollectionChanges<A : Comparable, B : Comparable>: RandomAccessCo
                                                 
                                                 x9 &+= 1
                                                 x290xc0 = (x9 < toEndIndex)
+                                                x290xc8 = x9
                                                 continue
                                             }
                                         } else {
@@ -517,8 +528,8 @@ package struct CollectionChanges<A : Comparable, B : Comparable>: RandomAccessCo
                         return nil
                     }
                 }
-            } ?? nil
-        } ?? nil
+            }
+        }
     }
 }
 

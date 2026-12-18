@@ -340,7 +340,7 @@ extension StackLayout {
              */
             let majorAxis = unsafe header.pointee.majorAxis
             guard
-                unsafe header.pointee.lastProposedSize[majorAxis] != proposedSize[majorAxis] ||
+                unsafe header.pointee.lastProposedSize[majorAxis.otherAxis] != proposedSize[majorAxis.otherAxis] ||
                 header.pointee.lastProposedSize[majorAxis] == nil
             else {
                 return
@@ -386,11 +386,11 @@ extension StackLayout {
                 
                 // <+632>
                 // d8
-                let rhsRangeMin: CGFloat
-                if let min = unsafe majorAxisRangeCacheBuffer[rhs].min {
-                    rhsRangeMin = min
+                let lhsRangeMin: CGFloat
+                if let min = unsafe majorAxisRangeCacheBuffer[lhs].min {
+                    lhsRangeMin = min
                 } else {
-                    let min = unsafe header.pointee.proxies[rhs].lengthThatFits(
+                    let min = unsafe header.pointee.proxies[lhs].lengthThatFits(
                         ProposedViewSize(
                             0,
                             in: header.pointee.majorAxis,
@@ -398,40 +398,12 @@ extension StackLayout {
                         ),
                         in: header.pointee.majorAxis
                     )
-                    unsafe majorAxisRangeCacheBuffer[rhs].min = min
-                    rhsRangeMin = min
-                }
-                
-                // <+980>
-                // d9
-                let rhsRangeMax: CGFloat
-                if let max = unsafe majorAxisRangeCacheBuffer[rhs].max {
-                    rhsRangeMax = max
-                } else {
-                    let max = unsafe header.pointee.proxies[rhs].lengthThatFits(
-                        ProposedViewSize(.infinity, in: header.pointee.majorAxis, by: proposedSize[header.pointee.majorAxis == .horizontal ? .vertical : .horizontal]),
-                        in: header.pointee.majorAxis
-                    )
-                    unsafe majorAxisRangeCacheBuffer[rhs].max = max
-                    rhsRangeMax = max
-                }
-                
-                // <+1188>
-                // d10
-                let lhsRangeMin: CGFloat
-                if let min = unsafe majorAxisRangeCacheBuffer[lhs].min {
-                    lhsRangeMin = min
-                } else {
-                    let min = unsafe header.pointee.proxies[lhs].lengthThatFits(
-                        ProposedViewSize(0, in: header.pointee.majorAxis, by: proposedSize[header.pointee.majorAxis == .horizontal ? .vertical : .horizontal]),
-                        in: header.pointee.majorAxis
-                    )
                     unsafe majorAxisRangeCacheBuffer[lhs].min = min
                     lhsRangeMin = min
                 }
                 
-                // <+1712>
-                // d11
+                // <+980>
+                // d9
                 let lhsRangeMax: CGFloat
                 if let max = unsafe majorAxisRangeCacheBuffer[lhs].max {
                     lhsRangeMax = max
@@ -442,6 +414,34 @@ extension StackLayout {
                     )
                     unsafe majorAxisRangeCacheBuffer[lhs].max = max
                     lhsRangeMax = max
+                }
+                
+                // <+1188>
+                // d10
+                let rhsRangeMin: CGFloat
+                if let min = unsafe majorAxisRangeCacheBuffer[rhs].min {
+                    rhsRangeMin = min
+                } else {
+                    let min = unsafe header.pointee.proxies[rhs].lengthThatFits(
+                        ProposedViewSize(0, in: header.pointee.majorAxis, by: proposedSize[header.pointee.majorAxis == .horizontal ? .vertical : .horizontal]),
+                        in: header.pointee.majorAxis
+                    )
+                    unsafe majorAxisRangeCacheBuffer[rhs].min = min
+                    rhsRangeMin = min
+                }
+                
+                // <+1712>
+                // d11
+                let rhsRangeMax: CGFloat
+                if let max = unsafe majorAxisRangeCacheBuffer[rhs].max {
+                    rhsRangeMax = max
+                } else {
+                    let max = unsafe header.pointee.proxies[rhs].lengthThatFits(
+                        ProposedViewSize(.infinity, in: header.pointee.majorAxis, by: proposedSize[header.pointee.majorAxis == .horizontal ? .vertical : .horizontal]),
+                        in: header.pointee.majorAxis
+                    )
+                    unsafe majorAxisRangeCacheBuffer[rhs].max = max
+                    rhsRangeMax = max
                 }
                 
                 // <+1920>
@@ -845,7 +845,7 @@ extension StackLayout {
                         d2 = d1
                     }
                     
-                    if d1 > d0 {
+                    if !(d1 <= d0) {
                         d0 = d1
                     }
                     
@@ -1106,24 +1106,24 @@ extension StackLayout {
                 d0 = d8 / d0
                 d0 = (d0 <= 0) ? d9 : d0
                 
+                let x8_1 = unsafe self.children[x26].fittingOrder
                 let proposal: ProposedViewSize
                 switch unsafe self.header.pointee.majorAxis {
                 case .horizontal:
                     // <+576>
                     proposal = unsafe ProposedViewSize(
                         width: d0,
-                        height: minorProposalForChild(self.children[x26])
+                        height: minorProposalForChild(self.children[x8_1])
                     )
                 case .vertical:
                     // <+560>
                     proposal = unsafe ProposedViewSize(
-                        width: minorProposalForChild(self.children[x26]),
+                        width: minorProposalForChild(self.children[x8_1]),
                         height: d0
                     )
                 }
                 
                 // <+592>
-                let x8_1 = unsafe self.children[x26].fittingOrder
                 let subview = unsafe self.header.pointee.proxies[x8_1]
                 unsafe self.resize(
                     &self.children[x8_1],

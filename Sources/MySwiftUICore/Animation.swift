@@ -667,7 +667,7 @@ final class AnimatorState<Value : VectorArithmetic> {
         self.nextTime = time
         
         if let animationFrameInterval = transaction.animationFrameInterval {
-            if animationFrameInterval <= 0 {
+            if !(animationFrameInterval > 0) {
                 // <+600>
                 self.quantizedFrameInterval = 0
                 self.reason = transaction.animationReason

@@ -336,7 +336,7 @@ struct ImmersiveSpaceConfigurationAttributes : WindowSceneConfigurationAttribute
 extension ImmersiveSpaceConfigurationAttributes {
     struct ClientOptions : CustomStringConvertible {
         private(set) var selectedStyle: any ImmersionStyle // 0x0
-        fileprivate private(set) var allowedStyles: [any ImmersionStyle] // 0x28
+        private(set) var allowedStyles: [any ImmersionStyle] // 0x28
         fileprivate var minimumAmount: Double? // 0x30
         fileprivate var maximumAmount: Double? // 0x40
         fileprivate var initialAmount: Double? // 0x50
@@ -344,7 +344,7 @@ extension ImmersiveSpaceConfigurationAttributes {
         fileprivate private(set) var contentBrightness: CGFloat? // 0x60
         fileprivate private(set) var environmentBehavior: ImmersiveEnvironmentBehavior.Storage // 0x69
         fileprivate private(set) var backgroundedSceneSessionPersistentIdentifiers: Set<String>? // 0x70
-        fileprivate private(set) var sceneUpdateTransitionAnimation: ImmersiveSpaceSceneUpdateTransition? // 0x80
+        private(set) var sceneUpdateTransitionAnimation: ImmersiveSpaceSceneUpdateTransition? // 0x80
         
         var description: String {
             let selectedStyleDescription = "selectedStyle: \(self.selectedStyleDescription)"

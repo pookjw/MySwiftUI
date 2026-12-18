@@ -680,7 +680,7 @@ struct DynamicContainerInfo<T : DynamicContainerAdaptor>: StatefulRule, Observed
                 // x22
                 let current = ViewGraph.current
                 // x23
-                let currentAttribute = AnyWeakAttribute(.current!)
+                let currentAttribute = AnyWeakAttribute(Graph.currentAttribute)
                 // x20
                 let listener = DynamicAnimationListener(viewGraph: current, asyncSignal: currentAttribute, count: 0)
                 info.items[index].listener = listener
@@ -747,7 +747,7 @@ struct DynamicContainerInfo<T : DynamicContainerAdaptor>: StatefulRule, Observed
                     // <+564>
                     // x26
                     let info = info.items[index].for(T.self)
-                    let matches = item.matchesIdentity(of: info.item)
+                    let matches = info.item.matchesIdentity(of: item)
                     if matches {
                         // <+1348>
                         if x29_0x78 != index {
@@ -947,8 +947,8 @@ struct DynamicContainerInfo<T : DynamicContainerAdaptor>: StatefulRule, Observed
             // <+624>
         } else {
             self.needsPhaseUpdate = true
-            let invalidation = unsafe InvalidatingGraphMutation(
-                attribute: AnyWeakAttribute(.current.unsafelyUnwrapped)
+            let invalidation = InvalidatingGraphMutation(
+                attribute: AnyWeakAttribute(Graph.currentAttribute)
             )
             GraphHost.currentHost.continueTransaction(invalidation)
         }

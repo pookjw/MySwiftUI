@@ -439,10 +439,12 @@ private import Spatial
             }
             
             // <+420>
-            for feature in self.features {
-                if (feature.flags & 1) != 0 {
-                    feature.update(graph: self)
-                    feature.flags &= 0xfffffffe
+            if x23 {
+                for feature in self.features {
+                    if (feature.flags & 1) != 0 {
+                        feature.update(graph: self)
+                        feature.flags &= 0xfffffffe
+                    }
                 }
             }
             
@@ -641,10 +643,10 @@ private import Spatial
             }
             
             // <+792>
-            result = self.rootDisplayList
+            result = self.rootDisplayList ?? (DisplayList(), DisplayList.Version())
         }
         
-        return result
+        return result!
     }
     
     func updateGraphPhase(oldParentPhase: _GraphInputs.Phase?, newParentPhase: _GraphInputs.Phase) {
@@ -832,7 +834,9 @@ private import Spatial
     fileprivate var rootViewInsets: EdgeInsets {
         let insets = self.safeAreaInsets
         // inlined
-        return insets.combined(layoutDirection: self.environment.layoutDirection)
+        var result = insets.combined(layoutDirection: nil)
+        result.xFlipIfRightToLeft { self.environment.layoutDirection }
+        return result
     }
     
     func setSize(_ size: ViewSize) {
@@ -1395,7 +1399,7 @@ extension ViewGraph : ViewGraphRenderHost {
             return casted.withMainThreadRender(wasAsync: asynchronously) { [displayList] in
                 // $s7SwiftUI9ViewGraphC17renderDisplayList_14asynchronously4time8nextTime15targetTimestamp7version10maxVersionAA0K0VAA0fG0V_SbA3LSgAN0P0VAQtF0E12OnMainThreadL_ALyFALyXEfU_
                 // inlined
-                let environment = DisplayList.ViewRenderer.Environment(contentsScale: viewRenderer.configuration.contentsScale ?? context.contentsScale)
+                let environment = DisplayList.ViewRenderer.Environment(contentsScale: context.contentsScale)
                 return viewRenderer.render(rootView: renderingRootView, from: displayList, time: time, nextTime: nextTime, version: version, maxVersion: maxVersion, environment: environment)
             }
         }
@@ -1578,7 +1582,7 @@ package protocol ViewGraphGeometryMeasurer {
 }
 
 extension ViewGraphGeometryObservers where T == SizeThatFitsMeasurer {
-    nonisolated mutating func needsUpdate(graph: ViewGraph) -> Bool {
+    nonisolated func needsUpdate(graph: ViewGraph) -> Bool {
         // <+64>
         guard !graph.data.isHiddenForReuse else {
             return false

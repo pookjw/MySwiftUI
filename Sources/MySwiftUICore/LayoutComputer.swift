@@ -131,7 +131,7 @@ package struct LayoutComputer : @unchecked Sendable {
         Update.assertIsLocked()
         
         if EnableLayoutDepthStashing.isEnabled {
-            var data = LayoutDepthData(depthProposal: size.depth)
+            var data = LayoutDepthData(depthProposal: size.proposal.depth)
             
             return withUnsafeMutablePointer(to: &data) { pointer in
                 let old = unsafe LayoutDepthData.current

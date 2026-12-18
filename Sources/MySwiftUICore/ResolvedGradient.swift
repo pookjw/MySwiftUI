@@ -407,7 +407,7 @@ extension ResolvedGradient {
                 v5_0 = s4
                 v5_1 = s5
                 
-                if s2 <= 0 {
+                if !(s2 > 0) {
                     s2 = -s0
                 } else {
                     s2 = s0

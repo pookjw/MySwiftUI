@@ -1985,7 +1985,7 @@ extension GraphicsContext {
         switch filter {
         case .blur(let style):
             // <+1092>
-            if style.radius <= 0 {
+            if !(style.radius > 0) {
                 break
             } else {
                 let w19 = style.dither
@@ -2015,7 +2015,7 @@ extension GraphicsContext {
             }
         case .variableBlur(let style):
             // <+692>
-            if style.radius <= 0 {
+            if !(style.radius > 0) {
                 break
             } else {
                 self.copyOnWrite()
