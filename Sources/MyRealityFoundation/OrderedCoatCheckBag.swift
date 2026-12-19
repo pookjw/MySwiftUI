@@ -115,8 +115,7 @@ extension OrderedCoatCheckBag {
             }
             
             // <+856>
-            unsafe self._storage!.remove(at: index)
-            result = unsafe element.element
+            result = unsafe self._storage!.remove(at: index).element
         }
         
         return result

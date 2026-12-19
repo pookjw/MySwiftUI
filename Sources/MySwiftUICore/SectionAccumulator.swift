@@ -743,13 +743,18 @@ extension SectionAccumulator.RowIDs {
              */
             if let viewIDs = list.viewIDs {
                 // <+112>
-                let views = _ViewList_ID._Views<SectionAccumulator.TransformedIDs>(
-                    SectionAccumulator.TransformedIDs(
-                        base: viewIDs,
-                        transform: transform
-                    ),
-                    isDataDependent: true
-                )
+                let views: _ViewList_ID_Views
+                if transform.isEmpty {
+                    views = viewIDs
+                } else {
+                    views = _ViewList_ID._Views<SectionAccumulator.TransformedIDs>(
+                        SectionAccumulator.TransformedIDs(
+                            base: viewIDs,
+                            transform: transform
+                        ),
+                        isDataDependent: true
+                    )
+                }
                 
                 // <+360>
                 self.ids = .viewListIDs(views)
@@ -757,7 +762,7 @@ extension SectionAccumulator.RowIDs {
             } else {
                 // <+168>
                 var start = start
-                var count = count
+                var remaining = count
                 
                 var ids: [_ViewList_ID] = []
                 ids.reserveCapacity(count)
@@ -772,8 +777,8 @@ extension SectionAccumulator.RowIDs {
                         to: { id in
                             // $s7SwiftUI18SectionAccumulatorV6RowIDsV5ChunkV4list0H9Attribute9transform5start5count10lowerBoundAgA8ViewList_p_0I5Graph0I0VyAaN_pGSgAA01_oP17_SublistTransformVS3itcfcSbAA01_op10_TemporaryrS0VXEfU_SbAA01_oP3_IDVXEfU_TA.3
                             ids.append(id)
-                            count -= 1
-                            return count != 0
+                            remaining -= 1
+                            return remaining != 0
                         }
                     )
                 }

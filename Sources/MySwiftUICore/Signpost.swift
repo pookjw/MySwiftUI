@@ -61,20 +61,22 @@ struct Signpost {
             signpostID = .exclusive
         }
 
+        let begin = OSSignpostType.begin
+        let log = _signpostLog
         switch style {
         case .kdebug:
-            kdebug_trace(style.debugID(.begin), signpostID.rawValue, 0, 0, 0)
+            kdebug_trace(style.debugID(begin), signpostID.rawValue, 0, 0, 0)
             let result = closure()
             kdebug_trace(style.debugID(.end), signpostID.rawValue, 0, 0, 0)
             return result
         case .os_log(let name):
             if let message {
-                unsafe os_signpost(.begin, log: _signpostLog, name: name, signpostID: signpostID, message)
+                unsafe os_signpost(begin, log: log, name: name, signpostID: signpostID, message)
             } else {
-                unsafe os_signpost(.begin, log: _signpostLog, name: name, signpostID: signpostID)
+                unsafe os_signpost(begin, log: log, name: name, signpostID: signpostID)
             }
             let result = closure()
-            unsafe os_signpost(.end, log: _signpostLog, name: name, signpostID: signpostID)
+            unsafe os_signpost(.end, log: log, name: name, signpostID: signpostID)
             return result
         }
     }

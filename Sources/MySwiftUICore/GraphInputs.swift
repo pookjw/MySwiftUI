@@ -315,8 +315,8 @@ fileprivate struct MergedTransaction : Rule, AsyncAttribute {
     @Attribute private(set) var rhs: Transaction
     
     var value: Transaction {
-        let lhs = lhs
-        var rhs = rhs
+        let lhs = _lhs.attribute?.changedValue(options: .init(rawValue: 8)).value
+        var rhs = $rhs.changedValue(options: .init(rawValue: 8)).value
         if let lhs {
             rhs.plist.merge(lhs.plist)
         }

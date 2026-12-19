@@ -1280,7 +1280,8 @@ extension MutableCollection where Element == CGPoint {
         case .translation(let size):
             // <+1308>
             for index in self.indices {
-                self[index] += size
+                self[index].x += size.width
+                self[index].y += size.height
             }
         case .affineTransform(var transform, let inverse):
             // <+1204>

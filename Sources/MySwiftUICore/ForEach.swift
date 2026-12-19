@@ -1075,7 +1075,7 @@ final class ForEachState<Data : RandomAccessCollection, ID : Hashable, Content :
             
             // <+2536>
             // x19 + 0x158
-            let reuseID = view!.reuseID.map { keyPath -> Int in
+            let reuseID = self.view!.reuseID.map { keyPath -> Int in
                 // $s7SwiftUI12ForEachStateC4item2at6offsetAC4ItemCyxq_q0__G5IndexQz_SitFSis7KeyPathCy7ElementQzSiGXEfU1_TA
                 /*
                  element -> x0 -> x28
@@ -1089,7 +1089,7 @@ final class ForEachState<Data : RandomAccessCollection, ID : Hashable, Content :
             // x27
             let item = Self.Item(
                 id: id,
-                reuseID: reuseID ?? 0,
+                reuseID: reuseID ?? Int(bitPattern: ObjectIdentifier(Content.self)),
                 views: outputs.views,
                 subgraph: subgraph2,
                 index: index,
@@ -1097,7 +1097,7 @@ final class ForEachState<Data : RandomAccessCollection, ID : Hashable, Content :
                 contentID: self.contentID,
                 seed: self.seed,
                 state: self,
-                isConstant: view!.reuseID == nil
+                isConstant: self.view!.idGenerator.isConstant
             )
             
             // <+3008>

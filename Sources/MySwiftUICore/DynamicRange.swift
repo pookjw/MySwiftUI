@@ -57,7 +57,7 @@ extension CALayer {
         default:
             // <+40>
             let headroom = contentHeadroom()
-            if !headroom.isNaN, headroom > 1 {
+            if !(headroom <= 1) {
                 if allowedDynamicRange.storage == .high {
                     preferredDynamicRange = .high
                 } else {

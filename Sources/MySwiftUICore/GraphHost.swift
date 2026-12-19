@@ -2,6 +2,7 @@
 
 package import AttributeGraph
 private import notify
+private import Synchronization
 private import Darwin.POSIX.dlfcn
 private import _DarwinFoundation3._stdlib
 private import _MySwiftUICoreShims
@@ -741,81 +742,84 @@ nonisolated(unsafe) fileprivate var blockedGraphHosts: [Unmanaged<GraphHost>] = 
             
             self.mayDeferUpdate = (self.mayDeferUpdate && mayDeferUpdate)
             
-            // x26
-            var pendingTransactions = pendingTransactions
-            
+            // x20
             let count = pendingTransactions.count
             if count != 0 {
                 /*
                  true = <+440>
-                 false = <+708>
+                 false = <+716>
                  */
-                let flag: Bool
-                
-                var lastTransaction = pendingTransactions[count - 1]
-                if lastTransaction.transactionID == id {
-                    if lastTransaction.transaction.isEmpty {
-                        if transaction.isEmpty {
-                            // <+440>
-                            flag = true
-                        } else {
-                            // <+708>
-                            flag = false
-                        }
-                    } else {
-                        if transaction.isEmpty {
-                            // <+708>
-                            flag = false
-                        } else {
-                            // <+328>
-                            if transaction.mayConcatenate(with: lastTransaction.transaction) {
+                @inline(__always)
+                func appendIfCompatible(_ last: inout AsyncTransaction, _ transaction: Transaction, _ id: Transaction.ID, _ mutation: T) -> Bool {
+                    let flag: Bool
+
+                    if last.transactionID == id {
+                        if last.transaction.isEmpty {
+                            // <+712>
+                            if transaction.isEmpty {
                                 // <+440>
                                 flag = true
                             } else {
-                                // <+708>
+                                // <+716>
                                 flag = false
                             }
+                        } else {
+                            if transaction.isEmpty {
+                                // <+716>
+                                flag = false
+                            } else {
+                                // <+328>
+                                if transaction.mayConcatenate(with: last.transaction) {
+                                    // <+440>
+                                    flag = true
+                                } else {
+                                    // <+716>
+                                    flag = false
+                                }
+                            }
                         }
+                    } else {
+                        // <+716>
+                        flag = false
                     }
-                } else {
-                    // <+708>
-                    flag = false
+
+                    if flag {
+                        // <+440>
+                        last.append(mutation)
+                        CustomEventTrace.transactionAppend(to: last.traceID)
+                    }
+                    return flag
                 }
-                
-                if flag {
-                    // <+440>
-                    lastTransaction.append(mutation)
-                    CustomEventTrace.transactionAppend(to: lastTransaction.traceID)
-                    pendingTransactions[count - 1] = lastTransaction
-                    self.pendingTransactions = pendingTransactions
-                    
+
+                if appendIfCompatible(&pendingTransactions[count - 1], transaction, id, mutation) {
                     if !w22 {
-                        // <+588>
-                        self.pendingTransactions.removeLast()
+                        // <+596>
+                        let lastTransaction = self.pendingTransactions.removeLast()
                         flushTransactions()
                         self.pendingTransactions.append(lastTransaction)
                     }
-                    return lastTransaction.traceID
+                    // <+1496>
+                    return self.pendingTransactions.last?.traceID ?? 0
                 } else {
-                    // <+708>
+                    // <+716>
                     if !w22 {
                         flushTransactions()
                     }
-                    // <+736>
+                    // <+740>
                 }
             } else {
-                // <+648>
+                // <+656>
                 if let graphDelegate {
                     graphDelegate.beginTransaction()
                 }
-                
-                // <+736>
+
+                // <+740>
             }
             
-            // <+736>
+            // <+740>
             let asyncTransaction = AsyncTransaction(transaction: transaction, transactionID: id, mutations: [mutation])
-            self.pendingTransactions.append(asyncTransaction)
             CustomEventTrace.transactionEnqueue(asyncTransaction.traceID)
+            self.pendingTransactions.append(asyncTransaction)
             return asyncTransaction.traceID
         }
     }
@@ -1110,7 +1114,7 @@ fileprivate struct ConstantKey : Hashable {
 }
 
 fileprivate struct AsyncTransaction {
-    @safe nonisolated(unsafe) static var nextTraceID: UInt32 = 1
+    private static let nextTraceID = Atomic<UInt32>(1)
     
     fileprivate let transaction: Transaction
     fileprivate let transactionID: Transaction.ID
@@ -1121,8 +1125,8 @@ fileprivate struct AsyncTransaction {
         self.transaction = transaction
         self.transactionID = transactionID
         
-        self.traceID = (AsyncTransaction.nextTraceID &>> 1) + 1
-        AsyncTransaction.nextTraceID &+= 2
+        self.traceID = (AsyncTransaction.nextTraceID.load(ordering: .relaxed) &>> 1) + 1
+        _ = AsyncTransaction.nextTraceID.wrappingAdd(2, ordering: .relaxed)
         self.mutations = mutations
     }
     
