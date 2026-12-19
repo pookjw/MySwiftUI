@@ -4,7 +4,9 @@ package import CoreGraphics
 internal import AttributeGraph
 
 extension Image {
-    package struct Resolved : UnaryView, PrimitiveView, ShapeStyledLeafView, LeafViewLayout, InterpolatableContent, ImageProvider {
+    package struct Resolved : UnaryView, PrimitiveView, @preconcurrency ShapeStyledLeafView, @preconcurrency LeafViewLayout, @preconcurrency InterpolatableContent, ImageProvider {
+        typealias ShapeUpdateData = Image.Resolved.UpdateData
+        
         package static func == (lhs: Image.Resolved, rhs: Image.Resolved) -> Bool {
             assertUnimplemented()
         }
@@ -23,7 +25,142 @@ extension Image {
         private var styleResolverMode: _ShapeStyle_ResolverMode // 0xb0
         
         package nonisolated static func _makeView(view: _GraphValue<Image.Resolved>, inputs: _ViewInputs) -> _ViewOutputs {
-            assertUnimplemented()
+            /*
+             view -> x0 -> sp + 0x3c
+             inputs -> x1
+             */
+            // x19 + 0x180 (sp + 0x500)
+            let copy_1 = inputs
+            // x19 + 0xc0 (sp + 0x440)
+            var copy_2 = inputs
+            
+            let w22: Bool
+            if copy_1.base.options.contains(.viewRequestsLayoutComputer) && isLinkedOnOrAfter(.v2) {
+                // <+280>
+                copy_2.base.options.subtract(.viewRequestsLayoutComputer)
+                w22 = true
+            } else {
+                // <+144>
+                w22 = false
+            }
+            
+            // <+292>
+            var outputs: _ViewOutputs
+            if copy_1.preferences.contains(DisplayList.Key.self) || copy_1.preferences.contains(ViewRespondersKey.self) {
+                // <+336>
+                let pixelLength = copy_1.base.pixelLength
+                
+                if copy_1[ArchivedViewInput.self].flags.contains(.isArchived) {
+                    // <+944>
+                    let effect = Attribute(
+                        ContentTransitionEffect.Init(
+                            environment: copy_1.environment,
+                            defaultTransition: .fadeIfDifferent
+                        )
+                    )
+                    
+                    let styles = copy_1.base.cachedEnvironment.value.resolvedShapeStyles(
+                        for: copy_1,
+                        role: .stroke,
+                        mode: view.value.styleResolverMode
+                    )
+                    
+                    // inlined
+                    outputs = ContentTransitionEffect.makeDebuggableView(modifier: _GraphValue(effect), inputs: copy_2) { _, inputs in
+                        return Image.Resolved.makeLeafView(
+                            view: view,
+                            inputs: inputs,
+                            styles: styles,
+                            interpolatorGroup: nil,
+                            data: Image.Resolved.UpdateData(
+                                time: copy_1.time,
+                                position: copy_1.position,
+                                size: copy_1.size,
+                                pixelLength: pixelLength,
+                                needsPrepare: false
+                            )
+                        )
+                    }
+                    
+                    // <+2956>
+                } else {
+                    // <+528>
+                    let interpolatorGroup = _ShapeStyle_InterpolatorGroup()
+                    copy_2.containerPosition = copy_1.animatedPosition()
+                    
+                    let styles = copy_1.base.cachedEnvironment.value.resolvedShapeStyles(
+                        for: copy_1,
+                        role: .stroke,
+                        mode: view.value.styleResolverMode
+                    )
+                    
+                    let data = Image.Resolved.UpdateData(
+                        time: copy_1.time,
+                        position: copy_1.position,
+                        size: copy_1.size,
+                        pixelLength: pixelLength,
+                        needsPrepare: !copy_1[UsingGraphicsRenderer.self]
+                    )
+                    
+                    outputs = Image.Resolved.makeLeafView(
+                        view: view,
+                        inputs: copy_2,
+                        styles: styles,
+                        interpolatorGroup: interpolatorGroup,
+                        data: data
+                    )
+                    
+                    // <+900>
+                    // inlined
+                    outputs.interpolateDisplayList(
+                        group: interpolatorGroup,
+                        content: view.value,
+                        inputs: copy_1
+                    )
+                    
+                    // <+2204>
+                }
+            } else {
+                // <+1544>
+                outputs = _ViewOutputs()
+            }
+            
+            if w22 {
+                // <+2224>
+                outputs.layoutComputer = Attribute(ResolvedImageLayoutComputer(image: view.value))
+            } else {
+                // inlined
+                Image.Resolved.makeLeafLayout(&outputs, view: view, inputs: copy_2)
+            }
+            
+            // <+3084>
+            if
+                let rep = copy_1.requestedImageRepresentation,
+                rep.shouldMakeRepresentation(inputs: copy_1)
+            {
+                // <+3096>
+                let tintColor = copy_1.base.cachedEnvironment.value.attribute(id: .tintColor) { environment in
+                    // $s7SwiftUI12_GraphInputsVAAE9tintColor09AttributeC00G0VyAA0F0VSgGvgAjA17EnvironmentValuesVcfu_32a6867a09b2da4ff42273561760cea5d5AmJTf3nnpk_n
+                    return environment.tintColor
+                }
+                
+                let foregroundStyle = copy_1.base.cachedEnvironment.value.attribute(id: .foregroundStyle) { environment in
+                    // $s7SwiftUI12_GraphInputsVAAE15foregroundStyle09AttributeC00G0VyAA08AnyShapeF0VSgGvgAjA17EnvironmentValuesVcfu_33_744d34856e1d62daaf6c17a20215c847AmJTf3nnpk_n
+                    return environment.foregroundStyle
+                }
+                
+                let context = Attribute(
+                    Image.Resolved.MakeRepresentableContext(
+                        image: view.value,
+                        tintColor: tintColor,
+                        foregroundStyle: foregroundStyle
+                    )
+                )
+                
+                rep.makeRepresentation(inputs: copy_1, context: context, outputs: &outputs)
+            }
+            
+            return outputs
         }
         
         package nonisolated static func _makeViewList(view: _GraphValue<Image.Resolved>, inputs: _ViewListInputs) -> _ViewListOutputs {
@@ -116,6 +253,26 @@ extension Image {
     }
 }
 
+extension Image.Resolved {
+    struct UpdateData {
+        @Attribute fileprivate private(set) var time: Time
+        @Attribute fileprivate private(set) var position: CGPoint
+        @Attribute fileprivate private(set) var size: ViewSize
+        @Attribute fileprivate private(set) var pixelLength: CGFloat
+        fileprivate private(set) var needsPrepare: Bool
+    }
+    
+    fileprivate struct MakeRepresentableContext : AsyncAttribute, Rule {
+        @Attribute private(set) var image: Image.Resolved
+        @Attribute private(set) var tintColor: Color?
+        @Attribute private(set) var foregroundStyle: AnyShapeStyle?
+        
+        var value: PlatformImageRepresentableContext {
+            assertUnimplemented()
+        }
+    }
+}
+
 extension Image {
     package struct NamedResolved {
         private var name: String
@@ -124,5 +281,15 @@ extension Image {
         //        private var symbolRenderingMode: SymbolRenderingMode.Storage?
         private var isTemplate: Bool
         private var environment: EnvironmentValues
+    }
+}
+
+fileprivate struct ResolvedImageLayoutComputer : AsyncAttribute, StatefulRule {
+    @Attribute private(set) var image: Image.Resolved
+    
+    typealias Value = LayoutComputer
+    
+    func updateValue() {
+        assertUnimplemented()
     }
 }

@@ -96,6 +96,10 @@ public struct ContentTransition : Equatable, Sendable {
             return nil
         }
     }
+    
+    static let fadeIfDifferent: ContentTransition = {
+        assertUnimplemented()
+    }()
 }
 
 extension ContentTransition {
@@ -458,6 +462,10 @@ extension EnvironmentValues {
 }
 
 struct ContentTransitionEffect : _RendererEffect {
+    nonisolated static func _makeView(modifier: _GraphValue<ContentTransitionEffect>, inputs: _ViewInputs, body: @escaping (_Graph, _ViewInputs) -> _ViewOutputs) -> _ViewOutputs {
+        return Self._makeRendererEffect(effect: modifier, inputs: inputs, body: body)
+    }
+    
     nonisolated func effectValue(size: CGSize) -> DisplayList.Effect {
         assertUnimplemented()
     }

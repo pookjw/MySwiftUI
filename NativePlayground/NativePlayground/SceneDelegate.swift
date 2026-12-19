@@ -18,7 +18,7 @@ final class SceneDelegate : UIResponder, UIWindowSceneDelegate {
         
         let navigationController = UINavigationController()
 //        navigationController.viewControllers = [PushViewController(), ViewController()]
-        navigationController.viewControllers = [PushViewController(), Game2048ViewController()]
+        navigationController.viewControllers = [PushViewController(), ImageViewController()]
         
         window.rootViewController = navigationController
         
