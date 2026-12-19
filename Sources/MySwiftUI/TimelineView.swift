@@ -55,7 +55,7 @@ public typealias TimelineViewDefaultContext = TimelineView<EveryMinuteTimelineSc
 @available(iOS 15.0, macOS 12.0, tvOS 15.0, watchOS 8.0, *)
 extension TimelineView : View where Content : View {
     public var body: Never {
-        assertUnimplemented()
+        bodyError()
     }
 
     public typealias Body = Never

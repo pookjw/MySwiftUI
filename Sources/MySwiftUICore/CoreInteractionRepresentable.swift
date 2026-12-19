@@ -197,6 +197,6 @@ struct CoreInteractionRepresentableModifier<T, U> : ViewModifier {
     }
     
     func body(content: Content) -> some View {
-        assertUnimplemented()
+        __MSUI_UnimplementedView<Self>()
     }
 }

@@ -109,7 +109,7 @@ extension UIViewControllerRepresentable {
     }
     
     @MainActor @preconcurrency public var body: Never {
-        assertUnimplemented()
+        bodyError()
     }
 }
 

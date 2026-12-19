@@ -16,7 +16,7 @@ public struct SwitchToggleStyle : ToggleStyle {
     }
     
     @MainActor @preconcurrency public func makeBody(configuration: SwitchToggleStyle.Configuration) -> some View {
-        assertUnimplemented()
+        __MSUI_UnimplementedView<Self>()
     }
 }
 

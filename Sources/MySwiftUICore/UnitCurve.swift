@@ -16,38 +16,6 @@ public struct UnitCurve {
         assertUnimplemented()
     }
     
-    static var easeIn: UnitCurve {
-        assertUnimplemented()
-    }
-    
-    static var easeOut: UnitCurve {
-        assertUnimplemented()
-    }
-    
-    static var easeInOut: UnitCurve {
-        assertUnimplemented()
-    }
-    
-    static var easeInEaseOut: UnitCurve {
-        assertUnimplemented()
-    }
-    
-    static var linear: UnitCurve {
-        assertUnimplemented()
-    }
-    
-    static var circularEaseIn: UnitCurve {
-        assertUnimplemented()
-    }
-    
-    static var circularEaseOut: UnitCurve {
-        assertUnimplemented()
-    }
-    
-    static var circularEaseInOut: UnitCurve {
-        assertUnimplemented()
-    }
-    
     var function: UnitCurve.Function {
         get {
             assertUnimplemented()
@@ -58,16 +26,47 @@ public struct UnitCurve {
     }
 }
 
+extension UnitCurve {
+    @available(*, deprecated, message: "Use easeInOut instead")
+    public static let easeInEaseOut: UnitCurve = {
+        assertUnimplemented()
+    }()
+
+    public static let easeInOut: UnitCurve = {
+        assertUnimplemented()
+    }()
+
+    public static let easeIn: UnitCurve = {
+        assertUnimplemented()
+    }()
+
+    public static let easeOut: UnitCurve = {
+        assertUnimplemented()
+    }()
+
+    public static let linear: UnitCurve = {
+        assertUnimplemented()
+    }()
+
+    public static let circularEaseIn: UnitCurve = {
+        assertUnimplemented()
+    }()
+
+    public static let circularEaseOut: UnitCurve = {
+        assertUnimplemented()
+    }()
+
+    public static let circularEaseInOut: UnitCurve = {
+        assertUnimplemented()
+    }()
+}
+
 @available(iOS 17.0, macOS 14.0, tvOS 17.0, watchOS 10.0, *)
 extension UnitCurve : Sendable {
 }
 
 @available(iOS 17.0, macOS 14.0, tvOS 17.0, watchOS 10.0, *)
-extension UnitCurve : Hashable {
-    public static func == (a: UnitCurve, b: UnitCurve) -> Bool{
-        assertUnimplemented()
-    }
-}
+extension UnitCurve : Hashable {}
 
 extension UnitCurve {
     struct CubicSolver : Hashable, ProtobufEncodableMessage, ProtobufDecodableMessage {

@@ -323,6 +323,7 @@ fileprivate let builtInComponentsInitializer: Void = {
         let configurationRef = unsafe CoreRE::Engine.Configuration(
             engine: unsafeBitCast(coreEngine, to: CoreRE::Engine.self)
         )
+        unsafe __RERetain(unsafeBitCast(configurationRef, to: OpaquePointer.self))
         self.configuration = __Engine.Configuration(
             configuration: EngineConfiguration(
                 coreConfiguration: configurationRef

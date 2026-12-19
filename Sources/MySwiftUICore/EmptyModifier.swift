@@ -19,7 +19,7 @@
     }
     
     @MainActor @preconcurrency public func body(content: EmptyModifier.Content) -> EmptyModifier.Body {
-        assertUnimplemented()
+        bodyError()
     }
 }
 

@@ -9,21 +9,21 @@ extension Gesture {
     @available(watchOS, unavailable)
     @available(tvOS, unavailable)
     @MainActor @preconcurrency public func targetedToAnyEntity() -> some Gesture<EntityTargetValue<Self.Value>> {
-        return __TMP_Gesture<Value>()
+        return __MSUI_UnimplementedGesture<EntityTargetValue<Self.Value>>()
     }
     
     @available(visionOS 1.0, macOS 15.0, macCatalyst 18.0, iOS 18.0, *)
     @available(watchOS, unavailable)
     @available(tvOS, unavailable)
     @MainActor @preconcurrency public func targetedToEntity(_ entity: Entity) -> some Gesture<EntityTargetValue<Self.Value>> {
-        return __TMP_Gesture<Value>()
+        return __MSUI_UnimplementedGesture<EntityTargetValue<Self.Value>>()
     }
     
     @available(visionOS 1.0, macOS 15.0, macCatalyst 18.0, iOS 18.0, *)
     @available(watchOS, unavailable)
     @available(tvOS, unavailable)
     @MainActor @preconcurrency public func targetedToEntity(where query: QueryPredicate<Entity>) -> some Gesture<EntityTargetValue<Self.Value>> {
-        return __TMP_Gesture<Value>()
+        return __MSUI_UnimplementedGesture<EntityTargetValue<Self.Value>>()
     }
     
     @available(visionOS 1.0, macOS 15.0, macCatalyst 18.0, iOS 18.0, *)
@@ -32,10 +32,4 @@ extension Gesture {
     @MainActor @preconcurrency func targetedToInteraction(enabled: @escaping (Entity) -> Bool) -> some Gesture<EntityTargetValue<Self.Value>> {
         return __MSUI_UnimplementedGesture<EntityTargetValue<Self.Value>>()
     }
-}
-
-fileprivate struct __TMP_Gesture<V> : Gesture {
-    typealias Value = EntityTargetValue<V>
-    
-    
 }

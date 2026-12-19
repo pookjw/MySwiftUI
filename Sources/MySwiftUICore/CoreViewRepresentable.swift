@@ -66,7 +66,7 @@ extension CoreViewRepresentable {
     }
     
     public var body: Never {
-        assertUnimplemented()
+        bodyError()
     }
     
     nonisolated public static func _makeView(view: _GraphValue<Self>, inputs: _ViewInputs) -> _ViewOutputs {

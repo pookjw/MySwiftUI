@@ -173,6 +173,7 @@ extension DemoViewController {
         case caHostingLayerView
         case uiHostingConfigurationView
         case shaderView
+        case game2048View
         
         var title: String {
             switch self {
@@ -350,6 +351,8 @@ extension DemoViewController {
                 return _typeName(UIHostingConfigurationViewController.self, qualified: false)
             case .shaderView:
                 return _typeName(ShaderViewController.self, qualified: false)
+            case .game2048View:
+                return _typeName(Game2048ViewController.self, qualified: false)
             }
         }
         
@@ -529,6 +532,8 @@ extension DemoViewController {
                 return UIHostingConfigurationViewController()
             case .shaderView:
                 return ShaderViewController()
+            case .game2048View:
+                return Game2048ViewController()
             }
         }
     }

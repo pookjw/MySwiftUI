@@ -17,7 +17,7 @@ extension PrimitiveButtonStyle where Self == LinkButtonStyle {
 public struct LinkButtonStyle : PrimitiveButtonStyle {
     public init() { assertUnimplemented() }
     @MainActor @preconcurrency public func makeBody(configuration: Configuration) -> some View {
-        assertUnimplemented()
+        __MSUI_UnimplementedView<Self>()
     }
 }
 
@@ -41,7 +41,7 @@ extension PrimitiveButtonStyle where Self == CardButtonStyle {
 public struct CardButtonStyle : PrimitiveButtonStyle {
     public init() { assertUnimplemented() }
     @MainActor @preconcurrency public func makeBody(configuration: Configuration) -> some View {
-        assertUnimplemented()
+        __MSUI_UnimplementedView<Self>()
     }
 }
 
@@ -63,7 +63,7 @@ extension PrimitiveButtonStyle where Self == AccessoryBarButtonStyle {
 public struct AccessoryBarButtonStyle : PrimitiveButtonStyle {
     public init() { assertUnimplemented() }
     @MainActor @preconcurrency public func makeBody(configuration: Configuration) -> some View {
-        assertUnimplemented()
+        __MSUI_UnimplementedView<Self>()
     }
 }
 
@@ -85,7 +85,7 @@ extension PrimitiveButtonStyle where Self == AccessoryBarActionButtonStyle {
 public struct AccessoryBarActionButtonStyle : PrimitiveButtonStyle {
     public init() { assertUnimplemented() }
     @MainActor @preconcurrency public func makeBody(configuration: Configuration) -> some View {
-        assertUnimplemented()
+        __MSUI_UnimplementedView<Self>()
     }
 }
 

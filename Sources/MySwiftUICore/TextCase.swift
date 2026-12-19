@@ -1,6 +1,12 @@
 // 52803FDE2123C3846E0286DE7934BA01
 public import CoreGraphics
 
+extension View {
+    @inlinable nonisolated public func minimumScaleFactor(_ factor: CGFloat) -> some View {
+        environment(\.minimumScaleFactor, factor)
+    }
+}
+
 extension Text {
     public enum TruncationMode : Sendable, Hashable {
         case head

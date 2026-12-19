@@ -14,7 +14,7 @@ public struct GlassButtonStyle : PrimitiveButtonStyle {
     @available(iOS 26.1, macOS 26.1, tvOS 26.1, watchOS 26.1, *)
     public init(_ glass: Glass) { assertUnimplemented() }
     @MainActor @preconcurrency public func makeBody(configuration: Configuration) -> some View {
-        assertUnimplemented()
+        __MSUI_UnimplementedView<Self>()
     }
 }
 
@@ -32,7 +32,7 @@ extension PrimitiveButtonStyle where Self == GlassProminentButtonStyle {
 public struct GlassProminentButtonStyle : PrimitiveButtonStyle {
     public init() { assertUnimplemented() }
     @MainActor @preconcurrency public func makeBody(configuration: Configuration) -> some View {
-        assertUnimplemented()
+        __MSUI_UnimplementedView<Self>()
     }
 }
 

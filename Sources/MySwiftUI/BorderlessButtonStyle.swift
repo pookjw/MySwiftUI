@@ -8,7 +8,7 @@ public struct BorderlessButtonStyle : PrimitiveButtonStyle {
     }
     
     @MainActor @preconcurrency public func makeBody(configuration: BorderlessButtonStyle.Configuration) -> some View {
-        assertUnimplemented()
+        __MSUI_UnimplementedView<Self>()
     }
 }
 
@@ -24,6 +24,6 @@ extension BorderlessButtonStyle : ButtonStyleConvertible {
 
 fileprivate struct BorderlessButtonStyleBase : ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
-        assertUnimplemented()
+        __MSUI_UnimplementedView<Self>()
     }
 }

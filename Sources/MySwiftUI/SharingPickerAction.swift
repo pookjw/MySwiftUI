@@ -32,7 +32,7 @@ fileprivate struct SharingPickerHostModifier : ViewModifier {
     @State private var model: SharingPickerHostModifier.Model?
     
     func body(content: Content) -> some View {
-        assertUnimplemented() // TODO
+        __MSUI_UnimplementedView<Self>()
     }
 }
 

@@ -543,7 +543,7 @@ struct PlatformViewControllerRepresentableAdaptor<Base : UIViewControllerReprese
     }
     
     var body: Never {
-        assertUnimplemented()
+        bodyError()
     }
     
     static func modifyBridgedViewInputs(_ inputs: inout MySwiftUICore::_ViewInputs) {

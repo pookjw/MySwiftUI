@@ -2,7 +2,7 @@
 public import CoreGraphics
 public import Spatial
 internal import AttributeGraph
-private import Foundation
+public import Foundation
 internal import RenderBox
 
 public struct Animation : Equatable, Sendable {
@@ -71,6 +71,151 @@ extension Animation : CustomStringConvertible, CustomDebugStringConvertible, Cus
 
 extension Animation {
     public static let `default` = Animation(DefaultAnimation())
+}
+
+extension Animation {
+    public static func timingCurve(_ curve: UnitCurve, duration: TimeInterval) -> Animation {
+        assertUnimplemented()
+    }
+}
+
+extension Animation {
+    public static func spring(_ spring: Spring, blendDuration: TimeInterval = 0.0) -> Animation {
+        assertUnimplemented()
+    }
+
+    public static func interpolatingSpring(_ spring: Spring, initialVelocity: Double = 0.0) -> Animation {
+        assertUnimplemented()
+    }
+
+    public static func interpolatingSpring(mass: Double = 1.0, stiffness: Double, damping: Double, initialVelocity: Double = 0.0) -> Animation {
+        assertUnimplemented()
+    }
+
+    @_alwaysEmitIntoClient public static func interpolatingSpring(duration: TimeInterval = 0.5, bounce: Double = 0.0, initialVelocity: Double = 0.0) -> Animation {
+        let stiffness = springStiffness(response: duration)
+        let fraction = springDampingFraction(bounce: bounce)
+        let damping = springDamping(fraction: fraction, stiffness: stiffness)
+        return interpolatingSpring(stiffness: stiffness, damping: damping, initialVelocity: initialVelocity)
+    }
+
+    @_alwaysEmitIntoClient public static var interpolatingSpring: Animation {
+        interpolatingSpring()
+    }
+}
+
+extension Animation {
+    public static func easeInOut(duration: TimeInterval) -> Animation {
+        assertUnimplemented()
+    }
+
+    public static var easeInOut: Animation {
+        assertUnimplemented()
+    }
+
+    public static func easeIn(duration: TimeInterval) -> Animation {
+        assertUnimplemented()
+    }
+
+    public static var easeIn: Animation {
+        assertUnimplemented()
+    }
+
+    public static func easeOut(duration: TimeInterval) -> Animation {
+        assertUnimplemented()
+    }
+
+    public static var easeOut: Animation {
+        assertUnimplemented()
+    }
+
+    public static func linear(duration: TimeInterval) -> Animation {
+        assertUnimplemented()
+    }
+
+    public static var linear: Animation {
+        assertUnimplemented()
+    }
+
+    public static func timingCurve(_ p1x: Double, _ p1y: Double, _ p2x: Double, _ p2y: Double, duration: TimeInterval = 0.35) -> Animation {
+        assertUnimplemented()
+    }
+}
+
+extension Animation {
+    @_alwaysEmitIntoClient public static func spring(duration: TimeInterval = 0.5, bounce: Double = 0.0, blendDuration: Double = 0) -> Animation {
+        spring(response: duration, dampingFraction: springDampingFraction(bounce: bounce), blendDuration: blendDuration)
+    }
+
+    @_disfavoredOverload public static func spring(response: Double = 0.5, dampingFraction: Double = 0.825, blendDuration: TimeInterval = 0) -> Animation {
+        assertUnimplemented()
+    }
+
+    @_alwaysEmitIntoClient public static var spring: Animation {
+        spring()
+    }
+
+    @_disfavoredOverload public static func interactiveSpring(response: Double = 0.15, dampingFraction: Double = 0.86, blendDuration: TimeInterval = 0.25) -> Animation {
+        assertUnimplemented()
+    }
+
+    @_alwaysEmitIntoClient public static var interactiveSpring: Animation {
+        interactiveSpring()
+    }
+
+    @_alwaysEmitIntoClient public static func interactiveSpring(duration: TimeInterval = 0.15, extraBounce: Double = 0.0, blendDuration: TimeInterval = 0.25) -> Animation {
+        spring(duration: duration, bounce: 0.15 + extraBounce, blendDuration: blendDuration)
+    }
+
+    @_alwaysEmitIntoClient public static var smooth: Animation {
+        smooth()
+    }
+
+    @_alwaysEmitIntoClient public static func smooth(duration: TimeInterval = 0.5, extraBounce: Double = 0.0) -> Animation {
+        spring(duration: duration, bounce: extraBounce)
+    }
+
+    @_alwaysEmitIntoClient public static var snappy: Animation {
+        snappy()
+    }
+
+    @_alwaysEmitIntoClient public static func snappy(duration: TimeInterval = 0.5, extraBounce: Double = 0.0) -> Animation {
+        spring(duration: duration, bounce: 0.15 + extraBounce)
+    }
+
+    @_alwaysEmitIntoClient public static var bouncy: Animation {
+        bouncy()
+    }
+
+    @_alwaysEmitIntoClient public static func bouncy(duration: TimeInterval = 0.5, extraBounce: Double = 0.0) -> Animation {
+        spring(duration: duration, bounce: 0.3 + extraBounce)
+    }
+}
+
+@_alwaysEmitIntoClient internal func springStiffness(response: Double) -> Double {
+    if response <= 0 {
+        return .infinity
+    } else {
+        let freq = (2.0 * Double.pi) / response
+        return freq * freq
+    }
+}
+
+@_alwaysEmitIntoClient internal func springDamping(fraction: Double, stiffness: Double) -> Double {
+    let criticalDamping = 2 * stiffness.squareRoot()
+    return criticalDamping * fraction
+}
+
+@_alwaysEmitIntoClient internal func springDampingFraction(bounce: Double) -> Double {
+    if bounce <= -1.0 {
+        .infinity
+    } else if bounce < 0.0 {
+        1.0 / (bounce + 1.0)
+    } else if bounce == 0.0 {
+        1.0
+    } else {
+        1.0 - min(bounce, 1.0)
+    }
 }
 
 extension Animation {
@@ -204,6 +349,34 @@ public protocol Animatable {
     
     var animatableData: Self.AnimatableData { get set }
     static func _makeAnimatable(value: inout _GraphValue<Self>, inputs: _GraphInputs)
+}
+
+extension Double : Animatable {
+    @_implements(MySwiftUICore.Animatable, AnimatableData)
+    public typealias MSUI_AnimatableData = Double
+
+    public var animatableData: Double {
+        get {
+            assertUnimplemented()
+        }
+        set {
+            assertUnimplemented()
+        }
+    }
+}
+
+extension CGFloat : Animatable {
+    @_implements(MySwiftUICore.Animatable, AnimatableData)
+    public typealias MSUI_AnimatableData = CGFloat
+
+    public var animatableData: CGFloat {
+        get {
+            assertUnimplemented()
+        }
+        set {
+            assertUnimplemented()
+        }
+    }
 }
 
 extension Animatable where Self : VectorArithmetic {

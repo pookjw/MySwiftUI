@@ -4,6 +4,10 @@ private import Foundation
 private import _CoreTextPrivate
 
 extension View {
+    @inlinable nonisolated public func font(_ font: Font?) -> some View {
+        environment(\.font, font)
+    }
+
     nonisolated public func fontDesign(_ design: Font.Design?) -> some View {
         return self.transformEnvironment(\.fontModifiers) { modifiers in
             // $s7SwiftUI4ViewPAAE10fontDesignyQrAA4FontV0E0OSgFySayAA03AnyF8ModifierCGzcfU_TA

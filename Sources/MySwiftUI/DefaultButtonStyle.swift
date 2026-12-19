@@ -12,7 +12,7 @@ public struct DefaultButtonStyle : PrimitiveButtonStyle {
     public init() { assertUnimplemented() }
 
     @MainActor @preconcurrency public func makeBody(configuration: Configuration) -> some View {
-        assertUnimplemented()
+        __MSUI_UnimplementedView<Self>()
     }
 }
 

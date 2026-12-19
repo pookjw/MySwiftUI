@@ -517,7 +517,7 @@ struct AccessibilityContainerModifier : AccessibilityViewModifier {
     let supportsPlaceholders: Bool
     
     func body(content: Content) -> Never {
-        assertUnimplemented()
+        bodyError()
     }
     
     private let behavior: AccessibilityChildBehavior

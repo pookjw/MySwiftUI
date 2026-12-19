@@ -92,7 +92,7 @@ extension UIViewRepresentable {
     }
     
     @MainActor @preconcurrency public var body: Never {
-        assertUnimplemented()
+        bodyError()
     }
 }
 

@@ -4,7 +4,7 @@ package struct RealityLinkButtonStyle : PrimitiveButtonStyle {
     init() {}
     
     package func makeBody(configuration: PrimitiveButtonStyleConfiguration) -> some View {
-        assertUnimplemented()
+        __MSUI_UnimplementedView<Self>()
     }
 }
 
