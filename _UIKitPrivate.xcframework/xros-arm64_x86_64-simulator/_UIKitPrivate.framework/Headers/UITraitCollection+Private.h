@@ -11,7 +11,7 @@ NS_HEADER_AUDIT_BEGIN(nullability, sendability)
 @end
 
 @protocol UIMutableTraitsInternal <UIMutableTraitsPrivate>
-- (id)_objectForTraitToken:(id<_UITraitTokenProtocol>)arg1;
+- (id _Nullable)_objectForTraitToken:(id<_UITraitTokenProtocol>)arg1;
 - (void)_setNSIntegerValue:(NSInteger)arg1 forTraitToken:(id)arg2;
 - (void)_setNSUIntegerValue:(NSUInteger)arg1 forTraitToken:(id<_UITraitTokenProtocol>)arg2;
 - (void)_setObject:(id _Nullable)arg1 forTraitToken:(id<_UITraitTokenProtocol>)arg2;

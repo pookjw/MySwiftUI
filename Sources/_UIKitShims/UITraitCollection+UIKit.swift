@@ -7,104 +7,7 @@ private import _CoreFoundationPrivate
 private import _DyldPrivate
 #if SwiftUICompatibility
 private import _SwiftUICorePrivate
-private import SwiftUI
 #endif
-
-extension UIMutableTraitsInternal {
-    fileprivate var resolvedProvider: GlassMaterialProvider.ResolvedStyleProvider? {
-        get {
-#if SwiftUICompatibility
-            let object = self._object(forTraitToken: ResolvedProviderTraitToken()!)
-            return (object as? _UIObjCEquatableBox<GlassMaterialProvider.ResolvedStyleProvider>)?.value
-#else
-#error("TODO")
-#endif
-        }
-        set {
-#if SwiftUICompatibility
-            let token = ResolvedProviderTraitToken()!
-            if let newValue {
-                self._setObject(_UIObjCEquatableBox(newValue), forTraitToken: token)
-            } else {
-                self._setObject(nil, forTraitToken: token)
-            }
-#else
-#error("TODO")
-#endif
-        }
-    }
-    
-    fileprivate var glassPocketContainer: GlassMaterialProvider.Pocket? {
-        get {
-#if SwiftUICompatibility
-            let object = self._object(forTraitToken: GlassPocketContainerToken()!)
-            return (object as? _UIObjCEquatableBox<GlassMaterialProvider.Pocket>)?.value
-#else
-#error("TODO")
-#endif
-        }
-        set {
-#if SwiftUICompatibility
-            let token = GlassPocketContainerToken()!
-            if let newValue {
-                self._setObject(_UIObjCEquatableBox(newValue), forTraitToken: token)
-            } else {
-                self._setObject(nil, forTraitToken: token)
-            }
-#else
-#error("TODO")
-#endif
-        }
-    }
-    
-    fileprivate var glassBackgroundStyle: _GlassBackgroundStyle {
-        let object = self._object(forTraitToken: GlassBackgroundStyleToken()!)
-        return (object as? _UIObjCEquatableBox<_GlassBackgroundStyle>)?.value ?? .unspecified
-    }
-    
-    fileprivate var glassFrost: _Glass.Frost {
-        get {
-            let glassFrostValue = self._value(forNSIntegerTraitToken: GlassFrostToken()!)
-            if glassFrostValue == 2 {
-                return .none
-            } else if glassFrostValue == 1 {
-                return .reduced
-            } else {
-                return .automatic
-            }
-        }
-        set {
-            let glassFrostValue: Int
-            switch newValue {
-            case .reduced:
-                glassFrostValue = 1
-            case .none:
-                glassFrostValue = 2
-            default:
-                glassFrostValue = 0
-            }
-            
-            self._setNSIntegerValue(glassFrostValue, forTraitToken: GlassFrostToken()!)
-        }
-    }
-    
-    fileprivate var materialBackdropContext: MaterialBackdropContext? {
-        get {
-#if SwiftUICompatibility
-            return self._object(forTraitToken: MaterialBackdropContextTraitToken()!) as? MaterialBackdropContext
-#else
-#error("TODO")
-#endif
-        }
-        set {
-#if SwiftUICompatibility
-            self._setObject(newValue, forTraitToken: MaterialBackdropContextTraitToken()!)
-#else
-#error("TODO")
-#endif
-        }
-    }
-}
 
 extension UITraitCollection {
     @MainActor
@@ -223,7 +126,7 @@ extension UITraitCollection {
         
         // <+2960>
 #if SwiftUICompatibility
-        result.materialBackdropProxy = self.materialBackdropContext?.proxy
+        result.materialBackdropProxy = modifyMaterialBackdropContext(self.materialBackdropContext!) { $1 }
 #else
 #error("TODO")
 #endif
@@ -403,7 +306,7 @@ extension UITraitCollection {
             let newProxy = environment.materialBackdropProxy
             let oldContext = getTraitsInternal(traits).materialBackdropContext
             // x29 - 0xd0 -> x29 - 0xe8
-            let oldProxy = oldContext?.proxy
+            let oldProxy = modifyMaterialBackdropContext(oldContext!) { $1 }
             
             // <+2904>
             if newProxy == nil {
@@ -412,7 +315,7 @@ extension UITraitCollection {
                     // <+3356>
                 } else {
                     // <+3164>
-                    let newContext = MaterialBackdropContext(proxy: newProxy)
+                    let newContext = makeMaterialBackdropContext(flags: 0, proxy: newProxy)
                     getTraitsInternal(traits).materialBackdropContext = newContext
                     // <+3356>
                 }
@@ -421,14 +324,14 @@ extension UITraitCollection {
                 if oldProxy == nil {
                     // <+3124>
                     // <+3164>
-                    let newContext = MaterialBackdropContext(proxy: newProxy)
+                    let newContext = makeMaterialBackdropContext(flags: 0, proxy: newProxy)
                     getTraitsInternal(traits).materialBackdropContext = newContext
                     // <+3356>
                 } else {
                     // <+3712>
                     if newProxy != oldProxy {
                         // <+3188>
-                        let newContext = MaterialBackdropContext(proxy: newProxy)
+                        let newContext = makeMaterialBackdropContext(flags: 0, proxy: newProxy)
                         getTraitsInternal(traits).materialBackdropContext = newContext
                         // <+3356>
                     } else {
@@ -471,7 +374,7 @@ extension UITraitCollection {
             
             if let style = environment.glassMaterialContainerStyle {
                 // <+568>
-                traits[_GlassBackgroundStyleTrait.self] = .glass(style)
+                traits.glassBackgroundStyle = .glass(style)
                 traits._userInterfaceRenderingMode = _UIUserInterfaceRenderingMode(rawValue: 2)!
             }
             
@@ -500,7 +403,7 @@ extension UITraitCollection {
 
 extension MySwiftUICore::EnvironmentValues {
     @preconcurrency
-    fileprivate func updateGlassBackgroundStyle(style: _GlassBackgroundStyle, collection: UITraitCollection) {
+    fileprivate func updateGlassBackgroundStyle(style: _GlassBackgroundStyle?, collection: UITraitCollection) {
         /*
          self -> x20 -> x29 - 0x58
          level -> x0 -> x20
@@ -516,7 +419,7 @@ extension MySwiftUICore::EnvironmentValues {
             // <+336>
             assertUnimplemented()
             // <+456>
-        case .unspecified, .solidColor:
+        case .unspecified, .solidColor, nil:
             break
         @unknown default:
             break
