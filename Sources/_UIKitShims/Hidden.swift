@@ -121,7 +121,7 @@ func GlassPocketContainerToken() -> (any _UITraitTokenProtocol)? {
 }
 
 #if SwiftUICompatibility
-func makeMaterialBackdropContext(flags: Int, proxy: _SwiftUIPrivate::MaterialBackdropProxy?) -> AnyObject {
+func makeMaterialBackdropContext(flags: UInt8, proxy: _SwiftUIPrivate::MaterialBackdropProxy?) -> AnyObject {
     let contextClass = unsafe objc_lookUpClass("_TtC5UIKit23MaterialBackdropContext")!
     var object = (contextClass as AnyObject).alloc()
     
@@ -142,7 +142,7 @@ func makeMaterialBackdropContext(flags: Int, proxy: _SwiftUIPrivate::MaterialBac
     
     unsafe base
         .advanced(by: flagsOffset)
-        .assumingMemoryBound(to: Int.self)
+        .assumingMemoryBound(to: UInt8.self)
         .initialize(to: flags)
     
     unsafe base
@@ -157,7 +157,7 @@ func makeMaterialBackdropContext(flags: Int, proxy: _SwiftUIPrivate::MaterialBac
     return object
 }
 
-func modifyMaterialBackdropContext<T>(_ context: AnyObject, mutation: (_ flags: inout Int, _ proxy: inout _SwiftUIPrivate::MaterialBackdropProxy?) -> T) -> T {
+func modifyMaterialBackdropContext<T>(_ context: AnyObject, mutation: (_ flags: inout UInt8, _ proxy: inout _SwiftUIPrivate::MaterialBackdropProxy?) -> T) -> T {
     assert(_typeByName("5UIKit23MaterialBackdropContextC")! == type(of: context))
     
     var flagsOffset: Int!
@@ -177,7 +177,7 @@ func modifyMaterialBackdropContext<T>(_ context: AnyObject, mutation: (_ flags: 
     
     let flags = unsafe base
         .advanced(by: flagsOffset)
-        .assumingMemoryBound(to: Int.self)
+        .assumingMemoryBound(to: UInt8.self)
     
     let proxy = unsafe base
         .advanced(by: proxyOffset)
@@ -284,28 +284,16 @@ fileprivate func item(from phase: UIUpdateActionPhase) -> UnsafeMutablePointer<_
 
 extension UIView {
     var typedStorage: _UITypedStorage {
-        var storage: _UITypedStorage!
-        
-        unsafe iterateIvars(object: self) { ivar, name, offset, pointer in
-            guard name == "_typedStorage" else {
-                return true
-            }
-            
-            let casted = unsafe pointer.assumingMemoryBound(to: _UITypedStorage?.self)
-            
-            if let typedStorage = unsafe casted.pointee {
-                storage = typedStorage
-                return false
-            }
-            
-            let typedStorage = _UITypedStorage()
-            unsafe casted.initialize(to: typedStorage)
-            storage = typedStorage
-            
-            return false
+        let ivar = unsafe class_getInstanceVariable(UIView.self, "_typedStorage")!
+        let storage = unsafe Unmanaged.passUnretained(self).toOpaque()
+            .advanced(by: ivar_getOffset(ivar))
+            .assumingMemoryBound(to: _UITypedStorage?.self)
+        if let typedStorage = unsafe storage.pointee {
+            return typedStorage
         }
-        
-        return storage
+        let typedStorage = _UITypedStorage()
+        unsafe storage.pointee = typedStorage
+        return typedStorage
     }
 }
 
