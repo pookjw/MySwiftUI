@@ -46,8 +46,23 @@ extension View {
         var copy_1 = inputs
         
         let body = unsafe makeBody(view: view, inputs: &copy_1.base, fields: fields)
-        let outputs = Body.makeDebuggableViewList(view: body.0, inputs: copy_1)
+        let outputs: _ViewListOutputs
+        do {
+            // <+208>
+            if Subgraph.shouldRecordTree {
+                Subgraph.beginTreeElement(value: body.0.value, flags: 1)
+            }
+            defer {
+                // <+312>
+                if Subgraph.shouldRecordTree {
+                    Subgraph.endTreeElement(value: body.0.value)
+                }
+            }
+            // <+296>
+            outputs = Body._makeViewList(view: body.0, inputs: copy_1)
+        }
         
+        // <+316>
         if let buffer = body.1 {
             unsafe buffer.traceMountedProperties(to: view, fields: fields)
         }
