@@ -7,8 +7,8 @@ RE_EXTERN void REAssetManagerAddCleanupCallback(REAssetManager, void (^)(void)) 
 RE_EXTERN REAssetDescriptor REMeshAssetCreateSphereDescriptor(REAssetManager, REGeomBuildSphereOptions, bool) NS_SWIFT_NAME(AssetManager.createSphereDescriptor(self:_:_:));
 RE_EXTERN REAsset REAssetHandleCreateNewMutableWithAssetDescriptors(REAssetManager, const REAssetDescriptor _Nonnull *, uint32_t) NS_SWIFT_NAME(AssetManager.createNewMutableWithAssetDescriptors(self:_:_:));
 RE_EXTERN REAssetLoadRequest REAssetManagerCreateAssetRequest(REAssetManager) NS_SWIFT_NAME(AssetManager.createAssetRequest(self:));
-RE_EXTERN bool REAssetLoadRequestSetLoadAndWaitForResourceSharingClients(REAssetLoadRequest, bool, bool, NSError * __autoreleasing _Nullable * _Nullable) NS_SWIFT_NAME(Asset.LoadRequest.setLoadAndWaitForResourceSharingClients(self:_:_:_:));
-RE_EXTERN bool REAssetLoadRequestSetShouldBlockECSSendsUntilCompleted(REAssetLoadRequest, bool, NSError * __autoreleasing _Nullable * _Nullable) NS_SWIFT_NAME(Asset.LoadRequest.setShouldBlockECSSendsUntilCompleted(self:_:_:));
+RE_EXTERN bool REAssetLoadRequestSetLoadAndWaitForResourceSharingClients(REAssetLoadRequest, bool, bool, CFErrorRef _Nullable * _Nullable) NS_SWIFT_NAME(Asset.LoadRequest.setLoadAndWaitForResourceSharingClients(self:_:_:_:));
+RE_EXTERN bool REAssetLoadRequestSetShouldBlockECSSendsUntilCompleted(REAssetLoadRequest, bool, CFErrorRef _Nullable * _Nullable) NS_SWIFT_NAME(Asset.LoadRequest.setShouldBlockECSSendsUntilCompleted(self:_:_:));
 RE_EXTERN void REAssetLoadRequestSetCompletionHandler(REAssetLoadRequest, void (^)(bool)) NS_SWIFT_NAME(Asset.LoadRequest.setCompletionHandler(self:_:));
 RE_EXTERN REAsset _Nullable REAssetManagerCreateAssetHandle(REAssetManager, const char *) NS_SWIFT_NAME(AssetManager.createAssetHandle(self:_:));
 RE_EXTERN void REAssetManagerPreloadVideoAssetOnce(REAssetManager, REAsset, REVideoViewingMode) NS_SWIFT_NAME(AssetManager.preloadVideoAssetOnce(self:_:_:));

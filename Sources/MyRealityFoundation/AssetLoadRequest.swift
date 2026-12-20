@@ -55,14 +55,13 @@ private import Foundation
             w2 = true
         }
         
-        var error: NSError? = nil
+        var error: Unmanaged<CFError>? = nil
         var result = unsafe reAssetRequest
             .setLoadAndWaitForResourceSharingClients(w24, w2, &error)
         
         guard result else {
-            if let error {
-                let cfError = unsafe Unmanaged.passUnretained(error).takeRetainedValue() as CFError
-                throw cfError
+            if let error = unsafe error {
+                throw unsafe error.takeRetainedValue()
             } else {
                 throw REError
                     .internalError(
@@ -79,15 +78,14 @@ private import Foundation
             w1 = blockECSUpdateSends
         }
         
-        error = nil
+        unsafe error = nil
         
         result = unsafe reAssetRequest
             .setShouldBlockECSSendsUntilCompleted(w1, &error)
         
         guard result else {
-            if let error {
-                let cfError = unsafe Unmanaged.passUnretained(error).takeRetainedValue() as CFError
-                throw cfError
+            if let error = unsafe error {
+                throw unsafe error.takeRetainedValue()
             } else {
                 throw REError
                     .internalError(
