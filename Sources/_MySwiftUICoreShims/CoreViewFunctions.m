@@ -380,7 +380,7 @@ void CoreViewSetGeometry(ViewSystem system, id object, BOOL isPlatformView, BOOL
             if (isPlatformView) {
                 // <+160>
                 if (originChanged) {
-                    assert(!originChanged || !isPlatformView);
+                    assert(!isPlatformView || !originChanged);
                     if (flag3) {
                         // <+172>
                         ((CALayer *)object).position = point;
