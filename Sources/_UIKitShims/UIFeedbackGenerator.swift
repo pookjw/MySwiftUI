@@ -100,23 +100,23 @@ fileprivate final class PrivateSelectors {
     @objc(alloc) func alloc() -> AnyObject {
         fatalError()
     }
-
+    
     @objc(init) func _init() -> AnyObject {
         fatalError()
     }
-
+    
     @objc(initWithView:) func _init(view: UIView?) -> AnyObject {
         fatalError()
     }
-
+    
     @objc(initWithStyle:) func _init(style: Int) -> AnyObject {
         fatalError()
     }
-
+    
     @objc(prepare) func _prepare() {
         fatalError()
     }
-
+    
     @objc(impactOccurredWithIntensity:atLocation:) func impactOccurred(intensity: CGFloat, at location: CGPoint) {
         fatalError()
     }

@@ -16,43 +16,43 @@ extension SkeletalPosesComponent {
     public func __toCore(_ coreComponent: __ComponentRef) {
         assertUnimplemented()
     }
-
+    
     fileprivate static func getCoreAsset(_ coreComponent: __ComponentRef) -> OpaquePointer? {
         assertUnimplemented()
     }
-
+    
     func updateInternalPoseJointNames(_ coreAsset: OpaquePointer) {
         assertUnimplemented()
     }
-
+    
     @_spi(Internal) public static var componentName: String {
         get {
             assertUnimplemented()
         }
     }
-
+    
     @_spi(Internal) public static func __load(from ref: UnsafeRawPointer) {
         assertUnimplemented()
     }
-
+    
     @_spi(Internal) public static func __store(attribute: any MyRealityFoundation::Component, to ref: UnsafeMutableRawPointer, offset: Int, deinitialize: Bool) {
         assertUnimplemented()
     }
-
+    
     @_spi(Internal) public static func __store(attribute: any MyRealityFoundation::Component, to ref: UnsafeMutableRawPointer, offset: Int) {
         assertUnimplemented()
     }
-
+    
     @_spi(Internal) public static var __coreComponentType: __ComponentTypeRef {
         get {
             assertUnimplemented()
         }
     }
-
+    
     @_spi(Internal) public static func __load(from ref: UnsafeRawPointer, offset: Int) -> any MyRealityFoundation::Component {
         assertUnimplemented()
     }
-
+    
     @_spi(Internal) public static var coreComponentType: CoreComponentType {
         assertUnimplemented()
     }

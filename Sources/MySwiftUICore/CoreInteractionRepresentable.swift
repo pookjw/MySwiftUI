@@ -37,7 +37,7 @@ extension CoreInteractionRepresentableFeature {
     func modifyViewInputs<T : CoreInteractionRepresentable>(inputs: inout _ViewInputs, proxy: CoreInteractionRepresentableFeatureProxy<T>) {
         assertUnimplemented()
     }
-
+    
     func modifyViewOutputs<T : CoreInteractionRepresentable>(inputs: _ViewInputs, outputs: inout _ViewOutputs, proxy: CoreInteractionRepresentableFeatureProxy<T>) {
         assertUnimplemented()
     }
@@ -62,7 +62,7 @@ struct CoreInteractionRepresentableFeatureBuffer : Sequence, Collection {
     
     struct Element {
         private var base: _UnsafeHeterogeneousBuffer_Element
-
+        
         func modifyViewInputs<T : CoreInteractionRepresentable>(inputs: inout _ViewInputs, proxy: CoreInteractionRepresentableFeatureProxy<T>) {
             assertUnimplemented()
         }
@@ -191,7 +191,7 @@ struct CoreInteractionRepresentableModifier<T, U> : ViewModifier {
     init(representable: T?, id: U) {
         assertUnimplemented()
     }
-
+    
     nonisolated static func _makeView(modifier: _GraphValue<CoreInteractionRepresentableModifier<T, U>>, inputs: _ViewInputs, body: (_Graph, _ViewInputs) -> _ViewOutputs) -> _ViewOutputs {
         assertUnimplemented()
     }

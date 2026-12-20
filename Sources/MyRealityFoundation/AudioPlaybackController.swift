@@ -5,7 +5,7 @@ public import Foundation
     deinit {
         assertUnimplemented()
     }
-
+    
     @MainActor @preconcurrency weak public var entity: Entity? {
         get {
             assertUnimplemented()

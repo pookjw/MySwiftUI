@@ -30,11 +30,11 @@ open class _UIHostingView<Content : View>: UIView, XcodeViewDebugDataProvider {
     class var requiresExplicitGeometryChangedRegistration: Bool {
         return true
     }
-
+    
     func appendViewGraphFeatures() {
         // noop
     }
-
+    
     class var ignoresPresentations : Bool {
         return false
     }
@@ -593,10 +593,10 @@ open class _UIHostingView<Content : View>: UIView, XcodeViewDebugDataProvider {
             let effectiveGeometry = windowScene.effectiveGeometry
             // x23
             let isInteractivelyResizing = effectiveGeometry.isInteractivelyResizing
-
+            
             interactiveResizeBridge.handleLiveResize(isResizing: isInteractivelyResizing, host: self)
             let size = effectiveGeometry._size
-
+            
             boundsDepth = size.depth
             sceneSize = CGSize(width: size.width, height: size.height)
         } else {
@@ -763,7 +763,7 @@ open class _UIHostingView<Content : View>: UIView, XcodeViewDebugDataProvider {
             super.clipsToBounds = newValue
         }
     }
-
+    
     open override func didAddSubview(_ subview: UIView) {
         // subview = x19
         super.didAddSubview(subview)
@@ -791,7 +791,7 @@ open class _UIHostingView<Content : View>: UIView, XcodeViewDebugDataProvider {
         
         unsafe os_log(.fault, log: .runtimeIssuesLog, "Adding '%s' as a subview of %s is not supported and may result in a broken view hierarchy. Add your view above %s in a common superview or insert it into your SwiftUI content in a UIViewRepresentable instead.", _typeName(type(of: subview), qualified: false), path, path)
     }
-
+    
     open override func didUpdateFocus(
         in context: UIFocusUpdateContext,
         with coordinator: UIFocusAnimationCoordinator
@@ -799,7 +799,7 @@ open class _UIHostingView<Content : View>: UIView, XcodeViewDebugDataProvider {
         assert(mySwiftUI_disableUnimplementedAssertion)
         super.didUpdateFocus(in: context, with: coordinator)
     }
-
+    
     open override func focusItems(in rect: CGRect) -> [any UIFocusItem] {
         /*
          d11/d10/d9/d8 = rect
@@ -824,7 +824,7 @@ open class _UIHostingView<Content : View>: UIView, XcodeViewDebugDataProvider {
         
         return items
     }
-
+    
     open override func hitTest(_ point: CGPoint, with event: UIEvent?) -> UIView? {
         /*
          point -> d9, d8
@@ -851,7 +851,7 @@ open class _UIHostingView<Content : View>: UIView, XcodeViewDebugDataProvider {
         assert(mySwiftUI_disableUnimplementedAssertion)
         return super.hitTest(point, with: event)
     }
-
+    
     open override var next: UIResponder? {
         if let keyPressResponder = eventBridge.keyPressResponder {
             return keyPressResponder
@@ -859,7 +859,7 @@ open class _UIHostingView<Content : View>: UIView, XcodeViewDebugDataProvider {
             return defaultNextResponder
         }
     }
-
+    
     open override var safeAreaInsets: UIEdgeInsets {
         guard explicitSafeAreaInsets != nil else {
             return super.safeAreaInsets
@@ -867,7 +867,7 @@ open class _UIHostingView<Content : View>: UIView, XcodeViewDebugDataProvider {
         
         assertUnimplemented()
     }
-
+    
     open override func safeAreaInsetsDidChange() {
         let safeAreaRegions = safeAreaRegions
         guard !safeAreaRegions.isEmpty || !isLinkedOnOrAfter(.v7) else {
@@ -880,40 +880,40 @@ open class _UIHostingView<Content : View>: UIView, XcodeViewDebugDataProvider {
         
         base.safeAreaInsetsDidChange()
     }
-
+    
     open override func _layoutSizeThatFits(_ size: CGSize, fixedAxes axes: UIAxis) -> CGSize {
         assertUnimplemented()
     }
-
+    
     open override func sizeThatFits(_ size: CGSize) -> CGSize {
         return base.sizeThatFits(size)
     }
-
+    
     open override func tintColorDidChange() {
         base.tintColorDidChange()
     }
-
+    
     open override func willRemoveSubview(_ subview: UIView) {
         super.willRemoveSubview(subview)
         foreignSubviews.remove(subview)
     }
-
+    
     open override func _accessibilityAutomationHitTestReverseOrder() -> Bool {
         return true
     }
-
+    
     open override func _accessibilityIsSwiftUIHostingView() -> Bool {
         return true
     }
-
+    
     open override func accessibilityShouldEnumerateContainerElementsArrayDirectly() -> Bool {
         return true
     }
-
+    
     @objc open override var _accessibilitySwiftUIDebugData: [[String : Any]] {
         assertUnimplemented()
     }
-
+    
     @objc open override func _accessibilityIsSwiftUIHostingCellView() -> Bool {
         return false
     }
@@ -2323,7 +2323,7 @@ fileprivate final class PrivateSelectors {
     @objc(_accessibilityInvertColorsIsDarkWindow) func accessibilityInvertColorsIsDarkWindow() -> Bool {
         fatalError()
     }
-
+    
     @objc(_accessibilityInvertColorsSupportsDarkWindowInvert) func accessibilityInvertColorsSupportsDarkWindowInvert() -> Bool {
         fatalError()
     }

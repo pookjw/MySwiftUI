@@ -18,11 +18,11 @@ final class DragAndDropBridge : AnyDragAndDropBridge {
     private var activeDrop: DropDestination? = DropDestination()
     private var onSessionBegan: (() -> Void)? = nil
     private var onSessionEnded: (() -> Void)? = nil
-
+    
     override func outermostDropResponder() -> (DragDropDefaultPreviewResponder & DropPayloadProvider)? {
         assertUnimplemented()
     }
-
+    
     override func itemsInListForSession(_ session: UIDragSession) -> [UIDragItem] {
         assertUnimplemented()
     }

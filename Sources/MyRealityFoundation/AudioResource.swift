@@ -87,11 +87,11 @@ extension AudioResource.Calibration : Hashable, Sendable {
     deinit {
         assertUnimplemented()
     }
-
+    
     required init(fromCore core: OpaquePointer) {
         assertUnimplemented()
     }
-
+    
     @MainActor @preconcurrency public var __coreAsset: __AssetRef {
         get {
             assertUnimplemented()

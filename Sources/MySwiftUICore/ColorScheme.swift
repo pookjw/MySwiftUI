@@ -120,7 +120,7 @@ extension ColorScheme : ProtobufEnum {
     package var protobufValue: UInt {
         assertUnimplemented()
     }
-
+    
     package init?(protobufValue: UInt) {
         assertUnimplemented()
     }
@@ -130,7 +130,7 @@ extension ColorSchemeContrast : ProtobufEnum {
     package var protobufValue: UInt {
         assertUnimplemented()
     }
-
+    
     package init?(protobufValue: UInt) {
         assertUnimplemented()
     }

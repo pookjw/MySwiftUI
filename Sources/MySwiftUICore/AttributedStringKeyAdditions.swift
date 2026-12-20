@@ -8,7 +8,7 @@ private import os.log
 @available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, *)
 extension AttributeScopes {
     public var mySwiftUI: MySwiftUIAttributes.Type { assertUnimplemented() }
-
+    
     public struct MySwiftUIAttributes : AttributeScope {
         public let font: FontAttribute
         public let foregroundColor: ForegroundColorAttribute

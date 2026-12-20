@@ -319,14 +319,14 @@ struct ImmersiveSpaceConfigurationAttributes : WindowSceneConfigurationAttribute
             backgroundedSceneSessionPersistentIdentifiers: self.orderOutSceneSessionIdentifiersProvider(),
             sceneUpdateTransitionAnimation: self.sceneUpdateTransitionAnimation
         )
-
+        
         if let style = selectedStyle as? ProgressiveImmersionStyle {
             clientOptions.minimumAmount = style.minimumImmersionAmount
             clientOptions.maximumAmount = style.maximumImmersionAmount
             clientOptions.initialAmount = style.initialImmersionAmount
             clientOptions.aspectRatio = style.aspectRatio.storage
         }
-
+        
         return clientOptions
     }
     

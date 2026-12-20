@@ -318,7 +318,7 @@ extension CoreViewRepresentable where Coordinator == Void {
     public var count: Int {
         return contents.count
     }
-
+    
     public var isEmpty: Bool {
         return contents.isEmpty
     }
@@ -326,7 +326,7 @@ extension CoreViewRepresentable where Coordinator == Void {
     public func index(after i: UnsafeHeterogeneousBuffer.Index) -> UnsafeHeterogeneousBuffer.Index {
         return contents.index(after: i)
     }
-
+    
     public func formIndex(after i: inout UnsafeHeterogeneousBuffer.Index) {
         return contents.formIndex(after: &i)
     }

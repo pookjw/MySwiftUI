@@ -977,19 +977,19 @@ extension BarAppearanceBridge {
         
         assertUnimplemented()
     }
-
+    
     fileprivate func updateNavigationBarMargins(_ viewController: UIViewController, isTop: Bool) {
         assertUnimplemented()
     }
-
+    
     fileprivate func updateTabBarVisibility(_ configuration: ToolbarAppearanceConfiguration, tabBarController: UITabBarController) {
         assertUnimplemented()
     }
-
+    
     fileprivate func updateTabBarConfiguration() -> Bool {
         assertUnimplemented()
     }
-
+    
     fileprivate func updateTabBarAppearance(_ configuration: ToolbarAppearanceConfiguration, tabBarController: UITabBarController) {
         assertUnimplemented()
     }
@@ -1092,7 +1092,7 @@ extension UISplitViewController {
     func column(forViewController viewController: UIViewController) -> UISplitViewController.Column? {
         assertUnimplemented()
     }
-
+    
     fileprivate func mayHaveNavigationBarContent(given: UINavigationController, isCollapsed: Bool) -> Bool {
         assertUnimplemented()
     }

@@ -390,7 +390,7 @@ extension EdgeInsets : ProtobufDecodableMessage, ProtobufEncodableMessage {
     package init(from decoder: inout ProtobufDecoder) throws {
         assertUnimplemented()
     }
-
+    
     package func encode(to encoder: inout ProtobufEncoder) {
         assertUnimplemented()
     }

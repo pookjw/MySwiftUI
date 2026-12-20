@@ -92,7 +92,7 @@ fileprivate struct EmbeddedDynamicPropertyBox<T : DynamicProperty>: DynamicPrope
 
 fileprivate struct StaticBody<T : BodyAccessor, U : RuleThreadFlags>: CustomStringConvertible, BodyAccessorRule, StatefulRule {
     typealias Value = T.Body
-
+    
     static var flags: AnyAttribute.TypeFlags {
         return U.value
     }

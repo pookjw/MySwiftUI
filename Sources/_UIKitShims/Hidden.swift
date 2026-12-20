@@ -315,7 +315,7 @@ extension UIMutableTraitsInternal {
                     
                     return true
                 }
-
+                
                 guard let valueOffset else {
                     fatalError()
                 }
@@ -326,7 +326,7 @@ extension UIMutableTraitsInternal {
                     .advanced(by: valueOffset)
                     .assumingMemoryBound(to: GlassMaterialProvider.ResolvedStyleProvider.self)
                     .initialize(to: newValue)
-
+                
                 var superInfo = unsafe objc_super(receiver: Unmanaged.passRetained(box), super_class: boxClass)
                 let sendSuper = unsafe unsafeBitCast(msui_objc_msgSendSuper2(), to: (@convention(c) (UnsafePointer<objc_super>, Selector) -> Unmanaged<AnyObject>).self)
                 let initializedBox = unsafe sendSuper(&superInfo, #selector(NSObject.init)).takeRetainedValue()
@@ -340,7 +340,7 @@ extension UIMutableTraitsInternal {
 #endif
         }
     }
-
+    
     var glassPocketContainer: GlassMaterialProvider.Pocket? {
         get {
 #if SwiftUICompatibility
@@ -373,7 +373,7 @@ extension UIMutableTraitsInternal {
                     
                     return true
                 }
-
+                
                 guard let valueOffset else {
                     fatalError()
                 }
@@ -384,7 +384,7 @@ extension UIMutableTraitsInternal {
                     .advanced(by: valueOffset)
                     .assumingMemoryBound(to: GlassMaterialProvider.Pocket.self)
                     .initialize(to: newValue)
-
+                
                 var superInfo = unsafe objc_super(receiver: Unmanaged.passRetained(box), super_class: boxClass)
                 let sendSuper = unsafe unsafeBitCast(msui_objc_msgSendSuper2(), to: (@convention(c) (UnsafePointer<objc_super>, Selector) -> Unmanaged<AnyObject>).self)
                 let initializedBox = unsafe sendSuper(&superInfo, #selector(NSObject.init)).takeRetainedValue()
@@ -398,7 +398,7 @@ extension UIMutableTraitsInternal {
 #endif
         }
     }
-
+    
     var glassFrost: _Glass.Frost {
         get {
             let glassFrostValue = self._value(forNSIntegerTraitToken: GlassFrostToken()!)
@@ -420,11 +420,11 @@ extension UIMutableTraitsInternal {
             default:
                 glassFrostValue = 0
             }
-
+            
             self._setNSIntegerValue(glassFrostValue, forTraitToken: GlassFrostToken()!)
         }
     }
-
+    
     var materialBackdropContext: AnyObject? {
         get {
 #if SwiftUICompatibility
@@ -521,7 +521,7 @@ func castToResolvedStyleProvider(_ provider: Any) -> GlassMaterialProvider.Resol
                 guard success else {
                     return nil
                 }
-
+                
                 return unsafe resultPointer.baseAddress.unsafelyUnwrapped.move()
             }
         }
@@ -547,7 +547,7 @@ func castToGlassPocketContainer(_ pocket: Any) -> GlassMaterialProvider.Pocket? 
                 guard success else {
                     return nil
                 }
-
+                
                 return unsafe resultPointer.baseAddress.unsafelyUnwrapped.move()
             }
         }

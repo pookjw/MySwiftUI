@@ -201,15 +201,15 @@ extension MaterialProvider {
     package func resolveForegroundStyle(level: Int, in context: Material.Context) -> Material.ForegroundStyle? {
         assertUnimplemented()
     }
-
+    
     package func resolveAdaptiveColor(_ color: Color.ResolvedHDR, in context: Material.Context) -> Material.ForegroundStyle {
         assertUnimplemented()
     }
-
+    
     package func foregroundEnvironment(_ environment: inout EnvironmentValues, for: Material) {
         assertUnimplemented()
     }
-
+    
     package func resolveBackgroundStyle(level: Int, in context: Material.Context) -> Material.ForegroundStyle? {
         assertUnimplemented()
     }

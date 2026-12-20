@@ -16,7 +16,7 @@ extension AttributedTextValueConstraint {
     private func _body() -> Self {
         assertUnimplemented()
     }
-
+    
     public static func _makeDefinition(_ inputs: AttributedTextFormatting._Inputs<Self>) -> AttributedTextFormatting._Outputs<Self> {
         assertUnimplemented()
     }

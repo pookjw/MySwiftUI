@@ -3370,7 +3370,7 @@ extension DisplayList {
                  x26 -> sp + 0xd50
                  x20 -> sp + 0xa60
                  */
-
+                
                 // sp + 0xa60
                 var copy_10 = copy_6
                 // sp + 0xf90

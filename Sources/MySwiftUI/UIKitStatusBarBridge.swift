@@ -14,7 +14,7 @@ final class UIKitStatusBarBridge {
             guard host!.viewGraph.isInstantiated || !isLinkedOnOrAfter(.v7_1) else {
                 return false
             }
-
+            
             _shouldDeferToChildViewController = host!.preferenceValue(HostingGestureOverlayAuthorityKey.self)
         }
         
@@ -39,7 +39,7 @@ final class UIKitStatusBarBridge {
             _shouldDeferToChildViewController = value
             needsUpdate = value != previousValue
         }
-
+        
         if needsUpdate {
             // <+232>
             // w26

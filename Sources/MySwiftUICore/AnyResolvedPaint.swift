@@ -28,7 +28,7 @@ package class AnyResolvedPaint : Equatable {
     package var isCALayerCompatible: Bool {
         return false
     }
-
+    
     package var allowedDynamicRange: Image.DynamicRange {
         assertUnimplemented()
     }
@@ -36,7 +36,7 @@ package class AnyResolvedPaint : Equatable {
     package var contentHeadroom: Float {
         assertUnimplemented()
     }
-
+    
     package func isEqual(to other: AnyResolvedPaint) -> Bool {
         assertUnimplemented()
     }
@@ -48,7 +48,7 @@ package class AnyResolvedPaint : Equatable {
     package func encode(to encoder: Encoder) throws {
         assertUnimplemented()
     } 
-
+    
     package func encode(to encoder: inout ProtobufEncoder) throws {
         assertUnimplemented()
     }
@@ -86,7 +86,7 @@ final class _AnyResolvedPaint<P : ResolvedPaint> : AnyResolvedPaint {
     override var isCALayerCompatible: Bool {
         return self.paint.isCALayerCompatible
     }
-
+    
     override var allowedDynamicRange: Image.DynamicRange {
         assertUnimplemented()
     }
@@ -94,7 +94,7 @@ final class _AnyResolvedPaint<P : ResolvedPaint> : AnyResolvedPaint {
     override var contentHeadroom: Float {
         assertUnimplemented()
     }
-
+    
     override func isEqual(to other: AnyResolvedPaint) -> Bool {
         assertUnimplemented()
     }
@@ -106,7 +106,7 @@ final class _AnyResolvedPaint<P : ResolvedPaint> : AnyResolvedPaint {
     override func encode(to encoder: Encoder) throws {
         assertUnimplemented()
     } 
-
+    
     override func encode(to encoder: inout ProtobufEncoder) throws {
         assertUnimplemented()
     }

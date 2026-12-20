@@ -48,11 +48,11 @@ private import os.log
     open var children: [ViewResponder] {
         return []
     }
-
+    
     open override var nextResponder: ResponderNode? {
         assertUnimplemented()
     }
-
+    
     open override func isDescendant(of other: ResponderNode) -> Bool {
         assertUnimplemented()
     }
@@ -138,19 +138,19 @@ private import os.log
     open func containsGlobalPoints(_ points: [Point3D], cacheKey: UInt32?, options: ViewResponder.ContainsPointsOptions) -> ViewResponder.ContainsPointsResult {
         assertUnimplemented()
     }
-
+    
     open func addContentPath(to path: inout Path, kind: ContentShapeKinds, in space: CoordinateSpace, observer: (any ContentPathObserver)?) {
         assertUnimplemented()
     }
-
+    
     var descriptionName: String {
         assertUnimplemented()
     }
-
+    
     open func extendPrintTree(string: inout String) {
         assertUnimplemented()
     }
-
+    
     open var features: ViewResponder.Features {
         assertUnimplemented()
     }
@@ -159,7 +159,7 @@ private import os.log
 extension ViewResponder {
     @_spi(Internal) public struct Features : OptionSet {
         @_spi(Internal) public let rawValue: UInt16
-
+        
         @_spi(Internal) public init(rawValue: UInt16) {
             assertUnimplemented()
         }
@@ -259,7 +259,7 @@ package struct ViewRespondersKey : PreferenceKey {
     package static var _includesRemovedValues: Bool {
         return true
     }
-
+    
     package static var defaultValue: [ViewResponder] {
         return []
     }

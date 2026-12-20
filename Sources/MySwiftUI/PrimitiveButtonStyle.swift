@@ -4,10 +4,10 @@ public import MySwiftUICore
 @preconcurrency @MainActor
 public protocol PrimitiveButtonStyle {
     associatedtype Body : View
-
+    
     @ViewBuilder @MainActor @preconcurrency
     func makeBody(configuration: Self.Configuration) -> Self.Body
-
+    
     typealias Configuration = PrimitiveButtonStyleConfiguration
 }
 
@@ -21,28 +21,28 @@ public struct PrimitiveButtonStyleConfiguration {
         ) -> _ViewOutputs {
             assertUnimplemented()
         }
-
+        
         nonisolated public static func _makeViewList(
             view: _GraphValue<PrimitiveButtonStyleConfiguration.Label>,
             inputs: _ViewListInputs
         ) -> _ViewListOutputs {
             assertUnimplemented()
         }
-
+        
         @available(iOS 14.0, macOS 11.0, tvOS 14.0, watchOS 7.0, *)
         nonisolated public static func _viewListCount(inputs: _ViewListCountInputs) -> Int? {
             assertUnimplemented()
         }
-
+        
         @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
         public typealias Body = Never
     }
-
+    
     @available(iOS 15.0, macOS 12.0, tvOS 15.0, watchOS 8.0, *)
     public let role: ButtonRole?
-
+    
     public let label: PrimitiveButtonStyleConfiguration.Label
-
+    
     public func trigger() {
         assertUnimplemented()
     }

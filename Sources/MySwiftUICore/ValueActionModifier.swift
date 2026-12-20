@@ -249,9 +249,9 @@ fileprivate struct ValueActionDispatcher3<T : Equatable> : StatefulRule, AsyncAt
     private var oldValue: T?
     private var lastResetSeed: UInt32
     private var cycleDetector: UpdateCycleDetector
-
+    
     typealias Value = Void
-
+    
     mutating func updateValue() {
         assertUnimplemented()
     }

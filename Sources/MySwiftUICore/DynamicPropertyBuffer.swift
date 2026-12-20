@@ -225,7 +225,7 @@ fileprivate final class BoxVTable<U : DynamicPropertyBox>: BoxVTableBase {
     override class var type: Any.Type {
         assertUnimplemented()
     }
-
+    
     override class func moveInitialize(elt: _UnsafeHeterogeneousBuffer_Element, from: _UnsafeHeterogeneousBuffer_Element) {
         let new = unsafe elt.body(as: U.self)
         let old = unsafe from.body(as: U.self)
@@ -295,7 +295,7 @@ fileprivate final class EnumVTable<T> : BoxVTableBase {
     override class func update(elt: _UnsafeHeterogeneousBuffer_Element, property: UnsafeMutableRawPointer, phase: _GraphInputs.Phase) -> Bool {
         assertUnimplemented()
     }
-
+    
     override class func getState<U>(elt: _UnsafeHeterogeneousBuffer_Element, type: U.Type) -> Binding<U>? {
         assertUnimplemented()
     }

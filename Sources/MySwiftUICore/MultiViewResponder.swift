@@ -205,19 +205,19 @@ public import Spatial
     
     var cache = ViewResponder.ContainsPointsCache()
     var observers = ContentPathObservers()
-
+    
     open override var features: ViewResponder.Features {
         assertUnimplemented()
     }
-
+    
     open func childrenDidChange() {
         assertUnimplemented()
     }
-
+    
     open override func resetGesture() {
         assertUnimplemented()
     }
-
+    
     open override func addContentPath(to path: inout Path, kind: ContentShapeKinds, in space: CoordinateSpace, observer: (any ContentPathObserver)?) {
         assertUnimplemented()
     }

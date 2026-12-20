@@ -19,7 +19,7 @@ extension DisplayList.ViewUpdater {
         func makeDrawingView(options: PlatformDrawableOptions) -> AnyObject {
             return encoding.definition.makeDrawingView(options: options)
         }
-
+        
         @inline(always)
         func addDrawingView(_ drawingView: AnyObject, to rootView: AnyObject) {
             let system = encoding.viewSystem
@@ -2823,12 +2823,12 @@ extension DisplayList.ViewUpdater.ViewCache {
                         }
                     }
                 }
-
+                
                 // <+2704>
                 if viewInfo_3.platform != targetPlatform {
                     viewInfo_2 = DisplayList.ViewUpdater.ViewInfo(platform: targetPlatform, kind: .inherited)
                 }
-
+                
                 // <+2744>
                 let copy = viewInfo_2.platform
                 

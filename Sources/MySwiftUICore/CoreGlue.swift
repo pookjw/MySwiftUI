@@ -20,7 +20,7 @@ open class CoreGlue2 : NSObject {
     open func configureDefaultEnvironment(_ environemnt: inout EnvironmentValues) {
         fatalError("abstract")
     }
-
+    
     open func configureEmptyEnvironment(_ environment: inout EnvironmentValues) {
         fatalError("abstract")
     }
@@ -146,11 +146,11 @@ open class CoreGlue2 : NSObject {
     open func makeSummarySymbolHost(isOn: Bool, font: CTFont, foregroundColor: CGColor) -> AnyObject {
         fatalError("abstract")
     }
-
+    
     open func platformColorProviderTag() -> any Decodable.Type {
         fatalError("abstract")
     }
-
+    
     open func platformGradientProviderTag() -> any Decodable.Type {
         fatalError("abstract")
     }

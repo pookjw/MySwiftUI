@@ -15,7 +15,7 @@ final class ImmersiveSpaceAuthority {
     static let didChangeImmersion = Notification.Name(
         rawValue: "ImmersiveSpaceAuthorityDidChangeImmersion"
     )
-
+    
     private(set) lazy var remoteDesiredClientOptions: Attribute<ImmersiveSpaceConfigurationAttributes.ClientOptions?> = {
         let graph = AppGraph.shared ?? (GraphHost.currentHost as! AppGraph)
         return graph.rootSubgraph.apply {

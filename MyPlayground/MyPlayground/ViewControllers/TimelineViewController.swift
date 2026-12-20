@@ -7,9 +7,9 @@ private struct MyView: View {
         case forestDrive = "Forest Drive"
         case glassAtrium = "Glass Atrium"
     }
-
+    
     let scene: Scene
-
+    
     var body: some View {
         switch scene {
         case .garden:
@@ -24,16 +24,16 @@ private struct MyView: View {
 
 final class TimelineViewController: UIViewController {
     @ViewLoading private var hostingController: UIHostingController<MyView>
-
+    
     private var transitionTask: Task<Void, Never>?
-
+    
     deinit {
         transitionTask?.cancel()
     }
-
+    
     override func viewDidLoad() {
         super.viewDidLoad()
-
+        
         let hostingController = UIHostingController(rootView: MyView(scene: .glassAtrium))
         self.hostingController = hostingController
         addChild(hostingController)
@@ -41,11 +41,11 @@ final class TimelineViewController: UIViewController {
         hostingController.view.frame = view.bounds
         hostingController.view.autoresizingMask = [.flexibleWidth, .flexibleHeight]
         hostingController.didMove(toParent: self)
-
+        
         updateSceneMenu()
         startTransition()
     }
-
+    
     private func startTransition() {
         transitionTask?.cancel()
         transitionTask = Task { [weak self] in
@@ -72,7 +72,7 @@ final class TimelineViewController: UIViewController {
             }
         }
     }
-
+    
     private func updateSceneMenu() {
         let selected = hostingController.rootView.scene
         let actions = MyView.Scene.allCases.map { scene in
@@ -90,7 +90,7 @@ final class TimelineViewController: UIViewController {
 private struct GardenScene: View {
     @Environment(\.scenePhase) private var scenePhase
     @State private var startDate = Date()
-
+    
     var body: some View {
         TimelineView(.animation(minimumInterval: 1.0 / 60.0,
                                 paused: scenePhase != .active)) { timeline in
@@ -112,7 +112,7 @@ private struct GardenScene: View {
                                        with: .conicGradient(Gradient(colors: [.yellow, .orange, .pink, .yellow]),
                                                             center: CGPoint(x: 1485, y: 245)))
                         }
-
+                        
                         var mask = context
                         mask.clipToLayer { layer in
                             layer.fill(Path(ellipseIn: CGRect(x: 50, y: 90, width: 170, height: 80)), with: .color(.white))
@@ -121,14 +121,14 @@ private struct GardenScene: View {
                                   with: .linearGradient(Gradient(colors: [.pink, .yellow]),
                                                         startPoint: CGPoint(x: 40, y: 80),
                                                         endPoint: CGPoint(x: 230, y: 180)))
-
+                        
                         var badge = context
                         badge.concatenate(CGAffineTransform(translationX: 0, y: 0))
                         let bounds = badge.clipBoundingRect
                         let currentTransform = badge.transform
                         let environment = badge.environment
                         _ = (bounds, currentTransform, environment)
-
+                        
                         var shadow = context
                         shadow.addFilter(.brightness(0.1))
                         shadow.addFilter(.saturation(1.2))
@@ -158,7 +158,7 @@ private struct GardenScene: View {
                     circleEffects.addFilter(.hueRotation(.degrees(90)))
                     circleEffects.addFilter(.grayscale(0.3))
                     circleEffects.draw(circle, in: CGRect(x: 80, y: 820, width: symbolSize.width * 1.5, height: symbolSize.height * 1.5))
-
+                    
                     var cutout = context
                     cutout.clip(to: Path(ellipseIn: CGRect(x: 180, y: 820, width: 60, height: 60)), options: .inverse)
                     cutout.fill(Path(ellipseIn: CGRect(x: 165, y: 805, width: 90, height: 90)),
@@ -179,7 +179,7 @@ private struct GardenScene: View {
 
 private enum Garden {
     static let bounds = CGRect(x: 0, y: 0, width: 1000 * 16.0 / 9.0, height: 1000)
-
+    
     static func drawNight(in context: inout GraphicsContext, time: CGFloat) {
         let night = (1 - cos(time * .pi * 2 / 12)) / 2
         let amount = Double(night)
@@ -189,7 +189,7 @@ private enum Garden {
                               color(0x142743).opacity(amount * 0.8),
                               color(0x0C1B2D).opacity(amount * 0.7)]),
             startPoint: .zero, endPoint: CGPoint(x: 0, y: 1000)))
-
+        
         let sky = Path(CGRect(x: 0, y: 0, width: bounds.width, height: 470))
         var nightSky = context
         nightSky.clip(to: sky)
@@ -201,14 +201,14 @@ private enum Garden {
             nightSky.fill(Path(ellipseIn: CGRect(x: x, y: y, width: radius * 2, height: radius * 2)),
                           with: .color(.white.opacity(amount * Double(twinkle))))
         }
-
+        
         let moonCenter = CGPoint(x: 1570, y: 160)
         nightSky.fill(Path(ellipseIn: CGRect(x: 1485, y: 75, width: 170, height: 170)),
                       with: .radialGradient(Gradient(colors: [color(0xD8E8FF).opacity(amount * 0.35), .clear]),
                                             center: moonCenter, startRadius: 15, endRadius: 85))
         nightSky.fill(Path(ellipseIn: CGRect(x: 1540, y: 130, width: 60, height: 60)),
                       with: .color(color(0xEFF4FF).opacity(amount)))
-
+        
         for i in 0..<56 {
             let x = wrap(noise(i, 94) * bounds.width + time * (3 + noise(i, 95) * 6), span: bounds.width)
             let y = 630 + noise(i, 96) * 330 + sin(time * 2 + CGFloat(i)) * 15
@@ -217,17 +217,17 @@ private enum Garden {
                          with: .color(color(0xE8F7A0).opacity(glow)))
         }
     }
-
+    
     static func wrap(_ value: CGFloat, span: CGFloat) -> CGFloat {
         value - floor(value / span) * span
     }
-
+    
     static func wind(_ time: CGFloat, x: CGFloat) -> CGFloat {
         sin(time * 1.7 - x * 0.008) * 0.65
             + sin(time * 0.63 - x * 0.003) * 0.5
             + sin(time * 3.1 + x * 0.014) * 0.15
     }
-
+    
     static func airborne(in context: inout GraphicsContext, time: CGFloat) {
         var sunlight = context
         sunlight.blendMode = .plusLighter
@@ -293,18 +293,18 @@ private enum Garden {
             }
         }
     }
-
+    
     static func color(_ hex: UInt32) -> Color {
         Color(red: Double((hex >> 16) & 255) / 255,
               green: Double((hex >> 8) & 255) / 255,
               blue: Double(hex & 255) / 255)
     }
-
+    
     static func noise(_ index: Int, _ salt: Int = 0) -> CGFloat {
         let value = sin(Double(index) * 127.1 + Double(salt) * 311.7) * 43758.5453
         return CGFloat(value - floor(value))
     }
-
+    
     static func line(_ points: [CGPoint], in context: inout GraphicsContext,
                      color: Color, width: CGFloat) {
         guard let first = points.first else { return }
@@ -314,12 +314,12 @@ private enum Garden {
         context.stroke(path, with: .color(color),
                        style: StrokeStyle(lineWidth: width, lineCap: .round, lineJoin: .round))
     }
-
+    
     static func draw(in context: inout GraphicsContext, time: CGFloat) {
         context.fill(Path(Garden.bounds), with: .linearGradient(
             Gradient(colors: [color(0x78BCE0), color(0xE6F3D9)]),
             startPoint: .zero, endPoint: CGPoint(x: 0, y: 720)))
-
+        
         context.fill(Path(ellipseIn: CGRect(x: 1460, y: 50, width: 220, height: 220)),
                      with: .radialGradient(Gradient(colors: [color(0xFFF5C4), color(0xFFF5C4).opacity(0)]),
                                            center: CGPoint(x: 1570, y: 160), startRadius: 35, endRadius: 110))
@@ -330,7 +330,7 @@ private enum Garden {
             context.fill(Path(ellipseIn: CGRect(x: x, y: y, width: 90 + noise(i, 3) * 90, height: 24)),
                          with: .color(.white.opacity(0.18)))
         }
-
+        
         for (y, shade) in [(CGFloat(580), UInt32(0x83AF70)), (640, 0x639A58), (710, 0x397C45)] {
             var hill = Path()
             hill.move(to: CGPoint(x: 0, y: y))
@@ -351,7 +351,7 @@ private enum Garden {
         treeContext.translateBy(x: -260, y: -755)
         tree(in: &treeContext, time: time)
         grass(in: &context, count: 2400, minY: 640, maxY: 1000, time: time)
-
+        
         for i in 0..<28 {
             let x = 855 + noise(i, 11) * 680
             let baseY = 875 + noise(i, 12) * 105
@@ -365,7 +365,7 @@ private enum Garden {
         grass(in: &context, count: 560, minY: 947, maxY: 1000, time: time)
         airborne(in: &context, time: time)
     }
-
+    
     static func tree(in context: inout GraphicsContext, time: CGFloat) {
         var trunk = Path()
         trunk.move(to: CGPoint(x: 215, y: 755))
@@ -407,7 +407,7 @@ private enum Garden {
                          with: .color(color(0xB7D776).opacity(0.18 + noise(i, 37) * 0.3)))
         }
     }
-
+    
     static func grass(in context: inout GraphicsContext, count: Int, minY: CGFloat, maxY: CGFloat, time: CGFloat) {
         let shades: [UInt32] = [0x75A84C, 0xA4C665, 0x386B3A, 0x568D42, 0xC1D67A]
         for i in 0..<count {
@@ -425,7 +425,7 @@ private enum Garden {
                            style: StrokeStyle(lineWidth: max(0.6, depth * 1.8), lineCap: .round))
         }
     }
-
+    
     static func leaf(in context: inout GraphicsContext, origin: CGPoint, angle: CGFloat, length: CGFloat) {
         var local = context
         local.translateBy(x: origin.x, y: origin.y)
@@ -445,7 +445,7 @@ private enum Garden {
             }
         }
     }
-
+    
     static func rose(in context: inout GraphicsContext, x: CGFloat, baseY: CGFloat, height: CGFloat, index: Int, time: CGFloat) {
         let topY = baseY - height
         let bend = (noise(index, 51) - 0.5) * 35
@@ -503,7 +503,7 @@ private enum Garden {
 private struct ForestDrive: View {
     @Environment(\.scenePhase) private var phase
     @State private var start = Date()
-
+    
     var body: some View {
         TimelineView(.animation(minimumInterval: 1.0 / 60, paused: phase != .active)) { tick in
             let seconds = CGFloat(tick.date.timeIntervalSince(start))
@@ -527,26 +527,26 @@ private struct DriveRenderer {
         let t = max(0, min(1, 0.5 - elevation * 1.45))
         return t * t * (3 - 2 * t)
     }
-
+    
     var sun: CGFloat { 307 + 64 * cos(bend) }
-
+    
     func noise(_ i: Int) -> CGFloat {
         var x = UInt32(truncatingIfNeeded: i) &* 747796405 &+ 2891336453
         x = ((x >> ((x >> 28) + 4)) ^ x) &* 277803737
         return CGFloat((x >> 22) ^ x) / 4294967296
     }
-
+    
     func color(_ rgb: Int, _ alpha: CGFloat = 1) -> CGColor {
         CGColor(red: CGFloat(rgb >> 16) / 255, green: CGFloat(rgb >> 8 & 255) / 255,
                 blue: CGFloat(rgb & 255) / 255, alpha: alpha)
     }
-
+    
     func gradient(_ colors: [CGColor], _ y: CGFloat, _ end: CGFloat) {
         let g = CGGradient(colorsSpace: space, colors: colors as CFArray, locations: nil)!
         c.drawLinearGradient(g, start: CGPoint(x: 0, y: y), end: CGPoint(x: 0, y: end),
                              options: [.drawsBeforeStartLocation, .drawsAfterEndLocation])
     }
-
+    
     func glow(_ x: CGFloat, _ y: CGFloat, _ w: CGFloat, _ h: CGFloat, _ rgb: Int, _ a: CGFloat) {
         c.saveGState()
         c.translateBy(x: x, y: y)
@@ -556,12 +556,12 @@ private struct DriveRenderer {
         c.drawRadialGradient(g, startCenter: .zero, startRadius: 0, endCenter: .zero, endRadius: 1, options: [])
         c.restoreGState()
     }
-
+    
     func fill(_ rgb: Int, _ a: CGFloat = 1) {
         c.setFillColor(color(rgb, a))
         c.fillPath()
     }
-
+    
     func render(_ size: CGSize) {
         guard size.width > 0, size.height > 0 else { return }
         c.saveGState()
@@ -591,7 +591,7 @@ private struct DriveRenderer {
         c.draw(Self.grain, in: CGRect(x: 0, y: 0, width: 512, height: 512), byTiling: true)
         c.restoreGState()
     }
-
+    
     static let starField = texture(2800, 720) { sky in
         sky.c.translateBy(x: 0, y: 720)
         sky.c.scaleBy(x: 2, y: -2)
@@ -614,7 +614,7 @@ private struct DriveRenderer {
             sky.c.fillEllipse(in: CGRect(x: x - r, y: y - r, width: r * 2, height: r * 2))
         }
     }
-
+    
     static let summit = texture(1440, 600) { mountain in
         let g = mountain.c
         g.translateBy(x: 0, y: 600)
@@ -662,7 +662,7 @@ private struct DriveRenderer {
             }
         }
     }
-
+    
     static let goldTrees = (0..<4).map { variant in
         texture(480, 1200) { tree in
             let g = tree.c
@@ -692,7 +692,7 @@ private struct DriveRenderer {
             tree.fill(0x38281f)
         }
     }
-
+    
     static let crags = (0..<5).map { index in
         texture(512, 512) { rock in
             let g = rock.c
@@ -714,7 +714,7 @@ private struct DriveRenderer {
             }
         }
     }
-
+    
     func hillside() {
         let first = Int(distance / 2)
         c.saveGState()
@@ -730,7 +730,7 @@ private struct DriveRenderer {
         }
         c.restoreGState()
     }
-
+    
     func sky() {
         gradient([color(0x20364e), color(0x838897), color(0xf59469), color(0xffde95)], -5, 345)
         c.saveGState()
@@ -794,7 +794,7 @@ private struct DriveRenderer {
         }
         c.setAlpha(1)
     }
-
+    
     func headlights() {
         guard night > 0 else { return }
         c.saveGState()
@@ -810,13 +810,13 @@ private struct DriveRenderer {
         }
         c.restoreGState()
     }
-
+    
     func project(_ z: CGFloat, _ lateral: CGFloat) -> CGPoint {
         let s = 760 / z
         let curve = 13 * (sin(bend + z / 92) - sin(bend) - z / 92 * cos(bend))
         return CGPoint(x: 600 + (lateral + curve) * s, y: 339 + 1.45 * s)
     }
-
+    
     func strip(_ a: CGFloat, _ b: CGFloat, _ near: CGFloat = 3, _ far: CGFloat = 320) {
         let steps = far - near > 10 ? 70 : 1
         for side in 0...1 {
@@ -829,7 +829,7 @@ private struct DriveRenderer {
         }
         c.closePath()
     }
-
+    
     func road() {
         c.saveGState()
         c.clip(to: CGRect(x: 0, y: 342, width: 1200, height: 400))
@@ -871,7 +871,7 @@ private struct DriveRenderer {
         fill(0xffdbb0, 0.19)
         c.restoreGState()
     }
-
+    
     static func texture(_ width: Int, _ height: Int, _ paint: (DriveRenderer) -> Void) -> CGImage {
         let bitmap = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8,
                                bytesPerRow: 0, space: CGColorSpaceCreateDeviceRGB(),
@@ -881,13 +881,13 @@ private struct DriveRenderer {
         paint(DriveRenderer(c: bitmap, distance: 0))
         return bitmap.makeImage()!
     }
-
+    
     static let pines = (0..<8).map { variant in
         texture(480, 1200) { tree in
             tree.pine(variant)
         }
     }
-
+    
     static let nightPines = pines.map { pine in
         texture(pine.width, pine.height) { tree in
             let rect = CGRect(x: 0, y: 0, width: pine.width, height: pine.height)
@@ -898,7 +898,7 @@ private struct DriveRenderer {
             tree.c.fill(rect)
         }
     }
-
+    
     func pine(_ variant: Int) {
         let seed = variant * 100000
         let lean = noise(seed) * 36 - 18
@@ -953,7 +953,7 @@ private struct DriveRenderer {
             fill(side < 0 && j % 7 == 0 ? 0x694728 : shades[Int(noise(key + 3) * 4.99)], 0.92)
         }
     }
-
+    
     static let grass = texture(640, 128) { field in
         for i in 0..<3600 {
             let x = 36 + field.noise(i) * 568
@@ -968,7 +968,7 @@ private struct DriveRenderer {
             }
         }
     }
-
+    
     static let grain = texture(512, 512) { field in
         let pixels = field.c.data!.assumingMemoryBound(to: UInt8.self)
         for i in 0..<(512 * 512) {
@@ -977,7 +977,7 @@ private struct DriveRenderer {
             pixels[i * 4 + 3] = 255
         }
     }
-
+    
     func groundCover() {
         let first = Int(distance)
         for i in stride(from: first + 94, through: first, by: -1) {
@@ -991,7 +991,7 @@ private struct DriveRenderer {
             c.draw(Self.grass, in: CGRect(x: p.x - w * 0.9, y: p.y - h * 0.67, width: w, height: h))
         }
     }
-
+    
     func forest() {
         var transmission = max(0, min(1, (282 - sunY) / 48))
         let first = Int(floor(distance / 4))
@@ -1033,7 +1033,7 @@ private struct DriveRenderer {
                 c.setAlpha((1 - night) * min(1, (266 - z) / 80))
             }
             c.draw(tree, in: rect)
-
+            
             if night > 0 {
                 c.setAlpha(night * min(0.92, (266 - z) / 150))
                 if autumn {
@@ -1067,7 +1067,7 @@ private struct DriveRenderer {
         }
         c.restoreGState()
     }
-
+    
     func driverWindow() {
         c.saveGState()
         c.move(to: CGPoint(x: 0, y: 228))
@@ -1076,13 +1076,13 @@ private struct DriveRenderer {
         c.closePath()
         c.clip()
         gradient([color(0x203448, 0.16), color(0x0a1625, 0.52)], 290, 520)
-
+        
         c.move(to: CGPoint(x: 71, y: 503))
         c.addQuadCurve(to: CGPoint(x: 194, y: 535), control: CGPoint(x: 149, y: 505))
         c.addLine(to: CGPoint(x: 201, y: 586))
         c.addLine(to: CGPoint(x: 106, y: 548))
         fill(0x080e17)
-
+        
         c.move(to: CGPoint(x: -12, y: 436))
         c.addCurve(to: CGPoint(x: 126, y: 486), control1: CGPoint(x: 72, y: 427), control2: CGPoint(x: 108, y: 444))
         c.addQuadCurve(to: CGPoint(x: 101, y: 539), control: CGPoint(x: 148, y: 528))
@@ -1130,7 +1130,7 @@ private struct DriveRenderer {
         c.addLine(to: CGPoint(x: 133, y: 448))
         fill(0x182435)
         c.restoreGState()
-
+        
         c.saveGState()
         c.move(to: CGPoint(x: -10, y: 163))
         c.addCurve(to: CGPoint(x: 312, y: 536), control1: CGPoint(x: 76, y: 301), control2: CGPoint(x: 215, y: 473))
@@ -1166,7 +1166,7 @@ private struct DriveRenderer {
         gradient([color(0x323843), color(0x121a26), color(0x060a11)], 520, 598)
         c.restoreGState()
     }
-
+    
     func interior() {
         c.saveGState()
         c.move(to: CGPoint(x: 0, y: 535))
@@ -1183,7 +1183,7 @@ private struct DriveRenderer {
         c.clip()
         gradient([color(0x735448), color(0x262329), color(0x090c12)], 505, 596)
         c.restoreGState()
-
+        
         driverWindow()
         c.saveGState()
         c.translateBy(x: 80, y: -65)
@@ -1223,7 +1223,7 @@ private struct DriveRenderer {
         glow(900, 98, 160, 23, 0xeeb699, 0.25 * (1 - night))
         c.restoreGState()
         c.restoreGState()
-
+        
         c.saveGState()
         c.move(to: CGPoint(x: 620, y: 585))
         c.addQuadCurve(to: CGPoint(x: 1200, y: 557), control: CGPoint(x: 1000, y: 590))
@@ -1281,7 +1281,7 @@ private struct DriveRenderer {
             c.strokeEllipse(in: CGRect(x: 164, y: 499 + CGFloat(47 - width), width: 506, height: 508))
         }
     }
-
+    
     func optics() {
         c.saveGState()
         c.setBlendMode(.screen)
@@ -1305,7 +1305,7 @@ private struct DriveRenderer {
 private struct GlassAtrium: View {
     @Environment(\.scenePhase) private var phase
     @State private var start = Date()
-
+    
     var body: some View {
         TimelineView(.animation(minimumInterval: 1.0 / 60, paused: phase != .active)) { tick in
             let seconds = CGFloat(tick.date.timeIntervalSince(start))
@@ -1322,34 +1322,34 @@ private struct AtriumRenderer {
     let c: CGContext
     let time: CGFloat
     let space = CGColorSpaceCreateDeviceRGB()
-
+    
     func color(_ hex: Int, _ alpha: CGFloat = 1) -> CGColor {
         CGColor(red: CGFloat(hex >> 16) / 255, green: CGFloat(hex >> 8 & 255) / 255,
                 blue: CGFloat(hex & 255) / 255, alpha: alpha)
     }
-
+    
     func noise(_ i: Int) -> CGFloat {
         var n = UInt32(truncatingIfNeeded: i) &* 747796405 &+ 2891336453
         n = ((n >> ((n >> 28) + 4)) ^ n) &* 277803737
         return CGFloat((n >> 22) ^ n) / 4294967296
     }
-
+    
     func paint(_ tint: Int, _ alpha: CGFloat = 1) {
         c.setFillColor(color(tint, alpha))
         c.fillPath()
     }
-
+    
     func line(_ tint: Int, _ width: CGFloat, _ alpha: CGFloat = 1) {
         c.setStrokeColor(color(tint, alpha))
         c.setLineWidth(width)
         c.strokePath()
     }
-
+    
     func polygon(_ points: [(CGFloat, CGFloat)]) {
         c.addLines(between: points.map { CGPoint(x: $0.0, y: $0.1) })
         c.closePath()
     }
-
+    
     func band(_ rect: CGRect, _ colors: [Int], vertical: Bool = false) {
         c.saveGState()
         c.clip(to: rect)
@@ -1358,7 +1358,7 @@ private struct AtriumRenderer {
         c.drawLinearGradient(g, start: rect.origin, end: end, options: [])
         c.restoreGState()
     }
-
+    
     func glow(_ x: CGFloat, _ y: CGFloat, _ w: CGFloat, _ h: CGFloat, _ tint: Int, _ alpha: CGFloat) {
         c.saveGState()
         c.translateBy(x: x, y: y)
@@ -1368,9 +1368,9 @@ private struct AtriumRenderer {
         c.drawRadialGradient(g, startCenter: .zero, startRadius: 0, endCenter: .zero, endRadius: 1, options: [])
         c.restoreGState()
     }
-
+    
     var brass: [Int] { [0x392921, 0xb98744, 0xffeba3, 0x947344, 0x443021, 0xbd9051, 0x453124] }
-
+    
     func rosette(_ x: CGFloat, _ y: CGFloat, _ r: CGFloat, _ tint: Int, _ count: Int) {
         c.saveGState()
         c.translateBy(x: x, y: y)
@@ -1392,11 +1392,11 @@ private struct AtriumRenderer {
         paint(0xffcf63)
         c.restoreGState()
     }
-
+    
     func skylight() {
         polygon([(164, 0), (1036, 0), (840, 178), (360, 178)])
     }
-
+    
     func sky() {
         c.saveGState()
         skylight()
@@ -1410,7 +1410,7 @@ private struct AtriumRenderer {
         }
         c.restoreGState()
     }
-
+    
     func glass() {
         c.saveGState()
         skylight()
@@ -1457,7 +1457,7 @@ private struct AtriumRenderer {
         }
         c.restoreGState()
     }
-
+    
     func arch(_ x: CGFloat, _ y: CGFloat, _ radius: CGFloat, _ floor: CGFloat, _ stretch: CGFloat) {
         c.saveGState()
         c.translateBy(x: x, y: y)
@@ -1500,7 +1500,7 @@ private struct AtriumRenderer {
         line(0x151719, 3)
         c.restoreGState()
     }
-
+    
     func column(_ x: CGFloat, _ y: CGFloat, _ scale: CGFloat, _ lit: Bool) {
         c.saveGState()
         c.translateBy(x: x, y: y)
@@ -1523,7 +1523,7 @@ private struct AtriumRenderer {
         rosette(0, -15, 12, 0xb89149, 6)
         c.restoreGState()
     }
-
+    
     func hall() {
         band(CGRect(x: 0, y: 0, width: 1200, height: 675), [0x1c1c1b, 0x544530, 0x382e28, 0x564535, 0x17191b])
         glass()
@@ -1619,7 +1619,7 @@ private struct AtriumRenderer {
             if i % 500 == 499 { paint(0xffecd1, 0.069) }
         }
     }
-
+    
     static let room: CGImage = {
         let b = CGContext(data: nil, width: 2400, height: 1350, bitsPerComponent: 8, bytesPerRow: 0,
                           space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
@@ -1627,7 +1627,7 @@ private struct AtriumRenderer {
         AtriumRenderer(c: b, time: 0).hall()
         return b.makeImage()!
     }()
-
+    
     func light() {
         c.saveGState()
         c.setBlendMode(.screen)
@@ -1669,7 +1669,7 @@ private struct AtriumRenderer {
         }
         c.restoreGState()
     }
-
+    
     func water() {
         let pool: [(CGFloat, CGFloat)] = [(423, 513), (777, 513), (1168, 676), (32, 676)]
         polygon(pool)
@@ -1722,7 +1722,7 @@ private struct AtriumRenderer {
         }
         c.restoreGState()
     }
-
+    
     func render(_ size: CGSize) {
         guard size.width > 0, size.height > 0 else { return }
         let scale = min(size.width / 1200, size.height / 675)

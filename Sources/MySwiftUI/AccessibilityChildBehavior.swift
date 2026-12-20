@@ -2,15 +2,15 @@ public import MySwiftUICore
 
 public struct AccessibilityChildBehavior {
     private var modifier: any AnyResolvableAccessibilityViewModifier
-
+    
     public static var ignore: Self {
         assertUnimplemented()
     }
-
+    
     public static var contain: Self {
         assertUnimplemented()
     }
-
+    
     public static var combine: Self {
         assertUnimplemented()
     }

@@ -16,7 +16,7 @@ public struct Subview : View, Identifiable {
     init(_ base: _VariadicView_Children.Element) {
         self.base = base
     }
-
+    
     public nonisolated var id: Subview.ID {
         return Subview.ID(
             base: _ViewList_ID(
@@ -26,28 +26,28 @@ public struct Subview : View, Identifiable {
             )
         )
     }
-
+    
     public var containerValues: ContainerValues {
         return ContainerValues(base: self.base.traits)
     }
-
+    
     public func isSelected<Selection>(selection: Selection) -> Bool where Selection : Hashable {
         assertUnimplemented()
     }
-
+    
     public func tagValue<Tag>(for key: Tag.Type) -> Tag? where Tag : Hashable {
         assertUnimplemented()
     }
-
+    
     public subscript<Trait>(key: Trait.Type) -> Trait.Value where Trait : _ViewTraitKey {
         assertUnimplemented()
     }
-
+    
     nonisolated public static func _makeView(view: _GraphValue<Subview>, inputs: _ViewInputs) -> _ViewOutputs {
         let value = view[{ .of(&$0.base) }]
         return _VariadicView_Children.Element.makeDebuggableView(view: value, inputs: inputs)
     }
-
+    
     nonisolated public static func _makeViewList(view: _GraphValue<Subview>, inputs: _ViewListInputs) -> _ViewListOutputs {
         var copy = inputs
         let traits = view[{ .of(&$0.base.traits) }]
@@ -55,7 +55,7 @@ public struct Subview : View, Identifiable {
         copy.$traits = Attribute(mergeTraits)
         return _ViewListOutputs.unaryViewList(view: view, inputs: copy)
     }
-
+    
     @available(iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0, macOS 15.0, *)
     public typealias Body = Never
 }

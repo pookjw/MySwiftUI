@@ -10,7 +10,7 @@ class AttachmentStateControllerBase {
 
 final class AttachmentStateController<U : AttachmentProtocol> : AttachmentStateControllerBase {
     private var statesByID: [AnyHashable : AttachmentStateController<U>.AttachmentState]
-
+    
     deinit {
         assertUnimplemented()
     }

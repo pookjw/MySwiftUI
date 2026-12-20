@@ -68,31 +68,31 @@ extension Component {
     public static func registerComponentProxy(componentName: String) -> OpaquePointer? {
         assertUnimplemented()
     }
-
+    
     @_spi(Internal) public static var componentName: String {
         return String(reflecting: Self.self)
     }
-
+    
     @_spi(Internal) public static func __load(from ref: UnsafeRawPointer) {
         assertUnimplemented()
     }
-
+    
     @_spi(Internal) public static func __store(attribute: any MyRealityFoundation::Component, to ref: UnsafeMutableRawPointer, offset: Int, deinitialize: Bool) {
         assertUnimplemented()
     }
-
+    
     @_spi(Internal) public static func __store(attribute: any MyRealityFoundation::Component, to ref: UnsafeMutableRawPointer, offset: Int) {
         assertUnimplemented()
     }
-
+    
     @_spi(Internal) public static var __coreComponentType: __ComponentTypeRef {
         return __ComponentTypeRef(core: .custom)
     }
-
+    
     @_spi(Internal) public static func __load(from ref: UnsafeRawPointer, offset: Int) -> any MyRealityFoundation::Component {
         assertUnimplemented()
     }
-
+    
     @_spi(Internal) public static var coreComponentType: CoreComponentType {
         return unsafe CoreComponentType(originType: .custom)
     }

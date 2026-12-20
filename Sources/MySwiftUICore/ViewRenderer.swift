@@ -18,23 +18,23 @@ extension ViewRendererHost {
     package func scrapeContent() -> ScrapeableContent {
         assertUnimplemented()
     }
-
+    
     package var rootSizeInfo: RootSizeInfo? {
         assertUnimplemented()
     }
-
+    
     package var nextGestureUpdateTime: Time {
         assertUnimplemented()
     }
-
+    
     package func sendEvents(_ events: [EventID : EventType], rootNode: ResponderNode, at time: Time) -> GesturePhase<Void> {
         assertUnimplemented()
     }
-
+    
     package func resetEvents() {
         assertUnimplemented()
     }
-
+    
     package func gestureCategory() -> GestureCategory? {
         assertUnimplemented()
     }
@@ -70,75 +70,75 @@ extension ViewRendererHost {
         Update.end()
         return result
     }
-
+    
     package func startProfiling() {
         assertUnimplemented()
     }
-
+    
     package func stopProfiling() {
         assertUnimplemented()
     }
-
+    
     package func `as`<T>(_ type: T.Type) -> T? {
         assertUnimplemented()
     }
-
+    
     package func didRender() {
         assertUnimplemented()
     }
-
+    
     package func invalidateDisplacementState() {
         assertUnimplemented()
     }
-
+    
     package func advanceTimeForTest(interval: Double) {
         assertUnimplemented()
     }
-
+    
     package func preferenceValue<T : HostPreferenceKey>(_ type: T.Type) -> T.Value {
         return _preferenceValue(type)
     }
-
+    
     package func idealSize() -> CGSize {
         assertUnimplemented()
     }
-
+    
     package func sizeThatFits(_ size: _ProposedSize) -> CGSize {
         return self._sizeThatFits(ProposedViewSize(width: size.width, height: size.height))
     }
-
+    
     package func idealSize3D() -> Size3D {
         assertUnimplemented()
     }
-
+    
     package func sizeThatFits(_ size: _ProposedSize3D) -> Size3D {
         assertUnimplemented()
     }
-
+    
     package func explicitAlignment(of alignment: DepthAlignment, at size: Size3D) -> CGFloat? {
         assertUnimplemented()
     }
-
+    
     package func alignment(of alignment: DepthAlignment, at size: Size3D) -> CGFloat {
         assertUnimplemented()
     }
-
+    
     package func explicitAlignment(of alignment: HorizontalAlignment, at size: CGSize) -> CGFloat? {
         assertUnimplemented()
     }
-
+    
     package func explicitAlignment(of alignment: VerticalAlignment, at size: CGSize) -> CGFloat? {
         assertUnimplemented()
     }
-
+    
     package func alignment(of alignment: HorizontalAlignment, at size: CGSize) -> CGFloat {
         assertUnimplemented()
     }
-
+    
     package func alignment(of alignment: VerticalAlignment, at size: CGSize) -> CGFloat {
         assertUnimplemented()
     }
-
+    
     package var centersRootView: Bool {
         get {
             assertUnimplemented()
@@ -147,7 +147,7 @@ extension ViewRendererHost {
             assertUnimplemented()
         }
     }
-
+    
     package var isRootHost: Bool {
         // x19
         let viewGraph = viewGraph
@@ -161,7 +161,7 @@ extension ViewRendererHost {
             return true
         }
     }
-
+    
     fileprivate var enclosingHosts: [any ViewRendererHost] {
         // self -> x20 -> x19
         // x22
@@ -180,19 +180,19 @@ extension ViewRendererHost {
     package func sendTestEvents(_ events: [EventID : EventType]) {
         assertUnimplemented()
     }
-
+    
     package func resetTestEvents() {
         assertUnimplemented()
     }
-
+    
     package func rootContentPath(kind: ContentShapeKinds) -> Path {
         assertUnimplemented()
     }
-
+    
     package func resetProfile() {
         assertUnimplemented()
     }
-
+    
     package func archiveJSON(name: String?) {
         assertUnimplemented()
     }

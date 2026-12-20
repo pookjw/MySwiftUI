@@ -8,7 +8,7 @@ private import _UIKitShims
     var requiresTransparentHostKey: Bool {
         assertUnimplemented()
     }
-
+    
     final weak var host: ViewRendererHost? = nil {
         didSet {
             self.transitioningDelegate.host = self.host
@@ -66,7 +66,7 @@ private import _UIKitShims
     
     final func didMoveToWindow() {
         hasWindow = host!.uiView?.window != nil
-
+        
         if clientNeedsOutOfWindowPresentationSuppression && presenterHasWindow {
             var presentationState = presentationState
             let delayedPresentation = presentationState.delayedPresentation

@@ -9,7 +9,7 @@ enum WatchDisplayVariant : Int, Hashable, Codable {
     case h446
     case h496
     case h514
-
+    
     init?(rawValue: Int) {
         switch rawValue {
         case 0:

@@ -7,7 +7,7 @@ public import CoreGraphics
     deinit {
         assertUnimplemented()
     }
-
+    
     @MainActor @preconcurrency public var __coreAsset: __AssetRef {
         get {
             assertUnimplemented()
@@ -226,7 +226,7 @@ public import CoreGraphics
         deinit {
             assertUnimplemented()
         }
-
+        
         public var drawableQueue: TextureResource.DrawableQueue {
             get {
                 assertUnimplemented()
@@ -254,7 +254,7 @@ public import CoreGraphics
         deinit {
             assertUnimplemented()
         }
-
+        
         public struct Descriptor {
             public var pixelFormat: MTLPixelFormat
             

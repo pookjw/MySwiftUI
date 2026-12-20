@@ -31,31 +31,31 @@ extension UnitCurve {
     public static let easeInEaseOut: UnitCurve = {
         assertUnimplemented()
     }()
-
+    
     public static let easeInOut: UnitCurve = {
         assertUnimplemented()
     }()
-
+    
     public static let easeIn: UnitCurve = {
         assertUnimplemented()
     }()
-
+    
     public static let easeOut: UnitCurve = {
         assertUnimplemented()
     }()
-
+    
     public static let linear: UnitCurve = {
         assertUnimplemented()
     }()
-
+    
     public static let circularEaseIn: UnitCurve = {
         assertUnimplemented()
     }()
-
+    
     public static let circularEaseOut: UnitCurve = {
         assertUnimplemented()
     }()
-
+    
     public static let circularEaseInOut: UnitCurve = {
         assertUnimplemented()
     }()
@@ -82,7 +82,7 @@ extension UnitCurve {
             let startY = Double(startControlPoint.y)
             let endX = Double(endControlPoint.x)
             let endY = Double(endControlPoint.y)
-
+            
             self.cx = startX * 3
             self.bx = (endX - startX) * 3 - self.cx
             self.ax = 1 - self.cx - self.bx

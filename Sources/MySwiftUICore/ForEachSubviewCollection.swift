@@ -16,15 +16,15 @@ public struct ForEachSubviewCollection<Content> : RandomAccessCollection where C
     public var startIndex: Int {
         fatalError()
     }
-
+    
     public var endIndex: Int {
         fatalError()
     }
-
+    
     public subscript(index: Int) -> Subview {
         fatalError()
     }
-
+    
     @available(iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0, macOS 15.0, *)
     public typealias Element = Subview
     @available(iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0, macOS 15.0, *)

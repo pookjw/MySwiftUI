@@ -1430,7 +1430,7 @@ extension Dictionary where Key == NSAttributedString.Key, Value == Any {
             let rawValue = intent as? UInt
         {
             let intent = InlinePresentationIntent(rawValue: rawValue)
-
+            
             if intent.contains(.emphasized) {
                 // <+4668>
                 style.fontModifiers.append(.static(Font.ItalicModifier.self))

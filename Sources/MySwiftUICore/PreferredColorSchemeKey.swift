@@ -1,6 +1,6 @@
 public struct PreferredColorSchemeKey : PreferenceKey {
     public typealias Value = ColorScheme?
-
+    
     public static var _isReadableByHost: Bool {
         assertUnimplemented()
     }

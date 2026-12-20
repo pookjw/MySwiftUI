@@ -5,11 +5,11 @@ struct BezierTimingFunction<T : BinaryFloatingPoint> : Equatable {
     var p1y: T
     var p2x: T
     var p2y: T
-
+    
     init<U : BinaryFloatingPoint>(p1: (U, U), p2: (U, U)) {
         assertUnimplemented()
     }
-
+    
     var p1: (T, T) {
         get {
             assertUnimplemented()
@@ -18,7 +18,7 @@ struct BezierTimingFunction<T : BinaryFloatingPoint> : Equatable {
             assertUnimplemented()
         }
     }
-
+    
     var p2: (T, T) {
         get {
             assertUnimplemented()
@@ -27,13 +27,13 @@ struct BezierTimingFunction<T : BinaryFloatingPoint> : Equatable {
             assertUnimplemented()
         }
     }
-
+    
     static var linear: BezierTimingFunction<T> {
         get {
             assertUnimplemented()
         }
     }
-
+    
     static func == (a: BezierTimingFunction<T>, b: BezierTimingFunction<T>) -> Bool {
         assertUnimplemented()
     }

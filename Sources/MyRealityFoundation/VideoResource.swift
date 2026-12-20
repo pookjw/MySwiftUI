@@ -14,7 +14,7 @@ internal import AVFoundation
     deinit {
         assertUnimplemented()
     }
-
+    
     @MainActor @preconcurrency public static func __fromCore(_ coreAsset: __AssetRef) -> Self {
         assertUnimplemented()
     }

@@ -30,7 +30,7 @@ public struct FocusState<Value> : DynamicProperty where Value : Hashable {
     public var projectedValue: FocusState<Value>.Binding {
         assertUnimplemented()
     }
-
+    
     public static func _makeProperty<T>(in buffer: inout _DynamicPropertyBuffer, container: _GraphValue<T>, fieldOffset: Int, inputs: inout _GraphInputs) {
         assertUnimplemented()
     }

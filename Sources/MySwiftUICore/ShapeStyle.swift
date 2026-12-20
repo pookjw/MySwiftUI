@@ -961,7 +961,7 @@ struct _ShapeStyle_RenderedShape {
                 
                 // <+2264>
                 copy_2._blend = effect._blend
-
+                
                 let opaqueFill: Bool
                 if (self.opacity != 1) {
                     // <+2572>

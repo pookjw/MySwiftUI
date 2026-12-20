@@ -6,9 +6,9 @@ private import _DarwinFoundation1
     public var g1: Float = 0, g2: Float = 1, g3: Float = 0, g4: Float = 0, g5: Float = 0
     public var b1: Float = 0, b2: Float = 0, b3: Float = 1, b4: Float = 0, b5: Float = 0
     public var a1: Float = 0, a2: Float = 0, a3: Float = 0, a4: Float = 1, a5: Float = 0
-
+    
     @inlinable public init() {}
-
+    
     public static func == (a: ColorMatrix, b: ColorMatrix) -> Bool {
         assertUnimplemented()
     }
@@ -479,7 +479,7 @@ extension _ColorMatrix : ProtobufEncodableMessage, ProtobufDecodableMessage {
     package func encode(to encoder: inout ProtobufEncoder) throws {
         assertUnimplemented()
     }
-
+    
     package init(from decoder: inout ProtobufDecoder) throws {
         assertUnimplemented()
     }

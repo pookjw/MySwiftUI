@@ -32,11 +32,11 @@ struct EmptyAllowsHitTestingAccessibilityProvider : AllowsHitTestingAccessibilit
 
 @frozen public struct _AllowsHitTestingModifier : Equatable {
     public var allowsHitTesting: Bool
-
+    
     @inlinable public init(allowsHitTesting: Bool) {
         self.allowsHitTesting = allowsHitTesting
     }
-
+    
     nonisolated public static func _makeView(modifier: _GraphValue<Self>, inputs: _ViewInputs, body: @escaping (_Graph, _ViewInputs) -> _ViewOutputs) -> _ViewOutputs {
         var outputs = self._makeRendererEffect(effect: modifier, inputs: inputs, body: body)
         
@@ -53,11 +53,11 @@ struct EmptyAllowsHitTestingAccessibilityProvider : AllowsHitTestingAccessibilit
         inputs.allowsHitTestingAccessibilityProvider.makeView(modifier: modifier, inputs: inputs, outputs: &outputs)
         return outputs
     }
-
+    
     public static func == (a: Self, b: Self) -> Bool {
         assertUnimplemented()
     }
-
+    
     public typealias Body = Never
 }
 

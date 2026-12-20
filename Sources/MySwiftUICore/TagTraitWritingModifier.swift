@@ -6,7 +6,7 @@ extension View {
                 TagValueTraitKey<V?>.self,
                 includeOptional ? .tagged(Optional(tag)) : .untagged)
     }
-
+    
     @usableFromInline
     @MainActor @preconcurrency internal func tag<V>(_ tag: V) -> some View where V : Hashable {
         assertUnimplemented()
@@ -37,26 +37,26 @@ extension TagValueTraitKey : Sendable {
 @available(iOS 26.0, macOS 26.0, tvOS 26.0, visionOS 26.0, watchOS 26.0, *)
 @frozen public struct _TagTraitWritingModifier<TagValue> where TagValue : Hashable {
     public let tag: TagValue
-
+    
     public let includeOptional: Bool
-
+    
     @_alwaysEmitIntoClient public init(tag: TagValue, includeOptional: Bool) {
         self.tag = tag
         self.includeOptional = includeOptional
     }
-
+    
     nonisolated public static func _makeView(modifier: _GraphValue<_TagTraitWritingModifier<TagValue>>, inputs: _ViewInputs, body: @escaping (_Graph, _ViewInputs) -> _ViewOutputs) -> _ViewOutputs {
         assertUnimplemented()
     }
-
+    
     nonisolated public static func _makeViewList(modifier: _GraphValue<_TagTraitWritingModifier<TagValue>>, inputs: _ViewListInputs, body: @escaping (_Graph, _ViewListInputs) -> _ViewListOutputs) -> _ViewListOutputs {
         assertUnimplemented()
     }
-
+    
     nonisolated public static func _viewListCount(inputs: _ViewListCountInputs, body: (_ViewListCountInputs) -> Int?) -> Int? {
         assertUnimplemented()
     }
-
+    
     @available(iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, macOS 26.0, *)
     public typealias Body = Never
 }

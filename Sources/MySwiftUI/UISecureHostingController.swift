@@ -10,7 +10,7 @@ final class _UISecureHostingController<Content : View>: UIHostingController<Cont
     @MainActor public dynamic required init?(coder: NSCoder) {
         assertUnimplemented()
     }
-
+    
     override func _canShowWhileLocked() -> Bool {
         assertUnimplemented()
     }

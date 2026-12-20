@@ -6,7 +6,7 @@ public import Foundation
     deinit {
         assertUnimplemented()
     }
-
+    
     var coreIBLAsset: __AssetRef? {
         get {
             assertUnimplemented()
@@ -27,7 +27,7 @@ public import Foundation
             assertUnimplemented()
         }
     }
-
+    
     @MainActor @preconcurrency public static let __compiledExtension: String = {
         assertUnimplemented()
     }()

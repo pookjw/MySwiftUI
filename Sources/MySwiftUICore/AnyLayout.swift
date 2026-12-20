@@ -260,23 +260,23 @@ fileprivate final class _AnyLayout3DBox<L : Layout3D> : AnyLayout3DBox {
 
 fileprivate final class DefaultLayoutBox3D : AnyLayout3DBox {
     @safe nonisolated(unsafe) static let shared = DefaultLayoutBox3D()
-
+    
     override var depthProperties: LayoutDepthProperties {
         assertUnimplemented()
     }
-
+    
     override func depthThatFits(proposal: _ProposedSize3D, subviews: LayoutSubviews3D, cache: inout AnyLayout.Cache) -> CGFloat {
         assertUnimplemented()
     }
-
+    
     override func placeSubviewDepths(in bounds: Rect3D, proposal: _ProposedSize3D, subviews: LayoutSubviews3D, cache: inout AnyLayout.Cache) {
         assertUnimplemented()
     }
-
+    
     override func explicitAlignment(of alignment: DepthAlignment, in bounds: Rect3D, proposal: _ProposedSize3D, subviews: LayoutSubviews3D, cache: inout AnyLayout.Cache) -> CGFloat? {
         assertUnimplemented()
     }
-
+    
     override func withAnimatableData(_ animatableData: _AnyAnimatableData) -> AnyLayout3DBox {
         assertUnimplemented()
     }

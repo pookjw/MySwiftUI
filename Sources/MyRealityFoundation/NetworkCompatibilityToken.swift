@@ -4,7 +4,7 @@ final public class NetworkCompatibilityToken : Codable {
     deinit {
         assertUnimplemented()
     }
-
+    
     public enum Compatibility {
         case compatible
         case sessionProtocolVersionMismatch

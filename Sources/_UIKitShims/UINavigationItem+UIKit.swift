@@ -34,15 +34,15 @@ fileprivate final class PrivateSelectors {
     @objc(searchBarPlacementAllowsExternalIntegration) func searchBarPlacementAllowsExternalIntegration() -> Bool {
         fatalError()
     }
-
+    
     @objc(setSearchBarPlacementAllowsExternalIntegration:) func setSearchBarPlacementAllowsExternalIntegration(_ value: Bool) {
         fatalError()
     }
-
+    
     @objc(subtitle) func subtitle() -> NSString? {
         fatalError()
     }
-
+    
     @objc(setSubtitle:) func setSubtitle(_ value: NSString?) {
         fatalError()
     }

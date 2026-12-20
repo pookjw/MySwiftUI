@@ -75,7 +75,7 @@ open class UIHostingController<Content : View>: UIViewController {
         super.viewWillAppear(animated)
         _viewWillAppear(animated)
     }
-
+    
     open override dynamic func viewWillDisappear(_ animated: Bool) {
         assertUnimplemented()
     }
@@ -535,7 +535,7 @@ open class UIHostingController<Content : View>: UIViewController {
         }
         
         return nil
-
+        
     }
     
     final var _childForStatusBarHidden: UIViewController? {
@@ -568,7 +568,7 @@ open class UIHostingController<Content : View>: UIViewController {
         if let index = children.lastIndex(where: { $0.childForHomeIndicatorAutoHidden != nil }) {
             return children[index]
         }
-
+        
         return self.children.last
     }
     
@@ -824,7 +824,7 @@ open class UIHostingController<Content : View>: UIViewController {
         if let index = children.lastIndex(where: { $0.childForScreenEdgesDeferringSystemGestures != nil }) {
             return children[index]
         }
-
+        
         return self.children.last
     }
     
@@ -1774,11 +1774,11 @@ extension UIHostingController : ContentSizedSceneDelegate {
     package func updateSceneSizing(_ sizingPreferences: SizingPreferences, transaction: Transaction?) {
         assertUnimplemented()
     }
-
+    
     package func updateSceneSizing(changes: [(SizingPreferences, Transaction?)]) {
         assertUnimplemented()
     }
-
+    
     package var coalesceChanges: Bool {
         assertUnimplemented()
     }

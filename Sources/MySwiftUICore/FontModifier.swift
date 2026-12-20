@@ -7,7 +7,7 @@ extension View {
     @inlinable nonisolated public func font(_ font: Font?) -> some View {
         environment(\.font, font)
     }
-
+    
     nonisolated public func fontDesign(_ design: Font.Design?) -> some View {
         return self.transformEnvironment(\.fontModifiers) { modifiers in
             // $s7SwiftUI4ViewPAAE10fontDesignyQrAA4FontV0E0OSgFySayAA03AnyF8ModifierCGzcfU_TA
@@ -21,7 +21,7 @@ extension View {
             }
         }
     }
-
+    
     nonisolated public func fontWeight(_ weight: Font.Weight?) -> some View {
         return self.transformEnvironment(\.fontModifiers) { modifiers in
             // $s7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0VSgFySayAA03AnyF8ModifierCGzcfU_TA

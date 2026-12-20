@@ -378,7 +378,7 @@ extension _ShapeStyle_Pack {
         
         private(set) var name: _ShapeStyle_Name
         private var _level: UInt8
-
+        
         private(set) var level: Int {
             get {
                 return Int(_level)

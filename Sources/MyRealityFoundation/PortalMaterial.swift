@@ -5,7 +5,7 @@ public struct PortalMaterial : Material, Sendable {
     public var __resource: __MaterialResource
     
     public var __parameterBlock: __RKMaterialParameterBlock
-
+    
     @_spi(Internal) public var __triangleFillMode: MTLTriangleFillMode {
         get {
             assertUnimplemented()
@@ -14,7 +14,7 @@ public struct PortalMaterial : Material, Sendable {
             assertUnimplemented()
         }
     }
-
+    
     @_spi(Internal) public var __faceCullMode: MTLCullMode? {
         get {
             assertUnimplemented()

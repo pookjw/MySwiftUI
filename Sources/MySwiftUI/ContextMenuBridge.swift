@@ -19,7 +19,7 @@ final class ContextMenuBridge : NSObject {
             assertUnimplemented()
         }
     }
-
+    
     deinit {
         assertUnimplemented()
     }

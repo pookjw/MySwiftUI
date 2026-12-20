@@ -15,62 +15,62 @@ public struct Canvas<Symbols> where Symbols : View {
         get {
             assertUnimplemented()
         }
-
+        
         set {
             assertUnimplemented()
         }
     }
-
+    
     public var colorMode: ColorRenderingMode {
         get {
             assertUnimplemented()
         }
-
+        
         set {
             assertUnimplemented()
         }
     }
-
+    
     public var rendersAsynchronously: Bool {
         get {
             assertUnimplemented()
         }
-
+        
         set {
             assertUnimplemented()
         }
     }
-
+    
     var isAccelerated: Bool {
         get {
             assertUnimplemented()
         }
-
+        
         set {
             assertUnimplemented()
         }
     }
-
+    
     var allowsPackedDrawable: Bool {
         get {
             assertUnimplemented()
         }
-
+        
         set {
             assertUnimplemented()
         }
     }
-
+    
     var rendersFirstFrameAsynchronously: Bool {
         get {
             assertUnimplemented()
         }
-
+        
         set {
             assertUnimplemented()
         }
     }
-
+    
     public init(
         opaque: Bool = false,
         colorMode: ColorRenderingMode = .nonLinear,
@@ -95,7 +95,7 @@ public struct Canvas<Symbols> where Symbols : View {
         self.symbols = symbols()
         self.renderer = renderer
     }
-
+    
     nonisolated public static func _makeView(view: _GraphValue<Canvas<Symbols>>, inputs: _ViewInputs) -> _ViewOutputs {
         /*
          view -> x0 -> w26
@@ -228,7 +228,7 @@ public struct Canvas<Symbols> where Symbols : View {
         
         return outputs
     }
-
+    
     @available(iOS 15.0, tvOS 15.0, watchOS 8.0, macOS 12.0, *)
     public typealias Body = Never
 }

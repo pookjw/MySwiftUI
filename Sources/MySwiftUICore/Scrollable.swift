@@ -49,7 +49,7 @@ extension ScrollableCollection {
     package var visibleCollectionViewIDs: [_ViewList_ID.Canonical] {
         return []
     }
-
+    
     package var visibleSubviews: [ScrollableCollectionSubview] {
         assertUnimplemented()
     }
@@ -133,7 +133,7 @@ package struct ScrollableCollectionSubview {
     private var frame: CGRect
     private var frameInContent: CGRect
     private var transform: ViewTransform
-
+    
     package init(id: _ViewList_ID, frame: CGRect, frameInContent: CGRect, transform: ViewTransform) {
         assertUnimplemented()
     }
@@ -199,7 +199,7 @@ extension _ViewInputs {
             yield &self[_GraphInputs.ScrollableKey.self]
         }
     }
-
+    
     var weakScrollable: WeakAttribute<any Scrollable> {
         get {
             assertUnimplemented()

@@ -122,7 +122,7 @@ extension EnvironmentValues {
                 let entry = PlatformAccessibilitySettingsDefinition.Entry(setting: setting, notification: name, value: newValue)
                 storage.entries.append(entry)
             }
-
+            
             if let name {
                 notificationCenter(for: setting).addObserver(self, selector: #selector(settingsValueDidChange(_:)), name: name, object: nil)
             }

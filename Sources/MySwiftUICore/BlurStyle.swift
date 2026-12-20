@@ -6,7 +6,7 @@ package struct BlurStyle {
     private(set) var dither: Bool
     private var hardEdges: Bool
     private var isVisionEnabled: Bool
-
+    
     init(
         radius: CGFloat = 0,
         isOpaque: Bool = false,
@@ -19,7 +19,7 @@ package struct BlurStyle {
         self.hardEdges = hardEdges
         self.isVisionEnabled = false
     }
-
+    
     var isIdentity: Bool {
         return !(self.radius > 0)
     }

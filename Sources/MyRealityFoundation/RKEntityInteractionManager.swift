@@ -3,7 +3,7 @@ public class __RKEntityInteractionManager : __RKEntityInteractionService {
     deinit {
         assertUnimplemented()
     }
-
+    
     init(sceneRef: OpaquePointer) {
         assertUnimplemented()
     }

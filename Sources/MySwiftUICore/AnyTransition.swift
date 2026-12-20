@@ -53,7 +53,7 @@ class AnyTransitionBox {
     func visitBase<Visitor : TransitionVisitor>(applying visitor: inout Visitor) {
         fatalError() // abstract
     }
-
+    
     func visitType<Visitor : TransitionTypeVisitor>(applying visitor: inout Visitor) {
         assertUnimplemented()
     }
@@ -84,7 +84,7 @@ fileprivate final class TransitionBox<T : Transition>: AnyTransitionBox {
     override func visitBase<Visitor : TransitionVisitor>(applying visitor: inout Visitor) {
         visitor.visit(base)
     }
-
+    
     override func visitType<Visitor : TransitionTypeVisitor>(applying visitor: inout Visitor) {
         assertUnimplemented()
     }

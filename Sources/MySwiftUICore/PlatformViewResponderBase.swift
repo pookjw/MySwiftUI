@@ -5,7 +5,7 @@ public import CoreGraphics
     open func isViewDescendant(hitView: T, of view: T) -> Bool {
         assertUnimplemented()
     }
-
+    
     package final weak var hostView: T? = nil // 0x30
     package final weak var representedView: T? = nil // 0x38
     package final var helper = ContentResponderHelper<U>()

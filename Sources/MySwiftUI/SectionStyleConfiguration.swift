@@ -32,7 +32,7 @@ extension SectionStyleConfiguration {
     
     struct Header : ViewAlias {
     }
-
+    
     struct Actions : ViewAlias {
     }
 }

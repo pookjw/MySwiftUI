@@ -445,7 +445,7 @@ package struct PreferenceValues : CustomStringConvertible {
                     x290xd0 &+= 1
                 }
             }
-
+            
             _ = unsafe pointer.baseAddress?.deinitialize(count: bufferCount)
         }
     }

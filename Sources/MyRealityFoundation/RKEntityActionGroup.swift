@@ -5,7 +5,7 @@ public class __RKEntityActionGroup : __RKEntityAction {
     override func runningExclusiveAndBlocksForCompletion() -> Bool {
         assertUnimplemented()
     }
-
+    
     public enum Ordering {
         case concurrent
         case sequenced

@@ -1,8 +1,8 @@
 @preconcurrency @MainActor public protocol Gesture<Value> {
     associatedtype Value
-
+    
     associatedtype Body : Gesture = Never
-
+    
     var body: Body { get }
 }
 
@@ -44,23 +44,23 @@ extension _ChangedGesture : Gesture {
 
 @frozen public struct GestureMask : OptionSet, Sendable {
     public let rawValue: UInt32
-
+    
     public init(rawValue: UInt32) {
         assertUnimplemented()
     }
-
+    
     public static let none: Self = {
         assertUnimplemented()
     }()
-
+    
     public static let gesture: Self = {
         assertUnimplemented()
     }()
-
+    
     public static let subviews: Self = {
         assertUnimplemented()
     }()
-
+    
     public static let all: Self = {
         assertUnimplemented()
     }()
@@ -68,27 +68,27 @@ extension _ChangedGesture : Gesture {
 
 public struct GestureInputKinds : OptionSet, Sendable {
     public let rawValue: Int8
-
+    
     public init(rawValue: Int8) {
         assertUnimplemented()
     }
-
+    
     public static let directTouch: Self = {
         assertUnimplemented()
     }()
-
+    
     public static let indirectTouch: Self = {
         assertUnimplemented()
     }()
-
+    
     public static let pencil: Self = {
         assertUnimplemented()
     }()
-
+    
     public static let pointer: Self = {
         assertUnimplemented()
     }()
-
+    
     public static let all: Self = {
         assertUnimplemented()
     }()
@@ -102,7 +102,7 @@ package protocol PrimitiveGesture : Gesture where Body == Never {}
 
 package struct __MSUI_UnimplementedGesture<T> : PrimitiveGesture {
     package typealias Value = T
-
+    
     package nonisolated init() {
         assertUnimplemented()
     }

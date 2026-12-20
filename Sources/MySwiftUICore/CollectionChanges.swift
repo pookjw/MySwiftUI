@@ -290,7 +290,7 @@ package struct CollectionChanges<A : Comparable, B : Comparable>: RandomAccessCo
             }
             return ContiguousArray(collection).withUnsafeBufferPointer(body)
         }
-
+        
         return withContiguousStorage(from) { fromBuffer -> ([Int], [Int])? in
             return withContiguousStorage(to) { toBuffer -> ([Int], [Int])? in
                 // $s7SwiftUI17CollectionChangesV14changedOffsets33_FC193EF4CDDE14447FC4651D4987AA15LL4from2to5limitSaySiG_AItSgqd___qd_0_SitSKRd__SKRd_0_SH7ElementRpd__AKQyd_0_ALRSr0_lFAJSRyALGXEfU_AjNXEfU_TA

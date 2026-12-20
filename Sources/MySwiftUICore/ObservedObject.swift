@@ -35,7 +35,7 @@ private import os.log
             host: .currentHost,
             invalidation: WeakAttribute(attribute)
         )
-
+        
         buffer.append(box, fieldOffset: fieldOffset)
         return attribute
     }

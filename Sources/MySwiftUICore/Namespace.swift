@@ -37,7 +37,7 @@ public struct Namespace : DynamicProperty, Sendable {
     public static var _propertyBehaviors: UInt32 {
         return 0
     }
-
+    
     public func update() {
         // noop
     }

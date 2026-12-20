@@ -83,22 +83,22 @@ extension Animation {
     public static func spring(_ spring: Spring, blendDuration: TimeInterval = 0.0) -> Animation {
         assertUnimplemented()
     }
-
+    
     public static func interpolatingSpring(_ spring: Spring, initialVelocity: Double = 0.0) -> Animation {
         assertUnimplemented()
     }
-
+    
     public static func interpolatingSpring(mass: Double = 1.0, stiffness: Double, damping: Double, initialVelocity: Double = 0.0) -> Animation {
         assertUnimplemented()
     }
-
+    
     @_alwaysEmitIntoClient public static func interpolatingSpring(duration: TimeInterval = 0.5, bounce: Double = 0.0, initialVelocity: Double = 0.0) -> Animation {
         let stiffness = springStiffness(response: duration)
         let fraction = springDampingFraction(bounce: bounce)
         let damping = springDamping(fraction: fraction, stiffness: stiffness)
         return interpolatingSpring(stiffness: stiffness, damping: damping, initialVelocity: initialVelocity)
     }
-
+    
     @_alwaysEmitIntoClient public static var interpolatingSpring: Animation {
         interpolatingSpring()
     }
@@ -108,35 +108,35 @@ extension Animation {
     public static func easeInOut(duration: TimeInterval) -> Animation {
         assertUnimplemented()
     }
-
+    
     public static var easeInOut: Animation {
         assertUnimplemented()
     }
-
+    
     public static func easeIn(duration: TimeInterval) -> Animation {
         assertUnimplemented()
     }
-
+    
     public static var easeIn: Animation {
         assertUnimplemented()
     }
-
+    
     public static func easeOut(duration: TimeInterval) -> Animation {
         assertUnimplemented()
     }
-
+    
     public static var easeOut: Animation {
         assertUnimplemented()
     }
-
+    
     public static func linear(duration: TimeInterval) -> Animation {
         assertUnimplemented()
     }
-
+    
     public static var linear: Animation {
         assertUnimplemented()
     }
-
+    
     public static func timingCurve(_ p1x: Double, _ p1y: Double, _ p2x: Double, _ p2y: Double, duration: TimeInterval = 0.35) -> Animation {
         assertUnimplemented()
     }
@@ -146,47 +146,47 @@ extension Animation {
     @_alwaysEmitIntoClient public static func spring(duration: TimeInterval = 0.5, bounce: Double = 0.0, blendDuration: Double = 0) -> Animation {
         spring(response: duration, dampingFraction: springDampingFraction(bounce: bounce), blendDuration: blendDuration)
     }
-
+    
     @_disfavoredOverload public static func spring(response: Double = 0.5, dampingFraction: Double = 0.825, blendDuration: TimeInterval = 0) -> Animation {
         assertUnimplemented()
     }
-
+    
     @_alwaysEmitIntoClient public static var spring: Animation {
         spring()
     }
-
+    
     @_disfavoredOverload public static func interactiveSpring(response: Double = 0.15, dampingFraction: Double = 0.86, blendDuration: TimeInterval = 0.25) -> Animation {
         assertUnimplemented()
     }
-
+    
     @_alwaysEmitIntoClient public static var interactiveSpring: Animation {
         interactiveSpring()
     }
-
+    
     @_alwaysEmitIntoClient public static func interactiveSpring(duration: TimeInterval = 0.15, extraBounce: Double = 0.0, blendDuration: TimeInterval = 0.25) -> Animation {
         spring(duration: duration, bounce: 0.15 + extraBounce, blendDuration: blendDuration)
     }
-
+    
     @_alwaysEmitIntoClient public static var smooth: Animation {
         smooth()
     }
-
+    
     @_alwaysEmitIntoClient public static func smooth(duration: TimeInterval = 0.5, extraBounce: Double = 0.0) -> Animation {
         spring(duration: duration, bounce: extraBounce)
     }
-
+    
     @_alwaysEmitIntoClient public static var snappy: Animation {
         snappy()
     }
-
+    
     @_alwaysEmitIntoClient public static func snappy(duration: TimeInterval = 0.5, extraBounce: Double = 0.0) -> Animation {
         spring(duration: duration, bounce: 0.15 + extraBounce)
     }
-
+    
     @_alwaysEmitIntoClient public static var bouncy: Animation {
         bouncy()
     }
-
+    
     @_alwaysEmitIntoClient public static func bouncy(duration: TimeInterval = 0.5, extraBounce: Double = 0.0) -> Animation {
         spring(duration: duration, bounce: 0.3 + extraBounce)
     }
@@ -354,7 +354,7 @@ public protocol Animatable {
 extension Double : Animatable {
     @_implements(MySwiftUICore.Animatable, AnimatableData)
     public typealias MSUI_AnimatableData = Double
-
+    
     public var animatableData: Double {
         get {
             assertUnimplemented()
@@ -368,7 +368,7 @@ extension Double : Animatable {
 extension CGFloat : Animatable {
     @_implements(MySwiftUICore.Animatable, AnimatableData)
     public typealias MSUI_AnimatableData = CGFloat
-
+    
     public var animatableData: CGFloat {
         get {
             assertUnimplemented()
@@ -1209,7 +1209,7 @@ final class AnimatorState<Value : VectorArithmetic> {
                 for listener in self.logicalListeners {
                     listener.animationWasRemoved()
                 }
-
+                
                 self.logicalListeners = []
             }
         }

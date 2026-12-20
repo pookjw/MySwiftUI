@@ -5,7 +5,7 @@ public import simd
     deinit {
         assertUnimplemented()
     }
-
+    
     @available(visionOS 1.0, macOS 15.0, iOS 18.0, macCatalyst 18.0, *)
     nonisolated public var bounds: BoundingBox {
         get {

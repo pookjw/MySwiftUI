@@ -1241,7 +1241,7 @@ final class PresentationHostingController<Content : View>: UIHostingController<C
             }
         }
     }
-
+    
     func setPassthrough(using preference: PresentationOptionsPreference) {
         /*
          self -> x20

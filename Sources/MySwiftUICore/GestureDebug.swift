@@ -5,7 +5,7 @@ enum GestureDebug {
     fileprivate indirect enum ChildrenBox {
         case value(ArrayWith2Inline<GestureDebug.Data>)
     }
-
+    
     enum Kind : Hashable {
         case empty
         case gesture
@@ -13,7 +13,7 @@ enum GestureDebug {
         case modifier
         case primitive
     }
-
+    
     struct Data {
         var kind: GestureDebug.Kind
         var type: Any.Type
@@ -31,15 +31,15 @@ enum GestureDebug {
         var frame: CGRect
         private(set) var properties: ArrayWith2Inline<(String, String)>
         private var childrenBox: GestureDebug.ChildrenBox
-
+        
         init() {
             assertUnimplemented()
         }
-
+        
         init(kind: GestureDebug.Kind, type: Any.Type, children: ArrayWith2Inline<GestureDebug.Data>, phase: GesturePhase<()>, attribute: AnyAttribute?, resetSeed: UInt32, frame: CGRect, properties: ArrayWith2Inline<(String, String)>) {
             assertUnimplemented()
         }
-
+        
         func printTree() {
             assertUnimplemented()
         }
@@ -47,7 +47,7 @@ enum GestureDebug {
         fileprivate struct Indent {
             // TODO
         }
-
+        
         fileprivate func printSubtree(parent: GestureDebug.Data?, indent: Indent) {
             assertUnimplemented()
         }
@@ -55,7 +55,7 @@ enum GestureDebug {
         fileprivate func frameDescription(relativeTo parent: GestureDebug.Data?) -> String {
             assertUnimplemented()
         }
-
+        
         static var defaultValue: GestureDebug.Data {
             assertUnimplemented()
         }

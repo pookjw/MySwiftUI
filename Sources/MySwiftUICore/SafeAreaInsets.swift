@@ -1400,7 +1400,7 @@ package struct SafeAreaInsets : Equatable {
         result.unknown13 = v0_1
         result.unknown14 = v17_0
         result.unknown15 = v17_1
-
+        
         return result
     }
 }

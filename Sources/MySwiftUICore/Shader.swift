@@ -30,7 +30,7 @@ private import AttributeGraph
     public subscript(dynamicMember name: String) -> ShaderFunction {
         return ShaderFunction(library: self, name: name)
     }
-
+    
     public static func == (lhs: ShaderLibrary, rhs: ShaderLibrary) -> Bool {
         return lhs.rbLibrary === rhs.rbLibrary
     }

@@ -8,11 +8,11 @@ extension PreviewMacro {
     static var unavailableError: ExprSyntax {
         assertUnimplemented()
     }
-
+    
     static var registryAvailability: AvailabilitySet {
         assertUnimplemented()
     }
-
+    
     static func registryDeclaration<T : FreestandingMacroExpansionSyntax, U : MacroExpansionContext>(
         for body: CodeBlockItemListSyntax,
         and node: T,

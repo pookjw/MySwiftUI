@@ -198,7 +198,7 @@ final class FocusBridge {
         for item in value_4.items {
             item.update(&focusedValues_2)
         }
-
+        
         // <+1744>
         host.focusedValues = focusedValues_2
         _ = host.isRootHost

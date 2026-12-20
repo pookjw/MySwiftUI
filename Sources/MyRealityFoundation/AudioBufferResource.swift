@@ -79,7 +79,7 @@ extension AudioBufferResource.Configuration : Hashable, Sendable {
         case couldNotConvertBufferIntoNativeFormat
         case failedToCreateAssetBasedOnBuffer
         case invalidBufferFormat
-
+        
         var errorDescription: String? {
             assertUnimplemented()
         }

@@ -1,7 +1,7 @@
 public struct SymbolVariants : Hashable, Sendable {
     private var flags: UInt8
     private var shape: UInt8
-
+    
     public static var none: SymbolVariants {
         assertUnimplemented()
     }

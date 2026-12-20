@@ -6,7 +6,7 @@ extension TimelineSchedule where Self == AnimationTimelineSchedule {
     @_alwaysEmitIntoClient public static var animation: AnimationTimelineSchedule {
         get { .init() }
     }
-
+    
     @_alwaysEmitIntoClient public static func animation(minimumInterval: Double? = nil, paused: Bool = false) -> AnimationTimelineSchedule {
         .init(minimumInterval: minimumInterval, paused: paused)
     }
@@ -21,7 +21,7 @@ public struct AnimationTimelineSchedule : TimelineSchedule, Sendable {
         self.minimumInterval = minimumInterval ?? (1.0 / 120.0)
         self.paused = paused
     }
-
+    
     public func entries(from start: Date, mode: TimelineScheduleMode) -> AnimationTimelineSchedule.Entries {
         if self.paused {
             return AnimationTimelineSchedule.Entries(date: start, interval: nil)

@@ -11,15 +11,15 @@ final class AnyStaticFontModifier<T : StaticFontModifier> : AnyFontModifier, @un
     override func modify(descriptor: inout CTFontDescriptor, in context: Font.Context) {
         T.modify(descriptor: &descriptor, in: context)
     }
-
+    
     override func modify(traits: inout Font.ResolvedTraits) {
         T.modify(traits: &traits)
     }
-
+    
     override func isEqual(to other: AnyFontModifier) -> Bool {
         return other is Self
     }
-
+    
     override func hash(into hasher: inout Hasher) {
         hasher.combine(ObjectIdentifier(T.self))
     }

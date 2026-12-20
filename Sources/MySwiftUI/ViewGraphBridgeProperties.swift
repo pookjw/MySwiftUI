@@ -42,7 +42,7 @@ extension EnvironmentValues {
             self[BridgePropertiesEnvironmentKey.self] = newValue
         }
     }
-
+    
     fileprivate struct BridgePropertiesEnvironmentKey : EnvironmentKey {
         @safe nonisolated(unsafe) static let defaultValue = ViewGraphBridgeProperties(suppliedBridges: [], managedBridges: [], requestedBars: [], managedBars: ViewGraphBridgeProperties.defaultRequestedBars)
     }

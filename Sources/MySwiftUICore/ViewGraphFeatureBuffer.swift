@@ -118,7 +118,7 @@ extension ViewGraphFeatureBuffer {
 
 extension ViewGraphFeatureBuffer {
     fileprivate class VTable : _UnsafeHeterogeneousBuffer_VTable {
-
+        
         class func modifyViewInputs(elt: _UnsafeHeterogeneousBuffer_Element, inputs: inout _ViewInputs, graph: ViewGraph) {
         }
         
@@ -147,7 +147,7 @@ extension ViewGraphFeatureBuffer {
     }
     
     fileprivate final class _VTable<T : ViewGraphFeature>: VTable {
-
+        
         override class var type : any Any.Type {
             return T.self
         }

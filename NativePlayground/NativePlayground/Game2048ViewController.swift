@@ -4,7 +4,7 @@ import UIKit
 final class Game2048ViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
-
+        
         let controller = UIHostingController(rootView: Game2048View())
         addChild(controller)
         controller.view.frame = view.bounds
@@ -22,7 +22,7 @@ private struct Game2048View: View {
     @State private var pending: [Board.Direction] = []
     @State private var revision = 0
     private let gridColor = Color(rgb: 0xBBADA0)
-
+    
     var body: some View {
         GeometryReader { geometry in
             let side = max(0, min(geometry.size.width - 32, geometry.size.height - 80, 500))
@@ -51,7 +51,7 @@ private struct Game2048View: View {
                     .foregroundStyle(gridColor)
                     .accessibilityLabel("Restart")
                 }
-
+                
                 let size = max(0, side - 10) / 4
                 ZStack(alignment: .topLeading) {
                     ForEach(0..<16) { index in
@@ -101,7 +101,7 @@ private struct Game2048View: View {
         }
         .background(Color(rgb: 0xFAF8EF).ignoresSafeArea())
     }
-
+    
     private func scoreLabel(_ title: String, value: Int) -> some View {
         VStack(spacing: 1) {
             Text(title).font(.caption2.bold())
@@ -116,16 +116,16 @@ private struct Game2048View: View {
         .background(gridColor, in: RoundedRectangle(cornerRadius: 5))
         .accessibilityElement(children: .combine)
     }
-
+    
     private func position(_ index: Int, size: CGFloat) -> CGSize {
         CGSize(width: CGFloat(index % 4) * (size + 2), height: CGFloat(index / 4) * (size + 2))
     }
-
+    
     private func enqueue(_ direction: Board.Direction) {
         pending.append(direction)
         if destinations.isEmpty { playNext() }
     }
-
+    
     private func playNext() {
         while !pending.isEmpty {
             var next = game
@@ -144,7 +144,7 @@ private struct Game2048View: View {
             return
         }
     }
-
+    
     private func tileColor(_ value: Int) -> Color {
         let colors = [0xD6CDC4, 0xEEE4DA, 0xEDE0C8, 0xF2B179, 0xF59563,
                       0xF67C5F, 0xF65E3B, 0xEDCF72, 0xEDCC61, 0xEDC850,
@@ -156,7 +156,7 @@ private struct Game2048View: View {
 
 private struct MergeBurst: View {
     let size: CGFloat
-
+    
     var body: some View {
         Rectangle()
             .fill(.white)
@@ -175,7 +175,7 @@ private struct MergeBurst: View {
 private struct TilePop: ViewModifier {
     let trigger: UUID?
     @State private var scale: CGFloat = 1
-
+    
     func body(content: Content) -> some View {
         content.scaleEffect(scale)
             .onChange(of: trigger, initial: true) { _, value in
@@ -196,18 +196,18 @@ private extension Color {
 
 private struct Board {
     enum Direction { case left, right, up, down }
-
+    
     private(set) var cells = Array(repeating: 0, count: 16)
-
+    
     private(set) var highlights: [Int: UUID] = [:]
     private(set) var merges: [Int] = []
     private(set) var score = 0
-
+    
     init() {
         spawn()
         spawn()
     }
-
+    
     var isOver: Bool {
         cells.indices.allSatisfy { i in
             cells[i] != 0 &&
@@ -215,7 +215,7 @@ private struct Board {
             (i >= 12 || cells[i] != cells[i + 4])
         }
     }
-
+    
     mutating func move(_ direction: Direction) -> [Int: Int] {
         var paths: [Int: Int] = [:]
         highlights = [:]
@@ -254,7 +254,7 @@ private struct Board {
         if !paths.isEmpty { spawn() }
         return paths
     }
-
+    
     private mutating func spawn() {
         guard let index = cells.indices.filter({ cells[$0] == 0 }).randomElement() else { return }
         highlights[index] = UUID()

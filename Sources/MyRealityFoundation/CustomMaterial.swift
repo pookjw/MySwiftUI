@@ -613,7 +613,7 @@ public struct CustomMaterial : Material {
     public var __resource: __MaterialResource
     
     public var __parameterBlock: __RKMaterialParameterBlock
-
+    
     @_spi(Internal) public var __triangleFillMode: MTLTriangleFillMode {
         get {
             assertUnimplemented()
@@ -622,7 +622,7 @@ public struct CustomMaterial : Material {
             assertUnimplemented()
         }
     }
-
+    
     @_spi(Internal) public var __writesDepthInternal: Bool {
         get {
             assertUnimplemented()
@@ -631,7 +631,7 @@ public struct CustomMaterial : Material {
             assertUnimplemented()
         }
     }
-
+    
     @_spi(Internal) public var __readsDepthInternal: Bool {
         get {
             assertUnimplemented()
@@ -640,7 +640,7 @@ public struct CustomMaterial : Material {
             assertUnimplemented()
         }
     }
-
+    
     @_spi(Internal) public var __faceCullMode: MTLCullMode? {
         get {
             assertUnimplemented()
@@ -649,7 +649,7 @@ public struct CustomMaterial : Material {
             assertUnimplemented()
         }
     }
-
+    
     @_spi(Internal) public var __directUniformsState: DirectUniformsState {
         assertUnimplemented()
     }

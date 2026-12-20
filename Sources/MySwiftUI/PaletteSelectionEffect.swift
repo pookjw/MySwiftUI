@@ -2,7 +2,7 @@ internal import MySwiftUICore
 
 public struct PaletteSelectionEffect : Sendable, Equatable {
     let guts: PaletteSelectionEffect.Guts
-
+    
     public static let automatic: PaletteSelectionEffect = {
         assertUnimplemented()
     }()

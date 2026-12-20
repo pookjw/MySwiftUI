@@ -593,7 +593,7 @@ extension Color {
         public init(_ resolved: Color.Resolved) {
             assertUnimplemented()
         }
-
+        
         public func _apply(to shape: inout _ShapeStyle_Shape) {
             assertUnimplemented()
         }
@@ -847,7 +847,7 @@ extension Color {
             base = color
             _headroom = headroom ?? .nan
         }
-
+        
         public static func == (lhs: Color.ResolvedHDR, rhs: Color.ResolvedHDR) -> Bool {
             if lhs.base == rhs.base {
                 let w8 = rhs._headroom.isNaN
@@ -863,7 +863,7 @@ extension Color {
                 return false
             }
         }
-
+        
         public func hash(into hasher: inout Hasher) {
             hasher.combine(self.base)
             
@@ -971,7 +971,7 @@ extension Color.ResolvedHDR : BitwiseCopyable, ShapeStyle {
     public static func _apply(to type: inout _ShapeStyle_ShapeType) {
         assertUnimplemented()
     }
-
+    
     public func _apply(to shape: inout _ShapeStyle_Shape) {
         assertUnimplemented()
     }
@@ -1198,15 +1198,15 @@ extension ColorView : @preconcurrency ResolvedPaint {
     package nonisolated var isClear: Bool {
         assertUnimplemented()
     }
-
+    
     package nonisolated var isOpaque: Bool {
         assertUnimplemented()
     }
-
+    
     package nonisolated var contentHeadroom: Float {
         assertUnimplemented()
     }
-
+    
     package func encode(to encoder: inout ProtobufEncoder) throws {
         assertUnimplemented()
     }
@@ -1222,7 +1222,7 @@ extension Color {
         case sRGBLinear
         case displayP3
     }
-
+    
     public init(_ colorSpace: Color.RGBColorSpace = .sRGB, red: Double, green: Double, blue: Double, opacity: Double = 1) {
         switch colorSpace {
         case .sRGB:
@@ -1231,7 +1231,7 @@ extension Color {
             var s0 = -s10
             var s1 = (s10 > 0) ? s10 : s0
             s0 = Float(bitPattern: 0x3d25aee6)
-
+            
             if s1 <= s0 {
                 // <+232>
                 s0 = Float(bitPattern: 0x3d9e8391)
@@ -1240,7 +1240,7 @@ extension Color {
             } else {
                 // <+92>
                 s0 = 1
-
+                
                 if s1 == s0 {
                     // <+248>
                 } else {
@@ -1352,7 +1352,7 @@ extension Color {
                 blue: blue,
                 opacity: Float(opacity)
             )
-
+            
             self.init(box: ColorBox(displayP3))
         }
     }

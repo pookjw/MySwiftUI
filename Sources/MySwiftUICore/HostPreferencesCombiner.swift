@@ -24,7 +24,7 @@ struct HostPreferencesCombiner : Rule, AsyncAttribute {
             HostPreferencesCombiner.Child(_keys: weakKeys, _values: values)
         )
     }
-
+    
     var value: PreferenceValues {
         /*
          keys/values -> x0 -> x22

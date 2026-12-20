@@ -69,7 +69,7 @@ package final class ObservationCenter : @unchecked Sendable {
     func _withObservation<T, U>(attribute: Attribute<U>, do block: () throws -> T) rethrows -> T {
         let previousAccessLists = latestAccessLists
         latestAccessLists = []
-
+        
         var accessList: ObservationTracking._AccessList?
         let result: T
         do {

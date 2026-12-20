@@ -3,7 +3,7 @@
     deinit {
         assertUnimplemented()
     }
-
+    
     @MainActor @preconcurrency public static let `default`: PhysicsMaterialResource = {
         assertUnimplemented()
     }()

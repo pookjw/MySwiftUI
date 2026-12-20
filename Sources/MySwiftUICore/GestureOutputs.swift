@@ -4,7 +4,7 @@ package import AttributeGraph
     var phase: Attribute<GesturePhase<T>>
     @OptionalAttribute private var _debugData: GestureDebug.Data?
     var preferences: PreferencesOutputs
-
+    
     var debugData: Attribute<GestureDebug.Data>? {
         get {
             assertUnimplemented()

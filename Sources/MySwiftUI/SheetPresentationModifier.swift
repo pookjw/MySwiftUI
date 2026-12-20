@@ -194,7 +194,7 @@ fileprivate struct CoreSheetPresentationModifier<T : SheetAnchorProvider> : Envi
     nonisolated static var _tracksEnvironmentDependencies: Bool {
         return !isLinkedOnOrAfter(.v5)
     }
-
+    
     nonisolated func resolve(in environment: EnvironmentValues) -> some ViewModifier {
         /*
          self -> x20 -> x21/x20 - 0xa8
@@ -272,7 +272,7 @@ fileprivate struct CoreSheetPresentationModifier<T : SheetAnchorProvider> : Envi
 
 fileprivate protocol SheetAnchorProvider {
     associatedtype Modifier : ViewModifier
-
+    
     nonisolated func preferenceTransformModifier(
         for transform: @escaping (inout SheetPreference.Value, Transaction) -> Void
     ) -> Modifier
@@ -280,7 +280,7 @@ fileprivate protocol SheetAnchorProvider {
 
 fileprivate struct NullSheetAnchor<T : PreferenceKey> : SheetAnchorProvider where T.Value == SheetPreference.Value {
     typealias Modifier = TransactionalPreferenceTransformModifier<T>
-
+    
     nonisolated func preferenceTransformModifier(
         for transform: @escaping (inout SheetPreference.Value, Transaction) -> Void
     ) -> Modifier {

@@ -75,7 +75,7 @@ class UIKitFeedbackGeneratorBridge<Content : View> {
             guard !value.1.isEmpty else {
                 continue
             }
-
+            
             do {
                 // value.0 = d13, d8, d15
                 let logPrefix = "\(identity): "
@@ -101,11 +101,11 @@ class UIKitFeedbackGeneratorBridge<Content : View> {
                 for request in requests {
                     Log.log("\(logPrefix)Starting playback of `\(request.feedbackType)`")
                     processedFeedbackSeeds.insert(request.seed)
-
+                    
                     guard let name = _MRUICadenzaNameForFeedback(request.feedbackType.mruiFeedbackType) else {
                         continue
                     }
-
+                    
                     let feedback = _UIFeedback(dictionaryRepresentation: ["name": name, "type": "custom"])
                     let entityRef = entity.__coreEntity.__as(CoreRE::Entity.self)
                     

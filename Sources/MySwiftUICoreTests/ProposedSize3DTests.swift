@@ -36,16 +36,16 @@ extension _ProposedSize3DTests {
         let height: CGFloat?
         let depth: CGFloat?
     }
-
+    
     struct Output_unspecifyingInfiniteDimensions {
         let width: CGFloat?
         let height: CGFloat?
         let depth: CGFloat?
     }
-
+    
     static let unspecifyingInfiniteDimensions_expectations:
         [Input_unspecifyingInfiniteDimensions: Output_unspecifyingInfiniteDimensions] = [
-
+        
         Input_unspecifyingInfiniteDimensions(
             width: 100,
             height: 200,
@@ -55,7 +55,7 @@ extension _ProposedSize3DTests {
             height: 200,
             depth: 300
         ),
-
+        
         Input_unspecifyingInfiniteDimensions(
             width: CGFloat.infinity,
             height: 200,
@@ -65,7 +65,7 @@ extension _ProposedSize3DTests {
             height: 200,
             depth: 300
         ),
-
+        
         Input_unspecifyingInfiniteDimensions(
             width: 100,
             height: CGFloat.infinity,
@@ -75,7 +75,7 @@ extension _ProposedSize3DTests {
             height: nil,
             depth: 300
         ),
-
+        
         Input_unspecifyingInfiniteDimensions(
             width: 100,
             height: 200,
@@ -85,7 +85,7 @@ extension _ProposedSize3DTests {
             height: 200,
             depth: nil
         ),
-
+        
         Input_unspecifyingInfiniteDimensions(
             width: CGFloat.infinity,
             height: CGFloat.infinity,
@@ -95,7 +95,7 @@ extension _ProposedSize3DTests {
             height: nil,
             depth: nil
         ),
-
+        
         Input_unspecifyingInfiniteDimensions(
             width: nil,
             height: nil,
@@ -105,7 +105,7 @@ extension _ProposedSize3DTests {
             height: nil,
             depth: nil
         ),
-
+        
         Input_unspecifyingInfiniteDimensions(
             width: nil,
             height: CGFloat.infinity,
@@ -115,7 +115,7 @@ extension _ProposedSize3DTests {
             height: nil,
             depth: nil
         ),
-
+        
         Input_unspecifyingInfiniteDimensions(
             width: CGFloat.nan,
             height: CGFloat.infinity,
@@ -125,7 +125,7 @@ extension _ProposedSize3DTests {
             height: nil,
             depth: nil
         ),
-
+        
         Input_unspecifyingInfiniteDimensions(
             width: -CGFloat.infinity,
             height: 50,
@@ -136,7 +136,7 @@ extension _ProposedSize3DTests {
             depth: nil
         )
     ]
-
+    
     @Test(arguments: Self.unspecifyingInfiniteDimensions_expectations)
     func test_unspecifyingInfiniteDimensions(
         input: Input_unspecifyingInfiniteDimensions,
@@ -147,43 +147,43 @@ extension _ProposedSize3DTests {
             height: input.height,
             depth: input.depth
         ).unspecifyingInfiniteDimensions()
-
+        
         if let expectedWidth = output.width {
             #expect(impl.width?.bitPattern == expectedWidth.bitPattern)
         } else {
             #expect(impl.width == nil)
         }
-
+        
         if let expectedHeight = output.height {
             #expect(impl.height?.bitPattern == expectedHeight.bitPattern)
         } else {
             #expect(impl.height == nil)
         }
-
+        
         if let expectedDepth = output.depth {
             #expect(impl.depth?.bitPattern == expectedDepth.bitPattern)
         } else {
             #expect(impl.depth == nil)
         }
-
+        
         let original = _SwiftUICorePrivate::_ProposedSize3D(
             width: input.width,
             height: input.height,
             depth: input.depth
         ).unspecifyingInfiniteDimensions()
-
+        
         if let expectedWidth = output.width {
             #expect(original.width?.bitPattern == expectedWidth.bitPattern)
         } else {
             #expect(original.width == nil)
         }
-
+        
         if let expectedHeight = output.height {
             #expect(original.height?.bitPattern == expectedHeight.bitPattern)
         } else {
             #expect(original.height == nil)
         }
-
+        
         if let expectedDepth = output.depth {
             #expect(original.depth?.bitPattern == expectedDepth.bitPattern)
         } else {
@@ -198,16 +198,16 @@ extension _ProposedSize3DTests {
         let height: CGFloat?
         let depth: CGFloat?
     }
-
+    
     struct Output_unspecifyingZeroOrInfiniteDimensions {
         let width: CGFloat?
         let height: CGFloat?
         let depth: CGFloat?
     }
-
+    
     static let unspecifyingZeroOrInfiniteDimensions_expectations:
         [Input_unspecifyingZeroOrInfiniteDimensions: Output_unspecifyingZeroOrInfiniteDimensions] = [
-
+        
         Input_unspecifyingZeroOrInfiniteDimensions(
             width: 100,
             height: 200,
@@ -217,7 +217,7 @@ extension _ProposedSize3DTests {
             height: 200,
             depth: 300
         ),
-
+        
         Input_unspecifyingZeroOrInfiniteDimensions(
             width: 0,
             height: 200,
@@ -227,7 +227,7 @@ extension _ProposedSize3DTests {
             height: 200,
             depth: 300
         ),
-
+        
         Input_unspecifyingZeroOrInfiniteDimensions(
             width: 100,
             height: 0,
@@ -237,7 +237,7 @@ extension _ProposedSize3DTests {
             height: nil,
             depth: 300
         ),
-
+        
         Input_unspecifyingZeroOrInfiniteDimensions(
             width: 100,
             height: 200,
@@ -247,7 +247,7 @@ extension _ProposedSize3DTests {
             height: 200,
             depth: nil
         ),
-
+        
         Input_unspecifyingZeroOrInfiniteDimensions(
             width: CGFloat.infinity,
             height: 200,
@@ -257,7 +257,7 @@ extension _ProposedSize3DTests {
             height: 200,
             depth: 300
         ),
-
+        
         Input_unspecifyingZeroOrInfiniteDimensions(
             width: -CGFloat.infinity,
             height: 0,
@@ -267,7 +267,7 @@ extension _ProposedSize3DTests {
             height: nil,
             depth: 50
         ),
-
+        
         Input_unspecifyingZeroOrInfiniteDimensions(
             width: CGFloat.nan,
             height: CGFloat.infinity,
@@ -277,7 +277,7 @@ extension _ProposedSize3DTests {
             height: nil,
             depth: nil
         ),
-
+        
         Input_unspecifyingZeroOrInfiniteDimensions(
             width: 0,
             height: 0,
@@ -287,7 +287,7 @@ extension _ProposedSize3DTests {
             height: nil,
             depth: nil
         ),
-
+        
         Input_unspecifyingZeroOrInfiniteDimensions(
             width: nil,
             height: nil,
@@ -297,7 +297,7 @@ extension _ProposedSize3DTests {
             height: nil,
             depth: nil
         ),
-
+        
         Input_unspecifyingZeroOrInfiniteDimensions(
             width: nil,
             height: 0,
@@ -317,7 +317,7 @@ extension _ProposedSize3DTests {
             height: 200,
             depth: 300
         ),
-
+        
         Input_unspecifyingZeroOrInfiniteDimensions(
             width: -100,
             height: -200,
@@ -327,7 +327,7 @@ extension _ProposedSize3DTests {
             height: -200,
             depth: -300
         ),
-
+        
         Input_unspecifyingZeroOrInfiniteDimensions(
             width: -1,
             height: 0,
@@ -337,7 +337,7 @@ extension _ProposedSize3DTests {
             height: nil,
             depth: 50
         ),
-
+        
         Input_unspecifyingZeroOrInfiniteDimensions(
             width: 0,
             height: -1,
@@ -347,7 +347,7 @@ extension _ProposedSize3DTests {
             height: -1,
             depth: nil
         ),
-
+        
         Input_unspecifyingZeroOrInfiniteDimensions(
             width: -CGFloat.infinity,
             height: -10,
@@ -357,7 +357,7 @@ extension _ProposedSize3DTests {
             height: -10,
             depth: nil
         ),
-
+        
         Input_unspecifyingZeroOrInfiniteDimensions(
             width: CGFloat.nan,
             height: -5,
@@ -368,7 +368,7 @@ extension _ProposedSize3DTests {
             depth: nil
         )
     ]
-
+    
     @Test(arguments: Self.unspecifyingZeroOrInfiniteDimensions_expectations)
     func test_unspecifyingZeroOrInfiniteDimensions(
         input: Input_unspecifyingZeroOrInfiniteDimensions,
@@ -379,43 +379,43 @@ extension _ProposedSize3DTests {
             height: input.height,
             depth: input.depth
         ).unspecifyingZeroOrInfiniteDimensions()
-
+        
         if let expectedWidth = output.width {
             #expect(impl.width?.bitPattern == expectedWidth.bitPattern)
         } else {
             #expect(impl.width == nil)
         }
-
+        
         if let expectedHeight = output.height {
             #expect(impl.height?.bitPattern == expectedHeight.bitPattern)
         } else {
             #expect(impl.height == nil)
         }
-
+        
         if let expectedDepth = output.depth {
             #expect(impl.depth?.bitPattern == expectedDepth.bitPattern)
         } else {
             #expect(impl.depth == nil)
         }
-
+        
         let original = _SwiftUICorePrivate::_ProposedSize3D(
             width: input.width,
             height: input.height,
             depth: input.depth
         ).unspecifyingZeroOrInfiniteDimensions()
-
+        
         if let expectedWidth = output.width {
             #expect(original.width?.bitPattern == expectedWidth.bitPattern)
         } else {
             #expect(original.width == nil)
         }
-
+        
         if let expectedHeight = output.height {
             #expect(original.height?.bitPattern == expectedHeight.bitPattern)
         } else {
             #expect(original.height == nil)
         }
-
+        
         if let expectedDepth = output.depth {
             #expect(original.depth?.bitPattern == expectedDepth.bitPattern)
         } else {
@@ -430,14 +430,14 @@ extension _ProposedSize3DTests {
         let height: CGFloat?
         let depth: CGFloat?
     }
-
+    
     struct Output_fixingUnspecifiedDimensions {
         let result: Size3D
     }
-
+    
     static let fixingUnspecifiedDimensions_expectations:
         [Input_fixingUnspecifiedDimensions: Output_fixingUnspecifiedDimensions] = [
-
+        
         Input_fixingUnspecifiedDimensions(
             width: 1,
             height: 2,
@@ -445,7 +445,7 @@ extension _ProposedSize3DTests {
         ): Output_fixingUnspecifiedDimensions(
             result: Size3D(width: 1, height: 2, depth: 3)
         ),
-
+        
         Input_fixingUnspecifiedDimensions(
             width: nil,
             height: 2,
@@ -453,7 +453,7 @@ extension _ProposedSize3DTests {
         ): Output_fixingUnspecifiedDimensions(
             result: Size3D(width: 10, height: 2, depth: 3)
         ),
-
+        
         Input_fixingUnspecifiedDimensions(
             width: 1,
             height: nil,
@@ -461,7 +461,7 @@ extension _ProposedSize3DTests {
         ): Output_fixingUnspecifiedDimensions(
             result: Size3D(width: 1, height: 10, depth: 3)
         ),
-
+        
         Input_fixingUnspecifiedDimensions(
             width: 1,
             height: 2,
@@ -469,7 +469,7 @@ extension _ProposedSize3DTests {
         ): Output_fixingUnspecifiedDimensions(
             result: Size3D(width: 1, height: 2, depth: 0)
         ),
-
+        
         Input_fixingUnspecifiedDimensions(
             width: nil,
             height: nil,
@@ -477,7 +477,7 @@ extension _ProposedSize3DTests {
         ): Output_fixingUnspecifiedDimensions(
             result: Size3D(width: 10, height: 10, depth: 0)
         ),
-
+        
         Input_fixingUnspecifiedDimensions(
             width: CGFloat.nan,
             height: CGFloat.infinity,
@@ -485,7 +485,7 @@ extension _ProposedSize3DTests {
         ): Output_fixingUnspecifiedDimensions(
             result: Size3D(width: CGFloat.nan, height: CGFloat.infinity, depth: -CGFloat.infinity)
         ),
-
+        
         Input_fixingUnspecifiedDimensions(
             width: 0,
             height: nil,
@@ -493,7 +493,7 @@ extension _ProposedSize3DTests {
         ): Output_fixingUnspecifiedDimensions(
             result: Size3D(width: 0, height: 10, depth: 0)
         ),
-
+        
         Input_fixingUnspecifiedDimensions(
             width: -1,
             height: nil,
@@ -502,7 +502,7 @@ extension _ProposedSize3DTests {
             result: Size3D(width: -1, height: 10, depth: 0)
         )
     ]
-
+    
     @Test(arguments: Self.fixingUnspecifiedDimensions_expectations)
     func test_fixingUnspecifiedDimensions(
         input: Input_fixingUnspecifiedDimensions,
@@ -513,17 +513,17 @@ extension _ProposedSize3DTests {
             height: input.height,
             depth: input.depth
         ).fixingUnspecifiedDimensions()
-
+        
         #expect(impl.width.bitPattern == output.result.width.bitPattern)
         #expect(impl.height.bitPattern == output.result.height.bitPattern)
         #expect(impl.depth.bitPattern == output.result.depth.bitPattern)
-
+        
         let original = _SwiftUICorePrivate::_ProposedSize3D(
             width: input.width,
             height: input.height,
             depth: input.depth
         ).fixingUnspecifiedDimensions()
-
+        
         #expect(original.width.bitPattern == output.result.width.bitPattern)
         #expect(original.height.bitPattern == output.result.height.bitPattern)
         #expect(original.depth.bitPattern == output.result.depth.bitPattern)

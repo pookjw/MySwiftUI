@@ -577,12 +577,12 @@ struct ViewLayoutEngine<L : Layout>: LayoutEngine {
             if let value = width, value.isInfinite {
                 width = 1_000_000_000
             }
-
+            
             var height = size.height
             if let value = height, value.isInfinite {
                 height = 1_000_000_000
             }
-
+            
             let viewSize = ViewSize(
                 CGSize(width: width ?? 10, height: height ?? 10),
                 proposal: _ProposedSize(width: width, height: height)

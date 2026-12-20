@@ -10,7 +10,7 @@ struct UITraitBridgedEnvironmentResolver : BridgedEnvironmentResolver {
         let casted = key as! (any _UIKitShims::UITraitBridgedEnvironmentKey.Type)
         return environment.getBridgedValue(for: casted) as! T.Value
     }
-
+    
     static func write<T : EnvironmentKey>(for key: T.Type, to environment: inout EnvironmentValues, value: T.Value) {
         let casted = key as! (any _UIKitShims::UITraitBridgedEnvironmentKey.Type)
         
@@ -35,7 +35,7 @@ extension EnvironmentValues {
             self.setBridgedValue(value: newValue, for: key)
         }
     }
-
+    
     fileprivate func getBridgedValue<T : _UIKitShims::UITraitBridgedEnvironmentKey>(for key: T.Type) -> T.Value {
         return self.valueWithSecondaryLookup(UITraitBridgedEnvironmentPropertyKeyLookup<T>.self)
     }

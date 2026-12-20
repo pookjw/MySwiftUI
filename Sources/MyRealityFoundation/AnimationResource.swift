@@ -6,7 +6,7 @@ internal import CoreRE
     deinit {
         assertUnimplemented()
     }
-
+    
     private let coreAsset: OpaquePointer
     
     init(_ coreAsset: OpaquePointer, name: String?) {

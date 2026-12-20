@@ -297,7 +297,7 @@ fileprivate struct PlaceholderInfo : StatefulRule, ObservedAttribute {
                     // sp + 0x100
                     let _ = copy_1
                     copy_2.base[ViewListShouldParentToPlaceholderSubgraph.self] = true
-
+                    
                     // <+260>
                     copy_2.copyCaches()
                     copy_2.transform = unsafe info.pointee.inputs.transform
@@ -307,7 +307,7 @@ fileprivate struct PlaceholderInfo : StatefulRule, ObservedAttribute {
                     unsafe copy_2.base.merge(info.pointee.inputs.base, ignoringPhase: true)
                     copy_2.base.phase = unsafe info.pointee.lastPhase!
                     unsafe copy_2.base.mergedInputs.insert(info.pointee.inputs.base.phase.identifier)
-
+                    
                     return transform(copy_2)
                 }
                 

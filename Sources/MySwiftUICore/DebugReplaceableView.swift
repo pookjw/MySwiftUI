@@ -41,19 +41,19 @@ public struct DebugReplaceableView : PrimitiveView {
 extension DebugReplaceableView : DynamicView {
     typealias Metadata = Void
     typealias ID = UniqueID
-
+    
     nonisolated static var canTransition: Bool {
         assertUnimplemented()
     }
-
+    
     nonisolated func childInfo(metadata: Void) -> (Any.Type, UniqueID?) {
         assertUnimplemented()
     }
-
+    
     nonisolated func makeChildView(metadata: Void, view: Attribute<DebugReplaceableView>, inputs: _ViewInputs) -> _ViewOutputs {
         assertUnimplemented()
     }
-
+    
     nonisolated func makeChildViewList(metadata: Void, view: Attribute<DebugReplaceableView>, inputs: _ViewListInputs) -> _ViewListOutputs {
         assertUnimplemented()
     }

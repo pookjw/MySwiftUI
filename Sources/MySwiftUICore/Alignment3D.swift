@@ -30,11 +30,11 @@
         self.base = Alignment(horizontal: horizontal, vertical: vertical)
         self.depth = depth
     }
-
+    
     package init(horizontal: HorizontalAlignment, vertical: VerticalAlignment) {
         assertUnimplemented()
     }
-
+    
     package init(_ alignment: Alignment, depth: DepthAlignment) {
         assertUnimplemented()
     }

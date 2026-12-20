@@ -257,7 +257,7 @@ extension Text : View {
         
         return outputs
     }
-
+    
     nonisolated public static func _makeViewList(view: _GraphValue<Text>, inputs: _ViewListInputs) -> _ViewListOutputs {
         if inputs[RequestedLeafContentType.self] {
             // <+68>
@@ -271,7 +271,7 @@ extension Text : View {
             return _ViewListOutputs.unaryViewList(view: view, inputs: inputs)
         }
     }
-
+    
     nonisolated public static func _viewListCount(inputs: _ViewListCountInputs) -> Int? {
         return 1
     }
@@ -650,7 +650,7 @@ extension Text {
             self.nsUnderlineStyleValue = _nsUnderlineStyleForTextEditing.rawValue
             self.color = nil
         }
-
+        
         public struct Pattern : Sendable {
             fileprivate let nsUnderlineStyle: NSUnderlineStyle
             
@@ -660,7 +660,7 @@ extension Text {
             public static let dashDot = Text.LineStyle.Pattern(nsUnderlineStyle: [.patternDashDot])
             public static let dashDotDot = Text.LineStyle.Pattern(nsUnderlineStyle: [.patternDashDotDot])
         }
-
+        
         public static let single = Text.LineStyle(
             pattern: Text.LineStyle.Pattern(nsUnderlineStyle: .single),
             color: nil

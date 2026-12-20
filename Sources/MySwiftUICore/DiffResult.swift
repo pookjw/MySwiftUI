@@ -12,7 +12,7 @@ struct DiffResult : Hashable {
             assertUnimplemented()
         }
     }
-
+    
     var moves: [Move] {
         get {
             assertUnimplemented()
@@ -24,7 +24,7 @@ struct DiffResult : Hashable {
             assertUnimplemented()
         }
     }
-
+    
     var inserts: IndexSet {
         get {
             assertUnimplemented()
@@ -36,19 +36,19 @@ struct DiffResult : Hashable {
             assertUnimplemented()
         }
     }
-
+    
     var isEmpty: Bool {
         get {
             assertUnimplemented()
         }
     }
-
+    
     var hashValue: Int {
         get {
             assertUnimplemented()
         }
     }
-
+    
     struct Move: Hashable {
         var remove: Int {
             get {
@@ -61,7 +61,7 @@ struct DiffResult : Hashable {
                 assertUnimplemented()
             }
         }
-
+        
         var insert: Int {
             get {
                 assertUnimplemented()
@@ -73,42 +73,42 @@ struct DiffResult : Hashable {
                 assertUnimplemented()
             }
         }
-
+        
         var hashValue: Int {
             get {
                 assertUnimplemented()
             }
         }
-
+        
         init(remove: Int, insert: Int) {
             assertUnimplemented()
         }
-
+        
         static func == (lhs: Move, rhs: Move) -> Bool {
             assertUnimplemented()
         }
-
+        
         func hash(into hasher: inout Hasher) {
             assertUnimplemented()
         }
     }
-
+    
     init(removes: IndexSet = [], moves: [Move] = [], inserts: IndexSet = []) {
         assertUnimplemented()
     }
-
+    
     static func == (lhs: DiffResult, rhs: DiffResult) -> Bool {
         assertUnimplemented()
     }
-
+    
     func hash(into hasher: inout Hasher) {
         assertUnimplemented()
     }
-
+    
     static func translateMovesToArraySemantics(sortedRemovals: [Int], moves: [Move], sortedInsertions: [Int]) -> [Move] {
         assertUnimplemented()
     }
-
+    
     func movesTranslatedToArraySemantics() -> [Move] {
         assertUnimplemented()
     }

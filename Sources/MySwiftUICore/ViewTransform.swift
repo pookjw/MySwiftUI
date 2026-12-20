@@ -26,7 +26,7 @@ package import Spatial
         guard lhsHead.depth == rhsHead.depth else {
             return false
         }
-
+        
         while true {
             if lhsHead === rhsHead {
                 return true

@@ -53,7 +53,7 @@ extension _ZStackLayout : @preconcurrency Layout3D {
             stackOrientationIsDepth: ZStackLayout.EnableDepthAwareSpacers.isEnabled
         )
     }
-
+    
     func depthThatFits(proposal: _ProposedSize3D, subviews: LayoutSubviews3D, cache: inout Void) -> CGFloat {
         let layout = ZStackLayout3D(alignment: self.alignment, spacing: nil)
         return layout.depthThatFits(proposal: proposal, subviews: subviews, cache: &cache)
@@ -137,7 +137,7 @@ package protocol ZStackParameterSmuggler {
 
 struct EnableZStackTrueDepthLayout : UserDefaultKeyedFeature, ViewInputFlag {
     init() {}
-
+    
     static var defaultFeatureValue: Bool {
         assertUnimplemented()
     }
@@ -899,7 +899,7 @@ extension ZStackLayout3D : Layout3D {
     
     func placeSubviewDepths(in rect: Rect3D, proposal: _ProposedSize3D, subviews: LayoutSubviews3D, cache: inout ()) {
         let depths = self.childDepths(in: proposal, children: subviews)
-
+        
         for (subview, geometry) in zip(subviews, depths.unknown1) {
             subview.placeDepth(in: geometry)
         }

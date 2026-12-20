@@ -15,7 +15,7 @@ extension ScrollTargetRole {
         static var defaultValue: [ScrollTargetRole.Role : [any ScrollableCollection]] {
             assertUnimplemented()
         }
-
+        
         static func reduce(value: inout [ScrollTargetRole.Role : [any ScrollableCollection]], nextValue: () -> [ScrollTargetRole.Role : [any ScrollableCollection]]) {
             assertUnimplemented()
         }

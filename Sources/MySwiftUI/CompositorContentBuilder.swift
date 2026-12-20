@@ -9,11 +9,11 @@ internal import MySwiftUICore
     public struct Content<C> where C: CompositorContent {
         // TODO
     }
-
+    
     @_alwaysEmitIntoClient public static func buildBlock<C>(_ content: C) -> C where C: CompositorContent {
         return content
     }
-
+    
     @_alwaysEmitIntoClient public static func buildExpression<C>(_ content: C) -> C where C: CompositorContent {
         return content
     }
@@ -29,7 +29,7 @@ extension CompositorContentBuilder.Content: CompositorContent {
     @available(tvOS, unavailable)
     @available(watchOS, unavailable)
     public typealias Body = Never
-
+    
     @available(visionOS 26.0, macOS 26.0, *)
     @available(iOS, unavailable)
     @available(tvOS, unavailable)
@@ -63,26 +63,26 @@ extension CompositorContentBuilder {
     @_alwaysEmitIntoClient public static func buildEither<F>(first: _LimitedAvailabilityCompositorContent) -> _ConditionalContent<_LimitedAvailabilityCompositorContent, F> where F: CompositorContent {
         .init(storage: .trueContent(first))
     }
-
+    
     @_alwaysEmitIntoClient public static func buildEither<F>(first: _ConditionalContent<_LimitedAvailabilityCompositorContent, _LimitedAvailabilityCompositorContent>) -> _ConditionalContent<_LimitedAvailabilityCompositorContent, F> where F: CompositorContent {
         .init(storage: .trueContent(
             _LimitedAvailabilityCompositorContent(first)))
     }
-
+    
     @_alwaysEmitIntoClient public static func buildEither<F>(second: F) -> _ConditionalContent<_LimitedAvailabilityCompositorContent, F> where F: CompositorContent {
         .init(storage: .falseContent(second))
     }
-
+    
     @available(*, unavailable, message: "conditional branching in a CompositorContentBuilder can only be used with #available clauses")
     public static func buildEither<T, F>(first: T) -> _ConditionalContent<T, F> where T: CompositorContent, F: CompositorContent {
         fatalError()
     }
-
+    
     @available(*, unavailable, message: "conditional branching in a CompositorContentBuilder can only be used with #available clauses")
     public static func buildEither<T, F>(second: F) -> _ConditionalContent<T, F> where T: CompositorContent, F: CompositorContent {
         fatalError()
     }
-
+    
     @_alwaysEmitIntoClient public static func buildLimitedAvailability(_ content: some CompositorContent) -> _LimitedAvailabilityCompositorContent {
         return _LimitedAvailabilityCompositorContent(content)
     }
@@ -102,35 +102,35 @@ extension CompositorContentBuilder.Content: PrimitiveImmersiveSpaceContent {
     func _makeView() -> AnyView {
         assertUnimplemented()
     }
-
+    
     static func _hasCompositorContent() -> Bool {
         assertUnimplemented()
     }
-
+    
     func _makePrimitiveCompositorContent() -> PrimitiveCompositorContent? {
         assertUnimplemented()
     }
-
+    
     static func _makeSceneSessionRole() -> UISceneSession.Role {
         fatalError("Use the instance functions instead.")
     }
-
+    
     static func _makeSceneWindowType() -> UIWindow.Type {
         fatalError("Use the instance functions instead.")
     }
-
+    
     static func _makeSupportedImmersionStyles() -> [ImmersionStyle] {
         fatalError("Use the instance functions instead.")
     }
-
+    
     func _makeSupportedImmersionStyles() -> [ImmersionStyle] {
         assertUnimplemented()
     }
-
+    
     func _makeSceneSessionRole() -> UISceneSession.Role {
         assertUnimplemented()
     }
-
+    
     func _makeSceneWindowType() -> UIWindow.Type {
         assertUnimplemented()
     }
@@ -142,15 +142,15 @@ extension CompositorContentBuilder.Content: PrimitiveImmersiveSpaceContent {
 @available(watchOS, unavailable)
 public struct AnyCompositorContent: CompositorContent, PrimitiveCompositorContent {
     // TODO
-
+    
     public init<T>(_ content: T) where T: CompositorContent {
         assertUnimplemented()
     }
-
+    
     @_alwaysEmitIntoClient public init<T>(erasing: T) where T: CompositorContent {
         self.init(erasing)
     }
-
+    
     nonisolated public var _viewRepresentation: AnyView {
         get {
             assertUnimplemented()
@@ -164,7 +164,7 @@ public struct AnyCompositorContent: CompositorContent, PrimitiveCompositorConten
     nonisolated static func _determineSceneWindowType() -> UIWindow.Type {
         fatalError("Type eraser AnyCompositorContent does not support determining content information statically.")
     }
-
+    
     nonisolated static func _determineSceneSessionRole() -> UISceneSession.Role {
         fatalError("Type eraser AnyCompositorContent does not support determining content information statically.")
     }
@@ -176,13 +176,13 @@ public struct AnyCompositorContent: CompositorContent, PrimitiveCompositorConten
     nonisolated func _makeSceneSessionRole() -> UISceneSession.Role {
         assertUnimplemented()
     }
-
+    
     @available(visionOS 26.0, macOS 26.0, *)
     @available(iOS, unavailable)
     @available(tvOS, unavailable)
     @available(watchOS, unavailable)
     public typealias Body = Never
-
+    
     @available(visionOS 26.0, macOS 26.0, *)
     @available(iOS, unavailable)
     @available(tvOS, unavailable)
@@ -204,15 +204,15 @@ internal class AnyCompositorContentStorageBase {
             fatalError()
         }
     }
-
+    
     fileprivate func _makeSupportedImmersionStyles() -> [any ImmersionStyle] {
         fatalError()
     }
-
+    
     fileprivate func _makeSceneWindowType() -> UIWindow.Type {
         fatalError()
     }
-
+    
     fileprivate func _makeSceneSessionRole() -> UISceneSession.Role {
         fatalError()
     }
@@ -236,18 +236,18 @@ fileprivate class AnyCompositorContentStorage<C>: AnyCompositorContentStorageBas
 public struct _LimitedAvailabilityCompositorContent: CompositorContent {
     @usableFromInline
     internal var storage: AnyCompositorContent
-
+    
     @usableFromInline
     internal nonisolated init<C>(_ content: C) where C: CompositorContent {
         assertUnimplemented()
     }
-
+    
     @MainActor public var body: some CompositorContent {
         get {
             assertUnimplemented()
         }
     }
-
+    
     @available(visionOS 26.0, macOS 26.0, *)
     @available(iOS, unavailable)
     @available(tvOS, unavailable)
@@ -267,7 +267,7 @@ extension _ConditionalContent: CompositorContent, PrimitiveCompositorContent whe
     internal init(storage: _ConditionalContent<TrueContent, FalseContent>.Storage) {
         assertUnimplemented()
     }
-
+    
     nonisolated public var _viewRepresentation: _ConditionalContent<TrueContent._ViewRepresentation, FalseContent._ViewRepresentation> {
         get {
             assertUnimplemented()
@@ -293,13 +293,13 @@ extension _ConditionalContent: CompositorContent, PrimitiveCompositorContent whe
     nonisolated static func _determineSceneWindowType() -> UIWindow.Type {
         assertUnimplemented()
     }
-
+    
     @available(visionOS 26.0, macOS 26.0, *)
     @available(iOS, unavailable, introduced: 13.0)
     @available(tvOS, unavailable, introduced: 13.0)
     @available(watchOS, unavailable, introduced: 6.0)
     public typealias Body = Never
-
+    
     @available(visionOS 26.0, macOS 26.0, *)
     @available(iOS, unavailable, introduced: 13.0)
     @available(tvOS, unavailable, introduced: 13.0)
@@ -326,15 +326,15 @@ extension CompositorContent {
     nonisolated func _determinePrimitiveCompositorContent() -> PrimitiveCompositorContent {
         assertUnimplemented()
     }
-
+    
     nonisolated func _determineSupportedImmersionStyles() -> [any ImmersionStyle] {
         assertUnimplemented()
     }
-
+    
     nonisolated func _determineSceneWindowType() -> UIWindow.Type {
         assertUnimplemented()
     }
-
+    
     nonisolated func _determineSceneSessionRole() -> UISceneSession.Role {
         assertUnimplemented()
     }

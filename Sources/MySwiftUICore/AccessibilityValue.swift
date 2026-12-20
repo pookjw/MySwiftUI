@@ -90,7 +90,7 @@ extension AccessibilityValue where Self.PlatformValue : CustomStringConvertible 
 
 extension Bool : AccessibilityValue {
     typealias PlatformValue = Bool
-
+    
     static var type: AnyAccessibilityValueType {
         assertUnimplemented()
     }
@@ -106,7 +106,7 @@ extension Bool : AccessibilityValue {
 
 extension Int : AccessibilityValue {
     typealias PlatformValue = Int
-
+    
     static var type: AnyAccessibilityValueType {
         assertUnimplemented()
     }
@@ -122,7 +122,7 @@ extension Int : AccessibilityValue {
 
 extension Double : AccessibilityValue {
     typealias PlatformValue = Double
-
+    
     static var type: AnyAccessibilityValueType {
         assertUnimplemented()
     }
@@ -138,7 +138,7 @@ extension Double : AccessibilityValue {
 
 extension String : AccessibilityValue {
     typealias PlatformValue = String
-
+    
     static var type: AnyAccessibilityValueType {
         assertUnimplemented()
     }

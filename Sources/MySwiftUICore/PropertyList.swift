@@ -495,7 +495,7 @@ extension PropertyList {
                 } else {
                     data.plistID = .invalid
                 }
-
+                
             }
         }
         
@@ -510,7 +510,7 @@ extension PropertyList {
                     data.unrecordedDependencies = true
                     return T.value(in: other)
                 }
-
+                
                 if let value = data.derivedValues[ObjectIdentifier(T.self)] {
                     return value.unwrap()
                 } else {
@@ -538,7 +538,7 @@ extension PropertyList {
         fileprivate let skipCount: UInt32 // 0x34
         fileprivate let skipFilter: BloomFilter // 0x38
         final let id = UniqueID() // 0x40
-
+        
         deinit {
             var after: PropertyList.Element? = self
             
@@ -781,7 +781,7 @@ fileprivate func compareLists(_ source: Unmanaged<PropertyList.Element>, _ again
     } else if unsafe against.takeUnretainedValue().before != nil {
         return false
     }
-
+    
     if let after = unsafe source.takeUnretainedValue().after {
         guard let otherAfter = unsafe against.takeUnretainedValue().after else {
             return false
@@ -790,7 +790,7 @@ fileprivate func compareLists(_ source: Unmanaged<PropertyList.Element>, _ again
     } else if unsafe against.takeUnretainedValue().after != nil {
         return false
     }
-
+    
     return true
 }
 

@@ -66,7 +66,7 @@ final class UIKitResponderGestureRecognizer : UIKitGestureRecognizer {
         
         super.didAttach(to: bridge)
     }
-
+    
     override var name: String? {
         get {
             assertUnimplemented()
@@ -91,19 +91,19 @@ final class UIKitResponderGestureRecognizer : UIKitGestureRecognizer {
     @objc func buttonMaskRequired() -> UIEvent.ButtonMask {
         assertUnimplemented()
     }
-
+    
     override func canBePrevented(by preventingGestureRecognizer: UIGestureRecognizer) -> Bool {
         assertUnimplemented()
     }
-
+    
     override func canPrevent(_ preventedGestureRecognizer: UIGestureRecognizer) -> Bool {
         assertUnimplemented()
     }
-
+    
     override func shouldRequireFailure(of otherGestureRecognizer: UIGestureRecognizer) -> Bool {
         assertUnimplemented()
     }
-
+    
     override func shouldBeRequiredToFail(by otherGestureRecognizer: UIGestureRecognizer) -> Bool {
         assertUnimplemented()
     }
@@ -111,7 +111,7 @@ final class UIKitResponderGestureRecognizer : UIKitGestureRecognizer {
     override func _canBeCancelled(by otherGestureRecognizer: UIGestureRecognizer) -> Bool {
         assertUnimplemented()
     }
-
+    
     override func isKind(of aClass: AnyClass) -> Bool {
         assertUnimplemented()
     }

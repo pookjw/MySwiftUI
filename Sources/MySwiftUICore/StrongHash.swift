@@ -71,11 +71,11 @@ package struct StrongHash : Hashable, StronglyHashableByBitPattern, Decodable, E
         try container.encode(words.3)
         try container.encode(words.4)
     }
-
+    
     package func encode(to encoder: inout ProtobufEncoder) {
         assertUnimplemented()
     }
-
+    
     package init(from decoder: inout ProtobufDecoder) throws {
         assertUnimplemented()
     }

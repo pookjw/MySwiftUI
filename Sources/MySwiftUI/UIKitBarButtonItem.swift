@@ -6,19 +6,19 @@ private import _UIKitShims
 
 final class UIKitBarButtonItem : UIBarButtonItem {
     // TODO
-
+    
     override class func _isFromMySwiftUI() -> Bool {
         assertUnimplemented()
     }
-
+    
     override init() {
         assertUnimplemented()
     }
-
+    
     required init?(coder: NSCoder) {
         assertUnimplemented()
     }
-
+    
     override var accessibilityIdentifier: String? {
         get {
             assertUnimplemented()
@@ -27,7 +27,7 @@ final class UIKitBarButtonItem : UIBarButtonItem {
             assertUnimplemented()
         }
     }
-
+    
     override var accessibilityLabel: String? {
         get {
             assertUnimplemented()
@@ -36,7 +36,7 @@ final class UIKitBarButtonItem : UIBarButtonItem {
             assertUnimplemented()
         }
     }
-
+    
     override var accessibilityHint: String? {
         get {
             assertUnimplemented()
@@ -45,7 +45,7 @@ final class UIKitBarButtonItem : UIBarButtonItem {
             assertUnimplemented()
         }
     }
-
+    
     override var accessibilityValue: String? {
         get {
             assertUnimplemented()
@@ -54,7 +54,7 @@ final class UIKitBarButtonItem : UIBarButtonItem {
             assertUnimplemented()
         }
     }
-
+    
     override var accessibilityTraits: UIAccessibilityTraits {
         get {
             assertUnimplemented()
@@ -63,7 +63,7 @@ final class UIKitBarButtonItem : UIBarButtonItem {
             assertUnimplemented()
         }
     }
-
+    
     override var accessibilityCustomActions: [UIAccessibilityCustomAction]? {
         get {
             assertUnimplemented()

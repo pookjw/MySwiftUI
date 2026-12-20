@@ -383,7 +383,7 @@ final class CollapsibleTextModifier : AnyTextModifier {
     override func isStyled(options: Text.ResolveOptions) -> Bool {
         return false
     }
-
+    
     override func modify(style: inout Text.Style, environment: EnvironmentValues) {
         // noop
     }

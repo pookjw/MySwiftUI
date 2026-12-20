@@ -12,7 +12,7 @@ extension View {
     ) -> some View {
         return modifier(_TaskModifier(priority: priority, action: action))
     }
-
+    
     @usableFromInline
     @_disfavoredOverload
     nonisolated internal func task<T>(
@@ -22,7 +22,7 @@ extension View {
     ) -> some View where T : Equatable {
         return modifier(_TaskValueModifier(value: value, priority: priority, action: action))
     }
-
+    
     @_alwaysEmitIntoClient
     nonisolated public func task(
         name: String? = nil,
@@ -39,10 +39,10 @@ extension View {
                 action: action
             ))
         }
-
+        
         return modifier(_TaskModifier(priority: priority, action: action))
     }
-
+    
     @available(iOS 26.4, macOS 26.4, tvOS 26.4, watchOS 26.4, visionOS 26.4, *)
     nonisolated public func task(
         name: String? = nil,
@@ -59,7 +59,7 @@ extension View {
             action: action
         ))
     }
-
+    
     @_alwaysEmitIntoClient
     nonisolated public func task<T>(
         id: T,
@@ -78,7 +78,7 @@ extension View {
                 action: action
             ))
         }
-
+        
         return modifier(
             _TaskValueModifier(
                 value: id,
@@ -87,7 +87,7 @@ extension View {
             )
         )
     }
-
+    
     @available(iOS 26.4, macOS 26.4, tvOS 26.4, watchOS 26.4, visionOS 26.4, *)
     nonisolated public func task<T>(
         id: T,
@@ -112,7 +112,7 @@ extension View {
 @frozen public struct _TaskModifier : ViewModifier {
     nonisolated public var action: @Sendable () async -> Void
     public var priority: TaskPriority
-
+    
     @inlinable public init(
         priority: TaskPriority,
         action: @escaping @Sendable () async -> Void
@@ -120,7 +120,7 @@ extension View {
         self.priority = priority
         self.action = action
     }
-
+    
     nonisolated public static func _makeView(
         modifier: _GraphValue<_TaskModifier>,
         inputs: _ViewInputs,
@@ -128,7 +128,7 @@ extension View {
     ) -> _ViewOutputs {
         assertUnimplemented()
     }
-
+    
     nonisolated public static func _makeViewList(
         modifier: _GraphValue<_TaskModifier>,
         inputs: _ViewListInputs,
@@ -136,14 +136,14 @@ extension View {
     ) -> _ViewListOutputs {
         assertUnimplemented()
     }
-
+    
     nonisolated public static func _viewListCount(
         inputs: _ViewListCountInputs,
         body: (_ViewListCountInputs) -> Int?
     ) -> Int? {
         assertUnimplemented()
     }
-
+    
     @available(iOS 15.0, tvOS 15.0, watchOS 8.0, macOS 12.0, *)
     public typealias Body = Never
 }
@@ -172,7 +172,7 @@ public struct _TaskModifier2 : ViewModifier {
         self.priority = priority
         self.action = action
     }
-
+    
     nonisolated public static func _makeView(
         modifier: _GraphValue<_TaskModifier2>,
         inputs: _ViewInputs,
@@ -183,7 +183,7 @@ public struct _TaskModifier2 : ViewModifier {
         let graphValue = _GraphValue(attribute)
         return _TaskModifier2.InnerModifier.makeDebuggableView(modifier: graphValue, inputs: inputs, body: body)
     }
-
+    
     nonisolated public static func _makeViewList(
         modifier: _GraphValue<_TaskModifier2>,
         inputs: _ViewListInputs,
@@ -195,14 +195,14 @@ public struct _TaskModifier2 : ViewModifier {
         let graphValue = _GraphValue(attribute)
         return _TaskModifier2.InnerModifier.makeDebuggableViewList(modifier: graphValue, inputs: inputs, body: body)
     }
-
+    
     nonisolated public static func _viewListCount(
         inputs: _ViewListCountInputs,
         body: (_ViewListCountInputs) -> Int?
     ) -> Int? {
         return InnerModifier._viewListCount(inputs: inputs, body: body)
     }
-
+    
     @available(iOS 26.4, tvOS 26.4, watchOS 26.4, visionOS 26.4, macOS 26.4, *)
     public typealias Body = Never
 }
@@ -216,7 +216,7 @@ extension _TaskModifier2 : Sendable {
     nonisolated public var action: @Sendable () async -> Void
     public var priority: TaskPriority
     @safe public nonisolated(unsafe) var value: Value
-
+    
     @inlinable public nonisolated init(
         value: Value,
         priority: TaskPriority,
@@ -226,7 +226,7 @@ extension _TaskModifier2 : Sendable {
         self.priority = priority
         self.value = value
     }
-
+    
     nonisolated public static func _makeView(
         modifier: _GraphValue<_TaskValueModifier<Value>>,
         inputs: _ViewInputs,
@@ -234,7 +234,7 @@ extension _TaskModifier2 : Sendable {
     ) -> _ViewOutputs {
         assertUnimplemented()
     }
-
+    
     nonisolated public static func _makeViewList(
         modifier: _GraphValue<_TaskValueModifier<Value>>,
         inputs: _ViewListInputs,
@@ -242,14 +242,14 @@ extension _TaskModifier2 : Sendable {
     ) -> _ViewListOutputs {
         assertUnimplemented()
     }
-
+    
     nonisolated public static func _viewListCount(
         inputs: _ViewListCountInputs,
         body: (_ViewListCountInputs) -> Int?
     ) -> Int? {
         assertUnimplemented()
     }
-
+    
     @available(iOS 15.0, tvOS 15.0, watchOS 8.0, macOS 12.0, *)
     public typealias Body = Never
 }
@@ -282,7 +282,7 @@ public struct _TaskValueModifier2<ID> : ViewModifier where ID : Equatable {
         self.priority = priority
         self.action = action
     }
-
+    
     nonisolated public static func _makeView(
         modifier: _GraphValue<_TaskValueModifier2<ID>>,
         inputs: _ViewInputs,
@@ -292,7 +292,7 @@ public struct _TaskValueModifier2<ID> : ViewModifier where ID : Equatable {
         let graphValue = _GraphValue(child)
         return _TaskValueModifier2.InnerModifier.makeDebuggableView(modifier: graphValue, inputs: inputs, body: body)
     }
-
+    
     nonisolated public static func _makeViewList(
         modifier: _GraphValue<_TaskValueModifier2<ID>>,
         inputs: _ViewListInputs,
@@ -302,14 +302,14 @@ public struct _TaskValueModifier2<ID> : ViewModifier where ID : Equatable {
         let graphValue = _GraphValue(child)
         return _TaskValueModifier2.InnerModifier.makeDebuggableViewList(modifier: graphValue, inputs: inputs, body: body)
     }
-
+    
     nonisolated public static func _viewListCount(
         inputs: _ViewListCountInputs,
         body: (_ViewListCountInputs) -> Int?
     ) -> Int? {
         return InnerModifier._viewListCount(inputs: inputs, body: body)
     }
-
+    
     @available(iOS 26.4, tvOS 26.4, watchOS 26.4, visionOS 26.4, macOS 26.4, *)
     public typealias Body = Never
 }

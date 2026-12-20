@@ -302,7 +302,7 @@ package final class UIHostingViewBase : NSObject {
         } else {
             updateRemovedState(uiView: nil)
         }
-
+        
         windowSceneDidChange()
         windowDidChange()
         requestUpdateForFidelity()

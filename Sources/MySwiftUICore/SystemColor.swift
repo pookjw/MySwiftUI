@@ -150,7 +150,7 @@ enum SystemColorType : CodableSerializable, Hashable, ColorProvider, Codable {
     init(from decoder: any Decoder) throws {
         assertUnimplemented()
     }
-
+    
     func encode(to encoder: any Encoder) throws {
         assertUnimplemented()
     }

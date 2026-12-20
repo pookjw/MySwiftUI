@@ -46,7 +46,7 @@ extension UnitPoint {
             return UnitPoint(x: .infinity, y: .infinity)
         }
     }
-
+    
     package subscript(_ axis: Axis) -> CGFloat {
         get {
             assertUnimplemented()
@@ -55,7 +55,7 @@ extension UnitPoint {
             assertUnimplemented()
         }
     }
-
+    
     package init(_ l1: CGFloat, in first: Axis, by l2: CGFloat) {
         assertUnimplemented()
     }

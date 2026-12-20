@@ -621,7 +621,7 @@ struct DynamicViewListItem : DynamicContainerItem {
     var count: Int {
         return elements.base.count
     }
-
+    
     var needsTransitions: Bool {
         let traits = self.traits
         
@@ -632,20 +632,20 @@ struct DynamicViewListItem : DynamicContainerItem {
         let transition = traits.value(for: TransitionTraitKey.self, defaultValue: .opacity)
         return !transition.isIdentity
     }
-
+    
     var zIndex: Double {
         return self.traits.value(for: ZIndexTraitKey.self, defaultValue: 0)
     }
-
+    
     func matchesIdentity(of item: DynamicViewListItem) -> Bool {
         return self.list == item.list &&
         self.id == item.id
     }
-
+    
     var viewID: _ViewList_ID? {
         assertUnimplemented()
     }
-
+    
     private(set) var id: _ViewList_ID // 0x0
     private(set) var elements: _ViewList_SubgraphElements // 0x10
     private(set) var traits: ViewTraitCollection // 0x40

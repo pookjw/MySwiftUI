@@ -229,7 +229,7 @@ struct ConditionalTypeDescriptor<T : ConditionalProtocolDescriptor>: Sendable {
                 }
                 return _openExistential(x21, do: storageType)
             }
-
+            
             self.storage = .either(_openExistential(x23, do: storageType), f: first, t: second)
             self.count = first.count + second.count
         } else if unsafe (nominalDescriptor == optionalTypeDescriptor) {

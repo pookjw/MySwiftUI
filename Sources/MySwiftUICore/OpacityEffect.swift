@@ -129,7 +129,7 @@ extension _OpacityEffect : RendererEffect {
     nonisolated var scrapeableContent: ScrapeableContent.Content? {
         assertUnimplemented()
     }
-
+    
     nonisolated func effectValue(size: CGSize) -> DisplayList.Effect {
         return .opacity(Float(self.opacity))
     }
@@ -174,7 +174,7 @@ fileprivate final class OpacityViewResponder : DefaultLayoutViewResponder {
         self._opacity = 1
         super.init(inputs: inputs)
     }
-
+    
     override init(inputs: _ViewInputs, viewSubgraph: Subgraph) {
         assertUnimplemented()
     }

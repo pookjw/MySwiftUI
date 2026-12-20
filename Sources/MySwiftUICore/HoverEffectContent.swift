@@ -85,11 +85,11 @@ extension EmptyHoverEffectContent : Sendable {
 
 struct HoverEffectContentList : Equatable {
     private var item: Item?
-
+    
     init(item: Item?) {
         self.item = item
     }
-
+    
     static func == (lhs: HoverEffectContentList, rhs: HoverEffectContentList) -> Bool {
         assertUnimplemented()
     }
@@ -100,22 +100,22 @@ extension HoverEffectContentList {
         private var identity: _DisplayList_Identity
         private var version: DisplayList.Version
         private var value: Value
-
+        
         init(identity: _DisplayList_Identity, version: DisplayList.Version, value: Value) {
             self.identity = identity
             self.version = version
             self.value = value
         }
-
+        
         static func == (lhs: Item, rhs: Item) -> Bool {
             assertUnimplemented()
         }
-
+        
         indirect enum Value {
             case effect(Effect, HoverEffectContentList)
         }
     }
-
+    
     enum Effect {
         case opacity(Float)
         case transform(CGAffineTransform)

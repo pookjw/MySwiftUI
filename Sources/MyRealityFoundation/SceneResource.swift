@@ -1,11 +1,11 @@
 @_hasMissingDesignatedInitializers @available(macOS 10.15, iOS 13.0, macCatalyst 13.0, tvOS 26.0, *)
 @preconcurrency @MainActor final public class __SceneResource {
     private let coreAssetInternal: OpaquePointer
-
+    
     deinit {
         assertUnimplemented()
     }
-
+    
     @MainActor @preconcurrency final var coreAsset: __AssetRef {
         get {
             assertUnimplemented()

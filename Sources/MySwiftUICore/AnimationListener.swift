@@ -282,7 +282,7 @@ fileprivate final class AllFinishedListener : AnimationListener {
     private var count: Int // 0x20
     private var maxCount: Int // 0x28
     private var dispatched: Bool // 0x30
-
+    
     deinit {
         assertUnimplemented()
     }

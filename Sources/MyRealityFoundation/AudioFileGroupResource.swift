@@ -30,7 +30,7 @@ extension AudioFileGroupResource {
         case unknown
         case empty
         case mistmatchedChannelLayouts
-
+        
         var errorDescription: String? {
             assertUnimplemented()
         }

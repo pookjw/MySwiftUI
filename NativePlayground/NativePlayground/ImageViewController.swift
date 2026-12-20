@@ -15,20 +15,20 @@ fileprivate struct MyView: View {
                 .resizable()
                 .scaledToFit()
                 .frame(height: 100)
-
+            
             Image(uiImage: UIImage(named: "demo")!)
                 .resizable()
                 .scaledToFit()
                 .frame(height: 100)
-
+            
             Image(systemName: "star.fill")
-
+            
             Image(uiImage: UIImage(systemName: "star.fill")!)
-
+            
             Image(systemName: "star.fill")
                 .renderingMode(.template)
                 .foregroundStyle(.orange)
-
+            
             AsyncImage(url: URL(string: "https://picsum.photos/300/200")) { image in
                 image
                     .resizable()
@@ -43,10 +43,10 @@ fileprivate struct MyView: View {
 
 final class ImageViewController: UIViewController {
     @ViewLoading private var hostingController: UIHostingController<MyView>
-
+    
     override func viewDidLoad() {
         super.viewDidLoad()
-
+        
         let hostingController = UIHostingController(rootView: MyView())
         self.hostingController = hostingController
         addChild(hostingController)

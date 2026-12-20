@@ -8,11 +8,11 @@ extension View {
     nonisolated public func sensoryFeedback<T>(_ feedback: SensoryFeedback, trigger: T) -> some View where T: Equatable {
         assertUnimplemented()
     }
-
+    
     nonisolated public func sensoryFeedback<T>(_ feedback: SensoryFeedback, trigger: T, condition: @escaping (_ oldValue: T, _ newValue: T) -> Bool) -> some View where T: Equatable {
         assertUnimplemented()
     }
-
+    
     nonisolated public func sensoryFeedback<T>(trigger: T, _ feedback: @escaping (_ oldValue: T, _ newValue: T) -> SensoryFeedback?) -> some View where T: Equatable {
         let context = FeedbackRequestContext(location: WeakAttribute(), cache: nil)
         let generator = CustomFeedbackGenerator(
@@ -23,7 +23,7 @@ extension View {
         
         return self.platformSensoryFeedback(generator)
     }
-
+    
     @_alwaysEmitIntoClient nonisolated public func sensoryFeedback<T>(trigger: T, _ feedback: @escaping () -> SensoryFeedback?) -> some View where T: Equatable {
         self.sensoryFeedback(trigger: trigger, { _, _ in feedback() })
     }

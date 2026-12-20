@@ -5,17 +5,17 @@ public struct SectionConfiguration : Identifiable {
     public struct ID : Hashable {
         fileprivate let base: AnyHashable
     }
-
+    
     public var id: SectionConfiguration.ID {
         return SectionConfiguration.ID(
             base: AnyHashable(self.item.id)
         )
     }
-
+    
     public var containerValues: ContainerValues {
         assertUnimplemented()
     }
-
+    
     public var header: SubviewsCollection {
         if
             !(self.item.headerCount < 1),
@@ -36,7 +36,7 @@ public struct SectionConfiguration : Identifiable {
             )
         }
     }
-
+    
     public var footer: SubviewsCollection {
         if
             !(self.item.footerCount < 1),
@@ -57,7 +57,7 @@ public struct SectionConfiguration : Identifiable {
             )
         }
     }
-
+    
     public var content: SubviewsCollection {
         if let sectionList = self.item.sectionList {
             // <+36>

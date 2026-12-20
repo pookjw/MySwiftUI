@@ -6,11 +6,11 @@ internal import Foundation
     deinit {
         assertUnimplemented()
     }
-
+    
     init(generatorRenderHandler: @escaping (UnsafeMutablePointer<ObjCBool>, UnsafePointer<AudioTimeStamp>, UInt32, UnsafeMutablePointer<AudioBufferList>) -> Int32, configuration: AudioGeneratorConfiguration, entity: Entity) throws {
         assertUnimplemented()
     }
-
+    
     @MainActor weak public var entity: Entity? {
         get {
             assertUnimplemented()

@@ -48,7 +48,7 @@ extension AttributedString {
     public mutating func replaceSelection(_ selection: inout AttributedTextSelection, withCharacters newContent: some Collection<Character>) {
         assertUnimplemented()
     }
-
+    
     public mutating func replaceSelection(_ selection: inout AttributedTextSelection, with newContent: some AttributedStringProtocol) {
         assertUnimplemented()
     }

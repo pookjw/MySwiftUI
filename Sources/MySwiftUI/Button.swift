@@ -22,12 +22,12 @@ extension Button where Label == Text {
     @preconcurrency nonisolated public init(_ titleKey: LocalizedStringKey, action: @escaping @MainActor () -> Void) {
         assertUnimplemented()
     }
-
+    
     @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
     @preconcurrency @_disfavoredOverload @_alwaysEmitIntoClient nonisolated public init(_ titleResource: LocalizedStringResource, action: @escaping @MainActor () -> Void) {
         self.init(action: action) { Text(titleResource) }
     }
-
+    
     @preconcurrency @_disfavoredOverload nonisolated public init<S>(_ title: S, action: @escaping @MainActor () -> Void) where S : StringProtocol {
         assertUnimplemented()
     }
@@ -38,12 +38,12 @@ extension Button where Label == MySwiftUI.Label<Text, Image> {
     @_alwaysEmitIntoClient nonisolated public init(_ titleKey: LocalizedStringKey, systemImage: String, action: @escaping @MainActor () -> Void) {
         self.init(action: action) { MySwiftUI.Label(titleKey, systemImage: systemImage) }
     }
-
+    
     @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
     @_alwaysEmitIntoClient @_disfavoredOverload nonisolated public init(_ titleResource: LocalizedStringResource, systemImage: String, action: @escaping @MainActor () -> Void) {
         self.init(action: action) { MySwiftUI.Label(titleResource, systemImage: systemImage) }
     }
-
+    
     @_disfavoredOverload @_alwaysEmitIntoClient nonisolated public init<S>(_ title: S, systemImage: String, action: @escaping @MainActor () -> Void) where S : StringProtocol {
         self.init(action: action) { MySwiftUI.Label(title, systemImage: systemImage) }
     }
@@ -54,11 +54,11 @@ extension Button where Label == MySwiftUI.Label<Text, Image> {
     @preconcurrency nonisolated public init(_ titleKey: LocalizedStringKey, image: ImageResource, action: @escaping @MainActor () -> Void) {
         assertUnimplemented()
     }
-
+    
     @preconcurrency @_disfavoredOverload @_alwaysEmitIntoClient nonisolated public init(_ titleResource: LocalizedStringResource, image: ImageResource, action: @escaping @MainActor () -> Void) {
         self.init(action: action) { MySwiftUI.Label(titleResource, image: image) }
     }
-
+    
     @preconcurrency @_disfavoredOverload nonisolated public init<S>(_ title: S, image: ImageResource, action: @escaping @MainActor () -> Void) where S : StringProtocol {
         assertUnimplemented()
     }
@@ -76,12 +76,12 @@ extension Button where Label == Text {
     @preconcurrency nonisolated public init(_ titleKey: LocalizedStringKey, role: ButtonRole?, action: @escaping @MainActor () -> Void) {
         assertUnimplemented()
     }
-
+    
     @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
     @preconcurrency @_disfavoredOverload @_alwaysEmitIntoClient nonisolated public init(_ titleResource: LocalizedStringResource, role: ButtonRole?, action: @escaping @MainActor () -> Void) {
         self.init(role: role, action: action) { Text(titleResource) }
     }
-
+    
     @preconcurrency @_disfavoredOverload nonisolated public init<S>(_ title: S, role: ButtonRole?, action: @escaping @MainActor () -> Void) where S : StringProtocol {
         assertUnimplemented()
     }
@@ -92,12 +92,12 @@ extension Button where Label == MySwiftUI.Label<Text, Image> {
     @_alwaysEmitIntoClient nonisolated public init(_ titleKey: LocalizedStringKey, systemImage: String, role: ButtonRole?, action: @escaping @MainActor () -> Void) {
         self.init(role: role, action: action) { MySwiftUI.Label(titleKey, systemImage: systemImage) }
     }
-
+    
     @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
     @_alwaysEmitIntoClient @_disfavoredOverload nonisolated public init(_ titleResource: LocalizedStringResource, systemImage: String, role: ButtonRole?, action: @escaping @MainActor () -> Void) {
         self.init(role: role, action: action) { MySwiftUI.Label(titleResource, systemImage: systemImage) }
     }
-
+    
     @_alwaysEmitIntoClient @_disfavoredOverload nonisolated public init<S>(_ title: S, systemImage: String, role: ButtonRole?, action: @escaping @MainActor () -> Void) where S : StringProtocol {
         self.init(role: role, action: action) { MySwiftUI.Label(title, systemImage: systemImage) }
     }
@@ -108,11 +108,11 @@ extension Button where Label == MySwiftUI.Label<Text, Image> {
     @preconcurrency nonisolated public init(_ titleKey: LocalizedStringKey, image: ImageResource, role: ButtonRole?, action: @escaping @MainActor () -> Void) {
         assertUnimplemented()
     }
-
+    
     @preconcurrency @_disfavoredOverload @_alwaysEmitIntoClient nonisolated public init(_ titleResource: LocalizedStringResource, image: ImageResource, role: ButtonRole?, action: @escaping @MainActor () -> Void) {
         self.init(role: role, action: action) { MySwiftUI.Label(titleResource, image: image) }
     }
-
+    
     @preconcurrency @_disfavoredOverload nonisolated public init<S>(_ title: S, image: ImageResource, role: ButtonRole?, action: @escaping @MainActor () -> Void) where S : StringProtocol {
         assertUnimplemented()
     }

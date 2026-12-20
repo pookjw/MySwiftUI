@@ -10,15 +10,15 @@ final class UIViewPlatformViewDefinition : PlatformViewDefinition {
     override class var system : PlatformViewDefinition.System {
         return .uiView
     }
-
+    
     override class var supportsMixedHierarchy: Bool {
         assertUnimplemented()
     }
-
+    
     override class func makeView(kind: PlatformViewDefinition.ViewKind, item: Any) -> AnyObject {
         assertUnimplemented()
     }
-
+    
     override class func makeDrawingView(options: PlatformDrawableOptions) -> any PlatformDrawable {
         // options -> x0 -> x20
         let drawingView: (UIView & PlatformDrawable)
@@ -33,24 +33,24 @@ final class UIViewPlatformViewDefinition : PlatformViewDefinition {
         
         return drawingView
     }
-
+    
     override class func setPath(_ path: Path, shapeView: AnyObject) {
         let casted = unsafe unsafeDowncast(shapeView, to: _UIShapeHitTestingView.self)
         casted.path = path
     }
-
+    
     override class func setProjectionTransform(_ transform: ProjectionTransform, projectionView: AnyObject) {
         assertUnimplemented()
     }
-
+    
     override class func getRBLayer(drawingView: AnyObject) -> AnyObject? {
         assertUnimplemented()
     }
-
+    
     override class func setIgnoresEvents(_ flag: Bool, of object: AnyObject) {
         unsafe unsafeDowncast(object, to: UIView.self).isUserInteractionEnabled = !flag
     }
-
+    
     override class func setHiddenForReuse(_ flag: Bool, of object: AnyObject) {
         unsafe unsafeDowncast(object, to: UIView.self)._setHidden(forReuse: flag)
     }

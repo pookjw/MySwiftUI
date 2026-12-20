@@ -15,7 +15,7 @@ internal import AttributeGraph
         // <+60>
         self.viewGraph = .current
     }
-
+    
     deinit {
         if self.isValid {
             self.invalidate()
@@ -120,7 +120,7 @@ internal import AttributeGraph
         guard !children.contains(where: { $0.takeUnretainedValue() === viewGraph }) else {
             return
         }
-
+        
         self.children.append(Unmanaged<ViewGraph>.passUnretained(viewGraph))
     }
     

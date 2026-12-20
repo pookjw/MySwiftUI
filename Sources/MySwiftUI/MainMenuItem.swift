@@ -83,7 +83,7 @@ extension MainMenuItemHost : ViewGraphRootValueUpdater {
     func updateFocusStore() {
         assertUnimplemented()
     }
-
+    
     func updateFocusedValues() {
         assertUnimplemented()
     }

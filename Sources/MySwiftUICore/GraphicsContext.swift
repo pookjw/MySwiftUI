@@ -2293,7 +2293,7 @@ extension GraphicsContext {
         case .alphaMultiply(let resolved):
             // <+424>
             self.copyOnWrite()
-
+            
             var rbColor = RBColor(
                 red: resolved.linearRed,
                 green: resolved.linearGreen,
@@ -3519,7 +3519,7 @@ extension GraphicsContext.Filter {
         private(set) var blend: GraphicsContext.BlendMode
         private(set) var options: GraphicsContext.ShadowOptions
     }
-
+    
     struct ResolvedShadow {
         private(set) var color: Color.ResolvedHDR
         private(set) var radius: CGFloat

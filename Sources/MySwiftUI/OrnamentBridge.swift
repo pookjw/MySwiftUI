@@ -112,11 +112,11 @@ fileprivate final class SceneOrnamentFrameMonitor {
         self.ornamentManager = ornamentManager
         self.onFramesMayHaveChanged = onFramesMayHaveChanged
         self.observations = [:]
-
+        
         for ornament in ornamentManager._ornaments(includingInternalOrnaments: true) {
             self.observe(ornament: ornament)
         }
-
+        
         NotificationCenter.default.addObserver(
             self,
             selector: #selector(ornamentAdded(_:)),

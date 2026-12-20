@@ -43,7 +43,7 @@ final class RBDrawingView: RenderBoxView {
             let oldState = value.renderer
             value.renderer = newState
             newState = oldState
-
+            
         }
         
         let content = self.state.content

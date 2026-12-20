@@ -16,7 +16,7 @@ extension Entity {
                 assertUnimplemented()
             }
         }
-
+        
         @_disfavoredOverload @MainActor @preconcurrency public subscript(componentType: any Component.Type) -> (any Component)? {
             get {
                 assertUnimplemented()
@@ -40,27 +40,27 @@ extension Entity {
                 assertUnimplemented()
             }
         }
-
+        
         @MainActor @preconcurrency public func set<T>(_ component: T) where T : Component {
             self.doSet(T.self, newValue: component, returnStrongReference: false)
         }
-
+        
         @MainActor @preconcurrency public func set(_ components: [any Component]) {
             assertUnimplemented()
         }
-
+        
         @MainActor @preconcurrency public func has(_ componentType: any Component.Type) -> Bool {
             assertUnimplemented()
         }
-
+        
         @MainActor @preconcurrency public func remove(_ componentType: any Component.Type) {
             assertUnimplemented()
         }
-
+        
         @MainActor @preconcurrency public func removeAll() {
             assertUnimplemented()
         }
-
+        
         @MainActor @preconcurrency public var count: Int {
             get {
                 assertUnimplemented()
@@ -221,12 +221,12 @@ extension Entity.ComponentSet : @MainActor Sequence {
     @MainActor @preconcurrency public __consuming func makeIterator() -> Entity.ComponentSet.Iterator {
         assertUnimplemented()
     }
-
+    
     public struct Iterator : IteratorProtocol {
         public mutating func next() -> (any Component)? {
             assertUnimplemented()
         }
-
+        
         @available(iOS 18.0, tvOS 26.0, visionOS 2.0, macOS 15.0, macCatalyst 18.0, *)
         public typealias Element = any Component
     }
@@ -235,110 +235,110 @@ extension Entity.ComponentSet : @MainActor Sequence {
 @available(visionOS 2.0, macOS 15.0, iOS 18.0, macCatalyst 18.0, tvOS 26.0, *)
 extension Entity.ComponentSet : @MainActor Collection {
     public typealias Element = any Component
-
+    
     public struct Index : Comparable, Sendable {
         public static func < (lhs: Entity.ComponentSet.Index, rhs: Entity.ComponentSet.Index) -> Bool {
             assertUnimplemented()
         }
-
+        
         public static func == (a: Entity.ComponentSet.Index, b: Entity.ComponentSet.Index) -> Bool {
             assertUnimplemented()
         }
     }
-
+    
     @MainActor @preconcurrency public var startIndex: Entity.ComponentSet.Index {
         get {
             assertUnimplemented()
         }
     }
-
+    
     @MainActor @preconcurrency public var endIndex: Entity.ComponentSet.Index {
         get {
             assertUnimplemented()
         }
     }
-
+    
     @MainActor @preconcurrency public var isEmpty: Bool {
         get {
             assertUnimplemented()
         }
     }
-
+    
     @MainActor @preconcurrency public func index(after index: Entity.ComponentSet.Index) -> Entity.ComponentSet.Index {
         assertUnimplemented()
     }
-
+    
     @MainActor @preconcurrency public func formIndex(after i: inout Entity.ComponentSet.Index) {
         assertUnimplemented()
     }
-
+    
     @MainActor @preconcurrency public func distance(from start: Entity.ComponentSet.Index, to end: Entity.ComponentSet.Index) -> Int {
         assertUnimplemented()
     }
-
+    
     @MainActor @preconcurrency public subscript(position: Entity.ComponentSet.Index) -> any Component {
         get {
             assertUnimplemented()
         }
     }
-
+    
     public struct Indices : Collection, Sendable {
         public typealias Index = Entity.ComponentSet.Index
-
+        
         public typealias Element = Entity.ComponentSet.Index
-
+        
         public typealias Indices = Entity.ComponentSet.Indices
-
+        
         public typealias SubSequence = Entity.ComponentSet.Indices
-
+        
         public var startIndex: Entity.ComponentSet.Indices.Index {
             get {
                 assertUnimplemented()
             }
         }
-
+        
         public var endIndex: Entity.ComponentSet.Indices.Index {
             get {
                 assertUnimplemented()
             }
         }
-
+        
         public func index(after i: Entity.ComponentSet.Indices.Index) -> Entity.ComponentSet.Indices.Index {
             assertUnimplemented()
         }
-
+        
         public func formIndex(after i: inout Entity.ComponentSet.Indices.Index) {
             assertUnimplemented()
         }
-
+        
         @inlinable public subscript(position: Entity.ComponentSet.Indices.Index) -> Entity.ComponentSet.Indices.Index {
             get { position }
         }
-
+        
         public func distance(from start: Entity.ComponentSet.Indices.Index, to end: Entity.ComponentSet.Indices.Index) -> Int {
             assertUnimplemented()
         }
-
+        
         public subscript(bounds: Range<Entity.ComponentSet.Indices.Index>) -> Entity.ComponentSet.Indices {
             get {
                 assertUnimplemented()
             }
         }
-
+        
         @inlinable public var indices: Entity.ComponentSet.Indices {
             get { self }
         }
-
+        
         @available(iOS 18.0, tvOS 26.0, visionOS 2.0, macOS 15.0, macCatalyst 18.0, *)
         public typealias Iterator = IndexingIterator<Entity.ComponentSet.Indices>
     }
-
+    
     @MainActor @preconcurrency public var indices: Entity.ComponentSet.Indices {
         get {
             assertUnimplemented()
         }
     }
-
+    
     @available(iOS 18.0, tvOS 26.0, visionOS 2.0, macOS 15.0, macCatalyst 18.0, *)
     public typealias SubSequence = Slice<Entity.ComponentSet>
 }
@@ -392,7 +392,7 @@ extension Entity.ComponentSet {
             self.doSet(T.self, newValue: component, returnStrongReference: false)
         }
     }
-
+    
     @MainActor @preconcurrency public subscript<T>(componentType: T.Type) -> T? where T : _ImplicitlyAnimatableBuiltinComponent {
         get {
             assertUnimplemented()

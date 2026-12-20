@@ -136,7 +136,7 @@ extension REEventBus {
             unsafe self.componentType = componentClass
             self.matching = matching
         }
-
+        
         func hash(into hasher: inout Hasher) {
             hasher.combine(self.eventID)
             
@@ -267,7 +267,7 @@ fileprivate enum RegisteredEventsToEventBusIds {
             ObjectIdentifier(REAnchorStateDidFailToAnchorEvent.self) : EventBus.makeID("REAnchorStateDidFailToAnchorEvent"),
             ObjectIdentifier(REAnchoringTrackingStateEvent.self) : EventBus.makeID("REAnchoringTrackingStateEvent")
         ]
-
+        
         // <+1412>
         // x22
         let map_2: [ObjectIdentifier : UInt64] = unsafe [
@@ -282,7 +282,7 @@ fileprivate enum RegisteredEventsToEventBusIds {
             ObjectIdentifier(REImagePresentationTransitionCompletedEvent.self) : EventBus.makeID("REImagePresentationTransitionCompletedEvent"),
             ObjectIdentifier(RESpatialMediaImmersiveFrameSizeDidChangeEvent.self) : EventBus.makeID("RESpatialMediaImmersiveFrameSizeDidChangeEvent")
         ]
-
+        
         // <+1732>
         map_1.merge(map_2) { lhs, _ in
             // $sxq_xq_Iegnnrr_x3key_q_5valuetx_q_tIegnr_SHRzr0_lTRSO_s6UInt64VTG5072$sSD5merge_16uniquingKeysWithySDyxq_Gn_q_q__q_tKXEtKFx_q_tx_q_tcfU_SO_s6C4VTG5Tf3nnpf_n
@@ -299,7 +299,7 @@ fileprivate enum RegisteredEventsToEventBusIds {
             ObjectIdentifier(ImagePresentationComponent.Spatial3DImage.GenerationCompletedEvent.self) : EventBus.makeID("IPCSpatial3DImageGenerationCompletedEvent"),
             ObjectIdentifier(ImagePresentationComponent.Spatial3DImage.GenerationProgressUpdatedEvent.self) : EventBus.makeID("IPCSpatial3DImageGenerationProgressUpdatedEvent")
         ]
-
+        
         // <+1964>
         map_1.merge(map_3) { lhs, _ in
             // $sxq_xq_Iegnnrr_x3key_q_5valuetx_q_tIegnr_SHRzr0_lTRSO_s6UInt64VTG5072$sSD5merge_16uniquingKeysWithySDyxq_Gn_q_q__q_tKXEtKFx_q_tx_q_tcfU_SO_s6C4VTG5Tf3nnpf_n

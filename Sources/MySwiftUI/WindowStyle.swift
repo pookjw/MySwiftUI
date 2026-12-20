@@ -66,7 +66,7 @@ extension WindowStyle where Self == DefaultWindowStyle {
 @available(watchOS, unavailable)
 public struct DefaultWindowStyle : WindowStyle {
     public typealias _Body = Never
-
+    
     public init() {
         assertUnimplemented()
     }
@@ -101,7 +101,7 @@ extension WindowStyle where Self == VolumetricWindowStyle {
 @available(tvOS, unavailable)
 public struct VolumetricWindowStyle : WindowStyle {
     public typealias _Body = Never
-
+    
     public init() {
     }
     
@@ -137,7 +137,7 @@ extension WindowStyle where Self == HiddenTitleBarWindowStyle {
 @available(visionOS, unavailable)
 public struct HiddenTitleBarWindowStyle : WindowStyle {
     public typealias _Body = Never
-
+    
     public init() {
         assertUnimplemented()
     }
@@ -171,7 +171,7 @@ extension WindowStyle where Self == PlainWindowStyle {
 @available(watchOS, unavailable)
 public struct PlainWindowStyle : WindowStyle {
     public typealias _Body = Never
-
+    
     public init() {
         assertUnimplemented()
     }
@@ -207,7 +207,7 @@ extension WindowStyle where Self == TitleBarWindowStyle {
 @available(visionOS, unavailable)
 public struct TitleBarWindowStyle : WindowStyle {
     public typealias _Body = Never
-
+    
     public init() {
         assertUnimplemented()
     }

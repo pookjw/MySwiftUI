@@ -5,7 +5,7 @@ public class __REOSSignpostScope {
     deinit {
         assertUnimplemented()
     }
-
+    
     public init(osLog: OSLog, signpostID: OSSignpostID, name: StaticString) {
         assertUnimplemented()
     }

@@ -509,15 +509,15 @@ extension Entity {
     class func classLoad(named name: String, in bundle: Bundle?, options: __LoadOptions, asyncOptions: __AsyncLoadOptions) async throws -> Entity {
         assertUnimplemented()
     }
-
+    
     class func classLoad(contentsOf url: URL, withName name: String?, options: __LoadOptions, asyncOptions: __AsyncLoadOptions) async throws -> Entity {
         assertUnimplemented()
     }
-
+    
     class func classLoad(from data: Data, named name: String?, options: __LoadOptions, asyncOptions: __AsyncLoadOptions) async throws -> Entity {
         assertUnimplemented()
     }
-
+    
     @MainActor @preconcurrency public var __coreEntity: __EntityRef {
         get {
             assertUnimplemented()

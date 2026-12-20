@@ -3,7 +3,7 @@ public class IKResource : Resource {
     deinit {
         assertUnimplemented()
     }
-
+    
     public var __coreAsset: __AssetRef {
         get {
             assertUnimplemented()

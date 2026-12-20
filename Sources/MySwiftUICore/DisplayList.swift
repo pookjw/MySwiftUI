@@ -102,7 +102,7 @@ extension DisplayList : ProtobufEncodableMessage, ProtobufDecodableMessage {
     package func encode(to encoder: inout ProtobufEncoder) throws {
         assertUnimplemented()
     }
-
+    
     package init(from decoder: inout ProtobufDecoder) throws {
         assertUnimplemented()
     }
@@ -133,11 +133,11 @@ extension DisplayList {
             self.identity = identity
             self.version = version
         }
-
+        
         package func encode(to encoder: inout ProtobufEncoder) throws {
             assertUnimplemented()
         }
-
+        
         package init(from decoder: inout ProtobufDecoder) throws {
             assertUnimplemented()
         }
@@ -1469,7 +1469,7 @@ extension DisplayList {
                 self.archiveIdentity = index.archiveIdentity
                 self.archiveSerial = index.archiveSerial
             }
-
+            
             self.restored = index.restored
         }
         
@@ -1690,7 +1690,7 @@ final class _DisplayList_StableIdentityRoot {
         self.scopes = []
         self.map = nil
     }
-
+    
     subscript(_ identity: _DisplayList_Identity) -> _DisplayList_StableIdentity? {
         assertUnimplemented()
     }

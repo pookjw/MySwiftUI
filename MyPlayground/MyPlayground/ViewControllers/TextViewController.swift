@@ -12,7 +12,7 @@ fileprivate struct MyView: View {
     private var attributedString: AttributedString {
         var value = AttributedString("AttributedString: bold, colored, and linked text")
         value.foregroundColor = .orange
-
+        
         if let boldRange = value.range(of: "bold") {
             value[boldRange].font = .system(size: 20, weight: .bold, design: .rounded)
         }
@@ -24,10 +24,10 @@ fileprivate struct MyView: View {
             value[linkedRange].link = URL(string: "https://www.swift.org")
             value[linkedRange].foregroundColor = .blue
         }
-
+        
         return value
     }
-
+    
     var body: some View {
         VStack(alignment: .center, spacing: 12) {
             Text("Text")
@@ -116,7 +116,7 @@ fileprivate struct MyView: View {
                 .foregroundStyle(.mint)
                 .fontWidth(.expanded)
                 .underline(color: .orange)
-
+            
             Text(attributedString)
                 .font(.body)
                 .padding(.vertical, 8)
@@ -126,10 +126,10 @@ fileprivate struct MyView: View {
 
 final class TextViewController: UIViewController {
     @ViewLoading private var hostingController: UIHostingController<MyView>
-
+    
     override func viewDidLoad() {
         super.viewDidLoad()
-
+        
         let hostingController = UIHostingController(rootView: MyView())
         self.hostingController = hostingController
         addChild(hostingController)

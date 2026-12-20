@@ -46,9 +46,9 @@ struct HoverEventDispatcher3D : ForwardedEventDispatcher {
     static var eventType: any EventType.Type {
         return HoverEvent3D.self
     }
-
+    
     private var eventBindings: [EventID : EventBinding] = [:]
-
+    
     func receiveEvents(_ events: [EventID : EventType], manager: EventBindingManager) -> Set<EventID> {
         assertUnimplemented()
     }

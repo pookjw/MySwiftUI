@@ -4,7 +4,7 @@ public import Foundation
 public protocol AttributedTextFormattingDefinition<Scope> {
     associatedtype Body: AttributedTextFormattingDefinition
     associatedtype Scope: AttributeScope where Scope == Body.Scope
-
+    
     @AttributedTextFormatting.DefinitionBuilder<Scope> var body: Body { get }
     static func _makeDefinition(_ inputs: AttributedTextFormatting._Inputs<Self>) -> AttributedTextFormatting._Outputs<Self>
 }
@@ -26,7 +26,7 @@ extension AttributedTextFormattingDefinition {
     public func constrain(_ string: inout AttributedString) {
         assertUnimplemented()
     }
-
+    
     public func constrain(_ container: inout AttributeContainer) {
         assertUnimplemented()
     }

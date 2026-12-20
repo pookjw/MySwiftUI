@@ -9,7 +9,7 @@ enum ExpansionResult<T> {
 protocol DiagnosticCreating : DiagnosticMessage {
     var identifier: String { get }
     var node: Syntax { get }
-
+    
     func buildFixIts(with builder: inout FixItBuilder)
 }
 
@@ -17,11 +17,11 @@ extension DiagnosticCreating {
     var diagnostic: Diagnostic {
         assertUnimplemented()
     }
-
+    
     var diagnosticID: MessageID {
         assertUnimplemented()
     }
-
+    
     func buildFixIts(with builder: inout FixItBuilder) {
         assertUnimplemented()
     }

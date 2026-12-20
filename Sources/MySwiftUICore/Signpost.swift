@@ -55,14 +55,14 @@ struct Signpost {
         guard isEnabled else {
             return closure()
         }
-
+        
         let signpostID: OSSignpostID
         if let object {
             signpostID = OSSignpostID(log: _signpostLog, object: object)
         } else {
             signpostID = .exclusive
         }
-
+        
         let begin = OSSignpostType.begin
         let log = _signpostLog
         switch style {
@@ -253,7 +253,7 @@ extension Signpost {
             kdebug_trace(debugid, kClass == DBG_MISC ? signpostID.rawValue : 0, 0, 0, 0)
             return
         }
-
+        
         var rawSignpostID = signpostID.rawValue
         unsafe args.withUnsafeBufferPointer { (pointer: UnsafeBufferPointer<any CVarArg>) in
             let base = unsafe pointer
@@ -267,7 +267,7 @@ extension Signpost {
                     kdebug_trace(debugid, kClass == DBG_MISC ? rawSignpostID : 0, 0, 0, 0)
                     break
                 }
-
+                
                 if kClass == DBG_MISC {
                     let arg2 = unsafe base
                         .advanced(by: pointer.count &- remaining)

@@ -121,7 +121,7 @@ extension _LayoutTraits {
                     return
                 }
             }
-
+            
             let description = min == max ? "\(min)" : "\(min)...\(ideal)...\(max)"
             fatalError("malformed dimension \(description)")
         }

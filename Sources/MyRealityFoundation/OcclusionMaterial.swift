@@ -5,7 +5,7 @@ public struct OcclusionMaterial : Material, Sendable {
     public let __resource: __MaterialResource
     
     public var __parameterBlock: __RKMaterialParameterBlock
-
+    
     @_spi(Internal) public var __readsDepthInternal: Bool {
         get {
             assertUnimplemented()
@@ -14,7 +14,7 @@ public struct OcclusionMaterial : Material, Sendable {
             assertUnimplemented()
         }
     }
-
+    
     @_spi(Internal) public var __faceCullMode: MTLCullMode? {
         get {
             assertUnimplemented()

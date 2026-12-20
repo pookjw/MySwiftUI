@@ -46,7 +46,7 @@ extension Angle : Codable {
     public init(from decoder: any Decoder) throws {
         assertUnimplemented()
     }
-
+    
     public func encode(to encoder: any Encoder) throws {
         assertUnimplemented()
     }

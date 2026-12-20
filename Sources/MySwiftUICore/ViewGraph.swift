@@ -8,7 +8,7 @@ private import Spatial
     package override func timeDidChange() {
         assertUnimplemented()
     }
-
+    
     package static var current: ViewGraph {
         return GraphHost.currentHost as! ViewGraph
     }

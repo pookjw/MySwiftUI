@@ -35,17 +35,17 @@ private import _DarwinFoundation2._string
 //        return "RealityKit.__EntityInfoComponent"
         return "MyRealityKit.__EntityInfoComponent"
     }
-
+    
     @_spi(Internal) public static var componentName: String {
         get {
             assertUnimplemented()
         }
     }
-
+    
     @_spi(Internal) public static func __load(from ref: UnsafeRawPointer) {
         assertUnimplemented()
     }
-
+    
     @_spi(Internal) public static func __store(attribute: any MyRealityFoundation::Component, to ref: UnsafeMutableRawPointer, offset: Int, deinitialize: Bool) {
         /*
          attribute -> x0
@@ -63,11 +63,11 @@ private import _DarwinFoundation2._string
             .assumingMemoryBound(to: __EntityInfoComponent.self)
             .initialize(to: attribute as! __EntityInfoComponent)
     }
-
+    
     @_spi(Internal) public static func __store(attribute: any MyRealityFoundation::Component, to ref: UnsafeMutableRawPointer, offset: Int) {
         assertUnimplemented()
     }
-
+    
     static func __free(to buffer: UnsafeMutableRawPointer, offset: Int) {
         assertUnimplemented()
     }
@@ -80,11 +80,11 @@ private import _DarwinFoundation2._string
         let casted = unsafe unsafeBitCast(builder, to: CoreRE::StructBuilder.self)
         unsafe casted.addMemberDataTypeWithTag(1, "rawData", .unknown17, 0)
     }
-
+    
     @_spi(Internal) public static func __load(from ref: UnsafeRawPointer, offset: Int) -> any MyRealityFoundation::Component {
         assertUnimplemented()
     }
-
+    
     @_spi(Internal) public static var coreComponentType: CoreComponentType {
         return CoreComponentType(originType: .custom)
     }

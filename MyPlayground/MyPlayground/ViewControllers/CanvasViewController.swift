@@ -26,7 +26,7 @@ fileprivate struct MyView: View {
                                    with: .conicGradient(Gradient(colors: [.yellow, .orange, .pink, .yellow]),
                                                         center: CGPoint(x: 565, y: 245)))
                     }
-
+                    
                     var mask = context
                     mask.clipToLayer { layer in
                         layer.fill(Path(ellipseIn: CGRect(x: 50, y: 90, width: 170, height: 80)), with: .color(.white))
@@ -35,14 +35,14 @@ fileprivate struct MyView: View {
                               with: .linearGradient(Gradient(colors: [.pink, .yellow]),
                                                     startPoint: CGPoint(x: 40, y: 80),
                                                     endPoint: CGPoint(x: 230, y: 180)))
-
+                    
                     var badge = context
                     badge.concatenate(CGAffineTransform(translationX: 0, y: 0))
                     let bounds = badge.clipBoundingRect
                     let currentTransform = badge.transform
                     let environment = badge.environment
                     _ = (bounds, currentTransform, environment)
-
+                    
                     var shadow = context
                     shadow.addFilter(.brightness(0.1))
                     shadow.addFilter(.saturation(1.2))
@@ -72,7 +72,7 @@ fileprivate struct MyView: View {
                 circleEffects.addFilter(.hueRotation(.degrees(90)))
                 circleEffects.addFilter(.grayscale(0.3))
                 circleEffects.draw(circle, in: CGRect(x: 80, y: 820, width: symbolSize.width * 1.5, height: symbolSize.height * 1.5))
-
+                
                 var cutout = context
                 cutout.clip(to: Path(ellipseIn: CGRect(x: 180, y: 820, width: 60, height: 60)), options: .inverse)
                 cutout.fill(Path(ellipseIn: CGRect(x: 165, y: 805, width: 90, height: 90)),

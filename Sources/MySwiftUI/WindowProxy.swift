@@ -11,7 +11,7 @@ internal import CoreGraphics
 public struct WindowProxy {
     public private(set) var id: String?
     unowned var backingScene: UIWindowScene
-
+    
     public var phase: ScenePhase {
         assertUnimplemented()
     }

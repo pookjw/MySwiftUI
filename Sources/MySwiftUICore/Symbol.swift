@@ -48,7 +48,7 @@ public struct SymbolColorRenderingMode : Equatable, Sendable {
     public static func == (a: SymbolColorRenderingMode, b: SymbolColorRenderingMode) -> Bool {
         assertUnimplemented()
     }
-
+    
     private var storage: SymbolColorRenderingMode.Storage
 }
 
@@ -74,11 +74,11 @@ struct SymbolRenderingOptions : Equatable, Codable {
     static func == (a: SymbolRenderingOptions, b: SymbolRenderingOptions) -> Bool {
         assertUnimplemented()
     }
-
+    
     init(from decoder: any Decoder) throws {
         assertUnimplemented()
     }
-
+    
     func encode(to encoder: any Encoder) throws {
         assertUnimplemented()
     }

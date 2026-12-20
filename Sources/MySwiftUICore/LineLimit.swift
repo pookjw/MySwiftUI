@@ -4,19 +4,19 @@ extension View {
     @inlinable nonisolated public func lineLimit(_ number: Int?) -> some View {
         environment(\.lineLimit, number)
     }
-
+    
     nonisolated public func lineLimit(_ limit: PartialRangeFrom<Int>) -> some View {
         __MSUI_UnimplementedView<Self>()
     }
-
+    
     nonisolated public func lineLimit(_ limit: PartialRangeThrough<Int>) -> some View {
         __MSUI_UnimplementedView<Self>()
     }
-
+    
     nonisolated public func lineLimit(_ limit: ClosedRange<Int>) -> some View {
         __MSUI_UnimplementedView<Self>()
     }
-
+    
     nonisolated public func lineLimit(_ limit: Int, reservesSpace: Bool) -> some View {
         __MSUI_UnimplementedView<Self>()
     }

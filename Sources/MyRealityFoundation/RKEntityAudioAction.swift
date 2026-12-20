@@ -5,7 +5,7 @@ public class __RKEntityAudioAction : __RKEntityAction {
     deinit {
         assertUnimplemented()
     }
-
+    
     public var type: __RKEntityAudioActionType
     
     public var path: String

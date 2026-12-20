@@ -5,11 +5,11 @@ open class __RKEntityAction : @MainActor CustomStringConvertible, NSCopying {
     func runningExclusiveAndBlocksForCompletion() -> Bool {
         assertUnimplemented()
     }
-
+    
     deinit {
         assertUnimplemented()
     }
-
+    
     public enum State : Equatable {
         case notStarted
         case running

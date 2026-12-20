@@ -7,7 +7,7 @@ public import CoreGraphics
     public var anchor: UnitPoint
     public var anchorZ: CGFloat
     public var perspective: CGFloat
-
+    
     @_alwaysEmitIntoClient nonisolated public init(
         angle: Angle,
         axis: (x: CGFloat, y: CGFloat, z: CGFloat),
@@ -21,22 +21,22 @@ public import CoreGraphics
         self.anchorZ = anchorZ
         self.perspective = perspective
     }
-
+    
     public func effectValue(size: CGSize) -> ProjectionTransform {
         assertUnimplemented()
     }
-
+    
     public typealias AnimatableData = AnimatablePair<Angle.AnimatableData, AnimatablePair<CGFloat, AnimatablePair<CGFloat, AnimatablePair<CGFloat, AnimatablePair<UnitPoint.AnimatableData, AnimatablePair<CGFloat, CGFloat>>>>>>
-
+    
     public var animatableData: AnimatableData {
         get { assertUnimplemented() }
         set { assertUnimplemented() }
     }
-
+    
     public static func == (lhs: _Rotation3DEffect, rhs: _Rotation3DEffect) -> Bool {
         assertUnimplemented()
     }
-
+    
     public typealias Body = Never
 }
 

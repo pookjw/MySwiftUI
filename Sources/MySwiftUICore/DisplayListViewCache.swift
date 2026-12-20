@@ -276,7 +276,7 @@ extension DisplayList.ViewUpdater {
             for update in self.pendingAsyncUpdates {
                 update()
             }
-
+            
             self.pendingAsyncValues = [:]
             self.pendingAsyncUpdates = []
         }

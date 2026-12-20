@@ -20,27 +20,27 @@ final class LeafViewResponder3D : ViewResponder, EntityGestureParentResponder {
         self.viewSubgraph = viewSubgraph
         super.init()
     }
-
+    
     override init(host: ViewGraphDelegate?) {
         assertUnimplemented()
     }
-
+    
     override var children: [ViewResponder] {
         assertUnimplemented()
     }
-
+    
     override func hitTestPolicy(options: ViewResponder.ContainsPointsOptions) -> ViewResponder.HitTestPolicy {
         assertUnimplemented()
     }
-
+    
     override func containsGlobalPoints(_ points: [Point3D], cacheKey: UInt32?, options: ViewResponder.ContainsPointsOptions) -> ViewResponder.ContainsPointsResult {
         assertUnimplemented()
     }
-
+    
     override func extendPrintTree(string: inout String) {
         assertUnimplemented()
     }
-
+    
     override func addContentPath(to path: inout Path, kind: ContentShapeKinds, in space: CoordinateSpace, observer: (any ContentPathObserver)?) {
         assertUnimplemented()
     }
@@ -57,39 +57,39 @@ struct ContentResponder3DHelper {
 
 final class EntityGestureResponder : ViewResponder {
     // TODO
-
+    
     override func hitTestPolicy(options: ViewResponder.ContainsPointsOptions) -> ViewResponder.HitTestPolicy {
         assertUnimplemented()
     }
-
+    
     override func containsGlobalPoints(_ points: [Point3D], cacheKey: UInt32?, options: ViewResponder.ContainsPointsOptions) -> ViewResponder.ContainsPointsResult {
         assertUnimplemented()
     }
-
+    
     override func extendPrintTree(string: inout String) {
         assertUnimplemented()
     }
-
+    
     override var children: [ViewResponder] {
         assertUnimplemented()
     }
-
+    
     override func resetGesture() {
         assertUnimplemented()
     }
-
+    
     override var gestureContainer: AnyObject? {
         assertUnimplemented()
     }
-
+    
     override var features: ViewResponder.Features {
         assertUnimplemented()
     }
-
+    
     override func bindEvent(_ type: any EventType) -> ResponderNode? {
         assertUnimplemented()
     }
-
+    
     override func makeGesture(inputs: _GestureInputs) -> _GestureOutputs<Void> {
         assertUnimplemented()
     }

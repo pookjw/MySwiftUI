@@ -312,7 +312,7 @@ extension AttributedTextFormatting.AttributeContainerProxy {
 extension AttributedTextFormatting.Constraints {
     struct Index : Hashable, Strideable {
         fileprivate let _orderedConstraintsIndex: Int
-
+        
         static func < (lhs: Self, rhs: Self) -> Bool {
             return lhs._orderedConstraintsIndex < rhs._orderedConstraintsIndex
         }

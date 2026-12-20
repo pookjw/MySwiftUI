@@ -6,10 +6,10 @@ protocol RegistryMacro : DeclarationMacro {
         for node: T,
         in context: U
     ) -> ExpansionResult<FunctionCallExprSyntax>
-
+    
     static var registryAvailability: AvailabilitySet { get }
     static var unavailableError: ExprSyntax { get }
-
+    
     static func registryDeclaration<T : FreestandingMacroExpansionSyntax, U : MacroExpansionContext>(
         for body: CodeBlockItemListSyntax,
         and node: T,
@@ -17,7 +17,7 @@ protocol RegistryMacro : DeclarationMacro {
         in context: U,
         with availability: AvailabilitySet
     ) -> DeclSyntax
-
+    
     static var numberOfGenericParameters: Int { get }
 }
 
@@ -25,11 +25,11 @@ extension RegistryMacro {
     package static var propagateFreestandingMacroAttributes: Bool {
         assertUnimplemented()
     }
-
+    
     package static var propagateFreestandingMacroModifiers: Bool {
         assertUnimplemented()
     }
-
+    
     package static func expansion<T : FreestandingMacroExpansionSyntax, U : MacroExpansionContext>(
         of node: T,
         in context: U

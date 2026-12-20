@@ -12,7 +12,7 @@ extension AttributedString {
         typealias ArrayLiteralElement = any AttributedStringKey.Type
         
         private var set: Set<AttributedString.AnyAttribute>
-
+        
         fileprivate static let scopeCache = Mutex<[ObjectIdentifier : AttributedString.Keys]>([:])
         
         var isEmpty: Bool {

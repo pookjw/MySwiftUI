@@ -497,7 +497,7 @@ struct AccessibilityContainerModifier : AccessibilityViewModifier {
     func initialAttachment(for nodes: [AccessibilityNode]) -> AccessibilityAttachment {
         assertUnimplemented()
     }
-
+    
     func updatedAttachment(for token: AccessibilityAttachmentToken, nodes: [AccessibilityNode], atIndex index: Int) -> AccessibilityAttachment {
         assertUnimplemented()
     }

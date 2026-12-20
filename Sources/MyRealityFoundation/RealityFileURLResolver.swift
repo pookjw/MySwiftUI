@@ -7,7 +7,7 @@ public class __RealityFileURLResolver {
     deinit {
         assertUnimplemented()
     }
-
+    
     private(set) var assetService: any __REAssetService // 0x10
     private var resolvedURLByAssetPathPrefixQueue = DispatchQueue(label: "__RealityFileURLResolver.resolvedURLByAssetPathPrefix") // 0x38
     private var resolvedURLByAssetPathPrefix: [String : String] = [:] // 0x40

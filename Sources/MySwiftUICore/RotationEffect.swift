@@ -4,12 +4,12 @@ public import CoreGraphics
 @frozen public struct _RotationEffect : GeometryEffect, Equatable {
     public var angle: Angle
     public var anchor: UnitPoint
-
+    
     @inlinable nonisolated public init(angle: Angle, anchor: UnitPoint = .center) {
         self.angle = angle
         self.anchor = anchor
     }
-
+    
     public func effectValue(size: CGSize) -> ProjectionTransform {
         var d0 = size.width
         var d1 = size.height
@@ -35,9 +35,9 @@ public import CoreGraphics
         let transform_3 = transform_2.translatedBy(x: d0, y: d1)
         return ProjectionTransform(transform_3)
     }
-
+    
     public typealias AnimatableData = AnimatablePair<Angle.AnimatableData, UnitPoint.AnimatableData>
-
+    
     public var animatableData: AnimatableData {
         get {
             var d0 = self.angle.radians
@@ -56,11 +56,11 @@ public import CoreGraphics
             self.anchor.y = newValue.second.second * (1.0 / 128.0)
         }
     }
-
+    
     public static func == (a: _RotationEffect, b: _RotationEffect) -> Bool {
         assertUnimplemented()
     }
-
+    
     public typealias Body = Never
 }
 

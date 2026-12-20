@@ -291,7 +291,7 @@ fileprivate struct DynamicLayoutComputer<T : Layout3D>: StatefulRule, AsyncAttri
 fileprivate struct DynamicLayoutViewChildDepth : StatefulRule, AsyncAttribute {
     @Attribute private(set) var containerInfo: DynamicContainer.Info
     @Attribute private(set) var childDepths: [ViewDepth]
-
+    
     let id: DynamicContainerID
     
     typealias Value = ViewDepth
@@ -327,7 +327,7 @@ fileprivate struct DynamicLayoutViewChildDepth : StatefulRule, AsyncAttribute {
 fileprivate struct DynamicLayoutViewChildDepthGeometry : AsyncAttribute, StatefulRule {
     @Attribute private(set) var containerInfo: DynamicContainer.Info
     @Attribute private(set) var childGeometries: [ViewDepthGeometry]
-
+    
     let id: DynamicContainerID
     
     typealias Value = ViewDepthGeometry

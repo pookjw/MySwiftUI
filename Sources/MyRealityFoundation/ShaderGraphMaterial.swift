@@ -51,7 +51,7 @@ public struct ShaderGraphMaterial : Material, @unchecked Sendable {
             assertUnimplemented()
         }
     }
-
+    
     @_spi(Internal) public var __writesDepthInternal: Bool {
         get {
             assertUnimplemented()
@@ -60,7 +60,7 @@ public struct ShaderGraphMaterial : Material, @unchecked Sendable {
             assertUnimplemented()
         }
     }
-
+    
     @_spi(Internal) public var __readsDepthInternal: Bool {
         get {
             assertUnimplemented()
@@ -69,7 +69,7 @@ public struct ShaderGraphMaterial : Material, @unchecked Sendable {
             assertUnimplemented()
         }
     }
-
+    
     @_spi(Internal) public var __faceCullMode: MTLCullMode? {
         get {
             assertUnimplemented()
@@ -78,11 +78,11 @@ public struct ShaderGraphMaterial : Material, @unchecked Sendable {
             assertUnimplemented()
         }
     }
-
+    
     @_spi(Internal) public var __directUniformsState: DirectUniformsState {
         assertUnimplemented()
     }
-
+    
     public enum Error : LocalizedError {
         case incorrectTypeForParameterName
         case parameterNameNotFound

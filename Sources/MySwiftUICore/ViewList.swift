@@ -178,7 +178,7 @@ extension _ViewList_SubgraphElements : _ViewList_Elements {
     var count: Int {
         assertUnimplemented()
     }
-
+    
     func makeElements(from index: inout Int, inputs: _ViewInputs, indirectMap: IndirectAttributeMap?, body: (_ViewInputs, @escaping (_ViewInputs) -> _ViewOutputs) -> (_ViewOutputs?, Bool)) -> (_ViewOutputs?, Bool) {
         if self.subgraphs.isValid {
             return self.base.makeElements(from: &index, inputs: inputs, indirectMap: indirectMap, body: body)
@@ -186,7 +186,7 @@ extension _ViewList_SubgraphElements : _ViewList_Elements {
             return (nil, true)
         }
     }
-
+    
     func tryToReuseElement(at index: Int, by other: any _ViewList_Elements, at otherIndex: Int, indirectMap: IndirectAttributeMap, testOnly: Bool) -> Bool {
         assertUnimplemented()
     }
@@ -1974,7 +1974,7 @@ extension _ViewList_Edit : Hashable {
     static func == (lhs: _ViewList_Edit, rhs: _ViewList_Edit) -> Bool {
         assertUnimplemented()
     }
-
+    
     func hash(into hasher: inout Hasher) {
         assertUnimplemented()
     }
@@ -2155,7 +2155,7 @@ struct _ViewList_Section : ViewList, CustomDebugStringConvertible {
     var base: _ViewList_Group // 0x8
     var traits: ViewTraitCollection // 0x10
     var isHierarchical: Bool // 0x18
-
+    
     var debugDescription: String {
         assertUnimplemented()
     }
@@ -2624,7 +2624,7 @@ extension ModifiedViewList {
         static var flags: _ViewList_SublistTransform_ItemFlags {
             return []
         }
-
+        
         func apply(sublist: inout _ViewList_Sublist) {
             let elements = ModifiedElements(
                 base: sublist.elements.base,

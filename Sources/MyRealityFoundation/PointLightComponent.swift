@@ -23,35 +23,35 @@ public struct PointLightComponent : Component, Equatable {
     public static func == (a: PointLightComponent, b: PointLightComponent) -> Bool {
         assertUnimplemented()
     }
-
+    
     @_spi(Internal) public static var componentName: String {
         get {
             assertUnimplemented()
         }
     }
-
+    
     @_spi(Internal) public static func __load(from ref: UnsafeRawPointer) {
         assertUnimplemented()
     }
-
+    
     @_spi(Internal) public static func __store(attribute: any MyRealityFoundation::Component, to ref: UnsafeMutableRawPointer, offset: Int, deinitialize: Bool) {
         assertUnimplemented()
     }
-
+    
     @_spi(Internal) public static func __store(attribute: any MyRealityFoundation::Component, to ref: UnsafeMutableRawPointer, offset: Int) {
         assertUnimplemented()
     }
-
+    
     @_spi(Internal) public static var __coreComponentType: __ComponentTypeRef {
         get {
             assertUnimplemented()
         }
     }
-
+    
     @_spi(Internal) public static func __load(from ref: UnsafeRawPointer, offset: Int) -> any MyRealityFoundation::Component {
         assertUnimplemented()
     }
-
+    
     @_spi(Internal) public static var coreComponentType: CoreComponentType {
         assertUnimplemented()
     }
@@ -124,43 +124,43 @@ extension PointLightComponent {
         @MainActor @preconcurrency static func __fromCore(_ coreComponent: __ComponentRef) -> PointLightComponent.Shadow {
             assertUnimplemented()
         }
-
+        
         @MainActor @preconcurrency func __toCore(_ coreComponent: __ComponentRef) {
             assertUnimplemented()
         }
-
+        
         static func == (a: PointLightComponent.Shadow, b: PointLightComponent.Shadow) -> Bool {
             assertUnimplemented()
         }
-
+        
         static var componentName: String {
             get {
                 assertUnimplemented()
             }
         }
-
+        
         static func __load(from ref: UnsafeRawPointer) {
             assertUnimplemented()
         }
-
+        
         static func __store(attribute: any MyRealityFoundation::Component, to ref: UnsafeMutableRawPointer, offset: Int, deinitialize: Bool) {
             assertUnimplemented()
         }
-
+        
         static func __store(attribute: any MyRealityFoundation::Component, to ref: UnsafeMutableRawPointer, offset: Int) {
             assertUnimplemented()
         }
-
+        
         static var __coreComponentType: __ComponentTypeRef {
             get {
                 assertUnimplemented()
             }
         }
-
+        
         static func __load(from ref: UnsafeRawPointer, offset: Int) -> any MyRealityFoundation::Component {
             assertUnimplemented()
         }
-
+        
         static var coreComponentType: CoreComponentType {
             assertUnimplemented()
         }

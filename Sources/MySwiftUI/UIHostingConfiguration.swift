@@ -542,7 +542,7 @@ fileprivate class UIHostingContentView<Content : View, Background : View> : _UIH
             bottom: margins.bottom,
             trailing: margins.trailing
         )
-
+        
         // <+808>
         if isLinkedOnOrAfter(.v5) && self.insetsLayoutMarginsFromSafeArea {
             // <+832>

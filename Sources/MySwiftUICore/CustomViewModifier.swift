@@ -270,7 +270,7 @@ fileprivate enum BodyInputElement : GraphReusable, Equatable {
     static var isTriviallyReusable: Bool {
         assertUnimplemented()
     }
-
+    
     func makeReusable(indirectMap: IndirectAttributeMap) {
         assertUnimplemented()
     }

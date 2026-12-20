@@ -15,7 +15,7 @@ final class AppDelegate : UIResponder, UIApplicationDelegate {
         printOffsets()
         return true
     }
-
+    
     func application(_ application: UIApplication, configurationForConnecting connectingSceneSession: UISceneSession, options: UIScene.ConnectionOptions) -> UISceneConfiguration {
         let configuration = connectingSceneSession.configuration.copy() as! UISceneConfiguration
         configuration.delegateClass = SceneDelegate.self

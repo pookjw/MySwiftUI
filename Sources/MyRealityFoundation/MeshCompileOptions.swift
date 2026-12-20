@@ -3,7 +3,7 @@ final public class __MeshCompileOptions {
     deinit {
         assertUnimplemented()
     }
-
+    
     final public var coreOptions: OpaquePointer {
         get {
             assertUnimplemented()

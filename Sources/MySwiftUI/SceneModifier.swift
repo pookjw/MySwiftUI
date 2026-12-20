@@ -4,11 +4,11 @@ public import MySwiftUICore
 @available(iOS 14.0, macOS 11.0, tvOS 14.0, watchOS 7.0, *)
 public protocol _SceneModifier {
     associatedtype Body : Scene
-
+    
     @SceneBuilder func body(content: SceneContent) -> Body
-
+    
     typealias SceneContent = _SceneModifier_Content<Self>
-
+    
     static func _makeScene(
         modifier: _GraphValue<Self>,
         inputs: _SceneInputs,
@@ -71,7 +71,7 @@ extension ModifiedContent : Scene where Content : Scene, Modifier : _SceneModifi
         
         return outputs
     }
-
+    
     @MainActor @preconcurrency public var body: ModifiedContent<Content, Modifier>.Body {
         get {
             assertUnimplemented()
@@ -106,7 +106,7 @@ public struct _SceneModifier_Content<Modifier> : Scene where Modifier : _SceneMo
     ) -> _SceneOutputs {
         assertUnimplemented()
     }
-
+    
     @available(iOS 14.0, tvOS 14.0, watchOS 7.0, macOS 11.0, *)
     public typealias Body = Never
 }

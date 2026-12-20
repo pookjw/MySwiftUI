@@ -17,17 +17,17 @@ private import os.log
         public static let requested = OpenWindowAction.SharingBehavior(behavior: .requested)
         public static let required = OpenWindowAction.SharingBehavior(behavior: .required)
     }
-
+    
     @MainActor @preconcurrency public func callAsFunction<D>(value: D) where D : Decodable, D : Encodable, D : Hashable {
         assertUnimplemented()
     }
-
+    
     @available(macOS 15.0, *)
     @available(iOS, unavailable)
     @MainActor public func callAsFunction<D>(value: D, sharingBehavior: OpenWindowAction.SharingBehavior) async throws where D : Decodable, D : Encodable, D : Hashable {
         assertUnimplemented()
     }
-
+    
     @MainActor @preconcurrency public func callAsFunction(id: String) {
         /*
          self -> x20
@@ -43,39 +43,39 @@ private import os.log
             unsafe os_log(.fault, log: Log.runtimeIssuesLog, "Use of OpenWindowAction requires the SwiftUI App Lifecycle.")
         }
     }
-
+    
     @available(macOS 15.0, *)
     @available(iOS, unavailable)
     @MainActor public func callAsFunction(id: String, sharingBehavior: OpenWindowAction.SharingBehavior) async throws {
         assertUnimplemented()
     }
-
+    
     @MainActor @preconcurrency public func callAsFunction<D>(id: String, value: D) where D : Decodable, D : Encodable, D : Hashable {
         assertUnimplemented()
     }
-
+    
     @available(macOS 15.0, *)
     @available(iOS, unavailable)
     @MainActor public func callAsFunction<D>(id: String, value: D, sharingBehavior: OpenWindowAction.SharingBehavior) async throws where D : Decodable, D : Encodable, D : Hashable {
         assertUnimplemented()
     }
-
+    
     @MainActor @preconcurrency func callAsFunction<D>(presenting: D) where D : Decodable, D : Encodable, D : Hashable {
         assertUnimplemented()
     }
-
+    
     @MainActor @preconcurrency func callAsFunction<D>(id: String, presenting: D) where D : Decodable, D : Encodable, D : Hashable {
         assertUnimplemented()
     }
-
+    
     @MainActor func callAsFunction(id: String, destination: OpenWindowAction.Destination) async throws {
         assertUnimplemented()
     }
-
+    
     @MainActor func callAsFunction<D>(value: D, destination: OpenWindowAction.Destination) async throws where D : Decodable, D : Encodable, D : Hashable {
         assertUnimplemented()
     }
-
+    
     @MainActor func callAsFunction<D>(id: String, value: D, destination: OpenWindowAction.Destination) async throws where D : Decodable, D : Encodable, D : Hashable {
         assertUnimplemented()
     }

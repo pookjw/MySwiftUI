@@ -221,7 +221,7 @@ protocol ToolbarBridgeProvider : AnyObject {
 
 class UIKitToolbar : UIToolbar {
     // TODO
-
+    
     override class func _isFromMySwiftUI() -> Bool {
         assertUnimplemented()
     }
@@ -229,11 +229,11 @@ class UIKitToolbar : UIToolbar {
     convenience init() {
         assertUnimplemented()
     }
-
+    
     override init(frame: CGRect) {
         assertUnimplemented()
     }
-
+    
     required init?(coder: NSCoder) {
         assertUnimplemented()
     }
@@ -241,43 +241,43 @@ class UIKitToolbar : UIToolbar {
 
 class SwiftUISearchController : UISearchController {
     // TODO
-
+    
     override class func _isFromMySwiftUI() -> Bool {
         assertUnimplemented()
     }
-
+    
     convenience init() {
         assertUnimplemented()
     }
-
+    
     override init(searchResultsController: UIViewController?) {
         assertUnimplemented()
     }
-
+    
     required init?(coder: NSCoder) {
         assertUnimplemented()
     }
-
+    
     override init(nibName nibNameOrNil: String?, bundle nibBundleOrNil: Bundle?) {
         assertUnimplemented()
     }
-
+    
     override func _canShowWhileLocked() -> Bool {
         assertUnimplemented()
     }
-
+    
     override func viewDidAppear(_ animated: Bool) {
         assertUnimplemented()
     }
-
+    
     override func viewDidDisappear(_ animated: Bool) {
         assertUnimplemented()
     }
-
+    
     override func viewDidLayoutSubviews() {
         assertUnimplemented()
     }
-
+    
     override func viewIsAppearing(_ animated: Bool) {
         assertUnimplemented()
     }

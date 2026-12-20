@@ -13,7 +13,7 @@ extension FillStyle : ProtobufEncodableMessage, ProtobufDecodableMessage {
     package func encode(to encoder: inout ProtobufEncoder) {
         assertUnimplemented()
     }
-
+    
     package init(from decoder: inout ProtobufDecoder) throws {
         assertUnimplemented()
     }

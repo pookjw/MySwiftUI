@@ -10,11 +10,11 @@ public struct ManipulationComponent : Component {
     @MainActor @preconcurrency public static func __fromCore(_ coreComponent: __ComponentRef) -> ManipulationComponent {
         assertUnimplemented()
     }
-
+    
     @MainActor @preconcurrency public func __toCore(_ coreComponent: __ComponentRef) {
         assertUnimplemented()
     }
-
+    
     public init() {
         assertUnimplemented()
     }
@@ -65,11 +65,11 @@ public struct ManipulationComponent : Component {
         @MainActor @preconcurrency public static func __fromCore(_ coreComponent: __ComponentRef) -> ManipulationComponent.HitTarget {
             assertUnimplemented()
         }
-
+        
         @MainActor @preconcurrency public func __toCore(_ coreComponent: __ComponentRef) {
             assertUnimplemented()
         }
-
+        
         weak public var redirectedEntity: Entity? {
             get {
                 assertUnimplemented()
@@ -82,33 +82,33 @@ public struct ManipulationComponent : Component {
         public init(redirectedEntity: Entity? = nil) {
             assertUnimplemented()
         }
-
+        
         @_spi(Internal) public static var componentName: String {
             get {
                 assertUnimplemented()
             }
         }
-
+        
         @_spi(Internal) public static func __load(from ref: UnsafeRawPointer) {
             assertUnimplemented()
         }
-
+        
         @_spi(Internal) public static func __store(attribute: any MyRealityFoundation::Component, to ref: UnsafeMutableRawPointer, offset: Int, deinitialize: Bool) {
             assertUnimplemented()
         }
-
+        
         @_spi(Internal) public static func __store(attribute: any MyRealityFoundation::Component, to ref: UnsafeMutableRawPointer, offset: Int) {
             assertUnimplemented()
         }
-
+        
         @_spi(Internal) public static var __coreComponentType: __ComponentTypeRef {
             assertUnimplemented()
         }
-
+        
         @_spi(Internal) public static func __load(from ref: UnsafeRawPointer, offset: Int) -> any MyRealityFoundation::Component {
             assertUnimplemented()
         }
-
+        
         @_spi(Internal) public static var coreComponentType: CoreComponentType {
             return CoreComponentType(originType: .custom)
         }
@@ -384,33 +384,33 @@ public struct ManipulationComponent : Component {
             assertUnimplemented()
         }
     }
-
+    
     @_spi(Internal) public static var componentName: String {
         get {
             assertUnimplemented()
         }
     }
-
+    
     @_spi(Internal) public static func __load(from ref: UnsafeRawPointer) {
         assertUnimplemented()
     }
-
+    
     @_spi(Internal) public static func __store(attribute: any MyRealityFoundation::Component, to ref: UnsafeMutableRawPointer, offset: Int, deinitialize: Bool) {
         assertUnimplemented()
     }
-
+    
     @_spi(Internal) public static func __store(attribute: any MyRealityFoundation::Component, to ref: UnsafeMutableRawPointer, offset: Int) {
         assertUnimplemented()
     }
-
+    
     @_spi(Internal) public static var __coreComponentType: __ComponentTypeRef {
         assertUnimplemented()
     }
-
+    
     @_spi(Internal) public static func __load(from ref: UnsafeRawPointer, offset: Int) -> any MyRealityFoundation::Component {
         assertUnimplemented()
     }
-
+    
     @_spi(Internal) public static var coreComponentType: CoreComponentType {
         assertUnimplemented()
     }

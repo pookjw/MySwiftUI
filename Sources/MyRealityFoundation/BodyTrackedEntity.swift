@@ -8,15 +8,15 @@ internal import Foundation
     override class func classLoad(named name: String, in bundle: Bundle?, options: Entity.__LoadOptions, asyncOptions: Entity.__AsyncLoadOptions) async throws -> Entity {
         assertUnimplemented()
     }
-
+    
     override class func classLoad(contentsOf url: URL, withName name: String?, options: Entity.__LoadOptions, asyncOptions: Entity.__AsyncLoadOptions) async throws -> Entity {
         assertUnimplemented()
     }
-
+    
     override class func classLoad(from data: Data, named name: String?, options: Entity.__LoadOptions, asyncOptions: Entity.__AsyncLoadOptions) async throws -> Entity {
         assertUnimplemented()
     }
-
+    
     @MainActor @preconcurrency override internal init(_coreEntity: __EntityRef) {
         assertUnimplemented()
     }

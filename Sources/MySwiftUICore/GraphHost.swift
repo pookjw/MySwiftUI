@@ -123,7 +123,7 @@ nonisolated(unsafe) fileprivate var blockedGraphHosts: [Unmanaged<GraphHost>] = 
     package func timeDidChange() {
         assertUnimplemented()
     }
-
+    
     @safe nonisolated(unsafe) fileprivate static let sharedGraph: Graph = {
         let graph = Graph()
         let assertLocks = unsafe getenv("SWIFTUI_ASSERT_LOCKS")
@@ -747,7 +747,7 @@ nonisolated(unsafe) fileprivate var blockedGraphHosts: [Unmanaged<GraphHost>] = 
                 @inline(__always)
                 func appendIfCompatible(_ last: inout AsyncTransaction, _ transaction: Transaction, _ id: Transaction.ID, _ mutation: T) -> Bool {
                     let flag: Bool
-
+                    
                     if last.transactionID == id {
                         if last.transaction.isEmpty {
                             // <+712>
@@ -777,7 +777,7 @@ nonisolated(unsafe) fileprivate var blockedGraphHosts: [Unmanaged<GraphHost>] = 
                         // <+716>
                         flag = false
                     }
-
+                    
                     if flag {
                         // <+440>
                         last.append(mutation)
@@ -785,7 +785,7 @@ nonisolated(unsafe) fileprivate var blockedGraphHosts: [Unmanaged<GraphHost>] = 
                     }
                     return flag
                 }
-
+                
                 if appendIfCompatible(&pendingTransactions[count - 1], transaction, id, mutation) {
                     if !w22 {
                         // <+596>
@@ -807,7 +807,7 @@ nonisolated(unsafe) fileprivate var blockedGraphHosts: [Unmanaged<GraphHost>] = 
                 if let graphDelegate {
                     graphDelegate.beginTransaction()
                 }
-
+                
                 // <+740>
             }
             

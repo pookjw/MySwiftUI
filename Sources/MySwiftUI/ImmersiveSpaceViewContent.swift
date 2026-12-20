@@ -38,7 +38,7 @@ public struct ImmersiveSpaceViewContent<Content>: ImmersiveSpaceContent, Primiti
     internal init(@ViewBuilder content: () -> Content) {
         self.content = content()
     }
-
+    
     @available(visionOS 1.0, *)
     @available(iOS, unavailable)
     @available(tvOS, unavailable)
@@ -79,12 +79,12 @@ extension ImmersiveSpace {
     nonisolated public init<V>(@ViewBuilder content: @escaping () -> V) where Content == ImmersiveSpaceViewContent<V>, Data == Never, V: View {
         assertUnimplemented()
     }
-
+    
     @available(visionOS, introduced: 1.0, deprecated: 26.0, renamed: "init(id:makeContent:)")
     @_disfavoredOverload nonisolated public init<V>(id: String, @ViewBuilder content: () -> V) where Content == ImmersiveSpaceViewContent<V>, Data == Never, V: View {
         assertUnimplemented()
     }
-
+    
     @_alwaysEmitIntoClient nonisolated public init<V>(id: String, @ViewBuilder makeContent: @escaping @Sendable /* @Sendable은 원래 없음 */ () -> V) where Content == ImmersiveSpaceViewContent<V>, Data == Never, V: View {
         if #available(visionOS 26.0, *) {
             self.init(id: id, lazyContent: {
@@ -94,19 +94,19 @@ extension ImmersiveSpace {
             self.init(id: id, content: makeContent)
         }
     }
-
+    
     nonisolated public init<V>(id: String, for type: Data.Type, @ViewBuilder content: @escaping (Binding<Data?>) -> V) where Content == ImmersiveSpaceViewContent<V>, V: View {
         assertUnimplemented()
     }
-
+    
     nonisolated public init<V>(for type: Data.Type, @ViewBuilder content: @escaping (Binding<Data?>) -> V) where Content == ImmersiveSpaceViewContent<V>, V: View {
         assertUnimplemented()
     }
-
+    
     nonisolated public init<V>(id: String, for type: Data.Type = Data.self, @ViewBuilder content: @escaping (Binding<Data>) -> V, defaultValue: @escaping () -> Data) where Content == ImmersiveSpaceViewContent<V>, V: View {
         assertUnimplemented()
     }
-
+    
     nonisolated public init<V>(for type: Data.Type = Data.self, @ViewBuilder content: @escaping (Binding<Data>) -> V, defaultValue: @escaping () -> Data) where Content == ImmersiveSpaceViewContent<V>, V: View {
         assertUnimplemented()
     }

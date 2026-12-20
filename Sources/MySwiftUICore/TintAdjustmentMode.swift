@@ -26,7 +26,7 @@ extension EnvironmentValues {
             self[TintAdjustmentModeKey.self] = newValue
         }
     }
-
+    
     package var effectiveTintAdjustmentMode: TintAdjustmentMode {
         get {
             assertUnimplemented()

@@ -123,7 +123,7 @@ extension ImmersionStyle where Self == ProgressiveImmersionStyle {
     ) -> ProgressiveImmersionStyle {
         assertUnimplemented()
     }
-
+    
     @available(visionOS 26.0, *)
     public static func progressive(
         _ immersionRange: PartialRangeThrough<Double>,
@@ -132,7 +132,7 @@ extension ImmersionStyle where Self == ProgressiveImmersionStyle {
     ) -> ProgressiveImmersionStyle {
         assertUnimplemented()
     }
-
+    
     @available(visionOS 26.0, *)
     public static func progressive(
         _ immersionRange: ClosedRange<Double>,
@@ -141,14 +141,14 @@ extension ImmersionStyle where Self == ProgressiveImmersionStyle {
     ) -> ProgressiveImmersionStyle {
         assertUnimplemented()
     }
-
+    
     @available(visionOS 26.0, *)
     public static func progressive(
         aspectRatio: ProgressiveImmersionAspectRatio
     ) -> ProgressiveImmersionStyle {
         assertUnimplemented()
     }
-
+    
     @available(visionOS 2.0, *)
     public static func progressive(
         _ immersionRange: PartialRangeFrom<Double>,
@@ -156,7 +156,7 @@ extension ImmersionStyle where Self == ProgressiveImmersionStyle {
     ) -> ProgressiveImmersionStyle {
         assertUnimplemented()
     }
-
+    
     @available(visionOS 2.0, *)
     public static func progressive(
         _ immersionRange: PartialRangeThrough<Double>,
@@ -164,7 +164,7 @@ extension ImmersionStyle where Self == ProgressiveImmersionStyle {
     ) -> ProgressiveImmersionStyle {
         assertUnimplemented()
     }
-
+    
     @available(visionOS 2.0, *)
     public static func progressive(
         _ immersionRange: ClosedRange<Double>,
@@ -172,7 +172,7 @@ extension ImmersionStyle where Self == ProgressiveImmersionStyle {
     ) -> ProgressiveImmersionStyle {
         assertUnimplemented()
     }
-
+    
     @_alwaysEmitIntoClient
     public static var progressive: ProgressiveImmersionStyle {
         .init()
@@ -186,31 +186,31 @@ extension ImmersionStyle where Self == ProgressiveImmersionStyle {
 public struct ProgressiveImmersionStyle : ImmersionStyle {
     @available(visionOS 26.0, *)
     public let aspectRatio: ProgressiveImmersionAspectRatio
-
+    
     @available(visionOS 2.0, *)
     public let minimumImmersionAmount: Double?
-
+    
     @available(visionOS 2.0, *)
     public let maximumImmersionAmount: Double?
-
+    
     @available(visionOS 2.0, *)
     public let initialImmersionAmount: Double?
-
+    
     @available(visionOS 2.0, *)
     public init(immersion: PartialRangeFrom<Double>, initialAmount: Double? = nil) {
         assertUnimplemented()
     }
-
+    
     @available(visionOS 2.0, *)
     public init(immersion: PartialRangeThrough<Double>, initialAmount: Double? = nil) {
         assertUnimplemented()
     }
-
+    
     @available(visionOS 2.0, *)
     public init(immersion: ClosedRange<Double>, initialAmount: Double? = nil) {
         assertUnimplemented()
     }
-
+    
     @available(visionOS 1.0, *)
     public init() {
         self.aspectRatio = .automatic
@@ -239,11 +239,11 @@ public struct ProgressiveImmersionAspectRatio : Equatable, Sendable {
     public static var automatic: ProgressiveImmersionAspectRatio {
         return ProgressiveImmersionAspectRatio(storage: .automatic)
     }
-
+    
     public static var landscape: ProgressiveImmersionAspectRatio {
         return ProgressiveImmersionAspectRatio(storage: .landscape)
     }
-
+    
     public static var portrait: ProgressiveImmersionAspectRatio {
         return ProgressiveImmersionAspectRatio(storage: .portrait)
     }
@@ -251,7 +251,7 @@ public struct ProgressiveImmersionAspectRatio : Equatable, Sendable {
     static var spatialSafari: ProgressiveImmersionAspectRatio {
         return ProgressiveImmersionAspectRatio(storage: .spatialSafari)
     }
-
+    
     public static func == (
         a: ProgressiveImmersionAspectRatio,
         b: ProgressiveImmersionAspectRatio

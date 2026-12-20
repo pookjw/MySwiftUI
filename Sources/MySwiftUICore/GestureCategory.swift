@@ -22,7 +22,7 @@ extension GestureCategory {
         package static var _includesRemovedValues: Bool {
             assertUnimplemented()
         }
-
+        
         package static var defaultValue: GestureCategory { return GestureCategory.defaultValue }
         
         package static func reduce(value: inout GestureCategory, nextValue: () -> GestureCategory) {

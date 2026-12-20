@@ -17,7 +17,7 @@
     
     public init() {
     }
-
+    
     static func `for`(system: PlatformSystemDefinition) -> PlatformItemsDefinition.Type? {
         assertUnimplemented()
     }

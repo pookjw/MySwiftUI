@@ -71,7 +71,7 @@ extension MyView {
     private func xOffset(for index: Int, container: CGSize) -> CGFloat {
         let t = CGFloat(index) * 2 * .pi / 50
         let scale = min(container.width, container.height) / 32
-
+        
         if isStar {
             let angle = t - .pi / 2
             let radius = 9 + 4 * cos(5 * angle)
@@ -84,7 +84,7 @@ extension MyView {
     private func yOffset(for index: Int, container: CGSize) -> CGFloat {
         let t = CGFloat(index) * 2 * .pi / 50
         let scale = min(container.width, container.height) / 32
-
+        
         if isStar {
             let angle = t - .pi / 2
             let radius = 9 + 4 * cos(5 * angle)

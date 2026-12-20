@@ -3,7 +3,7 @@ internal import SwiftSyntaxMacros
 
 protocol SwiftUIViewMacro : PreviewMacro {
     static var bodyClosureOffset: Int { get }
-
+    
     static func bodyComplexity<T : FreestandingMacroExpansionSyntax>(
         for node: T,
         with body: ClosureExprSyntax

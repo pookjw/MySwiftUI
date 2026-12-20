@@ -7,7 +7,7 @@ public class RealityRenderer {
     deinit {
         assertUnimplemented()
     }
-
+    
     @MainActor public struct EntityCollection : @MainActor MyRealityFoundation::EntityCollection {
         @MainActor public var startIndex: Int {
             get {

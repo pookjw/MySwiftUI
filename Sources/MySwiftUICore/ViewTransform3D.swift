@@ -82,7 +82,7 @@ extension ViewTransform {
         guard depth != 0 else {
             return
         }
-
+        
         let element = DepthTranslationElement(depth: depth)
         self.updateHead(element: element)
     }

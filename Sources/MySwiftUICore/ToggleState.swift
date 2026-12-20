@@ -19,16 +19,16 @@ package enum ToggleState : UInt, Codable, CaseIterable, Hashable, StronglyHashab
     
     struct PublicEncoding : Encodable {
         private var state: ToggleState
-
+        
         func encode(to encoder: Encoder) throws {
             assertUnimplemented()
         }
-
+        
         enum Keys : String, CodingKey, Hashable, CustomStringConvertible, CustomDebugStringConvertible {
             case on
             case off
             case mixed
-
+            
             var description: String {
                 assertUnimplemented()
             }

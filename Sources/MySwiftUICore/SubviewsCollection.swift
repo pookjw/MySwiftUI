@@ -19,7 +19,7 @@ public struct SubviewsCollection : RandomAccessCollection {
     public func index(before i: Int) -> Int {
         assertUnimplemented()
     }
-
+    
     public func index(after i: Int) -> Int {
         let count = Update.ensure {
             self.base.list.count
@@ -28,26 +28,26 @@ public struct SubviewsCollection : RandomAccessCollection {
         assert(i >= 0 && i < count)
         return i &+ 1
     }
-
+    
     public subscript(index: Int) -> Subview {
         let element = self.base[index]
         return Subview(element)
     }
-
+    
     public subscript(bounds: Range<Int>) -> SubviewsCollectionSlice {
         assertUnimplemented()
     }
-
+    
     public var startIndex: Int {
         return 0
     }
-
+    
     public var endIndex: Int {
         return Update.ensure {
             return self.base.list.count
         }
     }
-
+    
     @available(iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0, macOS 15.0, *)
     public typealias Element = Subview
     @available(iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0, macOS 15.0, *)
@@ -92,19 +92,19 @@ public struct SubviewsCollectionSlice : RandomAccessCollection {
     public subscript(index: Int) -> Subview {
         assertUnimplemented()
     }
-
+    
     public subscript(bounds: Range<Int>) -> SubviewsCollectionSlice {
         assertUnimplemented()
     }
-
+    
     public var startIndex: Int {
         assertUnimplemented()
     }
-
+    
     public var endIndex: Int {
         assertUnimplemented()
     }
-
+    
     @available(iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0, macOS 15.0, *)
     public typealias Element = Subview
     @available(iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0, macOS 15.0, *)
@@ -125,11 +125,11 @@ extension SubviewsCollectionSlice : View, MultiView, PrimitiveView {
     nonisolated public static func _makeViewList(view: _GraphValue<SubviewsCollectionSlice>, inputs: _ViewListInputs) -> _ViewListOutputs {
         assertUnimplemented()
     }
-
+    
     nonisolated public static func _viewListCount(inputs: _ViewListCountInputs) -> Int? {
         assertUnimplemented()
     }
-
+    
     public typealias Body = Never
 }
 

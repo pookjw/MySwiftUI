@@ -100,7 +100,7 @@ fileprivate struct LeafDisplayList<Content : RendererLeafView>: CustomStringConv
     var description: String {
         assertUnimplemented()
     }
-
+    
     static var flags: AnyAttribute.TypeFlags {
         return Content.requiresMainThread ? AnyAttribute.TypeFlags(rawValue: 0x8) : []
     }
@@ -176,11 +176,11 @@ final class LeafViewResponder<T : ContentResponder>: ViewResponder {
     override func addContentPath(to path: inout Path, kind: ContentShapeKinds, in space: CoordinateSpace, observer: (any ContentPathObserver)?) {
         assertUnimplemented()
     }
-
+    
     override var descriptionName: String {
         assertUnimplemented()
     }
-
+    
     override func extendPrintTree(string: inout String) {
         assertUnimplemented()
     }

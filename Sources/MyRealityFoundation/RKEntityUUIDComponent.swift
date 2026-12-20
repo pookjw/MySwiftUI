@@ -6,7 +6,7 @@ private import CoreRE
 public struct __RKEntityUUIDComponent {
     private var rawUUID: uuid_t
     private var entity: Entity?
-
+    
     @safe @_hasMissingDesignatedInitializers public class Registration {
         private let introspectionStruct: OpaquePointer
         fileprivate let syncInfoContextPointer: UnsafeMutablePointer<SyncInfoContext>
