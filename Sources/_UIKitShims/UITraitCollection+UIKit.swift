@@ -11,17 +11,23 @@ private import SwiftUI
 #endif
 
 extension UIMutableTraitsInternal {
-    var resolvedProvider: Any? {
+    fileprivate var resolvedProvider: GlassMaterialProvider.ResolvedStyleProvider? {
         get {
 #if SwiftUICompatibility
-            return self._object(forTraitToken: ResolvedProviderTraitToken()!) 
+            let object = self._object(forTraitToken: ResolvedProviderTraitToken()!)
+            return (object as? _UIObjCEquatableBox<GlassMaterialProvider.ResolvedStyleProvider>)?.value
 #else
 #error("TODO")
 #endif
         }
         set {
 #if SwiftUICompatibility
-            self._setObject(newValue, forTraitToken: ResolvedProviderTraitToken()!)
+            let token = ResolvedProviderTraitToken()!
+            if let newValue {
+                self._setObject(_UIObjCEquatableBox(newValue), forTraitToken: token)
+            } else {
+                self._setObject(nil, forTraitToken: token)
+            }
 #else
 #error("TODO")
 #endif
@@ -31,14 +37,20 @@ extension UIMutableTraitsInternal {
     fileprivate var glassPocketContainer: GlassMaterialProvider.Pocket? {
         get {
 #if SwiftUICompatibility
-            return self._object(forTraitToken: GlassPocketContainerToken()!) as? GlassMaterialProvider.Pocket
+            let object = self._object(forTraitToken: GlassPocketContainerToken()!)
+            return (object as? _UIObjCEquatableBox<GlassMaterialProvider.Pocket>)?.value
 #else
 #error("TODO")
 #endif
         }
         set {
 #if SwiftUICompatibility
-            self._setObject(newValue, forTraitToken: GlassPocketContainerToken()!)
+            let token = GlassPocketContainerToken()!
+            if let newValue {
+                self._setObject(_UIObjCEquatableBox(newValue), forTraitToken: token)
+            } else {
+                self._setObject(nil, forTraitToken: token)
+            }
 #else
 #error("TODO")
 #endif
@@ -47,7 +59,7 @@ extension UIMutableTraitsInternal {
     
     fileprivate var glassBackgroundStyle: _GlassBackgroundStyle {
         let object = self._object(forTraitToken: GlassBackgroundStyleToken()!)
-        return castToGlassBackgroundStyle(object)
+        return (object as? _UIObjCEquatableBox<_GlassBackgroundStyle>)?.value ?? .unspecified
     }
     
     fileprivate var glassFrost: _Glass.Frost {
@@ -76,10 +88,10 @@ extension UIMutableTraitsInternal {
         }
     }
     
-    fileprivate var materialBackdropContext: AnyObject? {
+    fileprivate var materialBackdropContext: MaterialBackdropContext? {
         get {
 #if SwiftUICompatibility
-            return self._object(forTraitToken: MaterialBackdropContextTraitToken()!) as? AnyObject
+            return self._object(forTraitToken: MaterialBackdropContextTraitToken()!) as? MaterialBackdropContext
 #else
 #error("TODO")
 #endif
@@ -211,7 +223,7 @@ extension UITraitCollection {
         
         // <+2960>
 #if SwiftUICompatibility
-        result.materialBackdropProxy = modifyMaterialBackdropContext(self.materialBackdropContext!) { $1 }
+        result.materialBackdropProxy = self.materialBackdropContext?.proxy
 #else
 #error("TODO")
 #endif
@@ -389,9 +401,9 @@ extension UITraitCollection {
 #if SwiftUICompatibility
             // x29 - 0xb8 -> x29 - 0xf0
             let newProxy = environment.materialBackdropProxy
-            let oldContext = getTraitsInternal(traits).materialBackdropContext!
+            let oldContext = getTraitsInternal(traits).materialBackdropContext
             // x29 - 0xd0 -> x29 - 0xe8
-            let oldProxy = modifyMaterialBackdropContext(oldContext) { $1 }
+            let oldProxy = oldContext?.proxy
             
             // <+2904>
             if newProxy == nil {
@@ -400,7 +412,7 @@ extension UITraitCollection {
                     // <+3356>
                 } else {
                     // <+3164>
-                    let newContext = makeMaterialBackdropContext(flags: 0, proxy: newProxy)
+                    let newContext = MaterialBackdropContext(proxy: newProxy)
                     getTraitsInternal(traits).materialBackdropContext = newContext
                     // <+3356>
                 }
@@ -409,14 +421,14 @@ extension UITraitCollection {
                 if oldProxy == nil {
                     // <+3124>
                     // <+3164>
-                    let newContext = makeMaterialBackdropContext(flags: 0, proxy: newProxy)
+                    let newContext = MaterialBackdropContext(proxy: newProxy)
                     getTraitsInternal(traits).materialBackdropContext = newContext
                     // <+3356>
                 } else {
                     // <+3712>
                     if newProxy != oldProxy {
                         // <+3188>
-                        let newContext = makeMaterialBackdropContext(flags: 0, proxy: newProxy)
+                        let newContext = MaterialBackdropContext(proxy: newProxy)
                         getTraitsInternal(traits).materialBackdropContext = newContext
                         // <+3356>
                     } else {
@@ -457,9 +469,10 @@ extension UITraitCollection {
             let glassMaterialForeground = environment.glassMaterialForeground
             traits._glassElevationLevel = glassMaterialForeground ? .unknown1 : .unknown0
             
-            if environment.glassMaterialContainerStyle != nil {
+            if let style = environment.glassMaterialContainerStyle {
                 // <+568>
-                traits._userInterfaceRenderingMode = .unknown2
+                traits[_GlassBackgroundStyleTrait.self] = .glass(style)
+                traits._userInterfaceRenderingMode = _UIUserInterfaceRenderingMode(rawValue: 2)!
             }
             
             // <+756>
@@ -505,10 +518,12 @@ extension MySwiftUICore::EnvironmentValues {
             // <+456>
         case .unspecified, .solidColor:
             break
+        @unknown default:
+            break
         }
         
         // <+456>
-        guard let _ = collection.resolvedProvider as? GlassMaterialProvider.ResolvedStyleProvider else {
+        guard let _ = collection.resolvedProvider else {
             return
         }
         

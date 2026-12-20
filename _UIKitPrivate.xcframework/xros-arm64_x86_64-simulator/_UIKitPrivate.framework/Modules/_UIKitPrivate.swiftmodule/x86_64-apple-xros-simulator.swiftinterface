@@ -9,6 +9,7 @@ import SwiftUI
 import _SwiftUICorePrivate
 import UIIntelligenceSupport
 import CoreGraphics
+import DesignLibrary
 
 @available(visionOS 26.0, *)
 @_originallyDefinedIn(module: "UIKit", visionOS 26.0)
@@ -131,4 +132,36 @@ public struct UITraitPresentationSemanticContext : UIKit.UITraitDefinition {
   public static var affectsColorAppearance: Swift.Bool { get }
   public static var _defaultValueRepresentsUnspecified: Swift.Bool { get }
   public static var _isPrivate: Swift.Bool { get }
+}
+
+@available(visionOS 26.0, *)
+@_originallyDefinedIn(module: "UIKit", visionOS 26.0)
+public final class _UIObjCEquatableBox<Value: Swift.Equatable> : Foundation.NSObject {
+  public let value: Value
+  public init(_ value: Value)
+}
+
+@available(visionOS 26.0, *)
+@_originallyDefinedIn(module: "UIKit", visionOS 26.0)
+public final class MaterialBackdropContext : Foundation.NSObject {
+  public var proxy: _SwiftUICorePrivate.MaterialBackdropProxy? { get }
+  public init(proxy: _SwiftUICorePrivate.MaterialBackdropProxy?)
+}
+
+@available(visionOS 26.0, *)
+@_originallyDefinedIn(module: "UIKit", visionOS 26.0)
+public enum _GlassBackgroundStyle : Swift.Hashable {
+  case glass(DesignLibrary.GlassMaterialProvider.ResolvedStyle?)
+  case unspecified
+  case solidColor
+}
+
+@available(visionOS 26.0, *)
+@_originallyDefinedIn(module: "UIKit", visionOS 26.0)
+public struct _GlassBackgroundStyleTrait : UIKit._UICustomRawRepresentableTraitDefinition {
+  public typealias Value = _UIKitPrivate._GlassBackgroundStyle
+  public typealias _CustomRawValue = _UIKitPrivate._UIObjCEquatableBox<Value>
+  public static var defaultValue: Value { get }
+  public static func _customRawValue(for value: Value) -> _CustomRawValue
+  public static func _value(from customRawValue: _CustomRawValue) -> Value?
 }

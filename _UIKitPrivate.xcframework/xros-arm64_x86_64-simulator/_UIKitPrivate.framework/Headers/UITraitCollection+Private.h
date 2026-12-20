@@ -14,7 +14,7 @@ NS_HEADER_AUDIT_BEGIN(nullability, sendability)
 - (id)_objectForTraitToken:(id<_UITraitTokenProtocol>)arg1;
 - (void)_setNSIntegerValue:(NSInteger)arg1 forTraitToken:(id)arg2;
 - (void)_setNSUIntegerValue:(NSUInteger)arg1 forTraitToken:(id<_UITraitTokenProtocol>)arg2;
-- (void)_setObject:(id)arg1 forTraitToken:(id<_UITraitTokenProtocol>)arg2;
+- (void)_setObject:(id _Nullable)arg1 forTraitToken:(id<_UITraitTokenProtocol>)arg2;
 - (NSInteger)_valueForNSIntegerTraitToken:(id<_UITraitTokenProtocol>)arg1;
 - (NSUInteger) _valueForNSUIntegerTraitToken:(id<_UITraitTokenProtocol>)arg1;
 // TODO

@@ -37,7 +37,7 @@ public struct GlassMaterialProvider {
     // TODO
   }
 
-  public struct Pocket {
+  public struct Pocket : Swift.Equatable {
     // TODO
   }
 

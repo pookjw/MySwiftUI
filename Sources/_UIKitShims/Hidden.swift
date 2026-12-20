@@ -1,15 +1,9 @@
 package import UIKit
 private import ObjectiveC.runtime
-private import ObjectiveC.message
 internal import _UIKitPrivate
 #if SwiftUICompatibility
 private import SwiftUI
-internal import _SwiftUIPrivate
-private import _SwiftPrivate
-internal import MySwiftUICore
 #endif
-internal import DesignLibrary
-private import _MySwiftUICoreShims
 
 extension Notification.Name {
     static let applicationWillBeginSnapshotSessionNotification = Notification.Name(rawValue: "_UIApplicationWillBeginSnapshotSessionNotification")
@@ -119,73 +113,6 @@ func GlassPocketContainerToken() -> (any _UITraitTokenProtocol)? {
 #error("TODO")
 #endif
 }
-
-#if SwiftUICompatibility
-func makeMaterialBackdropContext(flags: UInt8, proxy: _SwiftUIPrivate::MaterialBackdropProxy?) -> AnyObject {
-    let contextClass = unsafe objc_lookUpClass("_TtC5UIKit23MaterialBackdropContext")!
-    var object = (contextClass as AnyObject).alloc()
-    
-    var flagsOffset: Int!
-    var proxyOffset: Int!
-    
-    unsafe _forEachField(of: _typeByName("5UIKit23MaterialBackdropContextC")!, options: [.classType]) { name, offset, type, kind in
-        if unsafe String(cString: name) == "flags" {
-            flagsOffset = offset
-        } else if unsafe String(cString: name) == "proxy" {
-            proxyOffset = offset
-        }
-        
-        return (flagsOffset == nil) || (proxyOffset == nil)
-    }
-    
-    let base = unsafe Unmanaged.passUnretained(object).toOpaque()
-    
-    unsafe base
-        .advanced(by: flagsOffset)
-        .assumingMemoryBound(to: UInt8.self)
-        .initialize(to: flags)
-    
-    unsafe base
-        .advanced(by: proxyOffset)
-        .assumingMemoryBound(to: _SwiftUIPrivate::MaterialBackdropProxy?.self)
-        .initialize(to: proxy)
-    
-    var superInfo = unsafe objc_super(receiver: Unmanaged.passUnretained(object), super_class: type(of: object))
-    let casted = unsafe unsafeBitCast(msui_objc_msgSendSuper2(), to: (@convention(c) (UnsafePointer<objc_super>, Selector) -> AnyObject).self)
-    object = unsafe casted(&superInfo, Selector(("init")))
-    
-    return object
-}
-
-func modifyMaterialBackdropContext<T>(_ context: AnyObject, mutation: (_ flags: inout UInt8, _ proxy: inout _SwiftUIPrivate::MaterialBackdropProxy?) -> T) -> T {
-    assert(_typeByName("5UIKit23MaterialBackdropContextC")! == type(of: context))
-    
-    var flagsOffset: Int!
-    var proxyOffset: Int!
-    
-    unsafe _forEachField(of: _typeByName("5UIKit23MaterialBackdropContextC")!, options: [.classType]) { name, offset, type, kind in
-        if unsafe String(cString: name) == "flags" {
-            flagsOffset = offset
-        } else if unsafe String(cString: name) == "proxy" {
-            proxyOffset = offset
-        }
-        
-        return (flagsOffset == nil) || (proxyOffset == nil)
-    }
-    
-    let base = unsafe Unmanaged.passUnretained(context).toOpaque()
-    
-    let flags = unsafe base
-        .advanced(by: flagsOffset)
-        .assumingMemoryBound(to: UInt8.self)
-    
-    let proxy = unsafe base
-        .advanced(by: proxyOffset)
-        .assumingMemoryBound(to: _SwiftUIPrivate::MaterialBackdropProxy?.self)
-    
-    return unsafe mutation(&flags.pointee, &proxy.pointee)
-}
-#endif
 
 @MainActor var _UIUpdateSequenceScheduledItemInternal: UnsafeMutablePointer<_UIUpdateSequenceItemInternal> {
     return unsafe item(from: .afterUpdateScheduled)!
@@ -333,45 +260,6 @@ func glassBackgroundStyle(typedStorage: _UITypedStorage) -> AnyObject? {
     }
 }
 
-enum _GlassBackgroundStyle : Hashable {
-    case glass(GlassMaterialProvider.ResolvedStyle?)
-    case unspecified
-    case solidColor
-}
-
-func castToGlassBackgroundStyle(_ style: Any) -> _GlassBackgroundStyle {
-    if type(of: style) == _typeByName("5UIKit21_GlassBackgroundStyleO")! {
-        return unsafe withUnsafePointer(to: style) { stylePointer in
-            return unsafe withUnsafeTemporaryAllocation(of: _GlassBackgroundStyle.self, capacity: 1) { resultPointer in
-                let success = unsafe swift_dynamicCast(
-                    resultPointer.baseAddress.unsafelyUnwrapped,
-                    stylePointer,
-                    UnsafeRawPointer(bitPattern: UInt(bitPattern: ObjectIdentifier(Any.self)))!,
-                    UnsafeRawPointer(bitPattern: UInt(bitPattern: ObjectIdentifier(_typeByName("5UIKit21_GlassBackgroundStyleO")!)))!,
-                    0
-                )
-                assert(success)
-                
-                return unsafe resultPointer.baseAddress.unsafelyUnwrapped.pointee
-            }
-        }
-    } else if let object = style as? NSObject {
-        let value = Mirror(reflecting: object).descendant("value")!
-        return castToGlassBackgroundStyle(value)
-    } else {
-        fatalError()
-    }
-}
-
-@_silgen_name("swift_dynamicCast")
-func swift_dynamicCast(
-  _ dest: UnsafeRawPointer,
-  _ src: UnsafeRawPointer,
-  _ srcMetadata: UnsafeRawPointer,
-  _ dstMetadata: UnsafeRawPointer,
-  _ flags: UInt
-) -> Bool
-
 func getTraitsInternal(_ mutation: any UIMutableTraits) -> any UIMutableTraitsInternal {
     return unsafe unsafeBitCast(mutation, to: (any UIMutableTraitsInternal).self)
 }
@@ -379,11 +267,5 @@ func getTraitsInternal(_ mutation: any UIMutableTraits) -> any UIMutableTraitsIn
 extension UIModalPresentationStyle {
     package static var msui_blurOverFullScreen: UIModalPresentationStyle {
         return unsafe UIModalPresentationStyle(rawValue: 8).unsafelyUnwrapped
-    }
-}
-
-fileprivate final class PrivateSelectors {
-    @objc(alloc) func alloc() -> AnyObject {
-        fatalError()
     }
 }
