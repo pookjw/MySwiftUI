@@ -3,6 +3,7 @@ private import Observation
 @_spi(SwiftUI) internal import _ObservationPrivate
 internal import AttributeGraph
 private import _DarwinFoundation3.pthread
+private import _DarwinPrivate
 
 package final class ObservationCenter : @unchecked Sendable {
     static var current: ObservationCenter {
@@ -29,9 +30,9 @@ package final class ObservationCenter : @unchecked Sendable {
         let result = try withUnsafeMutablePointer(to: &accessList) { pointer in
             let key: pthread_key_t = 106 // tls_key::observation_transaction
             let old = unsafe pthread_getspecific(key)
-            unsafe pthread_setspecific(key, pointer)
+            unsafe _pthread_setspecific_static(key, pointer)
             defer {
-                unsafe pthread_setspecific(key, old)
+                unsafe _pthread_setspecific_static(key, old)
             }
             return try block()
         }
@@ -49,9 +50,9 @@ package final class ObservationCenter : @unchecked Sendable {
         let result = try withUnsafeMutablePointer(to: &accessList) { pointer in
             let key: pthread_key_t = 106 // tls_key::observation_transaction
             let old = unsafe pthread_getspecific(key)
-            unsafe pthread_setspecific(key, pointer)
+            unsafe _pthread_setspecific_static(key, pointer)
             defer {
-                unsafe pthread_setspecific(key, old)
+                unsafe _pthread_setspecific_static(key, old)
             }
             return try block()
         }
@@ -73,9 +74,9 @@ package final class ObservationCenter : @unchecked Sendable {
             result = try withUnsafeMutablePointer(to: &accessList) { pointer in
                 let key: pthread_key_t = 106 // tls_key::observation_transaction
                 let old = unsafe pthread_getspecific(key)
-                unsafe pthread_setspecific(key, pointer)
+                unsafe _pthread_setspecific_static(key, pointer)
                 defer {
-                    unsafe pthread_setspecific(key, old)
+                    unsafe _pthread_setspecific_static(key, old)
                 }
                 return try block()
             }

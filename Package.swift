@@ -100,6 +100,7 @@ let package = Package(
         .target(
             name: "MySwiftUICore",
             dependencies: [
+                .byName(name: "_DarwinPrivate"),
                 .byName(name: "_DyldPrivate"),
                 .byName(name: "AttributeGraph"),
                 .byName(name: "_KernPrivate"),
