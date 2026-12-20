@@ -1136,6 +1136,7 @@ fileprivate struct DynamicPreferenceCombiner<T : PreferenceKey>: Rule, AsyncAttr
         }
         
         // <+312>
+        assert(x22 >= 0)
         guard x22 != 0 else {
             return value
         }

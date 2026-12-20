@@ -427,8 +427,10 @@ struct HeterogeneousViewIDsAccumulator {
                     return
                 }
                 
+                assert(indices.lowerBound <= indices.upperBound)
                 var w23 = indices.lowerBound
                 repeat {
+                    assert(w23 < indices.upperBound)
                     transform((w23, implicitID))
                     w23 &+= 1
                 } while indices.upperBound != w23
