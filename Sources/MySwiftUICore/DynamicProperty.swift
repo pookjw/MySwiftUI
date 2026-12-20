@@ -76,7 +76,7 @@ extension Binding : InstrumentsDescriptiveDynamicProperty {
 }
 
 extension DynamicProperty {
-    package static func addTreeValue<T, U>(_ attribute: Attribute<T>, as firstType: U.Type, at fieldOffset: Int, in secondType: any Any.Type, flags: TreeValueFlags) {
+    package static func addTreeValue<T, U>(_ attribute: Attribute<T>, as firstType: U.Type, at fieldOffset: Int, in secondType: any Any.Type, flags: TreeValueFlags = []) {
         guard Subgraph.shouldRecordTree else {
             return
         }
@@ -88,7 +88,7 @@ extension DynamicProperty {
         assertUnimplemented()
     }
     
-    static func addTreeValueSlow<T>(_ attribute: AnyAttribute, as firstType: T.Type, in secondType: Any.Type, fieldOffset: Int = 0, flags: TreeValueFlags) {
+    static func addTreeValueSlow<T>(_ attribute: AnyAttribute, as firstType: T.Type, in secondType: Any.Type, fieldOffset: Int, flags: TreeValueFlags = []) {
         let fields = unsafe DynamicPropertyCache.fields(of: secondType)
         
         // inlined

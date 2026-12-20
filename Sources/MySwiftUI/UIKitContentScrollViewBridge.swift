@@ -6,9 +6,9 @@ private import _MySwiftUICoreShims
 @MainActor
 final class UIKitContentScrollViewBridge {
     weak var viewController: UIViewController? = nil // 0x10
-    private var lastSeed: VersionSeed = .invalid // 0x208
-    private var bridgeSetEdges: [UInt: ObjectIdentifier] = [:] // 0x210
-    private var pendingScrollViews: [ContentScrollViewBox]? = nil // 0x218
+    fileprivate var lastSeed: VersionSeed = .invalid // 0x208
+    fileprivate var bridgeSetEdges: [UInt: ObjectIdentifier] = [:] // 0x210
+    fileprivate var pendingScrollViews: [ContentScrollViewBox]? = nil // 0x218
     var pixelLength: CGFloat = 1 // 0x220
     
     init() {
@@ -113,7 +113,7 @@ final class UIKitContentScrollViewBridge {
             let viewController,
             let _ = viewController.view // sp + 0x30
         else {
-            return nil
+            return Candidates(scrollView1: nil, scrollView2: nil)
         }
         
         // <+52>

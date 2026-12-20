@@ -37,7 +37,7 @@ private import os.log
         let value = getValue(forReading: false)
         
         guard let location = _location else {
-            unsafe os_log(.fault, log: .runtimeIssuesLog, "Accessing State's value outside of being installed on a View. This will result in a constant Binding of the initial value and will not update.")
+            unsafe os_log(.fault, log: Log.runtimeIssuesLog, "Accessing State's value outside of being installed on a View. This will result in a constant Binding of the initial value and will not update.")
             return .constant(value)
         }
         

@@ -48,7 +48,7 @@ final class WindowLayoutHostProxy {
         }
         
         let hostingView = pending.host as! _UIHostingView<Content>
-        hostingView.base.isHiddenForReuse = false
+        hostingView.isHiddenForReuse = false
         
         let controller = UIWindowLayoutHostingController(_hostingView: hostingView)
         controller.setLayout(windowLayoutProvider.makeLayout())

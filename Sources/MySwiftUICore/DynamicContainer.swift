@@ -148,7 +148,7 @@ extension DynamicContainer {
 struct DynamicContainerInfo<T : DynamicContainerAdaptor>: StatefulRule, ObservedAttribute, AsyncAttribute, CustomStringConvertible {
     private var adaptor: T
     private let inputs: _ViewInputs
-    private let outputs: _ViewOutputs
+    fileprivate let outputs: _ViewOutputs
     private let parentSubgraph: Subgraph // 0x68
     private var info: DynamicContainer.Info // 0x70
     private var lastUniqueId: UInt32 // 0xa0
@@ -1051,7 +1051,7 @@ fileprivate struct DynamicViewContainer<T : DynamicView> {
     private let metadata: T.Metadata
     @Attribute private var view: T
     private let inputs: _ViewInputs
-    private let outputs: _ViewOutputs
+    fileprivate let outputs: _ViewOutputs
     private let parentSubgraph: Subgraph
 }
 
@@ -1059,7 +1059,7 @@ extension DynamicViewContainer {
     fileprivate struct Value {
         private var type: any Any.Type
         private var id: T.ID?
-        private var subgraph: Subgraph
+        fileprivate var subgraph: Subgraph
     }
 }
 
@@ -1141,7 +1141,7 @@ fileprivate struct DynamicPreferenceCombiner<T : PreferenceKey>: Rule, AsyncAttr
             return value
         }
         
-        x23 = -(info.removedCount &+ info.unusedCount)
+        x23 = 0 &- (info.removedCount &+ info.unusedCount)
         var x27 = 0
         var w25 = true
         
@@ -1153,7 +1153,7 @@ fileprivate struct DynamicPreferenceCombiner<T : PreferenceKey>: Rule, AsyncAttr
                 // <+444>
                 if includesRemovedValues {
                     // <+452>
-                    let x8 = info.items.endIndex + x23
+                    let x8 = info.items.endIndex &+ x23
                     let index = Int(displayMap[x8])
                     // <+572>
                     item = info.items[index]
@@ -1171,7 +1171,7 @@ fileprivate struct DynamicPreferenceCombiner<T : PreferenceKey>: Rule, AsyncAttr
                     // <+604>
                     let x8 = x27 &- info.removedCount
                     let x9 = info.items.endIndex &+ x23
-                    let x0 = (x8 >= 0) ? x8 : x9
+                    let x0 = (x27 >= info.removedCount) ? x8 : x9
                     item = info.items[x0]
                 } else {
                     // <+572>

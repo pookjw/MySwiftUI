@@ -69,7 +69,7 @@ extension StyleableView {
             // <+104>
             copy_1.base[StyleableViewContextInput.self] = Self.self
             
-            if Self.isScrapeable && !copy_1.options.contains(.sectionsConcatenateFooter) && copy_1.options.contains(.resetHeaderStyleContext) {
+            if Self.isScrapeable && !copy_1.base.options.contains(.doNotScrape) && copy_1.base.options.contains(.viewNeedsGeometry) {
                 // <+168>
                 let parentID = copy_1.scrapeableParentID ?? .none
                 let localID = ScrapeableID()
@@ -272,7 +272,7 @@ extension StyleOverrideModifier {
     nonisolated static func injectStyleOverride(in inputs: inout _ViewInputs) {
         inputs[StyleOverrideInput<Self.OriginalStyle>.self] = AnyStyleModifier(
             value: Attribute(value: Self.init(style: Self.Style())).identifier,
-            _type: Self.self
+            _type: StyleModifierType<Self>.self
         )
     }
 }

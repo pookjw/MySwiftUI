@@ -334,6 +334,7 @@ package import AttributeGraph
     }
     
     package static func recordGraphHostRoot(_ graph: Graph?, _ globalGraph: Subgraph, newRoot: Subgraph, _ host: GraphHost) {
+        let hostKind = host.hostKind().rawValue
         guard
             unsafe enabledCategories[Int(CustomEventCategory.instantiation.rawValue)],
             let recorder = unsafe recorder
@@ -344,7 +345,7 @@ package import AttributeGraph
         let cefOp = unsafe recorder.cefOp
         unsafe cefOp.advanced(by: 4).pointee = CustomEventCategory.instantiation.rawValue
         unsafe cefOp.advanced(by: 5).pointee = CustomEventTrace.InstantiationEventType.assign.rawValue
-        unsafe recorder.graph.addTraceEvent(cefOp, value: (host.hostKind().rawValue, graph, globalGraph, newRoot))
+        unsafe recorder.graph.addTraceEvent(cefOp, value: (hostKind, graph, globalGraph, newRoot))
     }
     
     package static func recordNamedProperty<T>(_ values: ViewGraphRootValues, _ attribute: Attribute<T>) {

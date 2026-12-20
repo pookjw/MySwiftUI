@@ -925,7 +925,6 @@ struct RootDepthTransform : Rule, AsyncAttribute {
         // <+400>
         // d9/d8
         let size = proposedSize.value.inset(by: insets)
-        let transform = transform
         // d10
         let depth = transform.depth.value
         // d8

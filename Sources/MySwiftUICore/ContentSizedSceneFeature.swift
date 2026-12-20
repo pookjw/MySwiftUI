@@ -224,8 +224,8 @@ struct SizeThatFitsRule<GeometryMeasurer : ViewGraphGeometryMeasurer>: StatefulR
                 
                 newValue = proposals.reduce(into: newValue) { partialResult, incoming in
                     // $s7SwiftUI16SizeThatFitsRuleV11updateValueyyFySDy8ProposalQz0C0QzGz_AFtXEfU1_TA
-                    let old = oldValue[incoming]
                     let new = GeometryMeasurer.measure(proposal: incoming, layoutComputer: layoutComputer, insets: insets)
+                    let old = oldValue[incoming]
                     
                     if old != new {
                         partialResult[incoming] = new

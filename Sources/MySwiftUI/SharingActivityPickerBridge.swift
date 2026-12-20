@@ -7,14 +7,14 @@ private import AttributeGraph
     weak var host: ViewRendererHost? = nil // 0x10
     var overrideArrowDirections: UIPopoverArrowDirection? = nil // 0x20
     weak var presenterOverride: UIViewController? = nil // 0x30
-    var barItemAnchor: UIBarButtonItem? = nil // 0x38
-    private var activePresentation: SharingActivityPickerPresentation? = nil // 0x40
-    private var presented: UIActivityViewController? = nil // 0xd8
-    private var lastPresentationSeed: VersionSeed = .empty // 0x938
-    private lazy var popoverPresentationDelegate: PopoverPresentationDelegate = {
+    weak var barItemAnchor: UIBarButtonItem? = nil // 0x38
+    fileprivate var activePresentation: SharingActivityPickerPresentation? = nil // 0x40
+    fileprivate var presented: UIActivityViewController? = nil // 0xd8
+    fileprivate var lastPresentationSeed: VersionSeed = .empty // 0x938
+    fileprivate lazy var popoverPresentationDelegate: PopoverPresentationDelegate = {
         assertUnimplemented()
     }() // 0x940 (storage)
-    private var hasPendingAnchorUpdate: Bool = false // 0x7a8
+    fileprivate var hasPendingAnchorUpdate: Bool = false // 0x7a8
     
     init() {
     }
@@ -81,7 +81,7 @@ private import AttributeGraph
         // sp + 0x1e0
         let copy_2 = activePresentation
         
-        guard copy_2 != nil else {
+        guard copy_2 != nil, let presented, presented.popoverPresentationController != nil else {
             return
         } 
         

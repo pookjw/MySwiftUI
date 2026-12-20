@@ -208,7 +208,6 @@ package struct ContentResponderHelper<T : ContentResponder> {
         }
         
         // <+732>
-        var newObservers: [ContentPathObservers.Observer] = []
         let existingObservers = observers.observers
         let newTransform = self.transform
         observers.observers = []
@@ -216,8 +215,7 @@ package struct ContentResponderHelper<T : ContentResponder> {
             var finished = true
             existing.value?.contentPathDidChange(for: parent, changes: w28, transform: (old: transform_2, new: newTransform), finished: &finished)
             if !finished {
-                newObservers.append(existing)
-                observers.observers = newObservers
+                observers.observers.append(existing)
             }
         }
     }

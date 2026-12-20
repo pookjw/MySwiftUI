@@ -302,9 +302,9 @@ struct ResolvedColorProvider : Hashable, ColorProvider {
 
 extension Color {
     struct DisplayP3 : Hashable, ColorProvider {
-        let red: Double
-        let green: Double
-        let blue: Double
+        let red: CGFloat
+        let green: CGFloat
+        let blue: CGFloat
         let opacity: Float
         
         var tag: Color.ProviderTag {
@@ -500,7 +500,7 @@ extension PlatformColorProvider where Self == UIKitPlatformColorProvider {
         } else {
             // <+192>
             if
-                let cgColor = CGColorForCoreColor(system.base, self.platformColor),
+                let cgColor = CGColorForCoreColor(safeDefinition.system.base, self.platformColor),
                 let resolved = Color.Resolved(failableCGColor: cgColor)
             {
                 return resolved
@@ -523,7 +523,7 @@ extension PlatformColorProvider where Self == UIKitPlatformColorProvider {
         } else {
             // <+172>
             if
-                let cgColor = CGColorForCoreColor(system.base, self.platformColor),
+                let cgColor = CGColorForCoreColor(safeDefinition.system.base, self.platformColor),
                 let resolved = Color.Resolved(failableCGColor: cgColor)
             {
                 var headroom: Float? = cgColor.contentHeadroom
@@ -1161,11 +1161,11 @@ package struct ColorView :  @preconcurrency RendererLeafView {
     package nonisolated var animatableData: Color.ResolvedHDR._Animatable {
         get {
             let animatableData = color.base.animatableData
-            return Color.ResolvedHDR._Animatable(color: animatableData, headroom: color._headroom)
+            return Color.ResolvedHDR._Animatable(color: animatableData, headroom: color.headroom ?? 0)
         }
         set {
             color.base.animatableData = newValue.color
-            color._headroom = newValue.headroom
+            color._headroom = newValue.headroom > 0 ? newValue.headroom : .nan
         }
     }
     
@@ -1562,7 +1562,7 @@ extension Color.ResolvedHDR {
 extension Color.Resolved {
     init?(failableCGColor cgColor: CGColor) {
         // x21
-        var cgColor = cgColor
+        var componentColor = cgColor
         // x19
         let colorSpace = cgColor.colorSpace
         let w22: UInt32
@@ -1594,7 +1594,7 @@ extension Color.Resolved {
                 options: nil
             ) {
                 w22 = 0
-                cgColor = converted
+                componentColor = converted
                 // <+372>
             } else {
                 // <+664>
@@ -1603,7 +1603,7 @@ extension Color.Resolved {
         }
         
         // <+372>
-        guard let components = cgColor.components else {
+        guard let components = componentColor.components else {
             return nil
         }
         

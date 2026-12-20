@@ -7,7 +7,7 @@ public struct _SceneOutputs {
     var preferences: PreferencesOutputs
     
     mutating func writeSceneList(inputs: _SceneInputs, value: @autoclosure () -> Attribute<SceneList>) {
-        let sceneList = WriteSceneList(namespace: .app, list: value(), environment: inputs.base.environment)
+        let sceneList = WriteSceneList(namespace: inputs.sceneNamespace, list: value(), environment: inputs.base.environment)
         
         preferences.makePreferenceWriter(inputs: inputs.preferences, key: SceneList.Key.self, value: {
             // $s7SwiftUI13_SceneOutputsV05writeC4List6inputs5valueyAA01_C6InputsV_14AttributeGraph0J0VyAA0cF0VGyXKtFAKySDyAM9NamespaceOAMGGyXEfu_TA

@@ -96,7 +96,8 @@ fileprivate struct ObjectLocation<T : AnyObject, U> : Equatable, Location {
             return
         }
         
-        unsafe os_log(.fault, log: .runtimeIssuesLog, "\(String(describing: self.keyPath)) is isolated to the main actor. Accessing it via Binding from a different actor will cause undefined behaviors, and potential data races; This warning will become a runtime crash in a future version of SwiftUI.")
+        let description = String(describing: self.keyPath)
+        unsafe os_log(.fault, log: Log.runtimeIssuesLog, "\(description) is isolated to the main actor. Accessing it via Binding from a different actor will cause undefined behaviors, and potential data races; This warning will become a runtime crash in a future version of SwiftUI.")
     }
     
     mutating func set(_ value: U, transaction: Transaction) {

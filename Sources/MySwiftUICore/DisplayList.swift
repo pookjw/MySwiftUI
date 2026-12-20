@@ -41,12 +41,11 @@ package import RenderBox
     init(_ items: [DisplayList.Item]) {
         self.items = items
         
-        self.features = items.reduce([]) { partialResult, incoming in
-            return partialResult.union(incoming.features)
-        }
-        
-        self.properties = items.reduce([]) { partialResult, incoming in
-            return partialResult.union(incoming.properties)
+        self.features = []
+        self.properties = []
+        for item in items {
+            self.features.formUnion(item.features)
+            self.properties.formUnion(item.properties)
         }
     }
     
@@ -459,7 +458,7 @@ extension DisplayList {
             }
         }
         
-        private mutating func canonicalizeIdentityEffect(list: DisplayList) {
+        fileprivate mutating func canonicalizeIdentityEffect(list: DisplayList) {
             guard list.items.count == 1 else {
                 return
             }
@@ -479,7 +478,7 @@ extension DisplayList {
             }
         }
         
-        func canonicalizePlatformEffect(options: DisplayList.Options) {
+        mutating func canonicalizePlatformEffect(options: DisplayList.Options) {
             guard
                 !options.contains(.disableCanonicalization),
                 case .effect(let effect, let displayList) = self.value,
@@ -549,15 +548,15 @@ extension DisplayList {
             }
         }
         
-        private func opaqueContentPath() -> (Path, FillStyle)? {
+        fileprivate func opaqueContentPath() -> (Path, FillStyle)? {
             assertUnimplemented()
         }
         
-        private func paint(in: CGRect) -> AnyResolvedPaint? {
+        fileprivate func paint(in: CGRect) -> AnyResolvedPaint? {
             assertUnimplemented()
         }
         
-        private func backdropFilter(size: CGSize) -> GraphicsFilter? {
+        fileprivate func backdropFilter(size: CGSize) -> GraphicsFilter? {
             assertUnimplemented()
         }
         
@@ -1236,7 +1235,7 @@ extension DisplayList {
 
 extension DisplayList {
     package struct Version : Comparable, Hashable {
-        @safe nonisolated(unsafe) private static var lastValue: Int = 0
+        @safe nonisolated(unsafe) fileprivate static var lastValue: Int = 0
         
         package static func < (lhs : DisplayList.Version, rhs : DisplayList.Version) -> Bool {
             return lhs.value < rhs.value
@@ -1267,26 +1266,26 @@ extension DisplayList {
 
 extension DisplayList {
     package enum Effect {
-        case backdropGroup(DisplayList.BackdropGroup)
-        case archive(DisplayList.ArchiveIDs?)
+        indirect case backdropGroup(DisplayList.BackdropGroup)
+        indirect case archive(DisplayList.ArchiveIDs?)
         case properties(DisplayList.Properties)
-        case platformGroup(any PlatformGroupFactory)
+        indirect case platformGroup(any PlatformGroupFactory)
         case opacity(Float)
         case blendMode(GraphicsBlendMode)
-        case clip(Path, FillStyle, GraphicsContext.ClipOptions)
-        case mask(DisplayList, GraphicsContext.ClipOptions)
-        case sdfShape(SDFShape)
-        case transform(DisplayList.Transform)
-        case filter(GraphicsFilter)
-        case animation(any _DisplayList_AnyEffectAnimation)
-        case contentTransition(ContentTransition.State)
-        case view(_DisplayList_ViewFactory)
-        case accessibility(DisplayList.AccessibilityEffect)
-        case platform(DisplayList.PlatformEffect)
-        case state(StrongHash)
-        case interpolatorRoot(DisplayList.InterpolatorGroup, contentOrigin: CGPoint, SwiftOffset: CGSize)
+        indirect case clip(Path, FillStyle, GraphicsContext.ClipOptions)
+        indirect case mask(DisplayList, GraphicsContext.ClipOptions)
+        indirect case sdfShape(SDFShape)
+        indirect case transform(DisplayList.Transform)
+        indirect case filter(GraphicsFilter)
+        indirect case animation(any _DisplayList_AnyEffectAnimation)
+        indirect case contentTransition(ContentTransition.State)
+        indirect case view(_DisplayList_ViewFactory)
+        indirect case accessibility(DisplayList.AccessibilityEffect)
+        indirect case platform(DisplayList.PlatformEffect)
+        indirect case state(StrongHash)
+        indirect case interpolatorRoot(DisplayList.InterpolatorGroup, contentOrigin: CGPoint, SwiftOffset: CGSize)
         case interpolatorLayer(DisplayList.InterpolatorGroup, serial: UInt32)
-        case interpolatorAnimation(DisplayList.InterpolatorAnimation)
+        indirect case interpolatorAnimation(DisplayList.InterpolatorAnimation)
         case identity
         case geometryGroup
         case compositingGroup
@@ -1623,20 +1622,20 @@ extension DisplayList {
 extension DisplayList.Content {
     // >> 60
     package enum Value {
-        case backdrop(BackdropEffect)
-        case color(ColorView)
-        case chameleonColor(DisplayList.ChameleonColor)
-        case image(GraphicsImage)
-        case shape(Path, AnyResolvedPaint, FillStyle)
-        case sdfShape(SDFShape)
-        case sdfMask(DisplayList, Material.Layer.SDFLayer)
-        case shadow(Path, ResolvedShadowStyle)
-        case platformView(any PlatformViewFactory)
-        case platformLayer(any PlatformLayerFactory)
-        case text(StyledTextContentView, CGSize)
-        case flattened(DisplayList, CGPoint, RasterizationOptions)
-        case drawing(any RBDisplayListContents, CGPoint, RasterizationOptions)
-        case view(any _DisplayList_ViewFactory)
+        indirect case backdrop(BackdropEffect)
+        indirect case color(ColorView)
+        indirect case chameleonColor(DisplayList.ChameleonColor)
+        indirect case image(GraphicsImage)
+        indirect case shape(Path, AnyResolvedPaint, FillStyle)
+        indirect case sdfShape(SDFShape)
+        indirect case sdfMask(DisplayList, Material.Layer.SDFLayer)
+        indirect case shadow(Path, ResolvedShadowStyle)
+        indirect case platformView(any PlatformViewFactory)
+        indirect case platformLayer(any PlatformLayerFactory)
+        indirect case text(StyledTextContentView, CGSize)
+        indirect case flattened(DisplayList, CGPoint, RasterizationOptions)
+        indirect case drawing(any RBDisplayListContents, CGPoint, RasterizationOptions)
+        indirect case view(any _DisplayList_ViewFactory)
         case placeholder(id: _DisplayList_Identity)
     }
 }
@@ -1787,7 +1786,7 @@ extension DisplayList {
         case remoteEffects(RemoteEffectGroup.Resolved, version: DisplayList.Version)
         case customHoverEffect(HoverLeafEffect)
         case serverResponderID(UInt32)
-        case separatedModifier(_DisplayList_SeparatedItemModifier)
+        indirect case separatedModifier(_DisplayList_SeparatedItemModifier)
         case identity
     }
 }

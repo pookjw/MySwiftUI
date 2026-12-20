@@ -71,10 +71,10 @@ extension Image : PrimitiveView {}
 
 extension Image {
     fileprivate static func makeImageAttributes(view: _GraphValue<Image>, inputs: _ViewInputs) -> _ViewOutputs {
-        var inputs = inputs
+        var styleInputs = inputs
         
-        if let last = inputs.base.popLast(Image.Style.self) {
-            return last._makeImageView(view: view, inputs: inputs)
+        if let last = styleInputs.base.popLast(Image.Style.self) {
+            return last._makeImageView(view: view, inputs: styleInputs)
         }
         
         // <+240>

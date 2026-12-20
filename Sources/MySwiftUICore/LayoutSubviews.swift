@@ -289,6 +289,7 @@ struct ViewLayoutEngine<L : Layout>: LayoutEngine {
          size -> x22
          */
         let subviews = subviews
+        var cache = self.cache
         
         // inlined
         var sizeCache = sizeCache
@@ -296,10 +297,11 @@ struct ViewLayoutEngine<L : Layout>: LayoutEngine {
             layout.sizeThatFits(
                 proposal: ProposedViewSize(size),
                 subviews: subviews,
-                cache: &self.cache
+                cache: &cache
             )
         }
         self.sizeCache = sizeCache
+        self.cache = cache
         
         return size
     }
@@ -370,8 +372,8 @@ struct ViewLayoutEngine<L : Layout>: LayoutEngine {
                 unsafe pointer.pointee.setGeometry(
                     ViewGeometry(
                         origin: CGPoint(
-                            x: pointer.pointee.bounds.midX - dimensions.width * 0.5,
-                            y: pointer.pointee.bounds.midY - dimensions.height * 0.5
+                            x: pointer.pointee.bounds.origin.x + pointer.pointee.bounds.width * 0.5 - dimensions.width * 0.5,
+                            y: pointer.pointee.bounds.origin.y + pointer.pointee.bounds.height * 0.5 - dimensions.height * 0.5
                         ),
                         dimensions: dimensions
                     ),
@@ -412,14 +414,15 @@ struct ViewLayoutEngine<L : Layout>: LayoutEngine {
              _key -> x2/x3 -> x24/x23
              L -> x4/x5 -> x22/x20
              */
-            var alignmentData = AlignmentData(
+            var alignmentData = unsafe AlignmentData(
                 flag: true,
                 function: Self.self,
+                data: UnsafeMutableRawPointer(selfPtr),
                 size: size
             )
             
             // inlined
-            return alignmentData.asCurrent { _ -> CGFloat? in
+            return unsafe alignmentData.asCurrent { _ -> CGFloat? in
                 // $s7SwiftUI16ViewLayoutEngineV17explicitAlignment_2at12CoreGraphics7CGFloatVSgAA0G3KeyV_AA0C4SizeVtFAISpyACyxGGXEfU_AISpyAA0G4Data33_57DDCF0A00C1B77B475771403C904EF9LLVGXEfU_
                 /*
                  _ -> x0
@@ -434,7 +437,7 @@ struct ViewLayoutEngine<L : Layout>: LayoutEngine {
                 case .horizontal:
                     // <+248>
                     // x19
-                    let copy_1 = selfPtr.pointee
+                    let layout = selfPtr.pointee.layout
                     // selfPtr -> x23 -> x20
                     
                     // x24
@@ -444,18 +447,16 @@ struct ViewLayoutEngine<L : Layout>: LayoutEngine {
                     let proposal = ProposedViewSize(size.proposal)
                     
                     // x27
-                    let copy_2 = selfPtr.pointee
+                    let subviews: LayoutSubviews
+                    do {
+                        let copy_2 = selfPtr.pointee
+                        subviews = copy_2.subviews
+                    }
                     
-                    let subviews = LayoutSubviews(
-                        context: copy_2.proxies.context,
-                        attributes: copy_2.proxies.attributes,
-                        layoutDirection: copy_2.layoutDirection
-                    )
-                    
-                    let result = copy_1.layout.explicitAlignment(
+                    let result = layout.explicitAlignment(
                         of: alignment,
                         in: CGRect(origin: .zero, size: size.value),
-                        proposal: ProposedViewSize(size.proposal),
+                        proposal: proposal,
                         subviews: subviews,
                         cache: &selfPtr.pointee.cache
                     )
@@ -464,7 +465,7 @@ struct ViewLayoutEngine<L : Layout>: LayoutEngine {
                 case .vertical:
                     // <+580>
                     // x28
-                    let copy_1 = selfPtr.pointee
+                    let layout = selfPtr.pointee.layout
                     // selfPtr -> x23 -> x20
                     
                     // x22
@@ -474,15 +475,13 @@ struct ViewLayoutEngine<L : Layout>: LayoutEngine {
                     let proposal = ProposedViewSize(size.proposal)
                     
                     // x27
-                    let copy_2 = selfPtr.pointee
+                    let subviews: LayoutSubviews
+                    do {
+                        let copy_2 = selfPtr.pointee
+                        subviews = copy_2.subviews
+                    }
                     
-                    let subviews = LayoutSubviews(
-                        context: copy_2.proxies.context,
-                        attributes: copy_2.proxies.attributes,
-                        layoutDirection: copy_2.layoutDirection
-                    )
-                    
-                    let result = copy_1.layout.explicitAlignment(
+                    let result = layout.explicitAlignment(
                         of: alignment,
                         in: CGRect(origin: .zero, size: size.value),
                         proposal: proposal,
@@ -552,7 +551,6 @@ struct ViewLayoutEngine<L : Layout>: LayoutEngine {
                     depth = nil
                 }
                 
-                // FIXME
                 { (depth: CGFloat?) -> () in
                     cacheOfCaches.put(depth, value: newValue)
                 }(depth)
@@ -944,9 +942,10 @@ fileprivate enum DataSignature {
     case alignment
 }
 
-fileprivate struct AlignmentData {
+@unsafe fileprivate struct AlignmentData {
     let flag: Bool
     let function: (any DefaultAlignmentFunction.Type)
+    let data: UnsafeMutableRawPointer
     let size: ViewSize
     
     @inline(always) // 원래 없음

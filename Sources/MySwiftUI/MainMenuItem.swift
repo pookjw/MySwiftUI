@@ -187,7 +187,6 @@ extension MainMenuItem {
     }
     
     enum Identifier : Hashable {
-        case custom(UUID)
         case app
         case file
         case edit
@@ -196,6 +195,7 @@ extension MainMenuItem {
         case window
         case help
         case dock
+        case custom(UUID)
         case invalid
         case root
     }

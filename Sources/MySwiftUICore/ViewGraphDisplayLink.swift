@@ -9,12 +9,12 @@ final class ViewGraphDisplayLink : NSObject {
     fileprivate static nonisolated(unsafe) var asyncThread: Thread?
     
     var link: CADisplayLink? = nil // 0x8
-    private weak var host: ViewGraphHost? = nil // 0x10
+    fileprivate weak var host: ViewGraphHost? = nil // 0x10
     private(set) var nextUpdate: Time = .infinity // 0x18
-    private var currentUpdate: Time? = nil // 0x20
-    private var interval: Double = 0 // 0x30
-    private var reasons: Set<UInt32> = [] // 0x38
-    private var currentThread: ViewGraphDisplayLink.ThreadName = .main // 0x40
+    fileprivate var currentUpdate: Time? = nil // 0x20
+    fileprivate var interval: Double = 0 // 0x30
+    fileprivate var reasons: Set<UInt32> = [] // 0x38
+    fileprivate var currentThread: ViewGraphDisplayLink.ThreadName = .main // 0x40
     var nextThread: ViewGraphDisplayLink.ThreadName = .main // 0x41
     
     init(host: ViewGraphHost) {
@@ -257,7 +257,7 @@ final class ViewGraphDisplayLink : NSObject {
                             case .main:
                                 // <+928>
                                 // <+1336>
-                                flag = true
+                                flag = false
                                 break mLoop
                             case .async:
                                 // <+1012>
@@ -284,7 +284,7 @@ final class ViewGraphDisplayLink : NSObject {
                             }
                             
                             // <+1336>
-                            flag = true
+                            flag = false
                             break mLoop
                         }
                     }
@@ -455,7 +455,7 @@ extension ViewGraphHost {
             let viewGraph = self.viewGraph
             // x22
             let graph = viewGraph.data.graph!
-            let counter = graph.counter(options: [.unknown1, .unknown3])
+            let counter = Int(bitPattern: graph.counter(options: [.unknown1, .unknown3]))
             let mainUpdates = viewGraph.mainUpdates
             
             guard counter == mainUpdates else {
@@ -492,7 +492,7 @@ extension ViewGraphHost {
                 
                 // <+652>
                 let viewGraph = self.viewGraph
-                let counter = viewGraph.data.graph!.counter(options: [.unknown1, .unknown3])
+                let counter = Int(bitPattern: viewGraph.data.graph!.counter(options: [.unknown1, .unknown3]))
                 let mainUpdates = viewGraph.mainUpdates
                 
                 if (counter != mainUpdates), let displayLink {

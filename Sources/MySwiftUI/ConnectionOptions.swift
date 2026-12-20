@@ -13,11 +13,7 @@ extension EnvironmentValues {
             }
         }
         set {
-            if let newValue {
-                self[ConnectionOptionsKey.self] = WeakBox(newValue)
-            } else {
-                self[ConnectionOptionsKey.self] = nil
-            }
+            self[ConnectionOptionsKey.self] = WeakBox(newValue)
         }
     }
 }

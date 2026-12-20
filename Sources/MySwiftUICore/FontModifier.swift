@@ -35,7 +35,7 @@ extension View {
                     if modifier is AnyDynamicFontModifier<Font.WeightModifier> {
                         return true
                     } else if modifier is AnyStaticFontModifier<Font.BoldModifier> {
-                        return isLinkedOnOrAfter(.v7)
+                        return !isLinkedOnOrAfter(.v7)
                     } else {
                         return false
                     }
@@ -95,7 +95,7 @@ extension Font {
         }
     }
     
-    enum DynamicModifierTag {
+    enum DynamicModifierTag : String {
         case weight
         case width
         case grade

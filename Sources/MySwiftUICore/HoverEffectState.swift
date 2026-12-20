@@ -5,7 +5,7 @@ struct HoverEffectState {
     private(set) var groups: [HoverEffectState.GroupEffect] = []
     private(set) var leafEffects: [HoverEffectState.LeafEffect] = []
     
-    func applyPosition(_ origin: CGPoint) -> Bool {
+    mutating func applyPosition(_ origin: CGPoint) -> Bool {
         if !groups.isEmpty {
             assertUnimplemented()
         }
@@ -99,7 +99,7 @@ struct HoverEffectState {
         if result {
             // <+536>
             if let _ = self.contentPath(from: path) {
-                let result = self.anyLeafEffectsSatisfy { _ in
+                let result = self.allLeafEffectsSatisfy { _ in
                     assertUnimplemented()
                 }
                 

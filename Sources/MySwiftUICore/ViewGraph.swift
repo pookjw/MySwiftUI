@@ -45,7 +45,7 @@ private import Spatial
     @OptionalAttribute private var gestureDebug: GestureDebug.Data? // 0x12c
     @OptionalAttribute private var gestureCategory: GestureCategory? // 0x130
     @Attribute private var gesturePreferenceKeys: PreferenceKeys // 0x134
-    private var eventSubgraph: Subgraph? = nil // 0x138
+    fileprivate var eventSubgraph: Subgraph? = nil // 0x138
     @Attribute private(set) var defaultLayoutComputer: LayoutComputer // 0x140
     @WeakAttribute var rootResponders: [ViewResponder]? // 0x144
     @WeakAttribute fileprivate var rootLayoutComputer: LayoutComputer? // 0x14c
@@ -876,7 +876,7 @@ private import Spatial
         self.updateRemovedState()
     }
     
-    private func beginNextUpdate(at timestamp: Time) {
+    fileprivate func beginNextUpdate(at timestamp: Time) {
         if data.time != timestamp {
             data.time = timestamp
             nextUpdate.views = ViewGraph.NextUpdate()
@@ -965,7 +965,7 @@ private import Spatial
         return unsafe features[type]
     }
     
-    private func removePreferenceOutlets(isInvalidating: Bool) {
+    fileprivate func removePreferenceOutlets(isInvalidating: Bool) {
         /*
          self -> x20
          isInvalidating -> w0 -> w19
@@ -1678,7 +1678,7 @@ extension ViewGraphGeometryObservers where T == SizeThatFitsMeasurer {
 }
 
 extension ViewGraphGeometryObservers where T == VolumeThatFitsMeasurer {
-    nonisolated mutating func needsUpdate(graph: ViewGraph) -> Bool {
+    nonisolated func needsUpdate(graph: ViewGraph) -> Bool {
         // <+68>
         guard !graph.data.isHiddenForReuse else {
             return false
@@ -1733,7 +1733,7 @@ extension ViewGraphGeometryObservers where T == VolumeThatFitsMeasurer {
             
             if measuredSize != currentSize {
                 // <+936>
-                store[size]!.storage = .pending(currentSize, measuredSize)
+                observer.storage = .pending(currentSize, measuredSize)
                 // <+1088>
                 needsUpdate = true
             }

@@ -85,9 +85,9 @@ extension Text {
             ) { attributes, range, _ in
                 // $s7SwiftUI4TextV8ResolvedV6append_2in4with19isUniqueSizeVariantySo18NSAttributedStringC_AA17EnvironmentValuesVAC14ResolveOptionsVSbtFySDySo0lM3KeyaypG_So8_NSRangeVSpy10ObjectiveC8ObjCBoolVGtXEfU_TA
                 // $s7SwiftUI4TextV8ResolvedV6append_2in4with19isUniqueSizeVariantySo18NSAttributedStringC_AA17EnvironmentValuesVAC14ResolveOptionsVSbtFySDySo0lM3KeyaypG_So8_NSRangeVSpy10ObjectiveC8ObjCBoolVGtXEfU_
-                var attributes = attributes
+                var remainingAttributes = attributes
                 var style = self.style
-                attributes.transferAttributedStringStyles(to: &style)
+                remainingAttributes.transferAttributedStringStyles(to: &style)
                 
                 if attributes[.kitLink] != nil {
                     if
@@ -118,7 +118,7 @@ extension Text {
                     .string
                     .caseConvertedIfNeeded(environment)
                 
-                var other = style.nsAttributes(
+                let other = style.nsAttributes(
                     content: { 
                         // $s7SwiftUI25PlatformAttributeResolverV18platformAttributes3for019includeDefaultValueG0SDySo21NSAttributedStringKeyaypG10Foundation0D9ContainerV_SbtFSSycfU_TA
                         return string
@@ -129,11 +129,11 @@ extension Text {
                     properties: &self.properties
                 )
                 
-                other.merge(attributes) { _, rhs in
-                    return rhs
+                remainingAttributes.merge(other) { lhs, _ in
+                    return lhs
                 }
                 
-                self.append(string, with: other, in: environment)
+                self.append(string, with: remainingAttributes, in: environment)
                 
                 guard self.attributedString!.isEmptyOrTerminatedByParagraphSeparator else {
                     return

@@ -1,8 +1,8 @@
 internal import CoreRE
 
 @safe final class BuiltInComponentRegistry {
-    private var componentInfoByType: [ObjectIdentifier : ComponentInfo] = [:]
-    private var componentInfoByREComponentClass: [OpaquePointer : ComponentInfo] = unsafe [:]
+    fileprivate var componentInfoByType: [ObjectIdentifier : ComponentInfo] = [:]
+    fileprivate var componentInfoByREComponentClass: [OpaquePointer : ComponentInfo] = unsafe [:]
     
     func register(_ info: ComponentInfo) {
         self.componentInfoByType[ObjectIdentifier(info.type)] = info
@@ -351,7 +351,7 @@ extension Component {
             .sceneService
         
         guard let sceneManager = sceneService as? SceneManager else {
-            assertionFailure("Could not get builtinComponentRegistry")
+            fatalError("Could not get builtinComponentRegistry")
         }
         
         // <+228>
@@ -363,7 +363,7 @@ extension Component {
                     type: self,
                     reComponentClass: unsafeBitCast(
                         reComponentClass,
-                        to: OpaquePointer.self
+                        to: OpaquePointer?.self
                     ),
                     access: access,
                     availability: availability

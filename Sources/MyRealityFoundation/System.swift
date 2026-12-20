@@ -402,9 +402,9 @@ extension _SystemUpdateRateProtocol {
 }
 
 enum _SystemUpdateRate : Hashable {
+    case _default
     case _renderRate(divider: Int)
     case _periodic(targetInterval: Double, alsoAtEngineRate: Bool)
-    case _default
     case _manualSchedule
 }
 

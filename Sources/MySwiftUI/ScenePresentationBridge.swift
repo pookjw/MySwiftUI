@@ -16,16 +16,7 @@ final class ScenePresentationBridge {
          preferenceValues -> x0 -> x20
          */
         // x23
-        let value = preferenceValues[PresentedSceneValueKey.self]
-        let matches = self.presentedSceneValueSeed.seed.matches(value.seed)
-        
-        guard !matches else {
-            return
-        }
-        
         // <+280>
-        self.presentedSceneValueSeed.seed = value.seed
-        
         let block: (AnyHashable?) -> Void = { [self] value in
             // $s7SwiftUI23ScenePresentationBridgeC20preferencesDidChangeyyAA16PreferenceValuesVFys11AnyHashableVSgXEfU_
             /*
@@ -37,7 +28,8 @@ final class ScenePresentationBridge {
                 let uiView = host.uiView,
                 let window = uiView.window,
                 let windowScene = window.windowScene,
-                let _: UISceneSession? = windowScene.session,
+                let _ = windowScene.session as UISceneSession?,
+                let value,
                 let _ = value as? (any Codable)
             else {
                 return
@@ -47,7 +39,7 @@ final class ScenePresentationBridge {
             assertUnimplemented()
         }
         
-        block(value.value)
+        self.presentedSceneValueSeed.didChange(preferenceValues, action: block)
     }
 }
 

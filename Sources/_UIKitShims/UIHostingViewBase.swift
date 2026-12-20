@@ -223,7 +223,6 @@ package final class UIHostingViewBase : NSObject {
             return
         }
         
-        _ = UICoreHostingViewForUIKitTester()
         updateDelegate.invalidateProperties([.size, .containerSize, .safeArea], mayDeferUpdate: false)
     }
     
@@ -243,10 +242,10 @@ package final class UIHostingViewBase : NSObject {
         
         if
             isLinkedOnOrAfter(.v2),
-            self.uiView != nil, // x25
+            let trackingView = self.uiView, // x25
             let observedWindow
         {
-            _ = uiView.window
+            _ = trackingView.window
             if let keyboardSceneDelegate = self.uiView?.keyboardSceneDelegate {
                 UICoreKeyboardTrackingClass().remove(trackingElement, window: observedWindow, keyboardDelegate: keyboardSceneDelegate)
             }
@@ -286,38 +285,24 @@ package final class UIHostingViewBase : NSObject {
                         return
                     }
                     
-                    let viewGraph = self.viewGraph
-                    guard let updateDelegate = viewGraph.updateDelegate else {
-                        return
+                    if let updateDelegate = self.viewGraph.updateDelegate, self.canAdvanceTimeAutomatically {
+                        let interval = self.interval(time: CACurrentMediaTime()) / Double(UIAnimationDragCoefficient())
+                        updateDelegate.render(interval: interval, updateDisplayList: false, targetTimestamp: nil)
                     }
-                    
-                    guard self.canAdvanceTimeAutomatically else {
-                        return
-                    }
-                    
-                    let interval = self.interval(time: CACurrentMediaTime()) / Double(UIAnimationDragCoefficient())
-                    updateDelegate.render(interval: interval, updateDisplayList: false, targetTimestamp: nil)
                     self.pendingPostDisappearPreferencesUpdate = false
                 }
             }
         }
         
-        if newWindow == nil {
-            if let application = UIApp {
-                application._performBlockAfterCATransactionCommits { [weak self] in
-                    guard let self else { return }
-                    self.updateRemovedState(uiView: nil)
-                }
+        if newWindow == nil, let application = UIApp {
+            application._performBlockAfterCATransactionCommits { [weak self] in
+                guard let self else { return }
+                self.updateRemovedState(uiView: nil)
             }
         } else {
             updateRemovedState(uiView: nil)
         }
-        
-        if isHiddenForReuse {
-            clearDisplayLink()
-        }
-        
-        updateRemovedState(uiView: nil)
+
         windowSceneDidChange()
         windowDidChange()
         requestUpdateForFidelity()
@@ -385,9 +370,6 @@ package final class UIHostingViewBase : NSObject {
     
     @MainActor @preconcurrency package func _requestUpdate(after time: Double) {
         ViewGraphHostUpdate.lock()
-        defer {
-            ViewGraphHostUpdate.unlock()
-        }
         
         let viewGraph = viewGraph
         
@@ -400,16 +382,19 @@ package final class UIHostingViewBase : NSObject {
                 }
             }
             
+            ViewGraphHostUpdate.unlock()
             return
         }
         
         let actualTime = (time * Double(UIAnimationDragCoefficient()))
         guard actualTime < 0.25 else {
             viewGraph.startUpdateTimer(delay: actualTime)
+            ViewGraphHostUpdate.unlock()
             return
         }
         
         guard let uiView else {
+            ViewGraphHostUpdate.unlock()
             return
         }
         
@@ -430,6 +415,7 @@ package final class UIHostingViewBase : NSObject {
             let screen = window.myUIScreen
             return screen?.displayLink(withTarget: target, selector: sel)
         }
+        ViewGraphHostUpdate.unlock()
     }
     
     @MainActor
@@ -564,9 +550,9 @@ package final class UIHostingViewBase : NSObject {
         
         var cornerInsets = MySwiftUICore::RectangleCornerInsets(
             topLeading: insets.topLeft,
-            topTrailing: insets.topRight,
-            bottomLeading: insets.bottomLeft,
-            bottomTrailing: insets.bottomRight
+            topTrailing: insets.bottomRight,
+            bottomLeading: insets.topRight,
+            bottomTrailing: insets.bottomLeft
         )
         let absolute = MySwiftUICore::AbsoluteRectangleCornerInsets(cornerInsets, layoutDirection: .leftToRight)
         cornerInsets = MySwiftUICore::RectangleCornerInsets(
@@ -603,20 +589,7 @@ package final class UIHostingViewBase : NSObject {
         }
         
         let newScene = uiView.window?.windowScene // x22
-        let oldScene = observedScene
-        
-        let flag: Bool
-        if newScene == nil {
-            flag = (oldScene != nil)
-        } else {
-            if oldScene == nil {
-                flag = true
-            } else {
-                flag = (newScene !== oldScene)
-            }
-        }
-        
-        guard flag else { return }
+        guard newScene !== observedScene else { return }
         
         let notificationCenter = NotificationCenter.default
         
@@ -687,26 +660,13 @@ package final class UIHostingViewBase : NSObject {
         }
         
         let newWindow = uiView.window // x19
-        let oldWindow = observedWindow
-        
-        let flag: Bool
-        if newWindow == nil {
-            flag = (oldWindow != nil)
-        } else {
-            if oldWindow == nil {
-                flag = true
-            } else {
-                flag = (newWindow !== oldWindow)
-            }
-        }
-        
-        guard flag else {
+        guard newWindow !== observedWindow else {
             return
         }
         
         let notificationCenter = NotificationCenter.default
         
-        if let oldWindow {
+        if let oldWindow = observedWindow {
             notificationCenter.removeObserver(self, name: .UIWindowWillRotate, object: oldWindow)
             notificationCenter.removeObserver(self, name: .UIWindowDidRotate, object: oldWindow)
             notificationCenter.removeObserver(self, name: .windowDidMoveToSceneNotification, object: oldWindow)

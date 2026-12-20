@@ -189,7 +189,7 @@ struct PlatformViewRepresentableFeature : @preconcurrency CoreViewRepresentableF
         } else {
             // <+504>
             if casted.isPlatformFocusContainerHost {
-                environment.focusGroupID = nil
+                environment.focusGroupID = .automatic
             }
             
             // <+632>
@@ -269,7 +269,7 @@ struct PlatformViewIdentifiedViews<Representable : CoreViewRepresentable>: Rule 
         // <+356>
         self._keyPressHandlers = inputs.base.keyPressHandlers
         // <+520>
-        self._preferredFocusableView = inputs[RepresentablePreferredFocusableViewInput<Representable>.self]
+        self._preferredFocusableView = inputs[RepresentablePreferredFocusableViewInput<Representable.PlatformViewProvider>.self]
     }
     
     var view: ViewLeafView<Representable> {
@@ -342,8 +342,8 @@ struct PlatformViewIdentifiedViews<Representable : CoreViewRepresentable>: Rule 
     }
 }
 
-struct RepresentablePreferredFocusableViewInput<Representable : CoreViewRepresentable>: ViewInput {
-    static var defaultValue: OptionalAttribute<((Representable.PlatformViewProvider) -> UIView?)?> {
+struct RepresentablePreferredFocusableViewInput<Provider>: ViewInput {
+    static var defaultValue: OptionalAttribute<((Provider) -> UIView?)?> {
         return OptionalAttribute()
     }
 }

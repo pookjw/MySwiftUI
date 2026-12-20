@@ -190,11 +190,10 @@ extension ToolbarItemPlacement {
      x8 + 0x28 -> 0x1
      */
     enum Role : Hashable, @unchecked Sendable {
-        case primaryAction(Visibility)
-        case accessoryBar(AnyHashable)
         case automatic
         case principal
         case navigation
+        case primaryAction(Visibility)
         case secondaryAction
         case status
         case confirmationAction
@@ -209,6 +208,7 @@ extension ToolbarItemPlacement {
         case largeNavigationTitleAccessory
         case subtitle
         case largeSubtitle
+        case accessoryBar(AnyHashable)
         case tabBarLeading
         case tabBarTrailing
         case bottomOrnament

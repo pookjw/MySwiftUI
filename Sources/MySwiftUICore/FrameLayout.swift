@@ -437,7 +437,7 @@ extension FrameLayoutCommon where Self == _FlexFrameLayout {
         
         // <+580>
         if isLinkedOnOrAfter(.v3) && (w12 || w24) {
-            unsafe os_log(.fault, log: .runtimeIssuesLog, "Invalid frame dimension (negative or non-finite).")
+            unsafe os_log(.fault, log: Log.runtimeIssuesLog, "Invalid frame dimension (negative or non-finite).")
         }
         
         self.alignment = alignment

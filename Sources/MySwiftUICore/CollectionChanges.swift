@@ -45,7 +45,7 @@ package struct CollectionChanges<A : Comparable, B : Comparable>: RandomAccessCo
     }
     
     package var description: String {
-        return changes.description
+        return Array(self).description
     }
     
     mutating func formChanges<T, U>(from: T, to: U) where A == T.Index, B == U.Index, T : BidirectionalCollection, U : BidirectionalCollection, T.Element : Hashable, T.Element == U.Element {

@@ -300,8 +300,12 @@ fileprivate struct PlaceholderInfo : StatefulRule, ObservedAttribute {
 
                     // <+260>
                     copy_2.copyCaches()
+                    copy_2.transform = unsafe info.pointee.inputs.transform
+                    copy_2.position = unsafe info.pointee.inputs.position
+                    copy_2.containerPosition = unsafe info.pointee.inputs.containerPosition
+                    copy_2.size = unsafe info.pointee.inputs.size
                     unsafe copy_2.base.merge(info.pointee.inputs.base, ignoringPhase: true)
-                    copy_2.base.phase = viewPhaseAttribute!
+                    copy_2.base.phase = unsafe info.pointee.lastPhase!
                     unsafe copy_2.base.mergedInputs.insert(info.pointee.inputs.base.phase.identifier)
 
                     return transform(copy_2)

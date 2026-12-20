@@ -216,7 +216,7 @@ fileprivate struct GeometryEffectDisplayList<T : GeometryEffectProvider> : Custo
         let content = self.content ?? DisplayList()
         
         guard !content.isEmpty else {
-            return content
+            return DisplayList()
         }
         
         let v1_0: CGFloat

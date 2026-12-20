@@ -55,7 +55,7 @@ extension ToolbarBridge {
              toolbarStorage -> x5 -> sp + 0x40
              context -> x6 -> sp + 0x30
              */
-            self.adaptorTracker.didChange(preferences) { storage in
+            updates.navigationAdaptorChanged = self.adaptorTracker.didChange(preferences) { storage in
                 // $s7SwiftUI13ToolbarBridgeC20preferencesDidChange_7contextAA0C0O7UpdatesVAA16PreferenceValuesV_AG13UpdateContextVntFyxXEfU0_yAA30UINavigationItemAdaptorStorageVXEfU_TA
                 self.navigationAdaptor = storage
             }
@@ -227,7 +227,7 @@ extension ToolbarBridge {
         // <+1040>
         // storage.entryIDs -> sp + 0x1d10 (x29 - 0x140)
         // location -> x29 - 0x180
-        if !storage.entries.isEmpty {
+        if storage.entryIDs.contains(where: { storage.entries[$0] != nil }) {
             // <+1080>
             assertUnimplemented()
         }
@@ -264,7 +264,7 @@ extension ToolbarBridge {
             assertUnimplemented()
         }
         
-        return Toolbar.LocationStorage(entryIDs: storage.entryIDs, entries: dictionary_1, vendedItems: dictionary_2)
+        return Toolbar.LocationStorage(entryIDs: [], entries: dictionary_1, vendedItems: dictionary_2)
     }
 }
 

@@ -2,7 +2,7 @@
 internal import os.signpost
 private import _KernPrivate
 
-private let _signpostLog = OSLog(subsystem: "com.apple.SwiftUI", category: "SwiftUI")
+fileprivate let _signpostLog = OSLog(subsystem: "com.apple.SwiftUI", category: "SwiftUI")
 
 extension OSSignpostID {
     fileprivate static let continuation = OSSignpostID(0x0ea89ce2)
@@ -25,11 +25,13 @@ struct Signpost {
             signpostID = .exclusive
         }
         
+        let begin = OSSignpostType.begin
         let args = args()
+        let log = _signpostLog
         
         switch style {
         case .kdebug(let kClass, _, _):
-            let debugid = style.debugID(.begin)
+            let debugid = style.debugID(begin)
             kdebugTrace(kClass: kClass, debugid: debugid, signpostID: signpostID, args: args)
             let result = closure()
             kdebug_trace(style.debugID(.end), signpostID.rawValue, 0, 0, 0)
@@ -38,12 +40,12 @@ struct Signpost {
             if let message {
                 let variadicSignpost: (OSSignpostType, UnsafeRawPointer, OSLog, StaticString, OSSignpostID, StaticString, CVarArg...) -> Void = os_signpost(_:dso:log:name:signpostID:_:_:)
                 let signpost = unsafe unsafeBitCast(variadicSignpost, to: ((OSSignpostType, UnsafeRawPointer, OSLog, StaticString, OSSignpostID, StaticString, [CVarArg]) -> Void).self)
-                unsafe signpost(.begin, #dsohandle, _signpostLog, name, signpostID, message, args)
+                unsafe signpost(begin, #dsohandle, log, name, signpostID, message, args)
             } else {
-                unsafe os_signpost(.begin, log: _signpostLog, name: name, signpostID: signpostID)
+                unsafe os_signpost(begin, log: log, name: name, signpostID: signpostID)
             }
             let result = closure()
-            unsafe os_signpost(.end, log: _signpostLog, name: name, signpostID: signpostID)
+            unsafe os_signpost(.end, log: log, name: name, signpostID: signpostID)
             return result
         }
     }
@@ -95,6 +97,7 @@ struct Signpost {
         }
         
         let args = args()
+        let log = _signpostLog
         
         switch style {
         case .kdebug(let kClass, _, _):
@@ -104,9 +107,9 @@ struct Signpost {
             if let message {
                 let variadicSignpost: (OSSignpostType, UnsafeRawPointer, OSLog, StaticString, OSSignpostID, StaticString, CVarArg...) -> Void = os_signpost(_:dso:log:name:signpostID:_:_:)
                 let signpost = unsafe unsafeBitCast(variadicSignpost, to: ((OSSignpostType, UnsafeRawPointer, OSLog, StaticString, OSSignpostID, StaticString, [CVarArg]) -> Void).self)
-                unsafe signpost(type, #dsohandle, _signpostLog, name, signpostID, message, args)
+                unsafe signpost(type, #dsohandle, log, name, signpostID, message, args)
             } else {
-                unsafe os_signpost(type, log: _signpostLog, name: name, signpostID: signpostID)
+                unsafe os_signpost(type, log: log, name: name, signpostID: signpostID)
             }
         }
     }

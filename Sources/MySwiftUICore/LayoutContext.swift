@@ -35,12 +35,10 @@ package struct SizeAndSpacingContext {
                 bodyPtr: UnsafeRawPointer(pointer),
                 update: {
                     return { body, attribute in
-                        let environment = unsafe body
-                            .assumingMemoryBound(to: Attribute<EnvironmentValues>.self)
+                        var result = unsafe body
+                            .assumingMemoryBound(to: EnvironmentFetch<Value>.self)
                             .pointee
                             .value
-                        
-                        var result = environment[keyPath: dynamicMember]
                         unsafe Graph.setOutputValue(&result)
                     }
                 }
@@ -269,12 +267,10 @@ package struct _PositionAwarePlacementContext {
                 bodyPtr: UnsafeRawPointer(pointer),
                 update: {
                     return { body, attribute in
-                        let environment = unsafe body
-                            .assumingMemoryBound(to: Attribute<EnvironmentValues>.self)
+                        var result = unsafe body
+                            .assumingMemoryBound(to: EnvironmentFetch<Value>.self)
                             .pointee
                             .value
-                        
-                        var result = environment[keyPath: dynamicMember]
                         unsafe Graph.setOutputValue(&result)
                     }
                 }

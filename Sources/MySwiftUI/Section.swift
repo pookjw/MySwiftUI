@@ -182,6 +182,7 @@ struct ResolvedSectionStyle : StyleableView {
     
     var body: some View {
         Section(
+            isExpanded: configuration.isExpanded,
             header: configuration.header,
             content: configuration.rawContent,
             footer: configuration.footer
@@ -193,13 +194,13 @@ struct ResolvedSectionStyle : StyleableView {
         .viewAlias(SectionStyleConfiguration.RawContent.self) {
             configuration
                 .rawContent
-                ._trait(SectionActionsTraitKey.self, configuration.actions)
+                ._trait(SectionActionsTraitKey.self, nil)
         }
     }
 }
 
 struct SectionActionsTraitKey : _ViewTraitKey {
-    static var defaultValue: SectionStyleConfiguration.Actions {
+    static var defaultValue: AnyView? {
         assertUnimplemented()
     }
 }
@@ -226,6 +227,7 @@ protocol SectionStyle {
 struct DefaultSectionStyle : SectionStyle {
     func makeBody(configuration: SectionStyleConfiguration) -> some View {
         Section(
+            isExpanded: configuration.isExpanded,
             header: configuration.header,
             content: configuration.rawContent,
             footer: configuration.footer
@@ -242,6 +244,5 @@ struct DefaultSectionStyle : SectionStyle {
             SectionStyleModifier(style: InlineActionsSectionStyle())
                 .requiring(AnyListStyleContext())
         )
-        .modifier(SectionStyleModifier(style: PlainSectionStyle()))
     }
 }

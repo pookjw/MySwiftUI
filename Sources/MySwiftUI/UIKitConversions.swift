@@ -61,7 +61,7 @@ extension BarAppearanceBridge {
             // <+1532>
             // inlined
             // x19 + 0x10
-            let isContainedInExpandedSplitViewColumn = self.containedInExpandedSplitViewColumn()
+            let isContainedInExpandedSplitViewColumn = self.containedInExpandedSplitViewColumn(columns: .sidebar, .inspector)
             
             // <+1600>
             // x19 + 0x60
@@ -582,7 +582,7 @@ extension BarAppearanceBridge {
             
             // <+1752>
             // x29 - 0x100
-            let titleMode = (self.lastNavigationTitleStorage?.title == nil) ? ToolbarTitleDisplayMode.inline : self.lastNavigationTitleStorage?.titleMode
+            let titleVisibility = self.lastNavigationTitleStorage?.titleVisibility
             // x29 - 0x138
             let _ = self.lastEnvironment
             
@@ -631,7 +631,7 @@ extension BarAppearanceBridge {
                     } else {
                         // <+2260>
                         // <+2704>
-                        if (foregroundStyle != nil) || (copy_2.backgroundVisibility != .automatic) || (copy_2.backgroundOpacity != nil) {
+                        if (foregroundStyle != nil) || (copy_2.backgroundVisibility != .automatic) || (copy_2.backgroundOpacity != nil) || (copy_2.backgroundVisibilityOnScrollDistance != nil) {
                             // <+3312>
                             flag = true
                         } else {
@@ -646,7 +646,7 @@ extension BarAppearanceBridge {
                                 flag = true
                             } else {
                                 // <+2924>
-                                if titleMode == .inline {
+                                if titleVisibility == nil {
                                     // <+3280>
                                     flag = false
                                 } else {
@@ -749,7 +749,7 @@ extension BarAppearanceBridge {
                         }
                         
                         // <+1268>
-                        if (appearState1 != .appearing) && (appearState2 == .appeared) {
+                        if (appearState1 != .appeared) && (appearState2 != .appearing) {
                             return false
                         }
                         
@@ -922,7 +922,7 @@ extension BarAppearanceBridge {
                             }
                             
                             // <+4372>
-                            guard appearance != nil else {
+                            guard appearance != nil, i != 0 else {
                                 continue
                             }
                             

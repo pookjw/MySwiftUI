@@ -182,9 +182,9 @@ protocol PrimitiveShapeStyle : ShapeStyle {
 
 final class _ShapeStyle_InterpolatorGroup : DisplayList.InterpolatorGroup {
     fileprivate var layers: [_ShapeStyle_InterpolatorGroup.Layer] // 0x18
-    private var contentsScale: Float // 0x20
-    private var rasterizationOptions: RasterizationOptions // 0x24
-    private var serial: UInt32 // 0x34
+    fileprivate var contentsScale: Float // 0x20
+    fileprivate var rasterizationOptions: RasterizationOptions // 0x24
+    fileprivate var serial: UInt32 // 0x34
     fileprivate var cursor: Int32 // 0x38
     
     fileprivate func addLayer(id: _ShapeStyle_LayerID, style: _ShapeStyle_Pack.Style?) -> _ShapeStyle_InterpolatorGroup.AddLayerResult {
@@ -632,7 +632,7 @@ struct _ShapeStyle_RenderedShape {
         let transform = RBDisplayListTransform()
         
         if !textLayers.unknown1.isEmpty {
-            for value in textLayers.unknown1 {
+            for value in textLayers.unknown1.reversed() {
                 let style = contentView.text.styles[value.0]
                 
                 transform.removeAll()
@@ -1400,7 +1400,7 @@ extension _ShapeStyle_RenderedShape {
 
 struct _ShapeStyle_RenderedLayers {
     private(set) var group: _ShapeStyle_InterpolatorGroup?
-    private var layers: _ShapeStyle_RenderedLayers.Layers = .empty
+    fileprivate var layers: _ShapeStyle_RenderedLayers.Layers = .empty
     
     mutating func beginLayer(id: _ShapeStyle_LayerID, style: _ShapeStyle_Pack.Style?, shape: inout _ShapeStyle_RenderedShape) {
         guard let group else {

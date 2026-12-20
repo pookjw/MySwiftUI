@@ -193,6 +193,7 @@ extension _AppearanceActionModifier {
                 box = _box
             } else {
                 // <+116>
+                self.box = nil
                 let phase = phase
                 box = _AppearanceActionModifier.MergedBox(
                     resetSeed: phase.resetSeed,

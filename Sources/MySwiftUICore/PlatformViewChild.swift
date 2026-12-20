@@ -64,7 +64,7 @@ struct PlatformViewChild<Representable : CoreViewRepresentable>: StatefulRule, O
             return nil
         }
         
-        return unsafe unsafeBitCast(platformView.coreRepresentedViewProvider, to: Representable.PlatformViewProvider.self) // FIXME
+        return unsafe unsafeBitCast(platformView.coreRepresentedViewProvider, to: Representable.PlatformViewProvider.self)
     }
     
     mutating func updateValue() {
@@ -167,7 +167,7 @@ struct PlatformViewChild<Representable : CoreViewRepresentable>: StatefulRule, O
             
             if let platformView {
                 // <+1948>
-                if environmentChanged == .changed {
+                if environmentChanged.contains(.changed) {
                     // <+1972>
                     if tracker.hasDifferentUsedValues(environment.plist) {
                         // <+2028>
@@ -192,7 +192,7 @@ struct PlatformViewChild<Representable : CoreViewRepresentable>: StatefulRule, O
                 // <+2376>
                 // x26
                 let tracker = self.tracker
-                tracker.initializeValues(from: environment.plist)
+                let trackedEnvironment = EnvironmentValues(environment.plist, tracker: tracker)
                 // <+2468>
                 Graph.withoutUpdate {
                     // $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_yyXEfU1_
@@ -201,11 +201,11 @@ struct PlatformViewChild<Representable : CoreViewRepresentable>: StatefulRule, O
                      environmentChanged -> w1
                      hasLeafView -> w2
                      */
-                    guard (phaseChanged == .changed || environmentChanged == .changed) && hasLeafView else {
+                    guard (phaseChanged.contains(.changed) || environmentChanged.contains(.changed)) && hasLeafView else {
                         return
                     }
                     
-                    platformView.coreUpdateEnvironment(environment, viewPhase: ViewGraphHost.Phase(base: phase))
+                    platformView.coreUpdateEnvironment(EnvironmentValues(trackedEnvironment.plist), viewPhase: ViewGraphHost.Phase(base: phase))
                 }
                 
                 // <+2544>
@@ -216,7 +216,7 @@ struct PlatformViewChild<Representable : CoreViewRepresentable>: StatefulRule, O
                         coordinator: coordinator.value!,
                         preferenceBridge: bridge,
                         transaction: transaction,
-                        environmentStorage: .eager(environment)
+                        environmentStorage: .eager(trackedEnvironment)
                     )
                 }
                 
@@ -231,7 +231,7 @@ struct PlatformViewChild<Representable : CoreViewRepresentable>: StatefulRule, O
                 // <+2076>
                 tracker.reset()
                 // <+2724>
-                self.tracker.initializeValues(from: environment.plist)
+                let trackedEnvironment = EnvironmentValues(environment.plist, tracker: self.tracker)
                 // <+2468>
                 // x29 - 0x158
                 context = MainActor.assumeIsolated {
@@ -240,7 +240,7 @@ struct PlatformViewChild<Representable : CoreViewRepresentable>: StatefulRule, O
                         coordinator: coordinator.value!,
                         preferenceBridge: bridge,
                         transaction: transaction,
-                        environmentStorage: .eager(environment)
+                        environmentStorage: .eager(trackedEnvironment)
                     )
                 }
                 
@@ -256,14 +256,9 @@ struct PlatformViewChild<Representable : CoreViewRepresentable>: StatefulRule, O
                     return Graph.withoutUpdate {
                         // $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_4HostQzSgyXEfU4_AGyXEfU_
                         // x29 - 0x80
-                        let contextValues = MainActor.assumeIsolated { [unchecked = UncheckedSendable((bridge, transaction, environment))] in
+                        let contextValues = MainActor.assumeIsolated {
                             // $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_4HostQzSgyXEfU4_AGyXEfU_AA17UncheckedSendableVyAA26RepresentableContextValuesVGyScMYcXEfU_Tm
-                            let contextValues = RepresentableContextValues(
-                                preferenceBridge: unchecked.value.0,
-                                transaction: unchecked.value.1,
-                                environmentStorage: .eager(unchecked.value.2)
-                            )
-                            return UncheckedSendable(contextValues)
+                            return UncheckedSendable(context.values)
                         }.value
                         
                         // <+276>
@@ -275,9 +270,9 @@ struct PlatformViewChild<Representable : CoreViewRepresentable>: StatefulRule, O
                                 // x27
                                 let provider = view.makeViewProvider(context: context)
                                 let host = unsafe Representable.Host(
-                                    unsafeDowncast(provider, to: Representable.Host.Content.PlatformViewProvider.self), // FIXME
+                                    unsafeDowncast(provider, to: Representable.Host.Content.PlatformViewProvider.self),
                                     host: renderHost,
-                                    environment: environment,
+                                    environment: EnvironmentValues(trackedEnvironment.plist),
                                     viewPhase: ViewGraphHost.Phase(base: phase)
                                 )
                                 return UncheckedSendable(host)
@@ -319,15 +314,9 @@ struct PlatformViewChild<Representable : CoreViewRepresentable>: StatefulRule, O
                     let block = { [unchecked = UncheckedSendable((view, context, representedViewProvider))] in
                         // $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_yyXEfU5_yyXEfU_yyXEfU_
                         // x29 - 0x80 -> x29 - 0x100
-                        let values = MainActor.assumeIsolated { [unchecked = UncheckedSendable((bridge, transaction, environment))] in
+                        let values = MainActor.assumeIsolated {
                             // $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_4HostQzSgyXEfU4_AGyXEfU_AA17UncheckedSendableVyAA26RepresentableContextValuesVGyScMYcXEfU_Tm
-                            let values = RepresentableContextValues(
-                                preferenceBridge: unchecked.value.0,
-                                transaction: unchecked.value.1,
-                                environmentStorage: .eager(unchecked.value.2)
-                            )
-                            
-                            return UncheckedSendable(values)
+                            return UncheckedSendable(unchecked.value.1.values)
                         }
                         
                         // <+316>

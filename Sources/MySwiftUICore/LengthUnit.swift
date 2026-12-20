@@ -157,7 +157,7 @@ extension EnvironmentValues {
             return self[PointScaleKey.self].pointsPerMeter
         }
         set {
-            self[PointScaleKey.self] = PointScale(pointsPerMeter: newValue)
+            self[PointScaleKey.self].pointsPerMeter = newValue
         }
     }
 }

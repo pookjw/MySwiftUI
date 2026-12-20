@@ -8,8 +8,8 @@ private import _UIKitShims
 let clientNeedsOscillationSuppression = isLinkedOnOrAfter(.v6)
 
 final class PresentationHostingController<Content : View>: UIHostingController<Content> {
-    private weak var delegate: PresentationHostingControllerDelegate? = nil
-    private weak var secondaryDismissDelegate: PresentationHostingControllerDismissDelegate? = nil
+    fileprivate weak var delegate: PresentationHostingControllerDelegate? = nil
+    fileprivate weak var secondaryDismissDelegate: PresentationHostingControllerDismissDelegate? = nil
     private var legacyPresentationWantsTransparentBackground: Bool
     private var bridgedPresentationWantsTransparentBackground: Bool = false
     private(set) var presentingBridgeKind: PresentationHostingControllerPresenterKind? = nil
@@ -21,7 +21,7 @@ final class PresentationHostingController<Content : View>: UIHostingController<C
     private var lastPresentationOptions: PresentationOptionsPreference? = nil
     private var lastPreferenceForSheetControllerConfiguration: PresentationOptionsPreference? = nil
     private let oscillationDetector: OscillationDetector<PresentationOptionsPreference>?
-    private var observedSize: CGSize? = nil
+    fileprivate var observedSize: CGSize? = nil
     var isDelayingRemotePresentation: Bool = false
     private var breakthroughEffect: BreakthroughEffect? = nil
     
@@ -616,8 +616,6 @@ final class PresentationHostingController<Content : View>: UIHostingController<C
         if let observedSize {
             self
                 .host
-                .base
-                .viewGraph
                 .viewGraph
                 .sizeThatFitsObservers
                 .stopObserving(
@@ -716,8 +714,6 @@ final class PresentationHostingController<Content : View>: UIHostingController<C
                         
                         self
                             .host
-                            .base
-                            .viewGraph
                             .viewGraph
                             .sizeThatFitsObservers
                             .addObserver(

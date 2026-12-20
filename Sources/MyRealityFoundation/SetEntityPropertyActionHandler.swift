@@ -1,4 +1,4 @@
-struct SetEntityPropertyActionHandler<Value> : ActionHandlerProtocol {
+struct SetEntityPropertyActionHandler<Value : BindableData> : ActionHandlerProtocol {
     typealias ActionType = SetEntityPropertyAction<Value>
 
     func actionStarted(event: Self.EventType) {

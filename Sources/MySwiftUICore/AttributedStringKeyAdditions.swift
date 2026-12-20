@@ -293,15 +293,13 @@ extension NSAttributedString {
                     var results: [any CustomAttributeWriter.Type] = []
                     
                     for key in context.scope.keys {
-                        guard let casted = key as? (any TextAttribute.Type) else {
-                            continue
+                        func project<T : AttributedStringKey>(type: T.Type) {
+                            if let writer = TextAttributedStringKeyWriter<T>.self as? any CustomAttributeWriter.Type {
+                                results.append(writer)
+                            }
                         }
                         
-                        func project<T : TextAttribute>(type: T.Type) {
-                            results.append(TextAttributedStringKeyWriter<T>.self)
-                        }
-                        
-                        _openExistential(casted, do: project)
+                        _openExistential(key, do: project)
                     }
                     
                     _customKeys = results
@@ -352,10 +350,10 @@ fileprivate protocol CustomAttributeWriter {
     static func copyValue(from container: AttributeContainer, to attributes: inout Text.CustomAttributes)
 }
 
-fileprivate struct TextAttributedStringKeyWriter<T> {
+fileprivate struct TextAttributedStringKeyWriter<T : AttributedStringKey> {
 }
 
-extension TextAttributedStringKeyWriter : CustomAttributeWriter where T : TextAttribute {
+extension TextAttributedStringKeyWriter : CustomAttributeWriter where T.Value : TextAttribute {
     static func copyValue(from container: AttributeContainer, to attributes: inout Text.CustomAttributes) {
         assertUnimplemented()
     }

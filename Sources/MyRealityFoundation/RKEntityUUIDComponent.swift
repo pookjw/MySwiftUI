@@ -4,9 +4,12 @@ private import CoreRE
 
 @available(macOS 10.15, iOS 13.0, macCatalyst 13.0, tvOS 26.0, *)
 public struct __RKEntityUUIDComponent {
+    private var rawUUID: uuid_t
+    private var entity: Entity?
+
     @safe @_hasMissingDesignatedInitializers public class Registration {
         private let introspectionStruct: OpaquePointer
-        private let syncInfoContextPointer: UnsafeMutablePointer<SyncInfoContext>
+        fileprivate let syncInfoContextPointer: UnsafeMutablePointer<SyncInfoContext>
         final public let componentType: OpaquePointer
         
         init() throws {

@@ -168,7 +168,7 @@ extension Attribute {
         }
         
         // <+184>
-        Log.graphReuse?.log(level: .debug, "Reuse failed: missing indirection for \(_typeName(T.self, qualified: false))")
+        Log.graphReuse?.log(level: .default, "Reuse failed: missing indirection for \(_typeName(T.self, qualified: false))")
         return false
     }
     

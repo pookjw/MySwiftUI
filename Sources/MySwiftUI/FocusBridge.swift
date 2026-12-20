@@ -40,14 +40,13 @@ final class FocusBridge {
     }
     
     var host: (UIView & FocusBridgeProvider & FocusHost)? {
-        guard let host = _host else {
+        if _host == nil {
             if let logger = Log.focus {
                 logger.log(level: .default, "Focus bridge \(String(describing: self)) has no host.")
             }
-            return nil
         }
         
-        return host
+        return _host
     }
     
     var requestedFocusEnvironments: [any UIFocusEnvironment] {
@@ -561,7 +560,7 @@ extension FocusItem {
 extension FocusItem {
     fileprivate enum Base {
         case view(FocusItem.ViewItem)
-        case platformItem
+        case platformItem(WeakBox<any UIFocusItem>)
         case platformResponder(WeakBox<UIView>)
     }
 }
@@ -683,7 +682,7 @@ extension UIKitContainerFocusItem {
             // $s7SwiftUI13ResponderNodeCAAE24visitBaseFocusResponders8applyingyAA0C13VisitorResultOAA0fgC0_pXE_tFAgCXEfU_TA.33
             // $s7SwiftUI13ResponderNodeCAAE20visitFocusResponders8applyingyAA0C13VisitorResultOAA0fC0_pXE_tFAgCXEfU_Tm
             guard let casted = node as? BaseFocusResponder else {
-                return .cancel
+                return .next
             }
             
             return block(casted)

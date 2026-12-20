@@ -51,7 +51,9 @@ extension BodyAccessor {
     }
     
     package func setBody(_ body: () -> Self.Body) {
-        let body = traceRuleBody(Self.Container.self, body: body)
+        let body = traceRuleBody(Self.Container.self) {
+            Graph.withoutUpdate(body)
+        }
         
         withUnsafePointer(to: body) { pointer in
             unsafe Graph.setOutputValue(pointer)

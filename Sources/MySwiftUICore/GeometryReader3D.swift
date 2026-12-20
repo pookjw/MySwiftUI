@@ -153,7 +153,7 @@ public struct GeometryProxy3D {
     private var _transform: WeakAttribute<ViewTransform> // 0x20
     @WeakAttribute private var position: CGPoint? // 0x28
     private var _safeAreaInsets: WeakAttribute<SafeAreaInsets> // 0x30
-    fileprivate var unit: LengthUnit? = .points // 0x38
+    fileprivate var unit: LengthUnit? = nil // 0x38
     private var seed: UInt32 // 0x40
     
     var lengthUnit: UnitLength? {
@@ -298,7 +298,7 @@ public struct GeometryProxy3D {
         }
         
         // <+208>
-        if unit != .points {
+        if unit != nil {
             // <+220>
             // sp + 0x110
             let pointScale = self.environment.pointScale

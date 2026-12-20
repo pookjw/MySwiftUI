@@ -40,7 +40,7 @@ private import os.log
             strategy.openWindow(namespace: self.namespace, id: id, withBehavior: .default)
         } else {
             // <+160>
-            unsafe os_log(.fault, log: .runtimeIssuesLog, "Use of OpenWindowAction requires the SwiftUI App Lifecycle.")
+            unsafe os_log(.fault, log: Log.runtimeIssuesLog, "Use of OpenWindowAction requires the SwiftUI App Lifecycle.")
         }
     }
 

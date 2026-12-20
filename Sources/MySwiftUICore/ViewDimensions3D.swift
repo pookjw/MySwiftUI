@@ -74,11 +74,13 @@ extension ViewDimensions3D {
     subscript(explicit key: AlignmentKey) -> CGFloat? {
         if EnableLayoutDepthStashing.isEnabled {
             var depth = self.size.proposal.depth
-            let old = unsafe _threadLayoutDepthData()
-            unsafe _setThreadLayoutDepthData(&depth)
-            let result = self.guideComputer.explicitAlignment(key, at: self.size.size2D)
-            unsafe _setThreadLayoutDepthData(old)
-            return result
+            return withUnsafeMutablePointer(to: &depth) { pointer in
+                let old = unsafe _threadLayoutDepthData()
+                unsafe _setThreadLayoutDepthData(pointer)
+                let result = self.guideComputer.explicitAlignment(key, at: self.size.size2D)
+                unsafe _setThreadLayoutDepthData(old)
+                return result
+            }
         } else {
             return self.guideComputer.explicitAlignment(key, at: self.size.size2D)
         }

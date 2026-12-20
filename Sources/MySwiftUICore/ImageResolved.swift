@@ -115,7 +115,8 @@ extension Image {
                     outputs.interpolateDisplayList(
                         group: interpolatorGroup,
                         content: view.value,
-                        inputs: copy_1
+                        inputs: copy_1,
+                        animatesSize: true
                     )
                     
                     // <+2204>

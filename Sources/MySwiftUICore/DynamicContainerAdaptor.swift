@@ -273,7 +273,7 @@ struct DynamicLayoutViewAdaptor : DynamicContainerAdaptor {
                         
                         layoutMap[id] = LayoutProxyAttributes(
                             layoutComputer: layoutComputer,
-                            traitsList: OptionalAttribute($items)
+                            traitsList: OptionalAttribute(item.list)
                         )
                     }
                     
@@ -713,7 +713,7 @@ extension Layout {
                 childGeometries: WeakAttribute(geometriesAttribute.attribute),
                 position: WeakAttribute(copy_1.position),
                 transform: WeakAttribute(copy_1.transform),
-                parent: WeakAttribute(copy_2.scrollable.attribute),
+                parent: copy_2.scrollable.attribute.map { WeakAttribute($0) } ?? WeakAttribute(),
                 children: WeakAttribute(outputs.preferences[ScrollablePreferenceKey.self])
             )
             

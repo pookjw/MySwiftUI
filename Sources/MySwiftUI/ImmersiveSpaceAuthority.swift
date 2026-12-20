@@ -24,12 +24,12 @@ final class ImmersiveSpaceAuthority {
     }() // 0x10
     
     private(set) var currentImmersiveSpace: SceneActivationState? = nil // 0x18
-    private var immersiveSpaceBeingReplaced: SceneActivationState? = nil // 0x338
+    fileprivate var immersiveSpaceBeingReplaced: SceneActivationState? = nil // 0x338
     var isRequestingSwiftUIScene: Bool = false // 0x653
     private(set) weak var currentRemoteSessionInfo: RemoteScenes.SessionInfo? = nil // 0x658
     weak var immersiveSpaceScene: UIScene? = nil // 0x660
-    private var sceneCreationContinuations: [CheckedContinuation<SceneNavigationStrategy_Phone.Result, Never>] = [] // 0x668
-    private var sceneDestructionContinuations: [CheckedContinuation<Void, Never>] = [] // 0x670
+    fileprivate var sceneCreationContinuations: [CheckedContinuation<SceneNavigationStrategy_Phone.Result, Never>] = [] // 0x668
+    fileprivate var sceneDestructionContinuations: [CheckedContinuation<Void, Never>] = [] // 0x670
     private(set) var _immersion = Immersion() // 0x678
     
     init() {
@@ -94,16 +94,16 @@ final class ImmersiveSpaceAuthority {
         
         if let oldItem {
             // <+880>
-            if case .destroying(let namespace, let item) = oldItem {
+            if case .destroying(let oldNamespace, _) = oldItem {
                 // <+900>
-                switch item.value {
-                case .windowGroup(let configuration):
+                switch (oldNamespace, namespace) {
+                case (.string, .string):
                     // <+1028>
                     assertUnimplemented()
-                case .immersiveSpace(let configuration):
+                case (.host, .host):
                     // <+968>
                     assertUnimplemented()
-                case .volume(let configuration):
+                case (.app, .app):
                     // <+1072>
                     assertUnimplemented()
                 default:
@@ -235,9 +235,7 @@ final class ImmersiveSpaceAuthority {
          immersionState -> x0 -> x21
          */
         let immersion = self._immersion
-        if immersion.__amount != immersionState.amountOfImmersion {
-            immersion.amount = immersionState.amountOfImmersion
-        }
+        immersion.amount = immersionState.amountOfImmersion
         
         // <+256>
         NotificationCenter.default.post(name: ImmersiveSpaceAuthority.didChangeImmersion, object: nil)

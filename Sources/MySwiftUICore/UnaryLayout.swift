@@ -108,7 +108,7 @@ extension UnaryLayout where PlacementContextType == PlacementContext {
                     
                     if let attribute = outputs.layoutComputer {
                         // <+184>
-                        let layoutComputer = DepthStashingLayoutComputer(layoutComputer: attribute, depth: depthAttribute)
+                        let layoutComputer = DepthStashingLayoutComputer(layoutComputer: attribute, depth: transformAttribute[keyPath: \.depth])
                         let childLayoutComputer = Attribute(layoutComputer)
                         // <+256>
                         rule.$childLayoutComputer = childLayoutComputer

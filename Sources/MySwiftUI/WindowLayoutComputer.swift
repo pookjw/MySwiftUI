@@ -11,15 +11,17 @@ struct WindowLayoutComputer: Equatable {
     
     @inline(always) // 원래 없음
     var windowPlacement: WindowPlacement {
-        return engine
-            .value
+        var value = engine.wrappedValue
+        let placement = value
             .windowLayout
             .storage
             .windowPlacement(
-                content: engine.value.content,
-                context: engine.value.context,
-                cache: &engine.value.cache
+                content: value.content,
+                context: value.context,
+                cache: &value.cache
             )
+        engine.wrappedValue = value
+        return placement
     }
 }
 

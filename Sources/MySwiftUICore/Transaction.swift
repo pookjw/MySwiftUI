@@ -132,12 +132,12 @@ struct TransactionID : Hashable, Comparable {
 
 public func withTransaction<Result>(_ transaction: Transaction, _ body: () throws -> Result) rethrows -> Result {
     return try withExtendedLifetime(transaction) { transaction in
-        let oldCurrent = Transaction.current
+        let oldCurrent = unsafe _threadTransactionData()
         
         var newCurrent = transaction
         if isDeployedOnOrAfter(.v5) {
             // <+192>
-            newCurrent = oldCurrent
+            newCurrent = Transaction.current
             newCurrent.plist.merge(transaction.plist)
         }
         
@@ -146,10 +146,10 @@ public func withTransaction<Result>(_ transaction: Transaction, _ body: () throw
             
             do {
                 let result = try body()
-                Transaction.current = oldCurrent
+                unsafe _setThreadTransactionData(oldCurrent)
                 return result
             } catch {
-                Transaction.current = oldCurrent
+                unsafe _setThreadTransactionData(oldCurrent)
                 throw error
             }
         }

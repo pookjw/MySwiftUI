@@ -359,7 +359,7 @@ fileprivate struct CanvasSymbols : AsyncAttribute, StatefulRule {
                     
                     let outputs: _ViewOutputs
                     if list.elements.subgraphs.isValid {
-                        let _outputs = list.elements.makeOneElement(
+                        let _outputs = list.elements.base.makeOneElement(
                             at: 0,
                             inputs: copy_1,
                             indirectMap: nil

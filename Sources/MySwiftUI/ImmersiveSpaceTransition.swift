@@ -100,7 +100,7 @@ fileprivate struct ImmersiveSpaceTransitionDispatcher<T: Equatable> : StatefulRu
         // x25 (x29 - 0x88) -> x29 - 0x68
         let newValue = self.modifier.value
         // x26 (x29 - 0xa0)
-        let emptyValue = self.oldValue
+        let emptyValue: T? = nil
         // x22(x23) (x29 - 0x98)
         let _oldValue = self.oldValue
         // emptyValue -> x26 -> x22(x23) + x20
@@ -139,7 +139,7 @@ fileprivate struct ImmersiveSpaceTransitionDispatcher<T: Equatable> : StatefulRu
             if let _newValue {
                 // <+1484>
                 // _newValue -> x23 -> x19
-                if let emptyValue {
+                if let emptyValue = self.oldValue {
                     // <+1956>
                     // emptyValue -> x26 (x29 - 0xe8)
                     if _newValue == emptyValue {
@@ -156,7 +156,7 @@ fileprivate struct ImmersiveSpaceTransitionDispatcher<T: Equatable> : StatefulRu
                 }
             } else {
                 // <+1424>
-                if emptyValue != nil {
+                if self.oldValue != nil {
                     // <+1560>
                     flag_2 = true
                 } else {
@@ -172,7 +172,7 @@ fileprivate struct ImmersiveSpaceTransitionDispatcher<T: Equatable> : StatefulRu
         } else {
             // <+1788>
             // emptyValue -> x26 (x29 - 0xe8)
-            if newValue == emptyValue {
+            if _oldValue == emptyValue {
                 // <+2084>
                 flag_2 = false
             } else {
@@ -183,10 +183,10 @@ fileprivate struct ImmersiveSpaceTransitionDispatcher<T: Equatable> : StatefulRu
                 if _newValue != nil {
                     // <+1484>
                     // _newValue -> x23 -> x19
-                    if emptyValue != nil {
+                    if self.oldValue != nil {
                         // <+1956>
                         // emptyValue -> x26 (x29 - 0xe8)
-                        if _newValue == emptyValue {
+                        if _newValue == self.oldValue {
                             // <+2084>
                             flag_2 = false
                         } else {
@@ -201,7 +201,7 @@ fileprivate struct ImmersiveSpaceTransitionDispatcher<T: Equatable> : StatefulRu
                 } else {
                     // <+1424>
                     // <+1424>
-                    if emptyValue != nil {
+                    if self.oldValue != nil {
                         // <+1560>
                         flag_2 = true
                     } else {
@@ -232,7 +232,7 @@ fileprivate struct ImmersiveSpaceTransitionDispatcher<T: Equatable> : StatefulRu
                     // <+2084>
                 } else {
                     // <+2180>
-                    Log.immersiveSpace.log(level: .error, "Couldn't find the scene items. Skipping immersive space transition for the change from \(String(describing: _oldValue!)) to \(String(describing: newValue)).")
+                    Log.immersiveSpace.log(level: .error, "Couldn't find the scene items. Skipping immersive space transition for the change from \(String(describing: _oldValue)) to \(String(describing: newValue)).")
                     // <+2084>
                 }
             } else {

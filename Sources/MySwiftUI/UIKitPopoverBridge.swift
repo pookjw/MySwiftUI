@@ -11,21 +11,21 @@ private import _UIKitPrivate
     private weak var tabItemAnchor: UIPopoverPresentationControllerSourceItem? // 0x38
     private var delayedPopoverPreferences: PreferenceValues? = nil // 0x40
     private var activePresentation: UIKitPopoverBridge.PresentationKind = .none // 0x48
-    private var activeInspectorAnchor: Anchor<CGRect?>? = nil // 0x78
-    private var dismissingReason: DismissingReason? = nil // 0x80
-    private var pendingDismissAction: (() -> Void)? = nil // 0x88
-    private lazy var popoverPresentationDelegate: PopoverPresentationDelegate = {
+    fileprivate var activeInspectorAnchor: Anchor<CGRect?>? = nil // 0x78
+    fileprivate var dismissingReason: DismissingReason? = nil // 0x80
+    fileprivate var pendingDismissAction: (() -> Void)? = nil // 0x88
+    fileprivate lazy var popoverPresentationDelegate: PopoverPresentationDelegate = {
         assertUnimplemented()
     }() // 0x98 (storage)
     private var presentedVC: PresentationHostingController<AnyView>? = nil // 0xa0
-    private var inspectorSeed: VersionSeed = .empty // 0xa8
-    private var anchorSeed: VersionSeed = .empty // 0xac
-    private var popoverSeed: VersionSeed = .empty // 0xb0
-    private var backgroundSeed: VersionSeed = .empty // 0xb4
-    private var presentationOptionsSeed: VersionSeed = .empty // 0xb8
-    private var lastInspectorValues: [ViewIdentity: InspectorStorage] = [:] // 0xc0
-    private var lastAnchorValues: [AnyHashable: Anchor<CGRect?>] = [:] // 0xc8
-    private var lastPopoverPresentation: PopoverPresentation? = nil // 0xd0
+    fileprivate var inspectorSeed: VersionSeed = .empty // 0xa8
+    fileprivate var anchorSeed: VersionSeed = .empty // 0xac
+    fileprivate var popoverSeed: VersionSeed = .empty // 0xb0
+    fileprivate var backgroundSeed: VersionSeed = .empty // 0xb4
+    fileprivate var presentationOptionsSeed: VersionSeed = .empty // 0xb8
+    fileprivate var lastInspectorValues: [ViewIdentity: InspectorStorage] = [:] // 0xc0
+    fileprivate var lastAnchorValues: [AnyHashable: Anchor<CGRect?>] = [:] // 0xc8
+    fileprivate var lastPopoverPresentation: PopoverPresentation? = nil // 0xd0
     var wasBackgrounded: Bool = false // 0x1c8
     
     override init() {
@@ -102,7 +102,7 @@ private import _UIKitPrivate
         let popoverPresentationCount = popoverPresentationPreference.value.count
         // popoverPresentationPreference -> x20 -> x19 + 0x150
         // x27
-        let _ = popoverPresentationPreference.value.first
+        let _ = popoverPresentationPreference.value.last
         
         guard popoverPresentationCount <= 1 else {
             // <+2384>
@@ -111,7 +111,7 @@ private import _UIKitPrivate
         
         // <+1832>
         switch activePresentation {
-        case .none:
+        case .popoverItem, .popover, .none:
             // <+1940>
             if let _ = self.presenter {
                 // <+1956>
@@ -131,7 +131,7 @@ private import _UIKitPrivate
             } else {
                 // <+2384>
             }
-        default:
+        case .inspector:
             // <+2384>
             break
         }

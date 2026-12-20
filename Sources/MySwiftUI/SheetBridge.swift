@@ -14,18 +14,18 @@ private import _UIKitShims
             self.transitioningDelegate.host = self.host
         }
     }
-    private var seed: VersionSeed = .empty
-    private var presentationOptionsTracker = VersionSeedTracker<PresentationOptionsPreferenceKey>(seed: .empty)
-    private var backgroundTracker = VersionSeedTracker<ContainerBackgroundKeys.HostTransparency>(seed: .empty)
-    private var interactiveDismissTracker = VersionSeedTracker<InteractiveDismissDisabledKey>(seed: .empty)
-    private var remotePresentationDelayTracker = VersionSeedTracker<RemotePresentationDelayKey>(seed: .empty)
-    private var interactiveDismissHandlerSeed = VersionSeedTracker<InteractiveDismissAttemptKey>(seed: .invalid)
+    fileprivate var seed: VersionSeed = .empty
+    fileprivate var presentationOptionsTracker = VersionSeedTracker<PresentationOptionsPreferenceKey>(seed: .empty)
+    fileprivate var backgroundTracker = VersionSeedTracker<ContainerBackgroundKeys.HostTransparency>(seed: .empty)
+    fileprivate var interactiveDismissTracker = VersionSeedTracker<InteractiveDismissDisabledKey>(seed: .empty)
+    fileprivate var remotePresentationDelayTracker = VersionSeedTracker<RemotePresentationDelayKey>(seed: .empty)
+    fileprivate var interactiveDismissHandlerSeed = VersionSeedTracker<InteractiveDismissAttemptKey>(seed: .invalid)
     private var interactiveDismissHandler: (() -> Void)? = nil
-    private var hasWindow: Bool = false
+    fileprivate var hasWindow: Bool = false
     fileprivate private(set) var transitioningDelegate = SheetTransitioningDelegate()
-    private var presentationState = PresentationState()
+    final var presentationState = PresentationState()
     private(set) weak var presenterOverride: UIViewController? = nil
-    private var lastEnvironment = EnvironmentValues()
+    fileprivate var lastEnvironment = EnvironmentValues()
     final let clientNeedsOutOfWindowPresentationSuppression: Bool = {
         guard let bundleIdentifier = Bundle.main.bundleIdentifier else {
             return false
@@ -368,7 +368,7 @@ private import _UIKitShims
         
         if lastEnvironment.presentationWantsTransparentBackground != environment.presentationWantsTransparentBackground {
             // <+244>
-            if !environment.presentationWantsTransparentBackground || Geometry3DEffectImpl._affectsLayout {
+            if !environment.presentationWantsTransparentBackground || host!.hostingView?.popoverBridge != nil {
                 // <+320>
                 host!.viewGraph.addPreference(ContainerBackgroundKeys.HostTransparency.self)
             } else {
@@ -638,7 +638,7 @@ private import _UIKitShims
         } else {
             // <+592>
             // inlined
-            if let existingPresentedVC = self.presentationState.configuraPresentation(sheetBridge: self, viewController: viewController, preference: preference, animated: animated) {
+            if let existingPresentedVC = PresentationState.configuraPresentation(sheetBridge: self, viewController: viewController, preference: preference, animated: animated) {
                 self.present(
                     preference,
                     from: viewController,
@@ -677,10 +677,9 @@ private import _UIKitShims
             }
             
             // <+824>
-            let host = presented.host
-            host.rootView = preference.content
+            presented.host.rootView = preference.content
             // <+1072>
-            host.environmentOverride = preference.environment
+            presented.host.environmentOverride = preference.environment
             // <+1256>
             presented.setupSheet(
                 for: .sheetBridge,

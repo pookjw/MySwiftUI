@@ -80,7 +80,7 @@ package struct PreferenceKeys : Equatable, RandomAccessCollection {
         return keys.isEmpty
     }
     
-    private func _index(of key: any PreferenceKey.Type) -> Int {
+    fileprivate func _index(of key: any PreferenceKey.Type) -> Int {
         let keys = keys
         let count = keys.count
         guard count > 0 else {
@@ -224,7 +224,7 @@ extension _DelayedPreferenceView : Sendable {
 }
 
 package struct PreferenceValues : CustomStringConvertible {
-    static func combineHostKeyValues(into values: inout PreferenceValues, keys: PreferenceKeys, childIndices: Range<Int>, childAt: (Int) -> (PreferenceKeys, PreferenceValues)) {
+    static func combineHostKeyValues(into values: inout PreferenceValues, keys: PreferenceKeys, childIndices: Range<Int>, childAt: (Int) -> (() -> PreferenceKeys, PreferenceValues)) {
         struct Child {
             let keys: PreferenceKeys // 0x0
             let values: PreferenceValues // 0x8
@@ -257,7 +257,7 @@ package struct PreferenceValues : CustomStringConvertible {
                     
                     unsafe pointer.initializeElement(
                         at: bufferCount,
-                        to: Child(keys: child.0, values: child.1, from: 0, to: 0)
+                        to: Child(keys: child.0(), values: child.1, from: 0, to: 0)
                     )
                     
                     bufferCount &+= 1
@@ -311,7 +311,7 @@ package struct PreferenceValues : CustomStringConvertible {
                             // <+240>
                             shoudContinue = true
                             break
-                        } else if ObjectIdentifier(entry.key) > ObjectIdentifier(key) {
+                        } else if Int(bitPattern: ObjectIdentifier(entry.key)) > Int(bitPattern: ObjectIdentifier(key)) {
                             // <+1128>
                             x15 = x9
                             // <+336>
@@ -367,7 +367,7 @@ package struct PreferenceValues : CustomStringConvertible {
                                 let x13 = x8[tmp]
                                 tmp &+= 1
                                 
-                                if ObjectIdentifier(key) < ObjectIdentifier(x13) {
+                                if Int(bitPattern: ObjectIdentifier(key)) < Int(bitPattern: ObjectIdentifier(x13)) {
                                     // <+560>
                                     break
                                 } else {
@@ -406,7 +406,7 @@ package struct PreferenceValues : CustomStringConvertible {
                         } else {
                             // <+584>
                             entry = x9.entries[x26]
-                            if ObjectIdentifier(key) < ObjectIdentifier(entry.key) {
+                            if Int(bitPattern: ObjectIdentifier(key)) < Int(bitPattern: ObjectIdentifier(entry.key)) {
                                 shouldContinue = true
                                 break
                             }

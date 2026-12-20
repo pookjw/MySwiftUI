@@ -23,10 +23,10 @@ final class AppSceneDelegate : UIResponder, UIWindowSceneDelegate {
     var window: UIWindow? = nil // 0x10
     private(set) var sceneItemID: SceneID? = nil // 0x18
     private var sceneNamespace: SceneList.Namespace = .app // 0x30
-    private var lastVersion = DisplayList.Version() // 0x48
-    private var sceneBridge: SceneBridge? = nil // 0x50
+    fileprivate var lastVersion = DisplayList.Version() // 0x48
+    fileprivate var sceneBridge: SceneBridge? = nil // 0x50
     private var remoteSceneBridge: RemoteScenes.Bridge? = nil // 0x58
-    private var scenePhase: ScenePhase = .background { // 0x60
+    fileprivate var scenePhase: ScenePhase = .background { // 0x60
         didSet {
             if let rootViewController = window?.rootViewController, let sceneItemID {
                 scenesDidChange(phaseChanged: true)
@@ -34,12 +34,12 @@ final class AppSceneDelegate : UIResponder, UIWindowSceneDelegate {
             }
         }
     }
-    private var sceneDelegateBox: AnyFallbackDelegateBox? = nil // 0x68
-    private var sceneStorageValues: SceneStorageValues? = nil // 0x70
-    private var presentationDataType: Any.Type? = nil // 0x78
-    private var rawPresentationDataValue: Data? = nil // 0x80
-    private var presentationDataValue: AnyHashable? = nil // 0x90
-    private var connectionOptions: UIScene.ConnectionOptions? = nil // 0xb8
+    fileprivate var sceneDelegateBox: AnyFallbackDelegateBox? = nil // 0x68
+    fileprivate var sceneStorageValues: SceneStorageValues? = nil // 0x70
+    fileprivate var presentationDataType: Any.Type? = nil // 0x78
+    fileprivate var rawPresentationDataValue: Data? = nil // 0x80
+    fileprivate var presentationDataValue: AnyHashable? = nil // 0x90
+    fileprivate var connectionOptions: UIScene.ConnectionOptions? = nil // 0xb8
     
     override func forwardingTarget(for aSelector: Selector!) -> Any? {
         assertUnimplemented()
@@ -91,7 +91,8 @@ final class AppSceneDelegate : UIResponder, UIWindowSceneDelegate {
             return
         }
         
-        guard let graph = AppGraph.shared else {
+        var appGraph = AppGraph.shared
+        if appGraph == nil {
             if let delegateClass = session.configuration.delegateClass as? any UIHostingSceneDelegate.Type {
                 // <+1384>
                 if let openScene = Log.openScene {
@@ -101,6 +102,9 @@ final class AppSceneDelegate : UIResponder, UIWindowSceneDelegate {
                 // <+1800>
                 BridgedSceneCoordinator.shared.register(delegateClass)
             }
+            appGraph = AppGraph.shared
+        }
+        guard let graph = appGraph else {
             
             Update.end()
             return
@@ -156,7 +160,7 @@ final class AppSceneDelegate : UIResponder, UIWindowSceneDelegate {
         let flag_1: Bool
         if
             let delegateClass = session.configuration.delegateClass,
-            type(of: delegateClass) == AppSceneDelegate.Type.self
+            delegateClass == AppSceneDelegate.self
         {
             // <+4444>
             flag_1 = false
@@ -173,8 +177,8 @@ final class AppSceneDelegate : UIResponder, UIWindowSceneDelegate {
         if flag_1 {
             // <+3604>
             let configuration = session.configuration
-            if let openScene = Log.openScene {
-                openScene.log(level: .info, "Scene session \(session.persistentIdentifier) is using scene bridging with configuration: \(configuration, privacy: .public) with delegateClass: \(String(describing: configuration.delegateClass), privacy: .public)")
+            if let scenes = Log.scenes {
+                scenes.log(level: .info, "Scene session \(session.persistentIdentifier) is using scene bridging with configuration: \(configuration, privacy: .public) with delegateClass: \(String(describing: session.configuration.delegateClass), privacy: .public)")
             }
             
             // <+5504>
@@ -190,8 +194,8 @@ final class AppSceneDelegate : UIResponder, UIWindowSceneDelegate {
                         
                         if let _configuration {
                             // <+4624>
-                            if let openScene = Log.openScene {
-                                openScene.log(level: .info, "Scene session \(session.persistentIdentifier) is asking fallback app delegate: \(String(describing: fallbackDelegate), privacy: .public) for custom scene configuration: \(_configuration, privacy: .public) with delegateClass: \(String(describing: _configuration.delegateClass), privacy: .public)")
+                            if let scenes = Log.scenes {
+                                scenes.log(level: .info, "Scene session \(session.persistentIdentifier) is asking fallback app delegate: \(String(describing: fallbackDelegate), privacy: .public) for custom scene configuration: \(_configuration, privacy: .public) with delegateClass: \(String(describing: _configuration.delegateClass), privacy: .public)")
                             }
                             
                             // <+5500>
@@ -218,11 +222,8 @@ final class AppSceneDelegate : UIResponder, UIWindowSceneDelegate {
             // <+5500>
             if let delegateClass = incomingConfiguration.delegateClass {
                 // <+5524>
-                if
-                    let sceneDelegate = incomingConfiguration.sceneDelegate(),
-                    sceneDelegate is any UIHostingSceneDelegate,
-                    let casted = delegateClass as? any UIHostingSceneDelegate.Type
-                {
+                let sceneDelegate = incomingConfiguration.sceneDelegate()
+                if let casted = delegateClass as? any UIHostingSceneDelegate.Type {
                     // <+5584>
                     BridgedSceneCoordinator.shared.register(casted)
                     // <+5660>
@@ -231,7 +232,7 @@ final class AppSceneDelegate : UIResponder, UIWindowSceneDelegate {
                 // <+5660>
                 if let casted = delegateClass as? Observable.Type {
                     func project<T : Observable>(key: T.Type) {
-                        self.sceneDelegateBox = ObjectFallbackDelegateBox(casted as! T.Type)
+                        self.sceneDelegateBox = ObjectFallbackDelegateBox(sceneDelegate as! T)
                     }
                     
                     _openExistential(casted, do: project)
@@ -241,13 +242,14 @@ final class AppSceneDelegate : UIResponder, UIWindowSceneDelegate {
                     if let conformance = ObservableObjectDescriptor.conformance(of: delegateClass) {
                         // <+5900>
                         // x29 - 0xf0
-                        let box = MakeObservableObjectDelegateBox(value: self, box: nil)
+                        let box = MakeObservableObjectDelegateBox(value: sceneDelegate!, box: nil)
                         let observableObject = conformance.unsafeExistentialMetatype((any ObservableObject.Type).self)
                         box.visit(type: observableObject)
+                        self.sceneDelegateBox = box.box
                         // <+6060>
                     } else {
                         // <+5784>
-                        self.sceneDelegateBox = FallbackDelegateBox(delegateClass)
+                        self.sceneDelegateBox = FallbackDelegateBox(sceneDelegate as? NSObject)
                         // <+6060>
                     }
                 }
@@ -337,7 +339,7 @@ final class AppSceneDelegate : UIResponder, UIWindowSceneDelegate {
             var userInfo: [String : Any]?
             if var _userInfo = session.userInfo {
                 if let presentationDataType {
-                    _userInfo["com.apple.SwiftUI.sceneType"] = presentationDataType
+                    _userInfo["com.apple.SwiftUI.sceneType"] = makeStableTypeData(presentationDataType).description
                 } else {
                     _userInfo.removeValue(forKey: "com.apple.SwiftUI.sceneType")
                 }
@@ -696,14 +698,14 @@ final class AppSceneDelegate : UIResponder, UIWindowSceneDelegate {
             
             // <+1500>
             host.sceneBridge = self.sceneBridge
-            host.delegate = self
+            host.delegate = delegate
             
             // <+1592>
             if self.sceneBridge != nil {
                 let viewGraph = hostingController.host.base.viewGraph.viewGraph
                 if PPTFeature.isEnabled {
-                    if let feature = unsafe viewGraph[PPTFeature.self]?.pointee {
-                        viewGraph.append(feature: feature)
+                    if unsafe viewGraph[PPTFeature.self] == nil {
+                        viewGraph.append(feature: PPTFeature())
                     }
                 }
                 
@@ -922,7 +924,7 @@ final class AppSceneDelegate : UIResponder, UIWindowSceneDelegate {
                     // w21
                     let immsersionStyle = immersionStyleForImmersionStyle(selection.wrappedValue)
                     // w22
-                    let fromStyle = _MRUIImmersionStyleFromString(windowScene.session.configuration._initialImmersionStyleName!)
+                    let fromStyle = _MRUIImmersionStyleFromString(windowScene.session.configuration._initialImmersionStyleName ?? "")
                     
                     if let fromStyle {
                         // <+11848>
@@ -1214,10 +1216,10 @@ final class AppSceneDelegate : UIResponder, UIWindowSceneDelegate {
             assertUnimplemented()
         case .settings(_):
             // <+13260>
-            assertUnimplemented()
+            _diagnoseUnexpectedEnumCase(type: SceneList.Item.Value.self)
         case .menuBarExtra(_):
             // <+13260>
-            assertUnimplemented()
+            _diagnoseUnexpectedEnumCase(type: SceneList.Item.Value.self)
         case .customScene(_):
             // <+3888>
             assertUnimplemented()
@@ -1229,7 +1231,7 @@ final class AppSceneDelegate : UIResponder, UIWindowSceneDelegate {
             assertUnimplemented()
         case .alertDialog(_):
             // <+13260>
-            assertUnimplemented()
+            _diagnoseUnexpectedEnumCase(type: SceneList.Item.Value.self)
         }
         
         // <+12856>
@@ -1293,6 +1295,8 @@ final class AppSceneDelegate : UIResponder, UIWindowSceneDelegate {
         for item in sceneList.items {
             // <+2160>
             switch item.value {
+            case .menuBarExtra(_):
+                _diagnoseUnexpectedEnumCase(type: SceneList.Item.Value.self)
             case .customScene(_):
                 // <+2308>
                 assertUnimplemented()
@@ -1383,7 +1387,7 @@ final class AppSceneDelegate : UIResponder, UIWindowSceneDelegate {
                 break
             case .suppressed:
                 if let sceneSessionRole = item.sceneSessionRole {
-                    Log.externalWarning("The app was granted an initial scene with scene session role \(sceneSessionRole) but the best matching scene in the app body is suppressed for launch. Verify the value for key UIApplicationPreferredDefaultSceneSessionRole in the Application Scene Manifest and the default launch behaviors are satisfiable.")
+                    Log.externalWarning("The app was granted an initial scene with scene session role \(sceneSessionRole.rawValue) but the best matching scene in the app body is suppressed for launch. Verify the value for key UIApplicationPreferredDefaultSceneSessionRole in the Application Scene Manifest and the default launch behaviors are satisfiable.")
                 }
             }
             
@@ -1392,7 +1396,7 @@ final class AppSceneDelegate : UIResponder, UIWindowSceneDelegate {
         
         // <+6320>
         guard !items.isEmpty else {
-            fatalError("Your app was given a scene with scene session role \(role) but no scenes declared in your app body match this role.")
+            fatalError("Your app was given a scene with scene session role \(role.rawValue) but no scenes declared in your app body match this role.")
         }
         
         return items.first!
@@ -1791,27 +1795,9 @@ extension AppDelegate {
                 continue
             }
             
-            let array = self.activeWindowProxies
-            if let matchingIndex = array.firstIndex(where: { $0.backingScene == proxy.backingScene }) {
+            self.activeWindowProxies.removeAll { candidate in
                 // <+940>
-                var x23 = matchingIndex
-                var x28 = x23 &+ 1
-                
-                while x28 != array.count {
-                    if array[x28].backingScene == proxy.backingScene {
-                        x28 &+= 1
-                    } else if x23 == x28 {
-                        x23 &+= 1
-                        x28 &+= 1
-                    } else {
-                        self.activeWindowProxies.swapAt(x23, x28)
-                        assert(x28 < self.activeWindowProxies.count)
-                        x23 &+= 1
-                        x28 &+= 1
-                    }
-                }
-                
-                self.activeWindowProxies.removeSubrange(x23..<x28)
+                candidate.backingScene == proxy.backingScene
             }
         }
         

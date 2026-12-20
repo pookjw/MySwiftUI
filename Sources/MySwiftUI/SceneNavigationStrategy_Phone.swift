@@ -263,16 +263,17 @@ struct SceneNavigationStrategy_Phone {
             }
             
             if let appDelegate = AppDelegate.shared {
+                let immersiveSpaceAuthority = appDelegate.immersiveSpaceAuthority
                 // <+44>
                 if case .immersiveSpace(_) = item.value {
-                    appDelegate.immersiveSpaceAuthority.isRequestingSwiftUIScene = true
+                    immersiveSpaceAuthority.isRequestingSwiftUIScene = true
                 }
                 
                 // <+128>
                 block()
                 
                 if case .immersiveSpace(_) = item.value {
-                    appDelegate.immersiveSpaceAuthority.isRequestingSwiftUIScene = false
+                    immersiveSpaceAuthority.isRequestingSwiftUIScene = false
                 }
             } else {
                 // <+200>
@@ -439,14 +440,14 @@ struct SceneNavigationStrategy_Phone {
         initialData: Data?
     ) async -> SceneNavigationStrategy_Phone.Result {
         // $s7SwiftUI29SceneNavigationStrategy_PhoneV18openImmersiveSpace9namespace2id17remoteSessionInfo11initialDataAC6ResultOAA0C4ListV9NamespaceO_SSAA12RemoteScenesV0mN0CSg10Foundation0P0VSgtYaFTY0_
-        Log.immersiveSpace.log(level: .debug, "Received request to open immersive space with id: \(id)")
+        Log.immersiveSpace.log(level: .info, "Received request to open immersive space with id: \(id)")
         
         // <+276>
         if
             remoteSessionInfo != nil,
             let remoteScenes = Log.remoteScenes
         {
-            remoteScenes.log(level: .debug, "Immersive space request contains a remoteSessionInfo. Will set up for remote streaming.")
+            remoteScenes.log(level: .info, "Immersive space request contains a remoteSessionInfo. Will set up for remote streaming.")
         }
         
         // <+536>
@@ -478,7 +479,7 @@ struct SceneNavigationStrategy_Phone {
             {
                 // <+2420>
                 if let remoteScenes = Log.remoteScenes {
-                    remoteScenes.log(level: .debug, "Got remote scene initial data from openImmersiveSpace request: \(String(describing: casted))")
+                    remoteScenes.log(level: .debug, "Got remote scene initial data from openImmersiveSpace request: \(String(reflecting: casted))")
                 }
                 
                 // <+3428>

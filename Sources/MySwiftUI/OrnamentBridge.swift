@@ -11,10 +11,10 @@ class OrnamentBridge<Content : View> {
         }
     }
     
-    private var ornamentsSeed: VersionSeed = .empty // 0x120
+    fileprivate var ornamentsSeed: VersionSeed = .empty // 0x120
     private var ornaments: [Namespace.ID: OrnamentBridge<Content>.PresentationState] = .init() // 0x8a0
-    private var sceneOrnamentFrameMonitor: SceneOrnamentFrameMonitor? = nil // 0x128
-    private var shouldMonitorAllSceneOrnaments: Bool = false // 0x130
+    fileprivate var sceneOrnamentFrameMonitor: SceneOrnamentFrameMonitor? = nil // 0x128
+    fileprivate var shouldMonitorAllSceneOrnaments: Bool = false // 0x130
     
     init() {
     }
@@ -59,7 +59,7 @@ class OrnamentBridge<Content : View> {
         
         // <+204>
         // platterOrnamentManager -> sp + 0x8
-        if sceneOrnamentFrameMonitor != nil {
+        if let sceneOrnamentFrameMonitor, sceneOrnamentFrameMonitor.ornamentManager != nil {
             // <+224>
             assertUnimplemented()
         } else {

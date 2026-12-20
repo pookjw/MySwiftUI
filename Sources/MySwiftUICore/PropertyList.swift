@@ -195,18 +195,19 @@ private import AttributeGraph
                     }
                     
                     // <+628>
-                    let afterOtherElements: [PropertyList.Element] = unsafe .init(unsafeUninitializedCapacity: depth) { buffer, initializedCount in
-                        var current: PropertyList.Element = otherElements
+                    withUnsafeTemporaryAllocation(of: Unmanaged<PropertyList.Element>.self, capacity: depth) { buffer in
+                        var current: PropertyList.Element? = otherElements
                         for index in 0..<depth {
-                            unsafe buffer.baseAddress.unsafelyUnwrapped.advanced(by: index).initialize(to: current)
-                            initializedCount &+= 1
-                            current = current.after!
+                            let element = current!
+                            unsafe buffer.baseAddress.unsafelyUnwrapped.advanced(by: index).initialize(to: .passUnretained(element))
+                            current = element.after
+                        }
+                        for index in (0..<depth).reversed() {
+                            let element = unsafe buffer[index].takeUnretainedValue()
+                            self.elements = element.copy(before: element.before, after: self.elements)
                         }
                     }
-                    
-                    for element in afterOtherElements.reversed() {
-                        self.elements = element.copy(before: element.before, after: self.elements)
-                    }
+                    withExtendedLifetime(otherElements) {}
                     return
                 } else {
                     // <+388>
@@ -286,9 +287,9 @@ extension PropertyList {
         package func reset() {
             _data.access { value in
                 value.plistID = .invalid
-                value.values.removeAll()
-                value.derivedValues.removeAll()
-                value.invalidValues = []
+                value.values.removeAll(keepingCapacity: true)
+                value.derivedValues.removeAll(keepingCapacity: true)
+                value.invalidValues.removeAll(keepingCapacity: true)
                 value.unrecordedDependencies = false
             }
         }
@@ -799,7 +800,7 @@ fileprivate func move(_ source: inout [ObjectIdentifier: AnyTrackedValue], to de
     }
     
     destination.append(contentsOf: source.values)
-    source.removeAll()
+    source.removeAll(keepingCapacity: true)
 }
 
 fileprivate func compare(_ source: [ObjectIdentifier: AnyTrackedValue], against: PropertyList) -> Bool {

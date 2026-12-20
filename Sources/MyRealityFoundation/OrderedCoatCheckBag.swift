@@ -66,16 +66,11 @@ extension OrderedCoatCheckBag {
             _ptr: UnsafeRawPointer(Unmanaged.passUnretained(self).toOpaque())
         )
         
-        var storage: ContiguousArray<(key: OrderedCoatCheckBag<T>.Ticket, element: T)>
-        if let _storage = unsafe self._storage {
-            unsafe storage = _storage
-        } else {
-            unsafe storage = ContiguousArray()
-            unsafe self._storage = storage
+        if unsafe self._storage == nil {
+            unsafe self._storage = ContiguousArray()
         }
         
-        unsafe storage.append((key: ticket, element: element))
-        unsafe self._storage = storage
+        unsafe self._storage!.append((key: ticket, element: element))
         unsafe self._nextKey += 1
         
         return unsafe ticket

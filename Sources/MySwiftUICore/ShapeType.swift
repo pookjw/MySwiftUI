@@ -139,7 +139,6 @@ enum ShapeType {
             } else {
                 // <+528>
                 var values: [CGFloat] = []
-                unsafe values.reserveCapacity(data.count)
                 for i in unsafe 0..<data.count {
                     let value = unsafe data.dash[i]
                     values.append(value)

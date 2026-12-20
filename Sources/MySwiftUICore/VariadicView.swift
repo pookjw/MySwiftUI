@@ -50,6 +50,7 @@ extension _VariadicView.Tree : View where Root : _VariadicView_ViewRoot, Content
         let copy_4 = copy_2
         return Root._makeView(root: root, inputs: copy_4) { [view] graph, inputs in
             // $s7SwiftUI13_VariadicViewO4TreeVA2A01_cd1_D4RootRzAA0D0R_rlE05_makeD04view6inputsAA01_D7OutputsVAA11_GraphValueVyAEy_xq_GG_AA01_D6InputsVtFZAA01_d4ListJ0VAA01_K0V_ARtXEfU0_TA
+            let listOptions = inputs[ViewListOptionsInput.self]
             let content: _GraphValue<Content> = view[{ tree in
                 return .of(&tree.content)
             }]
@@ -58,7 +59,7 @@ extension _VariadicView.Tree : View where Root : _VariadicView_ViewRoot, Content
                 view: content,
                 inputs: _ViewListInputs(
                     inputs.base,
-                    options: inputs[ViewListOptionsInput.self]
+                    options: listOptions
                 )
             )
         }
@@ -161,7 +162,7 @@ extension _VariadicView_ViewRoot {
         let outputs_2 = Self.Body.makeDebuggableViewList(view: body, inputs: copy_2)
         
         if let buffer {
-            unsafe buffer.traceMountedProperties(to: body, fields: fields)
+            unsafe buffer.traceMountedProperties(to: root, fields: fields)
         }
         
         return outputs_2
@@ -198,7 +199,7 @@ extension _VariadicView_ViewRoot {
         let outputs = Self.Body.makeDebuggableView(view: body, inputs: copy)
         
         if let buffer {
-            unsafe buffer.traceMountedProperties(to: body, fields: fields)
+            unsafe buffer.traceMountedProperties(to: root, fields: fields)
         }
         
         return outputs

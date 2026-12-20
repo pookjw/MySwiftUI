@@ -61,11 +61,11 @@ extension LoadableResource where Self == __MaterialResource {
     
     static func loadEngineResource(assetPath: String) -> Self {
         guard let asset = __ServiceLocator.shared.assetService.asset(assetPath) else {
-            assertionFailure("Could not load resource at path \(assetPath)")
+            fatalError("Could not load resource at path \(assetPath)")
         }
         
         guard let resource = unsafe Self.fromCore(assetRef: asset.handle) else {
-            assertionFailure("Could not load resource at path \(assetPath)")
+            fatalError("Could not load resource at path \(assetPath)")
         }
         
         return resource

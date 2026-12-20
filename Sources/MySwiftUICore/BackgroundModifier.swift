@@ -346,7 +346,7 @@ extension _BackgroundStyleModifier {
             d0 = value.frame.size.value.width
             d1 = value.frame.size.value.height
             var d2 = -d8
-            var d3: CGFloat = -0
+            var d3: CGFloat = -0.0
             d2 = containsBottom ? d2 : d3
             d3 = -d9
             d3 = d3 - d10

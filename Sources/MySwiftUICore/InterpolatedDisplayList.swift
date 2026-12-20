@@ -41,7 +41,8 @@ extension _ViewOutputs {
     mutating func interpolateDisplayList<T : InterpolatableContent>(
         group: DisplayList.InterpolatorGroup,
         content: Attribute<T>,
-        inputs: _ViewInputs
+        inputs: _ViewInputs,
+        animatesSize: Bool = false
     ) {
         guard let list = self.preferences[DisplayList.Key.self] else {
             return
@@ -60,7 +61,7 @@ extension _ViewOutputs {
             environment: inputs.environment,
             pixelLength: inputs.base.pixelLength,
             list: OptionalAttribute(list),
-            animatesSize: false,
+            animatesSize: animatesSize,
             defersRender: false,
             supportsVFD: inputs.base.options.contains(.supportsVariableFrameDuration),
             lastContent: nil,

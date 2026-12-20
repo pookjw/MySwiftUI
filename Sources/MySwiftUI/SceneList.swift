@@ -251,9 +251,9 @@ extension SceneList {
     }
     
     enum Namespace : Hashable, CustomStringConvertible, Codable {
+        case app
         case string(String)
         case host(ObjectIdentifier)
-        case app
         
         var description: String {
             assertUnimplemented()

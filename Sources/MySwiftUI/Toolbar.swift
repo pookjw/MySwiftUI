@@ -76,7 +76,6 @@ extension Toolbar {
             return results
         }
         
-        case accessoryBar(AnyHashable)
         case navigationBarTitle // 0
         case navigationBarLargeTitle // 1
         case navigationBarCenter // 2
@@ -97,6 +96,7 @@ extension Toolbar {
         case keyboardBar // 17
         case toolbar // 18
         case touchBar // 19
+        case accessoryBar(AnyHashable)
         case bottomOrnament // 20
         
         var description: String {
@@ -108,6 +108,7 @@ extension Toolbar {
         var locations: Set<Toolbar.BarLocation>
         var flag1: Bool
         var flag2: Bool
+        var navigationAdaptorChanged: Bool = false
         var navigationProperties: Toolbar.Updates.NavigationProperties
     }
     

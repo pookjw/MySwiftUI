@@ -16,11 +16,8 @@
     @inline(always)
     func preferencesDidChange(_ preferenceValues: PreferenceValues) {
         // x26
-        let pref = preferenceValues[AnyShareConfiguration.Key.self]
-        
-        if !shareConfigurationSeed.seed.matches(pref.seed) {
-            shareConfigurationSeed.seed = pref.seed
-            shareConfigurationDidChange(pref.value)
+        shareConfigurationSeed.didChange(preferenceValues) { configuration in
+            self.shareConfigurationDidChange(configuration)
         }
     }
     

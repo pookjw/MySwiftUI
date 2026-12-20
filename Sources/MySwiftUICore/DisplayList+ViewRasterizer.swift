@@ -8,7 +8,7 @@ extension DisplayList {
         private weak var host: ViewRendererHost? // 0x18
         fileprivate var drawingView: AnyObject? // 0x20
         var options: _RendererConfiguration.RasterizationOptions // 0x30
-        private let renderer: DisplayList.GraphicsRenderer // 0x48
+        fileprivate let renderer: DisplayList.GraphicsRenderer // 0x48
         private var seed = DisplayList.Seed() // 0x50
         private var lastContentsScale: CGFloat = 0 // 0x58
         
@@ -80,8 +80,12 @@ extension DisplayList {
                 configChanged = true
             }
         }
-        package weak var host: ViewRendererHost? = nil
-        private var state: DisplayList.ViewRenderer.State = .none
+        package weak var host: ViewRendererHost? = nil {
+            didSet {
+                configChanged = true
+            }
+        }
+        fileprivate var state: DisplayList.ViewRenderer.State = .none
         private(set) var renderer: ViewRendererBase? = nil
         private(set) var configChanged: Bool = true
         

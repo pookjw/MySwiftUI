@@ -6,9 +6,9 @@ internal import Foundation
 
 final class MRUIPreferenceImporter : NSObject, MRUIPreferenceHostConformer {
     weak var graph: ViewGraph? = nil // 0x8
-    private let preferenceHost = MRUIPreferenceHost() // 0x10
-    private var importedPreferences: [MRUIPreferenceImporter.PreferenceNode] = [] // 0x18
-    private var customImportedPreference: MRUIPreferenceImporter.PreferenceNode? = nil
+    fileprivate let preferenceHost = MRUIPreferenceHost() // 0x10
+    fileprivate var importedPreferences: [MRUIPreferenceImporter.PreferenceNode] = [] // 0x18
+    fileprivate var customImportedPreference: MRUIPreferenceImporter.PreferenceNode? = nil
     
     init(graph: ViewGraph) {
         self.graph = graph
@@ -172,10 +172,12 @@ fileprivate struct ImportedCustomPreferences : StatefulRule {
         
         // <+48>
         value = host.aggregatedPreferences.filter { entry in
-            guard let key = entry.key.base as? AnyObject.Type else {
-                return true
+            return !excludedKeys.contains { excludedKey in
+                guard let key = entry.key.base as? AnyObject.Type else {
+                    return false
+                }
+                return excludedKey == key
             }
-            return !excludedKeys.contains(where: { $0 == key })
         }
     }
 }

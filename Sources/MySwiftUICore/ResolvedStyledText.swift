@@ -373,9 +373,9 @@ extension ResolvedStyledText : InterpolatableContent {
             var effectiveRange = NSRange(location: 0, length: 0)
             let attributes_2 = unsafe storage_2.attributes(at: sp0x38, effectiveRange: &effectiveRange)
             // x28
-            let container_2 = AttributeContainer(attributes_2)
+            let container_2 = AttributeContainer(attributes_1)
             // x27
-            let container_1 = AttributeContainer(attributes_1)
+            let container_1 = AttributeContainer(attributes_2)
             
             guard container_2 == container_1 else {
                 unsafe stop.pointee = true
@@ -524,11 +524,11 @@ enum ResolvedTextSuffix {
 
 extension ResolvedStyledText {
     final class TextLayoutManager : ResolvedStyledText {
-        private let suffix: ResolvedTextSuffix // 0x168
-        private let attachments: Text.ResolvedProperties.CustomAttachments // 0x1a0
-        private var cache: ResolvedStyledText.TextLayoutManager.Cache // 0x1a8
-        private var layoutManager: ResolvedStyledText.TextLayoutManager.LayoutManager // 0x1f8
-        private let delegate: ResolvedStyledText.TextLayoutManager.Delegate // 0x248
+        fileprivate let suffix: ResolvedTextSuffix // 0x168
+        fileprivate let attachments: Text.ResolvedProperties.CustomAttachments // 0x1a0
+        fileprivate var cache: ResolvedStyledText.TextLayoutManager.Cache // 0x1a8
+        fileprivate var layoutManager: ResolvedStyledText.TextLayoutManager.LayoutManager // 0x1f8
+        fileprivate let delegate: ResolvedStyledText.TextLayoutManager.Delegate // 0x248
         
         override init(
             storage: NSAttributedString?,
@@ -722,7 +722,7 @@ extension ResolvedStyledText.TextLayoutManager {
         private var requestedSize: ResolvedStyledText.TextLayoutManager.Size
         private var base: NSAttributedString.Metrics
         private var flags: ResolvedStyledText.TextLayoutManager.Metrics.Flags
-        private var layout: Text.Layout?
+        fileprivate var layout: Text.Layout?
     }
     
     fileprivate struct Flags {
@@ -745,7 +745,7 @@ extension ResolvedStyledText.TextLayoutManager {
 extension ResolvedStyledText.TextLayoutManager.Cache {
     struct Entry {
         private var request: CGSize
-        private var metrics: NSAttributedString.Metrics
+        fileprivate var metrics: NSAttributedString.Metrics
     }
 }
 

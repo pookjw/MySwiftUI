@@ -403,18 +403,18 @@ struct PresentationState {
     }
     
     @inline(always) // 원래 없음
-    @MainActor mutating func configuraPresentation<T : HostPreferenceKey>(
+    @MainActor static func configuraPresentation<T : HostPreferenceKey>(
         sheetBridge: SheetBridge<T>,
         viewController: UIViewController,
         preference: SheetPreference,
         animated: Bool
     ) -> PresentationHostingController<AnyView>?? where T.Value == SheetPreference.Value {
-        switch self.base {
+        switch sheetBridge.presentationState.base {
         case .requestedPresentation, .presented, .programmaticallyDismissing, .interactivelyDismissing, .dismissingForLackOfModifier, .dismissingToPresentAgain, .dormantInspector, .waitingToPresentAgain, .delayedPresentationPendingDismissal, .delayedPresentationPendingNonNilWindow, .waitingToPresentDelayedPresentationSheetPreference, .noPresentation:
             break
         case .delayedPresentationPendingNonSheetBridgeDismissal(_, _, _):
-            if let presentedVC = self.base.presentedVC {
-                self.base = .delayedPresentationPendingNonSheetBridgeDismissal(preference, presentedVC: presentedVC, animated: animated)
+            if let presentedVC = sheetBridge.presentationState.base.presentedVC {
+                sheetBridge.presentationState.base = .delayedPresentationPendingNonSheetBridgeDismissal(preference, presentedVC: presentedVC, animated: animated)
                 return nil
             }
         }
@@ -424,7 +424,7 @@ struct PresentationState {
             presentedViewController.isBeingDismissed,
             let casted = presentedViewController as? PresentationHostingController<AnyView>
         {
-            self.base = .delayedPresentationPendingNonSheetBridgeDismissal(preference, presentedVC: casted, animated: animated)
+            sheetBridge.presentationState.base = .delayedPresentationPendingNonSheetBridgeDismissal(preference, presentedVC: casted, animated: animated)
             casted.configureSecondaryDismissDelegate(sheetBridge)
             return nil
         } else {
@@ -432,12 +432,12 @@ struct PresentationState {
                 if sheetBridge.presenterOverride != nil {
                     Log.externalWarning("A sheet was presented from a toolbar item while out of\nwindow, and the presenter is not yet in the window.\nThis is invalid and the presentation will be ignored.")
                 } else {
-                    self.base = .delayedPresentationPendingNonNilWindow(preference, animated: animated)
+                    sheetBridge.presentationState.base = .delayedPresentationPendingNonNilWindow(preference, animated: animated)
                 }
                 
                 return nil
             } else {
-                return self.base.presentedVC
+                return sheetBridge.presentationState.base.presentedVC
             }
         }
     }

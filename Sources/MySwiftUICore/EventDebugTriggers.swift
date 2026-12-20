@@ -18,4 +18,4 @@ public struct _EventDebugTriggers : OptionSet, Sendable {
     }
 }
 
-@safe nonisolated(unsafe) public var _eventDebugTriggers = _EventDebugTriggers(rawValue: 1 << 1)
+@safe nonisolated(unsafe) public var _eventDebugTriggers = _EventDebugTriggers(rawValue: 0)

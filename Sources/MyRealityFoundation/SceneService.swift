@@ -23,8 +23,8 @@ private import Observation
     private(set) var builtinComponentRegistry: BuiltInComponentRegistry // 0x10
     let coreECSManager: __REECSManagerRef // 0x18
     var scenes: [MyRealityFoundation::Scene] = [] // 0x20
-    private var builtInComponentTypeToClassTable: [ObjectIdentifier : CoreRE::Component.ClassPtr] = [:] // 0x28
-    private var builtInComponentClassToTypeTable: [CoreRE::Component.ClassPtr : any Component.Type] = [:] // 0x30
+    fileprivate var builtInComponentTypeToClassTable: [ObjectIdentifier : CoreRE::Component.ClassPtr] = [:] // 0x28
+    fileprivate var builtInComponentClassToTypeTable: [CoreRE::Component.ClassPtr : any Component.Type] = [:] // 0x30
     
     func append(scene: MyRealityFoundation::Scene) {
         assertUnimplemented()
@@ -75,11 +75,12 @@ private import Observation
         let size = type.__size
         // x24
         let builder = CoreRE::StructBuilder()
+        let componentSize = Int32(size)
         // w20
         let result = typeName_2.utf8CString.withUnsafeBufferPointer { pointer in
             return unsafe builder.initialize(
                 pointer.baseAddress.unsafelyUnwrapped,
-                Int32(size),
+                componentSize,
                 nil,
                 nil
             )
@@ -106,7 +107,7 @@ private import Observation
         let flag_1: Bool
         if codableType != nil {
             // <+436>
-            flag_1 = (type as? (any DisableRESync.Type)) == nil
+            flag_1 = (type as? (any DisableRESync)) == nil
         } else {
             // <+556>
             flag_1 = false

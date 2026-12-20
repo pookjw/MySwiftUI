@@ -81,7 +81,7 @@ extension ForEach : View where Content : View {
             return nil
         }
         
-        return AnyView.makeDynamicViewList(metadata: (), view: value, inputs: inputs)
+        return AnyView.makeDebuggableViewList(view: value, inputs: inputs)
     }
 }
 
@@ -408,6 +408,7 @@ final class ForEachState<Data : RandomAccessCollection, ID : Hashable, Content :
                         guard !buffer.isEmpty else {
                             return
                         }
+                        let baseAddress = unsafe buffer.baseAddress!
                         
                         // <+560>
                         /*
@@ -421,12 +422,10 @@ final class ForEachState<Data : RandomAccessCollection, ID : Hashable, Content :
                          itemsCount (box) -> x29 + 0x18 -> x20 -> x19 + 0xe0
                          */
                         
-                        for (offset, value) in buffer.enumerated() {
+                        for offset in buffer.indices {
                             // <+1072>
                             // x28
-                            let resolvedKey = withUnsafePointer(to: value) { pointer in
-                                function(pointer)
-                            }
+                            let resolvedKey = unsafe function(baseAddress.advanced(by: offset))
                             
                             // x19 + 0xf0
                             let copy_2 = index
@@ -754,7 +753,7 @@ final class ForEachState<Data : RandomAccessCollection, ID : Hashable, Content :
     
     func forEachItem(
         from index: inout Int,
-        style: _ViewList_IteratorStyle,
+        style: _ViewList_IteratorStyle = .init(granularity: 1),
         do body: (inout Int, _ViewList_IteratorStyle, ForEachState<Data, ID, Content>.Item) -> Bool
     ) -> Bool {
         /*
@@ -1284,12 +1283,17 @@ final class ForEachState<Data : RandomAccessCollection, ID : Hashable, Content :
             let (id, item) = self.items[startIndex]
             // item -> x24
             
-            guard
-                !item.isRemoved,
-                item.timeToLive == 1
-            else {
+            guard !item.isRemoved else {
+                self.items.formIndex(after: &startIndex)
+                continue
+            }
+            guard item.timeToLive == 1 else {
                 // <+412>
                 item.timeToLive &-= 1
+                self.items.formIndex(after: &startIndex)
+                continue
+            }
+            guard item.refcount == 1 else {
                 self.items.formIndex(after: &startIndex)
                 continue
             }
@@ -1849,8 +1853,8 @@ extension ForEachList {
         typealias Value = any ViewList
         
         mutating func updateValue() {
-            self.seed &+= 1
             self.info.state.invalidateViewCounts()
+            self.seed &+= 1
             let list = ForEachList(state: self.info.state, seed: self.seed)
             self.value = list
         }

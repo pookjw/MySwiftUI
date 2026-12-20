@@ -1,4 +1,4 @@
-struct SetEntityPropertyAction<Value> : EntityAction, Codable {
+struct SetEntityPropertyAction<Value : BindableData> : EntityAction, Codable {
     var targetEntity: ActionEntityResolution
     var key: String
     var value: Value?

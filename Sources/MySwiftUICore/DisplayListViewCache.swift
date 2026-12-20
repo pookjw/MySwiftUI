@@ -193,12 +193,8 @@ extension DisplayList.ViewUpdater {
                 // sp + 0x48
                 var asyncModifierGroup = self.asyncModifierGroup
                 
-                var values: DisplayList.ViewUpdater.ViewCache.AsyncValues
-                if let _values = self.asyncValues[id] {
-                    values = _values
-                } else {
-                    values = DisplayList.ViewUpdater.ViewCache.AsyncValues(animations: [], modifiers: [:])
-                    self.asyncValues[id] = values
+                if self.asyncValues[id] == nil {
+                    self.asyncValues[id] = DisplayList.ViewUpdater.ViewCache.AsyncValues(animations: [], modifiers: [:])
                 }
                 
                 // <+928>
@@ -213,10 +209,10 @@ extension DisplayList.ViewUpdater {
                         animation.isRemovedOnCompletion = false
                         unsafe unsafeBitCast(id, to: CALayer.self)
                             .add(animation, forKey: pendingValue.keyPath)
-                        values.animations.insert(pendingValue.keyPath)
+                        self.asyncValues[id]!.animations.insert(pendingValue.keyPath)
                     } else {
                         // <+968>
-                        if let modifier = values.modifiers[pendingValue.keyPath] {
+                        if let modifier = self.asyncValues[id]!.modifiers[pendingValue.keyPath] {
                             // <+1020>
                             modifier.value = pendingValue.value
                             objects.insert(ObjectIdentifier(modifier.group!))
@@ -256,13 +252,12 @@ extension DisplayList.ViewUpdater {
                             
                             unsafe unsafeBitCast(id, to: CALayer.self)
                                 .addPresentationModifier(modifier)
-                            values.modifiers[pendingValue.keyPath] = modifier
+                            self.asyncValues[id]!.modifiers[pendingValue.keyPath] = modifier
                             objects.insert(ObjectIdentifier(modifier.group!))
                         }
                     }
                 }
                 
-                self.asyncValues[id] = values
                 self.asyncModifierGroup = asyncModifierGroup
             }
             
@@ -434,7 +429,7 @@ extension DisplayList.ViewUpdater.ViewCache {
         private(set) var deadline: Time
     }
     
-    enum Tag {
+    enum Tag : UInt8 {
         case item
         case inherited
     }
@@ -477,9 +472,7 @@ extension DisplayList.ViewUpdater {
             )
             
             let layer = self.layer
-            var values = unsafe self.cache.pointee.pendingAsyncValues[ObjectIdentifier(layer)] ?? []
-            values.append(pendingAsyncValue)
-            unsafe self.cache.pointee.pendingAsyncValues[ObjectIdentifier(layer)] = values
+            unsafe self.cache.pointee.pendingAsyncValues[ObjectIdentifier(layer), default: []].append(pendingAsyncValue)
         }
         
         func setMaskValue<T : _DisplayList_ViewUpdater_AsyncLayerProperty>(_ value: T.Value, for type: T.Type) {
@@ -490,9 +483,7 @@ extension DisplayList.ViewUpdater {
             )
             
             let mask = self.layer.mask!
-            var values = unsafe self.cache.pointee.pendingAsyncValues[ObjectIdentifier(mask)] ?? []
-            values.append(pendingAsyncValue)
-            unsafe self.cache.pointee.pendingAsyncValues[ObjectIdentifier(mask)] = values
+            unsafe self.cache.pointee.pendingAsyncValues[ObjectIdentifier(mask), default: []].append(pendingAsyncValue)
         }
     }
 }

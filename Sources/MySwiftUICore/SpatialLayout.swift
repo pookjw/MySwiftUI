@@ -209,7 +209,7 @@ extension SpatialLayout where Self == _ZStackLayout {
                 childGeometries: WeakAttribute(childViewGeometriesAttribute.attribute),
                 position: WeakAttribute(inputs.position),
                 transform: WeakAttribute(inputs.transform),
-                parent: WeakAttribute(copy_1.scrollable.attribute),
+                parent: copy_1.scrollable.attribute.map { WeakAttribute($0) } ?? WeakAttribute(),
                 children: WeakAttribute(outputs.preferences[ScrollablePreferenceKey.self])
             )
             

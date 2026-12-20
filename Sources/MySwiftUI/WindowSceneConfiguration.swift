@@ -572,7 +572,10 @@ extension ImmersiveSpaceContent {
     }
     
     nonisolated static func _determineSupportedImmersionStyles() -> [ImmersionStyle] {
-        let styles = resolvedRrimitiveImmersiveSpaceContentType._makeSupportedImmersionStyles()
+        guard let primitive = self as? PrimitiveImmersiveSpaceContent.Type else {
+            return Body._determineSupportedImmersionStyles()
+        }
+        let styles = primitive._makeSupportedImmersionStyles()
         precondition(
             !styles.isEmpty, // $s7SwiftUI21ImmersiveSpaceContentPAAE34_determineSupportedImmersionStylesSayAA0H5Style_pGyFZSbyXEfu_TA
             "Content should define at least one supported immersion style."
@@ -589,7 +592,10 @@ extension ImmersiveSpaceContent {
     }
     
     func _determineView() -> AnyView {
-        return resolvedRrimitiveImmersiveSpaceContent._makeView()
+        if let primitive = self as? PrimitiveImmersiveSpaceContent {
+            return primitive._makeView()
+        }
+        return body._determineView()
     }
 }
 

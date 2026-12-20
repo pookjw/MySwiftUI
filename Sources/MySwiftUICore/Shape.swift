@@ -505,11 +505,13 @@ struct ShapeStyleResolver<T : ShapeStyle> : StatefulRule, AsyncAttribute, Observ
             
             if case .pack(let _pack) = shape.result {
                 pack = _pack
+                shape.result = .none
             } else {
                 pack = _ShapeStyle_Pack()
             }
             
             pack[.multicolor, 0] = shapeStyle
+            shape.result = .pack(pack)
             // <+2376>
         }
         

@@ -20,7 +20,7 @@ package struct BackdropEffect : Equatable, ProtobufEncodableMessage, ProtobufDec
     }
 }
 
-enum BackdropGroupID {
+indirect enum BackdropGroupID {
     case index(DisplayList.Index.ID)
     case name(String)
     

@@ -284,9 +284,9 @@ package struct Spacing : Equatable, CustomStringConvertible {
         return Spacing(
             minima: [
                 Spacing.Key(category: .default, edge: .left): Spacing.Value(value),
-                Spacing.Key(category: .default, edge: .bottom): Spacing.Value(value),
                 Spacing.Key(category: .default, edge: .right): Spacing.Value(value),
-                Spacing.Key(category: .default, edge: .top): Spacing.Value(value)
+                Spacing.Key(category: .default, edge: .top): Spacing.Value(value),
+                Spacing.Key(category: .default, edge: .bottom): Spacing.Value(value)
             ]
         )
     }

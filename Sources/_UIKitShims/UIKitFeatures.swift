@@ -31,7 +31,7 @@ func swizzle_uncachedSolariumEnabledForCurrentDeviceIdiom() {
     case .phone, .pad:
         enablementIdiom = .iOS
     case .tv:
-#if os(tvOS)
+#if os(tvOS) || os(visionOS)
         enablementIdiom = .tvOS
 #else
         enablementIdiom = .iOS

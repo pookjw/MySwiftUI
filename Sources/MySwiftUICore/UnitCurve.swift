@@ -117,10 +117,10 @@ extension UnitCurve {
     }
     
     enum Function: Hashable {
-        case bezier(startControlPoint: UnitPoint, endControlPoint: UnitPoint)
         case linear
         case circularEaseIn
         case circularEaseOut
         case circularEaseInOut
+        case bezier(startControlPoint: UnitPoint, endControlPoint: UnitPoint)
     }
 }

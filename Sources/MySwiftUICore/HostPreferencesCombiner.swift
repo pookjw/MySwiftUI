@@ -38,7 +38,7 @@ struct HostPreferencesCombiner : Rule, AsyncAttribute {
         if count != 0 {
             PreferenceValues.combineHostKeyValues(into: &values, keys: self.keys, childIndices: 0..<count) { index in
                 let child = children[index]
-                return (child._keys.wrappedValue ?? PreferenceKeys(), child._values.wrappedValue ?? PreferenceValues())
+                return ({ child._keys.wrappedValue ?? PreferenceKeys() }, child._values.wrappedValue ?? PreferenceValues())
             }
         }
         

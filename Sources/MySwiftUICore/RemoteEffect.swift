@@ -390,8 +390,8 @@ struct RemoteEffectOptions : Equatable {
             }
             
             enum Chirality : Hashable {
-                case left
                 case right
+                case left
                 
                 func hash(into hasher: inout Hasher) {
                     assertUnimplemented()
@@ -520,8 +520,8 @@ struct RemoteEffectNamespaceScope : Equatable {
 package enum TouchType : Hashable {
     case direct
     case indirect
-    case indirectPointer
     case pencil
+    case indirectPointer
 }
 
 enum RemoteExternalEffectIdentifier : Hashable {

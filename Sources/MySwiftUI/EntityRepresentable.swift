@@ -422,7 +422,9 @@ extension GestureProxy {
                     
                     if (entity.parent != nil) || (entity.scene != nil) {
                         // <+444>
-                        unsafe os_log(.fault, log: .runtimeIssuesLog, "Entity%s returned from %s.makeEntity(context:) was already parented to another entity. This is not supported and may lead to unexpected behavior. SwiftUI adds entities to internally-managed entity hierarchies.", entity.name.isEmpty ? "" : " '\(entity.name)'", _typeName(T.self, qualified: false))
+                        let typeName = _typeName(T.self, qualified: false)
+                        let entityName = entity.name.isEmpty ? "" : " '\(entity.name)'"
+                        unsafe os_log(.fault, log: Log.runtimeIssuesLog, "Entity\(entityName) returned from \(typeName).makeEntity(context:) was already parented to another entity. This is not supported and may lead to unexpected behavior. SwiftUI adds entities to internally-managed entity hierarchies.")
                     }
                     
                     // <+920>

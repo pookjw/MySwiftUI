@@ -67,7 +67,8 @@ extension ActionHandlerProtocol {
         
         if unsafe AnimationResource.actionHandlerCreators[ObjectIdentifier(Self.ActionType.self)] != nil {
             // <+232>
-            AnimationLogger.logger.log(level: .error, "Handler for \(String(describing: Self.ActionType.self)) already registered.")
+            let message = "Handler for \(String(describing: Self.ActionType.self)) already registered."
+            AnimationLogger.logger.log(level: .error, "\(message)")
         }
         
         // <+732>

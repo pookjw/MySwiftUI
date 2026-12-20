@@ -26,6 +26,7 @@ package final class LocationBox<T : Location> : AnyLocation<T.Value> {
     }
     
     package override func set(_ newValue: T.Value, transaction: Transaction) {
+        var location = self.location
         location.set(newValue, transaction: transaction)
     }
     

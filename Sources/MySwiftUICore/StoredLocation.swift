@@ -4,8 +4,8 @@ private import os.log
 private import _MySwiftUICoreShims
 
 package class StoredLocationBase<Value> : AnyLocation<Value> {
-    @AtomicBox private var data: StoredLocationBase<Value>.Data
-    private var _wasRead: Bool
+    @AtomicBox fileprivate var data: StoredLocationBase<Value>.Data
+    fileprivate var _wasRead: Bool
     
     final func invalidate() {
         $data.access { value in
@@ -137,8 +137,8 @@ package class StoredLocationBase<Value> : AnyLocation<Value> {
     }
     
     fileprivate final func beginUpdate() {
-        $data.access { value in
-            _ = value.savedValues.removeFirst()
+        _ = $data.access { value in
+            value.savedValues.removeFirst()
         }
         
         notifyObservers()
@@ -146,7 +146,7 @@ package class StoredLocationBase<Value> : AnyLocation<Value> {
 }
 
 package final class StoredLocation<Value> : StoredLocationBase<Value> {
-    private weak var host: GraphHost?
+    fileprivate weak var host: GraphHost?
     @WeakAttribute private var signal: Void?
     
     package init(initialValue: Value, host: GraphHost?, signal: WeakAttribute<()>) {
@@ -228,8 +228,8 @@ extension StoredLocationBase {
             }
             
             // <+380>
-            selfBox.$data.access { value in
-                _ = value.savedValues.removeLast()
+            _ = selfBox.$data.access { value in
+                value.savedValues.removeLast()
             }
             
             return true
@@ -244,7 +244,7 @@ extension StoredLocationBase {
 }
 
 package final class ObservableLocation<T> {
-    private var observers: [ObservableLocation.Observer]
+    fileprivate var observers: [ObservableLocation.Observer]
     
     package init(initialValue: T) {
         assertUnimplemented()

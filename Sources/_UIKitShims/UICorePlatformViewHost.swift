@@ -446,8 +446,8 @@ public import _UIKitPrivate
         // <+168>
         if let hostedView {
             // <+204>
-            self.separatedThicknessRegistration = unsafe UICorePlatformViewHost.SeparatedThicknessRegistration(
-                hostedView: unsafeBitCast(hostedView, to: Representable.PlatformViewProvider.self), // FIXME
+            self.separatedThicknessRegistration = UICorePlatformViewHost.SeparatedThicknessRegistration(
+                hostedView: hostedView,
                 onChange: { [weak self] in
                     guard let self else {
                         return
@@ -468,7 +468,7 @@ public import _UIKitPrivate
     private func onChange() {
         // self -> x20
         // <+172>
-        guard self.coreLayoutInvalidator == nil else {
+        guard self.coreLayoutInvalidator != nil else {
             self.cachedLayoutTraits = nil
             return
         }
@@ -743,6 +743,7 @@ public import _UIKitPrivate
         self.viewPhase = newViewPhase
         
         if !isIdentical {
+            _ = ViewGraphRootValues.environment
             updateColorScheme(needsStatusBarAppearanceUpdate: !isEqual)
         }
         
@@ -1117,22 +1118,22 @@ extension UICorePlatformViewHost {
     }
     
     fileprivate final class SeparatedThicknessRegistration : NSObject {
-        private(set) var hostedView: Representable.PlatformViewProvider // 0x8
+        private(set) var hostedView: UIView // 0x8
         private var observation: NSKeyValueObservation? = nil // 0x10
         private var traitChangeRegistration: (any UITraitChangeRegistration)? = nil // 0x18
         private var separatedThickness: CGFloat = 0 // 0x20
         private var displayScale: CGFloat = 0 // 0x28
         private var onChange: () -> Void // 0x30
         
-        @MainActor init(hostedView: Representable.PlatformViewProvider, onChange: @escaping () -> Void) {
+        @MainActor init(hostedView: UIView, onChange: @escaping () -> Void) {
             self.hostedView = hostedView
             self.onChange = onChange
             super.init()
             
             // <+184>
-            let view = unsafe unsafeBitCast(hostedView, to: UIView.self) // FIXME
+            let view = hostedView
             
-            self.traitChangeRegistration = view._register(forTraitTokenChanges: [DisplayScaleToken()!]) { [weak self] (traitEnvironment: any UITraitEnvironment, previousTraitCollection: UITraitCollection) in
+            self.traitChangeRegistration = view.registerForTraitChanges([UITraitDisplayScale.self]) { [weak self] (traitEnvironment: UIView, previousTraitCollection: UITraitCollection) in
                 // ___lldb_unnamed_symbol_291f1c
                 guard let self else {
                     return
@@ -1156,7 +1157,7 @@ extension UICorePlatformViewHost {
                 return
             }
             
-            let view = unsafe unsafeBitCast(self.hostedView, to: UIView.self) // FIXME
+            let view = self.hostedView
             unsafe view.layer.removeObserver(self, forKeyPath: "separatedOptions.separatedThickness")
             view.unregisterForTraitChanges(traitChangeRegistration)
             // self.traitChangeRegistration = nil은 안 보임

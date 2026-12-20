@@ -27,12 +27,10 @@ extension PreferencesOutputs {
         }
         
         // <+168>
-        let host = self[HostPreferencesKey.self]
-        
         let rule = HostPreferencesTransform<T>(
             transform: attribute ?? transform(),
             keys: inputs.hostKeys,
-            childValues: OptionalAttribute(host),
+            childValues: OptionalAttribute(self[HostPreferencesKey.self]),
             keyRequested: false,
             wasEmpty: false,
             delta: 0,

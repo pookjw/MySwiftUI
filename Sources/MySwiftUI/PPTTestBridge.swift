@@ -3,7 +3,7 @@ internal import UIKit
 @MainActor
 class PPTTestBridge {
     weak var host: (UIView & ViewRendererHost)?
-    private var shouldUpdateEnvironment: Bool
+    private(set) var shouldUpdateEnvironment: Bool
     private var testCase: PPTTestCase? {
         didSet {
             assertUnimplemented()

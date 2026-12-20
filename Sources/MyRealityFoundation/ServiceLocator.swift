@@ -43,8 +43,8 @@ public let __privateEngineMode: Bool = {
     
     private(set) var coreServiceLocator: OpaquePointer // 0x10
     public unowned var engine: __Engine // 0x18
-    private var eventBus: REEventBus // 0x20
-    private var renderServiceActual: (any __RenderService)? = nil // 0x28
+    fileprivate var eventBus: REEventBus // 0x20
+    fileprivate var renderServiceActual: (any __RenderService)? = nil // 0x28
     public var sceneService: any __SceneService // 0x50
     public var assetService: any __REAssetService // 0x78
     private var timebaseService: TimebaseService // 0xa0
@@ -54,9 +54,9 @@ public let __privateEngineMode: Bool = {
 #else
     private var usdImportService: (any MyRealityFoundation::USDImportService)? = nil // 0xb0
 #endif
-    private var isValid: Bool = true // 0xd8
+    fileprivate var isValid: Bool = true // 0xd8
     private var usingRealityIO: Bool = false // 0xd9
-    private var realityIOHandle: UnsafeMutableRawPointer? = nil // 0xe0
+    fileprivate var realityIOHandle: UnsafeMutableRawPointer? = nil // 0xe0
     
     public static var __sharedEngine: __Engine! {
         get {
@@ -127,7 +127,7 @@ public let __privateEngineMode: Bool = {
                 
                 // <+180>
                 if __ServiceLocator.__sharedEngine == nil {
-                    unsafe __ServiceLocator.sharedEngine = .makeSharedEngine(configuration)
+                    __ServiceLocator.__sharedEngine = .makeSharedEngine(configuration)
                     unsafe __ServiceLocator.createdSharedEngine = true
                 }
                 
@@ -162,10 +162,8 @@ public let __privateEngineMode: Bool = {
                     
                     if __ServiceLocator.__sharedEngine == nil {
                         // <+184>
-                        if __ServiceLocator.__sharedEngine == nil {
-                            unsafe __ServiceLocator.sharedEngine = .makeSharedEngine(configuration)
-                            unsafe __ServiceLocator.createdSharedEngine = true
-                        }
+                        __ServiceLocator.__sharedEngine = .makeSharedEngine(configuration)
+                        unsafe __ServiceLocator.createdSharedEngine = true
                         
                         // <+240>
                     } else {
@@ -182,7 +180,7 @@ public let __privateEngineMode: Bool = {
         }
         
         // <+280>
-        return __ServiceLocator.__sharedEngine.services
+        return unsafe __ServiceLocator.sharedEngine!.services
     }
     
     public static func __createSharedIfNeeded(with configuration: __Engine.Configuration) {

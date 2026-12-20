@@ -4,9 +4,9 @@ internal import UIKit
 
 @MainActor
 final class KeyboardShortcutBridge : NSObject {
-    private var currentBindings = PreferenceValues.Value<[KeyboardShortcutBinding]>(value: [], seed: .invalid) // 0x5f0
+    fileprivate var currentBindings = PreferenceValues.Value<[KeyboardShortcutBinding]>(value: [], seed: .invalid) // 0x5f0
     var updatedBindings = PreferenceValues.Value<[KeyboardShortcutBinding]>(value: [], seed: .invalid) // 0x5f8
-    private var shortcutMap: [KeyboardShortcut: KeyboardShortcutBridge.Shortcut] = [:] // 0xdb0
+    fileprivate var shortcutMap: [KeyboardShortcut: KeyboardShortcutBridge.Shortcut] = [:] // 0xdb0
     var isObservingPreferences: Bool = false // 0x608
     
     override init() {
@@ -45,7 +45,7 @@ final class KeyboardShortcutBridge : NSObject {
          source -> x0 -> x29 - 0x178
          */
         // <+532>
-        guard !self.currentBindings.seed.matches(self.updatedBindings.seed) else {
+        guard !self.updatedBindings.seed.matches(self.currentBindings.seed) else {
             return
         }
         

@@ -58,9 +58,9 @@ extension GraphicsImage {
         
         case cgImage(CGImage)
         case ioSurface(IOSurfaceRef)
-        case vectorGlyph(ResolvedVectorGlyph)
-        case vectorLayer(VectorImageLayer)
-        case color(Color.ResolvedHDR)
-        case named(NamedImage.Key)
+        indirect case vectorGlyph(ResolvedVectorGlyph)
+        indirect case vectorLayer(VectorImageLayer)
+        indirect case color(Color.ResolvedHDR)
+        indirect case named(NamedImage.Key)
     }
 }

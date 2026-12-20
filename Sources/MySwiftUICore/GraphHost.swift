@@ -89,10 +89,8 @@ nonisolated(unsafe) fileprivate var threadAssertionTrace = unsafe Trace(
 )
 
 func handleTraceNotification(graph: Graph, token: Int32) {
-    let state = unsafe withUnsafeTemporaryAllocation(of: UInt64.self, capacity: 1) { pointer in
-        unsafe notify_get_state(token, pointer.baseAddress)
-        return unsafe pointer.baseAddress.unsafelyUnwrapped.pointee
-    }
+    var state: UInt64 = 0
+    _ = unsafe notify_get_state(token, &state)
     
     guard state == 1 else {
         return
@@ -139,13 +137,10 @@ nonisolated(unsafe) fileprivate var blockedGraphHosts: [Unmanaged<GraphHost>] = 
             }
         }
         
-        let token: Int32 = withUnsafeTemporaryAllocation(of: Int32.self, capacity: 1) { outToken in
-            unsafe notify_register_dispatch("com.apple.swiftuitrace.state", outToken.baseAddress, .main, { token in
-                handleTraceNotification(graph: graph, token: token)
-            })
-            
-            return unsafe outToken.baseAddress.unsafelyUnwrapped.pointee
-        }
+        var token: Int32 = 0
+        _ = unsafe notify_register_dispatch("com.apple.swiftuitrace.state", &token, .main, { token in
+            handleTraceNotification(graph: graph, token: token)
+        })
         
         handleTraceNotification(graph: graph, token: token)
         LayoutTrace.register(graph: graph)
@@ -198,13 +193,13 @@ nonisolated(unsafe) fileprivate var blockedGraphHosts: [Unmanaged<GraphHost>] = 
     }
     
     package private(set) final var data: GraphHost.Data // 0x10
-    private var constants: [ConstantKey: AnyAttribute] // 0x78
+    fileprivate var constants: [ConstantKey: AnyAttribute] // 0x78
     package final private(set) var isInstantiated: Bool // 0x80
     package final var hostPreferenceValues: WeakAttribute<PreferenceValues> // 0x84
     private var lastHostPreferencesSeed: VersionSeed // 0x8c
-    private var pendingTransactions: [AsyncTransaction] // 0x90
-    private var inTransaction: Bool // 0x98
-    private var continuations: [any GraphMutation] // 0xa0
+    fileprivate var pendingTransactions: [AsyncTransaction] // 0x90
+    fileprivate var inTransaction: Bool // 0x98
+    fileprivate var continuations: [any GraphMutation] // 0xa0
     package private(set) final var mayDeferUpdate: Bool // 0xa8
     var removedState: GraphHost.RemovedState { // 0xa9
         didSet {
@@ -341,7 +336,7 @@ nonisolated(unsafe) fileprivate var blockedGraphHosts: [Unmanaged<GraphHost>] = 
     }
     
     open func hostKind() -> CustomEventTrace.InstantiationEventType.Kind {
-        return .view
+        return .graph
     }
     
     package final func addPreference<T : HostPreferenceKey>(_ key: T.Type) {
@@ -458,7 +453,7 @@ nonisolated(unsafe) fileprivate var blockedGraphHosts: [Unmanaged<GraphHost>] = 
     package final func runTransaction(_ transaction: Transaction?, do block: () -> Void, id: UInt32?) {
         instantiateIfNeeded()
         
-        if let transaction {
+        if let transaction, !transaction.isEmpty {
             self.data.transaction = transaction
         }
         
@@ -1070,7 +1065,9 @@ struct AssignmentGraphMutation<T> : GraphMutation {
     }
     
     func apply() {
-        target?.projectedValue?.value = newValue
+        if let target, let value = target.projectedValue {
+            value.setValue(newValue)
+        }
     }
     
     func combine<U>(with other: U) -> Bool where U : GraphMutation {

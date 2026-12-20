@@ -13,16 +13,16 @@ extension DisplayList {
     
     @_spi(Internal) public final class ViewUpdater : ViewRendererBase {
         let rootPlatform: DisplayList.ViewUpdater.Platform // 0x10
-        private weak var host: ViewRendererHost? = nil // 0x18
-        private var viewCache: DisplayList.ViewUpdater.ViewCache // 0x28
-        private var seed = DisplayList.Seed() // 0x90
-        private var asyncSeed = DisplayList.Seed() // 0x92
-        private var nextUpdate = Time() // 0x98
-        private var lastEnv = DisplayList.ViewRenderer.Environment.invalid // 0xa0
-        private var lastList = DisplayList() // 0xa8
-        private var lastTime = Time() // 0xb8
-        private var isValid = true // 0xc0
-        private var wasValid = true // 0xc1
+        fileprivate weak var host: ViewRendererHost? = nil // 0x18
+        fileprivate var viewCache: DisplayList.ViewUpdater.ViewCache // 0x28
+        fileprivate var seed = DisplayList.Seed() // 0x90
+        fileprivate var asyncSeed = DisplayList.Seed() // 0x92
+        fileprivate var nextUpdate = Time() // 0x98
+        fileprivate var lastEnv = DisplayList.ViewRenderer.Environment.invalid // 0xa0
+        fileprivate var lastList = DisplayList() // 0xa8
+        fileprivate var lastTime = Time() // 0xb8
+        fileprivate var isValid = true // 0xc0
+        fileprivate var wasValid = true // 0xc1
         
 #if !os(visionOS)
         var effectiveRootPlatform: DisplayList.ViewUpdater.Platform {
@@ -405,6 +405,7 @@ extension DisplayList {
                         // inlined
                         // sp + 0xe4
                         let oldIndex_1 = self.viewCache.index.enter(identity: copy_4.identity)
+                        let enteredIndex_1 = self.viewCache.index
                         
                         // sp + 0x1660
                         let copy_5 = rootPlatform
@@ -414,7 +415,7 @@ extension DisplayList {
                         
                         // <+2316>
                         var d8 = (d0 < d10) ? d0 : d10
-                        self.viewCache.index = oldIndex_1
+                        self.viewCache.index = enteredIndex_1
                         
                         // <+2332>
                         // sp + 0x18a0
@@ -485,7 +486,8 @@ extension DisplayList {
                                 return nil
                             }
                             
-                            var d9 = result.nextUpdate
+                            d8 = result.nextUpdate
+                            var d9 = d8
                             // <+3796>
                             self.isValid = self.isValid && result.isValid
                             // <+3812>
@@ -717,6 +719,7 @@ extension DisplayList {
                                                 // <+5028>
                                                 // sp + 0x58
                                                 let oldIndex_2 = self.viewCache.index.enter(identity: copy_22.identity)
+                                                let enteredIndex_2 = self.viewCache.index
                                                 // sp + 0x1190
                                                 let copy_23 = rootPlatform
                                                 
@@ -727,7 +730,7 @@ extension DisplayList {
                                                     parentState: &copy_11
                                                 )
                                                 
-                                                self.viewCache.index = oldIndex_2
+                                                self.viewCache.index = enteredIndex_2
                                                 // sp + 0x1190
                                                 let copy_24 = rootPlatform
                                                 
@@ -936,6 +939,7 @@ extension DisplayList {
                                                 // <+11376>
                                                 // sp + 0x58
                                                 let oldIndex_2 = self.viewCache.index.enter(identity: item_4.identity)
+                                                let enteredIndex_2 = self.viewCache.index
                                                 // sp + 0x1230
                                                 let copy_21 = rootPlatform
                                                 
@@ -946,7 +950,7 @@ extension DisplayList {
                                                     parentState: &copy_11
                                                 )
                                                 
-                                                self.viewCache.index = oldIndex_2
+                                                self.viewCache.index = enteredIndex_2
                                                 // sp + 0x1230
                                                 let copy_22 = rootPlatform
                                                 
@@ -1032,6 +1036,7 @@ extension DisplayList {
                                                         // <+19532>
                                                         // sp + 0x58
                                                         let oldIndex_2 = self.viewCache.index.enter(identity: item_4.identity)
+                                                        let enteredIndex_2 = self.viewCache.index
                                                         
                                                         // <+19628>
                                                         // sp + 0x1230
@@ -1043,7 +1048,7 @@ extension DisplayList {
                                                             parentState: &copy_11
                                                         )
                                                         
-                                                        self.viewCache.index = oldIndex_2
+                                                        self.viewCache.index = enteredIndex_2
                                                         // sp + 0x1230
                                                         let copy_22 = rootPlatform
                                                         
@@ -1189,6 +1194,7 @@ extension DisplayList {
                                             // <+12468>
                                             // sp + 0x58
                                             let oldIndex_2 = self.viewCache.index.enter(identity: item_4.identity)
+                                            let enteredIndex_2 = self.viewCache.index
                                             // <+12556>
                                             // sp + 0xdf0
                                             let copy_19 = rootPlatform
@@ -1200,7 +1206,7 @@ extension DisplayList {
                                             )
                                             
                                             d8 = (d0 < d8) ? d0 : d8
-                                            self.viewCache.index = oldIndex_2
+                                            self.viewCache.index = enteredIndex_2
                                             // sp + 0x1040
                                             let copy_20 = rootPlatform
                                             
@@ -1561,11 +1567,7 @@ extension DisplayList {
                                                         // <+12076>
                                                     } else {
                                                         // <+15288>
-                                                        self.viewCache.index.leave(index: oldIndex_2)
-                                                        self.viewCache.index.leave(index: oldIndex_1)
-                                                        self.viewCache.invalidateAsyncValues()
-                                                        self.isValid = self.wasValid
-                                                        return nil
+                                                        d8 = .infinity
                                                     }
                                                 }
                                                 
@@ -1635,11 +1637,7 @@ extension DisplayList {
                                                             // <+12076>
                                                         } else {
                                                             // <+15288>
-                                                            self.viewCache.index.leave(index: oldIndex_2)
-                                                            self.viewCache.index.leave(index: oldIndex_1)
-                                                            self.viewCache.invalidateAsyncValues()
-                                                            self.isValid = self.wasValid
-                                                            return nil
+                                                            d8 = .infinity
                                                         }
                                                     }
                                                     
@@ -1663,7 +1661,8 @@ extension DisplayList {
                                                         self.isValid = self.wasValid
                                                         return nil
                                                     } else {
-                                                        // <+13368>
+                                                    // <+13368>
+                                                    d8 = .infinity
                                                         if case .effect(let effect_3, let list_3) = copy_22.value {
                                                             // <+13388>
                                                             for item in list_3.items {
@@ -1835,6 +1834,7 @@ extension DisplayList {
                                                     // <+11376>
                                                     // sp + 0x58
                                                     let oldIndex_2 = self.viewCache.index.enter(identity: item_4.identity)
+                                                    let enteredIndex_2 = self.viewCache.index
                                                     // sp + 0x1230
                                                     let copy_21 = rootPlatform
                                                     
@@ -1845,7 +1845,7 @@ extension DisplayList {
                                                         parentState: &copy_11
                                                     )
                                                     
-                                                    self.viewCache.index = oldIndex_2
+                                                    self.viewCache.index = enteredIndex_2
                                                     // sp + 0x1230
                                                     let copy_22 = rootPlatform
                                                     
@@ -1931,6 +1931,7 @@ extension DisplayList {
                                                             // <+19532>
                                                             // sp + 0x58
                                                             let oldIndex_2 = self.viewCache.index.enter(identity: item_4.identity)
+                                                            let enteredIndex_2 = self.viewCache.index
                                                             
                                                             // <+19628>
                                                             // sp + 0x1230
@@ -1942,7 +1943,7 @@ extension DisplayList {
                                                                 parentState: &copy_11
                                                             )
                                                             
-                                                            self.viewCache.index = oldIndex_2
+                                                            self.viewCache.index = enteredIndex_2
                                                             // sp + 0x1230
                                                             let copy_22 = rootPlatform
                                                             
@@ -2088,6 +2089,7 @@ extension DisplayList {
                                                 // <+12468>
                                                 // sp + 0x58
                                                 let oldIndex_2 = self.viewCache.index.enter(identity: item_4.identity)
+                                                let enteredIndex_2 = self.viewCache.index
                                                 // <+12556>
                                                 // sp + 0xdf0
                                                 let copy_19 = rootPlatform
@@ -2099,7 +2101,7 @@ extension DisplayList {
                                                 )
                                                 
                                                 d8 = (d0 < d8) ? d0 : d8
-                                                self.viewCache.index = oldIndex_2
+                                                self.viewCache.index = enteredIndex_2
                                                 // sp + 0x1040
                                                 let copy_20 = rootPlatform
                                                 
@@ -2460,11 +2462,7 @@ extension DisplayList {
                                                             // <+12076>
                                                         } else {
                                                             // <+15288>
-                                                            self.viewCache.index.leave(index: oldIndex_2)
-                                                            self.viewCache.index.leave(index: oldIndex_1)
-                                                            self.viewCache.invalidateAsyncValues()
-                                                            self.isValid = self.wasValid
-                                                            return nil
+                                                            d8 = .infinity
                                                         }
                                                     }
                                                     
@@ -2534,11 +2532,7 @@ extension DisplayList {
                                                                 // <+12076>
                                                             } else {
                                                                 // <+15288>
-                                                                self.viewCache.index.leave(index: oldIndex_2)
-                                                                self.viewCache.index.leave(index: oldIndex_1)
-                                                                self.viewCache.invalidateAsyncValues()
-                                                                self.isValid = self.wasValid
-                                                                return nil
+                                                                d8 = .infinity
                                                             }
                                                         }
                                                         
@@ -2562,7 +2556,8 @@ extension DisplayList {
                                                             self.isValid = self.wasValid
                                                             return nil
                                                         } else {
-                                                            // <+13368>
+                                                        // <+13368>
+                                                        d8 = .infinity
                                                             if case .effect(let effect_3, let list_3) = copy_22.value {
                                                                 // <+13388>
                                                                 for item in list_3.items {
@@ -3323,6 +3318,7 @@ extension DisplayList {
                 // <+2020>
                 // sp + 0x98
                 let oldIndex = self.viewCache.index.enter(identity: item_4.identity)
+                let enteredIndex = self.viewCache.index
                 
                 // <+2104>
                 var d0 = unsafe self.viewCache.prepare(
@@ -3332,7 +3328,7 @@ extension DisplayList {
                 )
                 
                 d8 = (d0 < d8) ? d0 : d8
-                self.viewCache.index = oldIndex
+                self.viewCache.index = enteredIndex
                 
                 // <+2184>
                 d0 = unsafe self.viewCache.prepare(
@@ -3539,7 +3535,7 @@ extension DisplayList {
                             
                             // <+3916>
                             // <+4916>
-                            self.viewCache.setNextUpdate(d8, in: &result)
+                            self.viewCache.setNextUpdate(.infinity, in: &result)
                             d8 = result.nextUpdate
                             // <+1684>
                         }
@@ -3598,10 +3594,11 @@ extension DisplayList {
                                     // <+6052>
                                     // sp + 0x40
                                     let oldIndex_1 = self.viewCache.index.enter(identity: item_4.identity)
+                                    let enteredIndex_1 = self.viewCache.index
                                     
                                     // <+6148>
                                     let d10 = unsafe self.viewCache.prepare(item: &item_2, platform: platform, parentState: &copy_8)
-                                    self.viewCache.index = oldIndex_1
+                                    self.viewCache.index = enteredIndex_1
                                     let d11 = unsafe self.viewCache.prepare(item: &item_4, platform: platform, parentState: &copy_12)
                                     
                                     // <+6256>
@@ -3717,6 +3714,7 @@ extension DisplayList {
                                     // <+6052>
                                     // sp + 0x40
                                     let oldIndex_1 = self.viewCache.index.enter(identity: item_4.identity)
+                                    let enteredIndex_1 = self.viewCache.index
                                     
                                     // <+6148>
                                     let d10 = unsafe self.viewCache.prepare(
@@ -3725,7 +3723,7 @@ extension DisplayList {
                                         parentState: &copy_8
                                     )
                                     
-                                    self.viewCache.index = oldIndex_1
+                                    self.viewCache.index = enteredIndex_1
                                     
                                     let d11 = unsafe self.viewCache.prepare(
                                         item: &item_4,
@@ -3861,6 +3859,7 @@ extension DisplayList {
                 // <+10300>
                 // sp + 0x9c
                 let oldIndex = self.viewCache.index.enter(identity: item_4.identity)
+                let enteredIndex = self.viewCache.index
                 
                 // <+10380>
                 var d0 = unsafe self.viewCache.prepare(
@@ -3870,7 +3869,7 @@ extension DisplayList {
                 )
                 
                 d8 = (d0 < d9) ? d0 : d9
-                self.viewCache.index = oldIndex
+                self.viewCache.index = enteredIndex
                 
                 d0 = unsafe self.viewCache.prepare(
                     item: &item_4,
@@ -3945,6 +3944,7 @@ extension DisplayList {
                         return nil
                     }
                     
+                    d8 = result.nextUpdate
                     self.isValid = self.isValid && result.isValid
                     
                     if copy_6.version == copy_11.version {

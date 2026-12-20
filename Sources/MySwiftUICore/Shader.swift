@@ -707,8 +707,7 @@ extension _ShaderFilterEffect {
             // <+228>
             self.tracker.reset()
             
-            let environment = self.env
-            self.tracker.initializeValues(from: environment.plist)
+            let environment = EnvironmentValues(self.env.plist, tracker: self.tracker)
             
             if modifier.enabled {
                 // <+392>

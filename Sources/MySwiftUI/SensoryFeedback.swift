@@ -134,8 +134,6 @@ extension SensoryFeedback {
 extension SensoryFeedback {
     enum FeedbackType : Hashable, Sendable {
         // >> 62
-        case impactWeight(SensoryFeedback.Weight.Storage, Double) // (0x0 | storage) / intensity
-        case impactFlexibility(SensoryFeedback.Flexibility.Storage, Double) // (0x4000000000000000 | storage) / intensity
         case success // 0x8000000000000000 / 0x0
         case warning // 0x8000000000000001 / 0x0
         case error // 0x8000000000000002 / 0x0
@@ -146,6 +144,8 @@ extension SensoryFeedback {
         case levelChange // 0x8000000000000003 / 0x1
         case start // 0x8000000000000000 / 0x2
         case stop // 0x8000000000000001 / 0x2
+        case impactWeight(SensoryFeedback.Weight.Storage, Double) // (0x0 | storage) / intensity
+        case impactFlexibility(SensoryFeedback.Flexibility.Storage, Double) // (0x4000000000000000 | storage) / intensity
         case pathComplete // 0x8000000000000002 / 0x2
         case circularButtonTouchDown // 0x8000000000000003 / 0x2
         case buttonWithBackgroundTouchDown // 0x8000000000000000 / 0x3

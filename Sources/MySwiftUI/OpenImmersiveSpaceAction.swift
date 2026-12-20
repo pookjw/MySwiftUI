@@ -35,7 +35,7 @@ private import MRUIKit
         }
         
         // <+204>
-        unsafe os_log(.fault, log: .runtimeIssuesLog, "Use of OpenImmersiveSpaceAction requires the SwiftUI App Lifecycle.")
+        unsafe os_log(.fault, log: Log.runtimeIssuesLog, "Use of OpenImmersiveSpaceAction requires the SwiftUI App Lifecycle.")
         return .error
     }
     

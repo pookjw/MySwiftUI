@@ -29,7 +29,7 @@ private import UIKit
         }
     }
     
-    private var exportedPreferences: [any AnyExportedPreference]
+    fileprivate var exportedPreferences: [any AnyExportedPreference]
     
     init() {
         self.host = nil
@@ -60,8 +60,9 @@ private import UIKit
             return
         }
         
-        for index in exportedPreferences.indices {
-            var preference = exportedPreferences[index]
+        let snapshot = exportedPreferences
+        for index in snapshot.indices {
+            var preference = snapshot[index]
             preference.preferencesDidChange(preferenceValues)
             preference.apply(to: host)
             exportedPreferences[index] = preference

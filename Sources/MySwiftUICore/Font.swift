@@ -432,6 +432,7 @@ extension Font {
         @available(tvOS, unavailable)
         @available(watchOS, unavailable)
         case extraLargeTitle2
+        @available(visionOS, unavailable)
         @_spi(Internal) case caption3
         
         public static let allCases: [Font.TextStyle] = { assertUnimplemented() } ()
@@ -468,7 +469,7 @@ extension Font.TextStyle {
             return kCTUIFontTextStyleExtraLargeTitle
         case .extraLargeTitle2:
             return kCTUIFontTextStyleExtraLargeTitle2
-        case .caption3:
+        default:
             _diagnoseUnexpectedEnumCase(type: Font.TextStyle.self)
         }
     }

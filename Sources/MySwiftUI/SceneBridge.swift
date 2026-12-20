@@ -33,7 +33,7 @@ final class SceneBridge : CustomStringConvertible, ObservableObject {
         assertUnimplemented()
     }
     
-    private var sceneBridgePublishers: [ObjectIdentifier: [String: PassthroughSubject<Any, Never>]] = .init() // 0x10
+    fileprivate var sceneBridgePublishers: [ObjectIdentifier: [String: PassthroughSubject<Any, Never>]] = .init() // 0x10
     private(set) var isAnimatingSceneResize: Bool = false // 0x18
     weak var windowScene: UIWindowScene? = nil // 0x20
     
@@ -52,14 +52,14 @@ final class SceneBridge : CustomStringConvertible, ObservableObject {
         }
     }
     
-    private var sceneDefinitionOptionsSeedTracker = VersionSeedTracker<ConnectionOptionPayloadStoragePreferenceKey>(seed: .invalid) // 0x30
+    fileprivate var sceneDefinitionOptionsSeedTracker = VersionSeedTracker<ConnectionOptionPayloadStoragePreferenceKey>(seed: .invalid) // 0x30
     private(set) var sceneDefinitionOptions = ConnectionOptionPayloadStorage() // 0x38
-    private var titleSeedTracker = VersionSeedTracker<NavigationTitleKey>(seed: .invalid) // 0x48
-    private var colorSchemeSeed = VersionSeedTracker<PreferredColorSchemeKey>(seed: .invalid) // 0x4c
-    private var contentCaptureProtectionSeedTracker = VersionSeedTracker<ContentCaptureProtectionPreferenceKey>(seed: .invalid) // 0x50
-    private var initialUserActivity: NSUserActivity? = nil // 0x58
+    fileprivate var titleSeedTracker = VersionSeedTracker<NavigationTitleKey>(seed: .invalid) // 0x48
+    fileprivate var colorSchemeSeed = VersionSeedTracker<PreferredColorSchemeKey>(seed: .invalid) // 0x4c
+    fileprivate var contentCaptureProtectionSeedTracker = VersionSeedTracker<ContentCaptureProtectionPreferenceKey>(seed: .invalid) // 0x50
+    fileprivate var initialUserActivity: NSUserActivity? = nil // 0x58
     weak var viewGraph: ViewGraph? = nil // 0x60
-    private var _preferredActivationConditions: (preferring: Foundation::Predicate<String>?, allowing: Foundation::Predicate<String>?) = (nil, nil) // 0x68
+    fileprivate var _preferredActivationConditions: (preferring: Foundation::Predicate<String>?, allowing: Foundation::Predicate<String>?) = (nil, nil) // 0x68
     
     var defaultActivationConditions: (preferring: Foundation::Predicate<String>?, allowing: Foundation::Predicate<String>?) = (nil, nil) { // 0xc8
         didSet {
@@ -70,11 +70,11 @@ final class SceneBridge : CustomStringConvertible, ObservableObject {
         }
     }
     
-    private var userActivityTrackingInfo: UserActivityTrackingInfo? = nil // 0x128
-    private var userActivityPreferenceSeed: VersionSeed? = nil // 0x130
-    private var activationConditionsPreferenceSeed: VersionSeed? = nil // 0x138
+    fileprivate var userActivityTrackingInfo: UserActivityTrackingInfo? = nil // 0x128
+    fileprivate var userActivityPreferenceSeed: VersionSeed? = nil // 0x130
+    fileprivate var activationConditionsPreferenceSeed: VersionSeed? = nil // 0x138
     var initialSceneSizeState: InitialSceneSizeState = .none // 0x140
-    private var enqueuedEvents: [String: [Any]] = .init() // 0x180
+    fileprivate var enqueuedEvents: [String: [Any]] = .init() // 0x180
     
     init() {}
     
@@ -299,7 +299,7 @@ final class SceneBridge : CustomStringConvertible, ObservableObject {
                 // <+1652>
                 if _defaultSwiftUIActivityEnvironmentLoggingEnabled {
                     // $s7SwiftUI11SceneBridgeC32userActivityPreferencesDidChangeyyAA16PreferenceValuesVFSSyXEfu3_TA
-                    Log.log("Initializing advertised user activity: \(String(describing: info))")
+                    Log.log("Initializing advertised user activity: \(String(describing: info.userActivity))")
                 }
                 
                 // <+1764>
@@ -320,7 +320,7 @@ final class SceneBridge : CustomStringConvertible, ObservableObject {
                 // <+1928>
                 if _defaultSwiftUIActivityEnvironmentLoggingEnabled {
                     // $s7SwiftUI11SceneBridgeC32userActivityPreferencesDidChangeyyAA16PreferenceValuesVFSSyXEfu4_TA
-                    Log.log("View Advertising UserActivity, set rootViewController activity to \(String(describing: info))")
+                    Log.log("View Advertising UserActivity, set rootViewController activity to \(String(describing: info.userActivity))")
                 }
                 
                 // <+2052>

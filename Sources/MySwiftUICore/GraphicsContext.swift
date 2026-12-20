@@ -14,7 +14,7 @@ internal import _QuartzCorePrivate
         fileprivate var opacity: Float = 1 // 0x30
         fileprivate(set) var blendMode: RBBlendMode = .unknown0 // 0x34
         private(set) var shapeDistance: CGFloat = .nan // 0x38
-        private let ownsState: Bool // 0x40
+        fileprivate let ownsState: Bool // 0x40
         
         @inline(__always) // 원래 없음
         init(
@@ -439,7 +439,7 @@ internal import _QuartzCorePrivate
         
         let newState = newContext.storage.state
         
-        defer {
+        func clipLayer() {
             self.storage.state.clipLayer(
                 newState,
                 flags: RBClipFlags(rawValue: options.rawValue)
@@ -448,7 +448,13 @@ internal import _QuartzCorePrivate
             )
         }
         
-        try content(&newContext)
+        do {
+            try content(&newContext)
+        } catch {
+            clipLayer()
+            throw error
+        }
+        clipLayer()
     }
     
     public struct Filter : Sendable {
@@ -1679,11 +1685,13 @@ extension GraphicsContext {
             )
         }
         
-        defer {
+        do {
+            try content(cgContext)
+        } catch {
             state.endCGContext()
+            throw error
         }
-        
-        try content(cgContext)
+        state.endCGContext()
     }
 }
 
@@ -1744,6 +1752,8 @@ extension GraphicsContext {
             }
             
             // <+1244>
+            let opacity = self.storage.opacity
+            let blendMode = self.storage.blendMode
             let drawingState_1 = RBDrawingState.initialize(self.storage.state)
             drawingState_1.clipShape(self.storage.shared.shape, renderingMode: .unknown0)
             let drawingState_2 = drawingState_1.beginLayer(flags: [.unknown0])
@@ -1763,8 +1773,8 @@ extension GraphicsContext {
             // <+1344>
             drawingState_1.drawLayer(
                 drawingState_2,
-                blendMode: self.storage.blendMode,
-                opacity: self.storage.opacity
+                blendMode: blendMode,
+                opacity: opacity
             )
             
             drawingState_1.destroy()
@@ -1937,7 +1947,7 @@ extension GraphicsContext {
             newContext.storage.blendMode = self.storage.blendMode
         }
         
-        defer {
+        func drawLayer() {
             let opacity: Float
             let blendMode: RBBlendMode
             if flags.contains(.unknown5) {
@@ -1951,7 +1961,13 @@ extension GraphicsContext {
             currentState.drawLayer(newState, blendMode: blendMode, opacity: opacity)
         }
         
-        try content(&newContext)
+        do {
+            try content(&newContext)
+        } catch {
+            drawLayer()
+            throw error
+        }
+        drawLayer()
     }
     
     mutating func setIdentifier(_ identifier: UInt32, in namespace2: UUID) {
@@ -3141,7 +3157,7 @@ extension GraphicsContext.Shading {
         case meshGradient(MeshGradient)
         case tiledImage(Image, origin: CGPoint, sourceRect: CGRect, scale: CGFloat)
         case levels([GraphicsContext.Shading])
-        case resolved(GraphicsContext.ResolvedShading)
+        indirect case resolved(GraphicsContext.ResolvedShading)
         case foreground // 10
     }
 }

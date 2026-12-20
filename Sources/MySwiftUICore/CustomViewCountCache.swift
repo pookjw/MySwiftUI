@@ -13,7 +13,7 @@ extension CustomViewCountCache {
     }
     
     fileprivate struct Count {
-        let type: any Any.Type // 0x0
+        let id: ObjectIdentifier // 0x0
         let count: Int?? // 0x8
         let next: UnsafeMutablePointer<CustomViewCountCache.Count>? // 0x18
     }
@@ -36,7 +36,7 @@ extension _ViewListCountInputs {
             var next: UnsafeMutablePointer<CustomViewCountCache.Count>? = customViewCache.counts
             
             while let _next = next {
-                if _next.pointee.type == type {
+                if _next.pointee.id == ObjectIdentifier(type) {
                     return nil
                 }
                 
@@ -45,14 +45,14 @@ extension _ViewListCountInputs {
             
             // <+124>
             counts = CustomViewCountCache.Count(
-                type: type,
+                id: ObjectIdentifier(type),
                 count: nil,
                 next: customViewCache.counts
             )
         } else {
             // <+152>
             counts = CustomViewCountCache.Count(
-                type: type,
+                id: ObjectIdentifier(type),
                 count: nil,
                 next: self.customViewCache?.counts
             )

@@ -71,9 +71,6 @@ extension Material {
 
 extension Material {
     package enum ID : Hashable, @unchecked Sendable {
-        case coreMaterial(light: String, dark: String, bundle: Bundle?) // values, 0x0
-        case provider(MaterialProviderBoxBase) // values, 0x1
-        case layers(Material.Layers) // values, 0x2
         case ultraThin // 0x0, 0x3
         case thin // 0x1, 0x3
         case regular // 0x2, 0x3
@@ -89,6 +86,9 @@ extension Material {
         case darkerGlass // 0xc, 0x3
         case lighterGlass // 0xd, 0x3
         case ultraDarkerGlass // 0xe, 0x3
+        indirect case coreMaterial(light: String, dark: String, bundle: Bundle?) // values, 0x0
+        case provider(MaterialProviderBoxBase) // values, 0x1
+        case layers(Material.Layers) // values, 0x2
     }
 }
 
@@ -195,6 +195,24 @@ package protocol MaterialProvider {
     func resolveAdaptiveColor(_ color: Color.ResolvedHDR, in context: Material.Context) -> Material.ForegroundStyle
     func foregroundEnvironment(_ environment: inout EnvironmentValues, for: Material)
     func resolveBackgroundStyle(level: Int, in context: Material.Context) -> Material.ForegroundStyle?
+}
+
+extension MaterialProvider {
+    package func resolveForegroundStyle(level: Int, in context: Material.Context) -> Material.ForegroundStyle? {
+        assertUnimplemented()
+    }
+
+    package func resolveAdaptiveColor(_ color: Color.ResolvedHDR, in context: Material.Context) -> Material.ForegroundStyle {
+        assertUnimplemented()
+    }
+
+    package func foregroundEnvironment(_ environment: inout EnvironmentValues, for: Material) {
+        assertUnimplemented()
+    }
+
+    package func resolveBackgroundStyle(level: Int, in context: Material.Context) -> Material.ForegroundStyle? {
+        assertUnimplemented()
+    }
 }
 
 extension EnvironmentValues {

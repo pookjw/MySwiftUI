@@ -126,6 +126,7 @@ extension _RendererEffect {
             copy_7 = copy_1
             // w20
             let size = cachedEnvironment.value.animatedSize(for: copy_7)
+            let environment = cachedEnvironment.value.environment
             // w22
             let displayList: OptionalAttribute<DisplayList>
             if let attribute: Attribute<DisplayList> = outputs[DisplayList.Key.self] {
@@ -146,7 +147,7 @@ extension _RendererEffect {
                     size: size,
                     transform: copy_1.transform,
                     containerPosition: copy_1.containerPosition,
-                    environment: cachedEnvironment.value.environment,
+                    environment: environment,
                     safeAreaInsets: copy_1.safeAreaInsets,
                     content: displayList,
                     options: options,
@@ -156,7 +157,7 @@ extension _RendererEffect {
             )
             
             let isScrapeable = Self.isScrapeable
-            if inputOptions.contains(.viewNeedsGeometry) && isScrapeable && hasDisplayList && !inputOptions.contains(.doNotScrape) {
+            if isScrapeable && inputOptions.contains(.viewNeedsGeometry) && copy_1.preferences.contains(DisplayList.Key.self, includeHostPreferences: false) && !inputOptions.contains(.doNotScrape) {
                 renderEffectDisplayList.flags.formUnion(.unknown3)
             }
             

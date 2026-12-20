@@ -56,23 +56,23 @@ final class ToolbarBridge<T : ToolbarStrategy>: NSObject {
         assertUnimplemented()
     }
     
-    private func navigationItemWillAppear<Content : View>(hostingController: UIHostingController<Content>) {
+    fileprivate func navigationItemWillAppear<Content : View>(hostingController: UIHostingController<Content>) {
         assertUnimplemented()
     }
     
-    private func navigationItemWillDisappear<Content : View>(hostingController: UIHostingController<Content>) {
+    fileprivate func navigationItemWillDisappear<Content : View>(hostingController: UIHostingController<Content>) {
         assertUnimplemented()
     }
     
-    private func updateSplitControllerItem<Content : View>(hostingController: UIHostingController<Content>, updates: Toolbar.Updates) {
+    fileprivate func updateSplitControllerItem<Content : View>(hostingController: UIHostingController<Content>, updates: Toolbar.Updates) {
         assertUnimplemented()
     }
     
-    private func canUpdateTabBar<Content : View>(_ tabBarController: UITabBarController, hostingController: UIHostingController<Content>) -> Bool {
+    fileprivate func canUpdateTabBar<Content : View>(_ tabBarController: UITabBarController, hostingController: UIHostingController<Content>) -> Bool {
         assertUnimplemented()
     }
     
-    private func updateNavigationItem<Content : View>(hostingController: UIHostingController<Content>, adaptor: UINavigationItemAdaptorStorage) {
+    fileprivate func updateNavigationItem<Content : View>(hostingController: UIHostingController<Content>, adaptor: UINavigationItemAdaptorStorage) {
         assertUnimplemented()
     }
     
@@ -191,7 +191,7 @@ final class ToolbarBridge<T : ToolbarStrategy>: NSObject {
          context -> x3 -> x23 -> x29 - 0xd0
          */
         let w28: Bool
-        if updates.flag2 && !self.navigationAdaptor.adaptors.isEmpty {
+        if updates.navigationAdaptorChanged && !self.navigationAdaptor.adaptors.isEmpty {
             // <+104>
             assertUnimplemented()
         } else {
@@ -228,10 +228,10 @@ final class ToolbarBridge<T : ToolbarStrategy>: NSObject {
         
         // <+428>
         // inlined
-        navigationItem.adoptNavigationItem(uiNavigationItem, updates: updates, forceUpdate: w27, isFromSwiftUI: isFromMySwiftUI)
+        navigationItem.adoptNavigationItem(uiNavigationItem, updates: updates, forceUpdate: w28, isFromSwiftUI: w27)
         
         // <+1092>
-        if updates.navigationProperties.contains(.unknown0) {
+        if updates.navigationAdaptorChanged {
             // <+1100>
             if !self.navigationAdaptor.adaptors.isEmpty {
                 assertUnimplemented()
@@ -913,12 +913,9 @@ struct UIKitToolbarStrategy : ToolbarStrategy {
                 if w8 {
                     // <+568>
                     // x27
-                    let _ = context
                     // <+620>
-                    bridge.platformVended.uiToolbar = nil
                     // <+1196>
-                    updateBottomOrnamentIfNeeded()
-                    return
+                    flag = true
                 } else {
                     // <+772>
                     flag = false

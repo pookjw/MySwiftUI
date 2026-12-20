@@ -636,14 +636,13 @@ struct AnimatableAttributeHelper<T : Animatable> {
                         animatorState.combine(newAnimation: animation, newInterval: interval, at: time, in: transaction, environment: environment)
                         CustomEventTrace.animationRetarget(attribute: .current, propertyType: type(of: value.value), function: animation.function)
                         // <+3520>
-                        let attribute = AnyAttribute.current!
                         Signpost.animationState.traceEvent(
                             type: .event,
                             object: animatorState,
                             "Animation: (%p) [%d] %{public}@ updated",
                             args: [
-                                attribute.graph.counter(options: .unknown2),
-                                attribute.rawValue,
+                                AnyAttribute.current!.graph.counter(options: .unknown2),
+                                AnyAttribute.current!.rawValue,
                                 _typeName(T.self, qualified: false)
                             ]
                         )
@@ -659,14 +658,13 @@ struct AnimatableAttributeHelper<T : Animatable> {
                         )
                         
                         CustomEventTrace.animationBegin(attribute: .current, propertyType: type(of: value.value), function: animation.function)
-                        let attribute = AnyAttribute.current!
                         Signpost.animationState.traceEvent(
                             type: .begin,
                             object: animatorState,
                             "Animation: (%p) [%d] %{public}@ started",
                             args: [
-                                attribute.graph.counter(options: .unknown2),
-                                attribute.rawValue,
+                                AnyAttribute.current!.graph.counter(options: .unknown2),
+                                AnyAttribute.current!.rawValue,
                                 _typeName(T.self, qualified: false)
                             ]
                         )
@@ -703,14 +701,13 @@ struct AnimatableAttributeHelper<T : Animatable> {
             // <+5384>
             CustomEventTrace.animationEnd(.current)
             // <+5512>
-            let attribute = AnyAttribute.current!
             Signpost.animationState.traceEvent(
                 type: .end,
                 object: animatorState,
                 "Animation: (%p) [%d] %{public}@ ended",
                 args: [
-                    attribute.graph.counter(options: .unknown2),
-                    attribute.rawValue,
+                    AnyAttribute.current!.graph.counter(options: .unknown2),
+                    AnyAttribute.current!.rawValue,
                     _typeName(T.self, qualified: false)
                 ]
             )
@@ -1208,11 +1205,13 @@ final class AnimatorState<Value : VectorArithmetic> {
             // <+200>
             self.isLogicallyComplete = isLogicallyComplete
             
-            for listener in self.logicalListeners {
-                listener.animationWasRemoved()
+            if !self.logicalListeners.isEmpty {
+                for listener in self.logicalListeners {
+                    listener.animationWasRemoved()
+                }
+
+                self.logicalListeners = []
             }
-            
-            self.logicalListeners = []
         }
         
         // <+424>

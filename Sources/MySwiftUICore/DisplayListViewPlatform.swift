@@ -168,9 +168,10 @@ extension DisplayList.ViewUpdater {
             // <+1036>
             if unsafe platformViewInfo.seeds.pointee.hitTestsAsOpaque != DisplayList.Seed(state.pointee.versions.hitTestsAsOpaque) {
                 // <+1084>
+                let hitTestsAsOpaque = unsafe state.pointee.hitTestsAsOpaque
                 // x21
                 let layer = viewLayer(platformViewInfo.view)
-                layer.hitTestsAsOpaque = unsafe state.pointee.hitTestsAsOpaque
+                layer.hitTestsAsOpaque = hitTestsAsOpaque
                 unsafe platformViewInfo.seeds.pointee.hitTestsAsOpaque = unsafe DisplayList.Seed(state.pointee.versions.hitTestsAsOpaque)
             }
             
@@ -384,8 +385,7 @@ extension DisplayList.ViewUpdater {
             }
             
             // <+1624>
-            let kind = viewInfo.state.kind
-            switch kind {
+            switch viewInfo.state.kind {
             case .image,
                     .drawing,
                     .platformView,
@@ -412,17 +412,23 @@ extension DisplayList.ViewUpdater {
             }
             
             // <+1660>
-            var platformViewInfo = unsafe DisplayList.ViewUpdater.PlatformViewInfo(
-                view: viewInfo.view,
-                kind: kind,
-                state: &viewInfo.state,
-                seeds: &viewInfo.seeds.platformSeeds
-            )
+            let kind = viewInfo.state.kind
+            let view = viewInfo.view
             let platformState = unsafe UnsafeRawPointer(state)
                 .advanced(by: MemoryLayout<DisplayList.ViewUpdater.Model.State>.offset(of: \.platformState)!)
                 .assumingMemoryBound(to: DisplayList.ViewUpdater.Model.PlatformState.self)
             
-            unsafe self.updatePlatformState(&platformViewInfo, item: item_2, size: size, state: platformState)
+            withUnsafeMutablePointer(to: &viewInfo.state) { viewState in
+                withUnsafeMutablePointer(to: &viewInfo.seeds.platformSeeds) { seeds in
+                    var platformViewInfo = unsafe DisplayList.ViewUpdater.PlatformViewInfo(
+                        view: view,
+                        kind: kind,
+                        state: viewState,
+                        seeds: seeds
+                    )
+                    unsafe self.updatePlatformState(&platformViewInfo, item: item_2, size: size, state: platformState)
+                }
+            }
         }
         
         fileprivate func updateStateAsync(
@@ -1874,7 +1880,7 @@ extension DisplayList.ViewUpdater {
                     // <+828>
                     if flags.contains(.unknown4) {
                         viewInfo.layer.mask = nil
-                        viewInfo.state.flags.subtract(.unknown4)
+                        viewInfo.state.flags = flags.subtracting(.unknown4)
                     }
                     // <+1152>
                 }
@@ -2233,13 +2239,13 @@ extension DisplayList.ViewUpdater {
                     
                     if w26 {
                         // <+704>
+                        viewInfo.state.flags = w24.union(.unknown1)
                         if w24.contains(.unknown1) {
                             // <+728>
                             branch = .to728
                         } else {
                             // <+708>
                             // <+724>
-                            viewInfo.state.flags.formUnion(.unknown1)
                             // <+728>
                             branch = .to728
                         }
@@ -2248,7 +2254,7 @@ extension DisplayList.ViewUpdater {
                         if w24.contains(.unknown1) {
                             // <+728>
                             branch = .to728
-                            viewInfo.state.flags.subtract([.unknown1, .unknown2])
+                            viewInfo.state.flags = w24.subtracting([.unknown1, .unknown2])
                         } else {
                             // <+728>
                             branch = .to728
@@ -2702,7 +2708,7 @@ extension DisplayList.ViewUpdater.ViewCache {
                 let description = currentList.minimalDescription
                 
                 // <+4848>
-                let kind = String(describing: viewInfo.state.kind)
+                let kind = viewInfo.state.kind
                 
                 // <+4952>
                 unsafe os_log(
@@ -2713,7 +2719,7 @@ extension DisplayList.ViewUpdater.ViewCache {
                     indexID.serial,
                     indexID.archiveIdentity.value,
                     indexID.archiveSerial,
-                    kind,
+                    String(describing: kind),
                     description
                 )
                 
@@ -2754,12 +2760,10 @@ extension DisplayList.ViewUpdater.ViewCache {
             
             // <+796>
             // map -> sp + 0x3f0
-            var map = self.map
             // self -> x23
             
             // <+836>
-            map[key] = viewInfo_3
-            self.map = map
+            self.map[key] = viewInfo_3
             
             // <+848>
             // version -> x26
@@ -2879,7 +2883,7 @@ extension DisplayList.ViewUpdater.ViewCache {
                         continue
                     }
                     
-                    var viewInfo = map[key]!
+                    var viewInfo = self.map[key]!
                     guard !viewInfo.isRemoved else {
                         continue
                     }
@@ -2887,7 +2891,6 @@ extension DisplayList.ViewUpdater.ViewCache {
                     // <+3512>
                     viewInfo.isRemoved = true
                     self.map[key] = viewInfo
-                    map = self.map
                     
                     // <+4056>
                     self.removed.insert(key)
@@ -2896,7 +2899,7 @@ extension DisplayList.ViewUpdater.ViewCache {
                 // <+4108>
                 unsafe self.reverseMap[unsafeBitCast(viewInfo_2.view, to: OpaquePointer.self)] = key
                 
-                if (self.index.archiveIdentity.value == 0) && (identity_1.value != 0) {
+                if (indexID.archiveIdentity.value == 0) && (identity_1.value != 0) {
                     viewInfo_2.layer.mySwiftUI_displayListID = Int(identity_1.value)
                 }
                 

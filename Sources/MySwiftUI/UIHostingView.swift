@@ -63,14 +63,14 @@ open class _UIHostingView<Content : View>: UIView, XcodeViewDebugDataProvider {
     
     private var _rootView: Content
     private let _base: _UIKitShims::UIHostingViewBase
-    private var isBaseConfigured: Bool = false
+    fileprivate var isBaseConfigured: Bool = false
     package final let eventBindingManager = EventBindingManager()
     private var allowUIKitAnimations: Int32 = 0
     private var disabledBackgroundColor: Bool = false
     private var allowFrameChanges: Bool = true
     final var isInSizeTransition: Bool = false
     
-    private final var transparentBackgroundReasons: HostingViewTransparentBackgroundReason = [] {
+    fileprivate final var transparentBackgroundReasons: HostingViewTransparentBackgroundReason = [] {
         didSet {
             if oldValue.isEmpty != self.transparentBackgroundReasons.isEmpty {
                 self.updateBackgroundColor()
@@ -151,7 +151,7 @@ open class _UIHostingView<Content : View>: UIView, XcodeViewDebugDataProvider {
         assertUnimplemented()
     }
     
-    private var _boundsDepth: CGFloat = 0
+    fileprivate var _boundsDepth: CGFloat = 0
     private var scrollTest: ScrollTest? = nil
     final weak var delegate: UIHostingViewDelegate? = nil
     private var rootViewDelegate: RootViewDelegate? = nil
@@ -166,7 +166,7 @@ open class _UIHostingView<Content : View>: UIView, XcodeViewDebugDataProvider {
         }
     }
     private var disallowAnimations: Bool = false
-    nonisolated(unsafe) private weak var windowGeometryScene: UIWindowScene? = nil
+    nonisolated(unsafe) fileprivate weak var windowGeometryScene: UIWindowScene? = nil
     private var invalidatesIntrinsicContentSizeOnIdealSizeChange: Bool = false {
         didSet {
             assertUnimplemented()
@@ -174,7 +174,7 @@ open class _UIHostingView<Content : View>: UIView, XcodeViewDebugDataProvider {
     }
     private var appliesContainerBackgroundColor: Bool = false
     final var containerBackgroundColor: UIColor? = nil
-    private let surpressGraphUpdateIfNotInHierarchy: Bool = {
+    fileprivate let surpressGraphUpdateIfNotInHierarchy: Bool = {
         if Bundle.main.bundleIdentifier == "com.studiolanes.ticker" {
             return !isLinkedOnOrAfter(.v6)
         } else {
@@ -182,7 +182,7 @@ open class _UIHostingView<Content : View>: UIView, XcodeViewDebugDataProvider {
         }
     }()
     fileprivate final lazy var foreignSubviews = NSHashTable<UIView>.weakObjects()
-    private var insertingManagedSubviews: Int = 0
+    fileprivate var insertingManagedSubviews: Int = 0
     
     final var inheritedEnvironment: EnvironmentValues? {
         get {
@@ -408,8 +408,6 @@ open class _UIHostingView<Content : View>: UIView, XcodeViewDebugDataProvider {
         }
         addGestureRecognizer(eventBridge.hoverGestureRecognizer)
         
-        let notificationCenter = NotificationCenter.default
-        
         if isAppleInternalBuild() && isWindowRoot {
             let pid = getpid()
             let firstToken = unsafe withUnsafeTemporaryAllocation(of: Int32.self, capacity: 1) { outToken in
@@ -437,6 +435,7 @@ open class _UIHostingView<Content : View>: UIView, XcodeViewDebugDataProvider {
             unsafe dumpLayerNotificationTokens = (firstToken, secondToken)
         }
         
+        let notificationCenter = NotificationCenter.default
         unsafe notificationCenter.addObserver(self, selector: #selector(accessibilityFocusedElementDidChange(_:)), name: UIAccessibility.elementFocusedNotification, object: nil)
         addToHostingViewRegistry()
         
@@ -503,8 +502,15 @@ open class _UIHostingView<Content : View>: UIView, XcodeViewDebugDataProvider {
             return super.transform3D
         }
         set {
-            assert(mySwiftUI_disableUnimplementedAssertion)
+            let oldValue = super.transform3D
             super.transform3D = newValue
+            let base = self.base
+            guard let uiView = base.uiView, let updateDelegate = base.viewGraph.updateDelegate else {
+                return
+            }
+            if !CATransform3DEqualToTransform(uiView.transform3D, oldValue) {
+                updateDelegate.invalidateProperties(.transform, mayDeferUpdate: false)
+            }
         }
     }
     
@@ -555,7 +561,6 @@ open class _UIHostingView<Content : View>: UIView, XcodeViewDebugDataProvider {
     
     private var _preferredFocusEnvironments: [any UIFocusEnvironment] {
         // self = x21
-        let focusBridge = focusBridge
         // x19 / sp + 0x8
         var requestedFocusEnvironments = focusBridge.requestedFocusEnvironments
         // x19
@@ -729,8 +734,6 @@ open class _UIHostingView<Content : View>: UIView, XcodeViewDebugDataProvider {
             return super.automationElements
         }
         set {
-            assert(mySwiftUI_disableUnimplementedAssertion)
-            super.automationElements = newValue
         }
     }
     
@@ -740,8 +743,6 @@ open class _UIHostingView<Content : View>: UIView, XcodeViewDebugDataProvider {
             return super.automationElements
         }
         set {
-            assert(mySwiftUI_disableUnimplementedAssertion)
-            super.automationElements = newValue
         }
     }
     
@@ -1023,11 +1024,11 @@ open class _UIHostingView<Content : View>: UIView, XcodeViewDebugDataProvider {
         return viewController.navigationBridge
     }
     
-    private func setLayerDebugName() {
+    fileprivate func setLayerDebugName() {
         assertUnimplemented()
     }
     
-    @objc private func accessibilityFocusedElementDidChange(_ notification: Notification) {
+    @objc fileprivate func accessibilityFocusedElementDidChange(_ notification: Notification) {
         assertUnimplemented()
     }
     
@@ -1051,7 +1052,7 @@ open class _UIHostingView<Content : View>: UIView, XcodeViewDebugDataProvider {
         focusBridge.hostingControllerDidAppear()
     }
     
-    private func updateWindowGeometryScene() {
+    fileprivate func updateWindowGeometryScene() {
         let windowScene = window?.windowScene
         
         guard unsafe windowScene !== windowGeometryScene else {

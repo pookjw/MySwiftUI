@@ -564,8 +564,9 @@ open class UIHostingController<Content : View>: UIViewController {
             return nil
         }
         
-        if let index = self.children.lastIndex(where: { $0.childForHomeIndicatorAutoHidden != nil }) {
-            return self.children[index]
+        let children = self.children
+        if let index = children.lastIndex(where: { $0.childForHomeIndicatorAutoHidden != nil }) {
+            return children[index]
         }
 
         return self.children.last
@@ -819,8 +820,9 @@ open class UIHostingController<Content : View>: UIViewController {
             return nil
         }
         
-        if let index = self.children.lastIndex(where: { $0.childForScreenEdgesDeferringSystemGestures != nil }) {
-            return self.children[index]
+        let children = self.children
+        if let index = children.lastIndex(where: { $0.childForScreenEdgesDeferringSystemGestures != nil }) {
+            return children[index]
         }
 
         return self.children.last
@@ -1177,7 +1179,7 @@ open class UIHostingController<Content : View>: UIViewController {
         }
         
         // <+320>
-        if testBridge != nil {
+        if let testBridge, testBridge.shouldUpdateEnvironment {
             // <+332>
             assertUnimplemented()
         }
@@ -1336,7 +1338,7 @@ open class UIHostingController<Content : View>: UIViewController {
             
             if let navigationController {
                 // <+612>
-                if !resolved.suppliedBridges.contains(.unknown2) {
+                if !resolved.managedBridges.contains(.unknown2) {
                     // <+620>
                     if navigationController._supportsDataDrivenNavigation() {
                         // <+832>
@@ -1409,14 +1411,14 @@ open class UIHostingController<Content : View>: UIViewController {
                 // <+868>
                 if host.isRootHost {
                     // <+948>
-                    flag_5 = resolved.suppliedBridges.contains(.unknown0)
+                    flag_5 = resolved.managedBridges.contains(.unknown0)
                 } else {
                     // <+968>
                     flag_5 = true
                 }
             } else {
                 // <+948>
-                flag_5 = resolved.suppliedBridges.contains(.unknown0)
+                flag_5 = resolved.managedBridges.contains(.unknown0)
             }
             
             var x19: Int
@@ -1433,7 +1435,7 @@ open class UIHostingController<Content : View>: UIViewController {
             // <+984>
             let v3 = isLinkedOnOrAfter(.v3)
             // <+992>
-            let w8 = resolved.suppliedBridges.contains(.unknown4)
+            let w8 = resolved.managedBridges.contains(.unknown4)
             let x9 = x19 | (x290xa8.rawValue << 4)
             let x10 = !allowedActions.contains(.unknown1) ? x19 : (x19 & ~0x10)
             
@@ -1459,7 +1461,7 @@ open class UIHostingController<Content : View>: UIViewController {
             }
             
             let flag_6: Bool // true -> <+1212> / false -> <+1228>
-            if !resolved.suppliedBridges.contains(.unknown7) {
+            if !resolved.managedBridges.contains(.unknown7) {
                 // <+1184>
                 if type(of: host).ignoresPresentations {
                     // <+1212>
@@ -1580,7 +1582,7 @@ open class UIHostingController<Content : View>: UIViewController {
             // <+440>
             self.navigationBridge = NavigationBridge_PhoneTV()
             self.navigationBridge!.host = host
-            assert(self.navigationBridge != nil)
+            _ = self.navigationBridge!
             self.host.viewGraph.addPreference(NavigationDestinationsKey.self)
             // <+612>
         } else {
@@ -1614,11 +1616,12 @@ open class UIHostingController<Content : View>: UIViewController {
             
             // <+2012>
             self.toolbarBridge = ToolbarBridge<UIKitToolbarStrategy>()
-            assert(self.toolbarBridge != nil)
-            host.viewGraph.addPreference(ToolbarKey.self)
-            host.viewGraph.addPreference(SearchKey.self)
-            host.viewGraph.addPreference(NavigationPropertiesKey.self)
-            host.viewGraph.addPreference(UINavigationItemAdaptorKey.self)
+            _ = self.toolbarBridge!
+            let viewGraph = host.viewGraph
+            viewGraph.addPreference(ToolbarKey.self)
+            viewGraph.addPreference(SearchKey.self)
+            viewGraph.addPreference(NavigationPropertiesKey.self)
+            viewGraph.addPreference(UINavigationItemAdaptorKey.self)
             // <+2100>
         } else {
             // <+1492>
@@ -1637,7 +1640,7 @@ open class UIHostingController<Content : View>: UIViewController {
             // <+1500>
             self.contentScrollViewBridge = UIKitContentScrollViewBridge()
             self.contentScrollViewBridge!.viewController = self
-            assert(self.contentScrollViewBridge != nil)
+            _ = self.contentScrollViewBridge!
             host.viewGraph.addPreference(ContentScrollViewPreferenceKey.self)
             // <+1700>
         } else {

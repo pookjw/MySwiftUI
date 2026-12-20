@@ -61,7 +61,8 @@ private import Foundation
         
         guard result else {
             if let error {
-                throw error
+                let cfError = unsafe Unmanaged.passUnretained(error).takeRetainedValue() as CFError
+                throw cfError
             } else {
                 throw REError
                     .internalError(
@@ -85,7 +86,8 @@ private import Foundation
         
         guard result else {
             if let error {
-                throw error
+                let cfError = unsafe Unmanaged.passUnretained(error).takeRetainedValue() as CFError
+                throw cfError
             } else {
                 throw REError
                     .internalError(

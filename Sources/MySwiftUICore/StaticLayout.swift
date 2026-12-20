@@ -86,7 +86,7 @@ extension Layout {
             // sp + 0x78
             var index = 0
             // sp + 0x110
-            var copy_2 = copy_1
+            let copy_2 = copy_1
             var outputs: _ViewOutputs = list.makeAllElements(inputs: copy_2, indirectMap: nil) { inputs, transform in
                 // $s7SwiftUI6LayoutPAAE14makeStaticView4root6inputs10properties4listAA01_F7OutputsVAA11_GraphValueVyxG_AA01_F6InputsVAA0C10PropertiesVAA01_F13List_Elements_ptFZAJSgAO_AjOctXEfU0_TA를
                 /*
@@ -98,7 +98,7 @@ extension Layout {
                 // w22
                 let _ = copy_1.base.changedDebugProperties
                 // sp + 0x120
-                let _: _ViewInputs
+                let copy_2: _ViewInputs
                 // copy_1.options -> sp + 0x24
                 // w19
                 var originAttribute = copy_1.position
@@ -132,9 +132,11 @@ extension Layout {
                 // sp + 0xc0
                 let _ = inputs
                 // sp + 0x60
-                var copy_5 = inputs
-                copy_5.position = originAttribute
-                copy_5.size = sizeAttribute
+                var copy_5 = copy_2
+                if copy_1.base.options.contains(.viewNeedsGeometry) {
+                    copy_5.position = originAttribute
+                    copy_5.size = sizeAttribute
+                }
                 
                 // sp + 0x120
                 let _ = copy_5

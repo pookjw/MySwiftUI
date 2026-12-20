@@ -1098,10 +1098,12 @@ extension ZStackLayout3D {
             d0 = d8 + d0
             d0 = d9 - d0
             
-            var x21: Int!
+            var x21 = 0
+            var index = 0
             
-            for (index, item) in items.enumerated() {
-                if x21 == nil {
+            while index < items.count {
+                let item = items[index]
+                if x21 == 0 {
                     let d1 = item.priority
                     
                     var x22 = index
@@ -1137,9 +1139,7 @@ extension ZStackLayout3D {
                 d0 = d12 - d9
                 
                 x21 &-= 1
-                if x21 == 0 {
-                    x21 = nil
-                }
+                index &+= 1
             }
             
             // <+2636>

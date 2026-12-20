@@ -297,7 +297,7 @@ extension ViewModifierContentProvider {
         // x29 - 0x100
         var copy_1 = inputs
         // x29 - 0xa0
-        let copy_2 = inputs.base
+        let copy_2 = inputs
         // sp + 0x80
         let _ = copy_2
         
@@ -321,7 +321,7 @@ extension ViewModifierContentProvider {
                     let listInputs = _ViewListInputs(
                         inputs.base,
                         implicitID: 0,
-                        options: copy_2[ViewListOptionsInput.self]
+                        options: copy_2.base[ViewListOptionsInput.self]
                     )
                     
                     return transform(_Graph(), listInputs)

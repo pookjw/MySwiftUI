@@ -114,7 +114,7 @@ extension _Proto_MeshDeformation_v1 {
     
     @safe final class Resource {
         let coreAsset: OpaquePointer?
-        private lazy var _definition: [_Proto_MeshDeformation_v1.Stack] = []
+        fileprivate lazy var _definition: [_Proto_MeshDeformation_v1.Stack] = []
         
         var definition: [_Proto_MeshDeformation_v1.Stack] {
             guard self._definition.isEmpty, unsafe self.coreAsset != nil else {
@@ -225,7 +225,7 @@ extension _Proto_MeshDeformation_v1.ResourceError {
 }
 
 enum _Proto_MeshScope_v1 : Hashable {
+    case all
     case model(name: String, parts: Set<String>)
     case instance(name: String, parts: Set<String>)
-    case all
 }

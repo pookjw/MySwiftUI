@@ -14,7 +14,7 @@ class UIKitFeedbackGeneratorBridge<Content : View> {
              self -> x20
              oldValue -> x0 -> x19
              */
-            guard self.host != oldValue else {
+            guard self.host !== oldValue else {
                 return
             }
             
@@ -44,10 +44,10 @@ class UIKitFeedbackGeneratorBridge<Content : View> {
         }
     }
     
-    private var hostingEntity: RealityKit::Entity? = nil
-    private var activeEntities: [ViewIdentity: AudioFeedbackEntity] = [:]
-    private var processedFeedbackSeeds: Set<FeedbackRequest.Seed> = []
-    private var feedbackSeed = VersionSeed.empty
+    fileprivate var hostingEntity: RealityKit::Entity? = nil
+    fileprivate var activeEntities: [ViewIdentity: AudioFeedbackEntity] = [:]
+    fileprivate var processedFeedbackSeeds: Set<FeedbackRequest.Seed> = []
+    fileprivate var feedbackSeed = VersionSeed.empty
     
     func addPreferences(to viewGraph: ViewGraph) {
         viewGraph.addPreference(FeedbackRequest.PreferenceKey.self)
@@ -106,18 +106,18 @@ class UIKitFeedbackGeneratorBridge<Content : View> {
                         continue
                     }
 
-                    guard let feedback = _UIFeedback(dictionaryRepresentation: ["name": name, "type": "custom"]) else {
-                        continue
+                    let feedback = _UIFeedback(dictionaryRepresentation: ["name": name, "type": "custom"])
+                    let entityRef = entity.__coreEntity.__as(CoreRE::Entity.self)
+                    if let feedback {
+                        feedback.entityRef = entityRef
+                        feedback.play()
                     }
-
-                    feedback.entityRef = entity.__coreEntity.__as(CoreRE::Entity.self)
-                    feedback.play()
                 }
             }
         }
     }
     
-    private func entity(for: ViewIdentity, logPrefix: String) -> AudioFeedbackEntity {
+    fileprivate func entity(for: ViewIdentity, logPrefix: String) -> AudioFeedbackEntity {
         assertUnimplemented()
     }
 }

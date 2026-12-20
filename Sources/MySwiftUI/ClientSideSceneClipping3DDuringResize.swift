@@ -28,13 +28,8 @@ struct ClientSideSceneClipping3DDuringResize : Feature {
 
 extension ClientSideSceneClipping3DDuringResize {
     fileprivate struct Key : FeatureFlagsKey {
-        var domain: StaticString {
-            return "SwiftUI"
-        }
-        
-        var feature: StaticString {
-            return "clientSideSceneClipping3DDuringResize"
-        }
+        let domain: StaticString = "SwiftUI"
+        let feature: StaticString = "clientSideSceneClipping3DDuringResize"
     }
 }
 
