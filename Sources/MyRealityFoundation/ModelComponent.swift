@@ -17,9 +17,6 @@ public struct ModelComponent : Component {
         set {
             self._boundsMargin = newValue
         }
-        _modify {
-            yield &self._boundsMargin
-        }
     }
     
     public init(mesh: MeshResource, materials: [any Material]) {

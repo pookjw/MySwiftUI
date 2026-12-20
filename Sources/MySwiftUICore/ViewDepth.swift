@@ -52,22 +52,6 @@ package struct ViewDepth : Equatable, Animatable {
                 _proposal = .nan
             }
         }
-        _modify {
-            var proposal: CGFloat?
-            if _proposal.isNaN {
-                proposal = nil
-            } else {
-                proposal = _proposal
-            }
-            
-            yield &proposal
-            
-            if let proposal {
-                _proposal = proposal
-            } else {
-                _proposal = .nan
-            }
-        }
     }
     
     package var animatableData: CGFloat {
@@ -75,12 +59,6 @@ package struct ViewDepth : Equatable, Animatable {
             return value
         }
         set {
-            value = newValue
-            didSetAnimatableData(newValue)
-        }
-        _modify {
-            var newValue = value
-            yield &newValue
             value = newValue
             didSetAnimatableData(newValue)
         }

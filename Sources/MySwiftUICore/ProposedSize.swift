@@ -64,14 +64,6 @@ extension _ProposedSize {
                 height = newValue
             }
         }
-        _modify {
-            switch axis {
-            case .horizontal:
-                yield &width
-            case .vertical:
-                yield &height
-            }
-        }
     }
     
     init(_ value: CGFloat?, in axis: Axis, by other: CGFloat?) {

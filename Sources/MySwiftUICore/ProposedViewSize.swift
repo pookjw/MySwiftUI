@@ -56,14 +56,6 @@ public import CoreGraphics
                 height = newValue
             }
         }
-        _modify {
-            switch axis {
-            case .horizontal:
-                yield &width
-            case .vertical:
-                yield &height
-            }
-        }
     }
 }
 

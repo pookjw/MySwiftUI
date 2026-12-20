@@ -739,11 +739,6 @@ extension StatefulRule where Value == LayoutComputer {
         set {
             unsafe _setThreadLayoutDepthData(newValue)
         }
-        _modify {
-            var value = unsafe current
-            yield unsafe &value
-            unsafe current = unsafe value
-        }
     }
     
     @inline(always) // 원래 없음

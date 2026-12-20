@@ -80,8 +80,5 @@ struct ViewDepthOrigin : Equatable, Animatable {
         set {
             value = newValue
         }
-        _modify {
-            yield &value
-        }
     }
 }

@@ -49,11 +49,6 @@ extension EnvironmentValues {
             }
             self[EnvironmentValues.HoverEffectStateKey.self] = value
         }
-        _modify {
-            var value = self.isHoverEffectEnabled
-            yield &value
-            self.isHoverEffectEnabled = value
-        } 
     }
     
     fileprivate struct HoverEffectStateKey : EnvironmentKey {

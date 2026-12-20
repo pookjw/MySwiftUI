@@ -40,11 +40,6 @@ public struct _ViewOutputs {
         set {
             preferences[anyKey: key] = newValue
         }
-        _modify {
-            var attribute = preferences[anyKey: key]
-            yield &attribute
-            preferences[anyKey: key] = attribute
-        }
     }
     
     @inline(always)

@@ -164,18 +164,6 @@ extension EdgeInsets {
                 trailing = newValue
             }
         }
-        _modify {
-            switch edge {
-            case .top:
-                yield &top
-            case .leading:
-                yield &leading
-            case .bottom:
-                yield &bottom
-            case .trailing:
-                yield &trailing
-            }
-        }
     }
     
     var horizontal: CGFloat {

@@ -22,11 +22,6 @@ package struct ViewSize3D {
         set {
             value.width = newValue
         }
-        _modify {
-            var width = CGFloat(value.width)
-            yield &width
-            value.width = width
-        }
     }
     
     var height: CGFloat {
@@ -36,11 +31,6 @@ package struct ViewSize3D {
         set {
             value.height = newValue
         }
-        _modify {
-            var height = CGFloat(value.height)
-            yield &height
-            value.height = height
-        }
     }
     
     var depth: CGFloat {
@@ -49,11 +39,6 @@ package struct ViewSize3D {
         }
         set {
             value.depth = newValue
-        }
-        _modify {
-            var depth = CGFloat(value.depth)
-            yield &depth
-            value.depth = depth
         }
     }
     
@@ -102,18 +87,6 @@ package struct ViewSize3D {
                 value.depth = newValue
             }
         }
-        _modify {
-            switch axis {
-            case .horizontal:
-                var value = CGFloat(value.width)
-                yield &value
-                self.value.width = value
-            case .vertical:
-                var value = CGFloat(value.height)
-                yield &value
-                self.value.depth = value
-            }
-        }
     }
     
     subscript(_ axis: _Axis3D) -> CGFloat {
@@ -135,22 +108,6 @@ package struct ViewSize3D {
                 value.height = newValue
             case .depth:
                 value.depth = newValue
-            }
-        }
-        _modify {
-            switch axis {
-            case .horizontal:
-                var width = CGFloat(value.width)
-                yield &width
-                value.width = width
-            case .vertical:
-                var height = CGFloat(value.height)
-                yield &height
-                value.height = height
-            case .depth:
-                var depth = CGFloat(value.depth)
-                yield &depth
-                value.depth = depth
             }
         }
     }

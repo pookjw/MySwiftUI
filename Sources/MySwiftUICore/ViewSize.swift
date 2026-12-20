@@ -38,9 +38,6 @@ package struct ViewSize : Equatable, Animatable {
         set {
             value.width = newValue
         }
-        _modify {
-            yield &value.width
-        }
     }
     
     var height: CGFloat {
@@ -49,9 +46,6 @@ package struct ViewSize : Equatable, Animatable {
         }
         set {
             value.height = newValue
-        }
-        _modify {
-            yield &value.height
         }
     }
     
@@ -112,13 +106,6 @@ package struct ViewSize : Equatable, Animatable {
             let size = CGSize(width: newValue.first, height: newValue.second)
             value = size
             didSetAnimatableData(size)
-        }
-        _modify {
-            var value = AnimatableData(value.width, value.height)
-            yield &value
-            let newValue = CGSize(width: value.first, height: value.second)
-            self.value = newValue
-            didSetAnimatableData(newValue)
         }
     }
     

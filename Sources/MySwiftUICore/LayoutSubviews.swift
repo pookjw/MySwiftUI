@@ -560,6 +560,15 @@ struct ViewLayoutEngine<L : Layout>: LayoutEngine {
                 _cache = newValue
             }
         }
+        _modify {
+            if shouldUseCacheOfCache {
+                var value = cache
+                yield &value
+                cache = value
+            } else {
+                yield &_cache!
+            }
+        }
     }
     
     mutating func depthThatFits(_ size: _ProposedSize3D) -> CGFloat {

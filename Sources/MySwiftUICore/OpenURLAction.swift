@@ -201,14 +201,6 @@ extension EnvironmentValues {
                 self.hasSystemOpenURLAction = true
             }
         }
-        _modify {
-            var value = self[EnvironmentValues.DefaultOpenURLActionKey.self]
-            yield &value
-            self[EnvironmentValues.DefaultOpenURLActionKey.self] = value
-            if value != nil {
-                self.hasSystemOpenURLAction = true
-            }
-        }
     }
     
     fileprivate struct DefaultOpenURLActionKey : EnvironmentKey {

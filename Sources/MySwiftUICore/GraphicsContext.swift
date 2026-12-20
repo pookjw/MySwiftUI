@@ -1973,12 +1973,6 @@ extension GraphicsContext {
             self.copyOnWrite()
             self.storage.state.setIdentifier(newValue, uuid: nil)
         }
-        _modify {
-            var identifier = self.storage.state.identifier
-            yield &identifier
-            self.copyOnWrite()
-            self.storage.state.setIdentifier(identifier, uuid: nil)
-        }
     }
     
     mutating func addFilter(_ filter: GraphicsFilter, in rect: CGRect) {

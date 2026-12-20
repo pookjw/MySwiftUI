@@ -14,11 +14,6 @@ public struct WindowResizability : Sendable {
         set {
             unsafe os_log(.fault, log: OSLog.runtimeIssuesLog, "Mutation of WindowResizability is unsupported.\nThis will become an error in the future.")
         }
-        _modify {
-            var value = WindowResizability(role: .automatic)
-            yield &value
-            unsafe os_log(.fault, log: OSLog.runtimeIssuesLog, "Mutation of WindowResizability is unsupported.\nThis will become an error in the future.")
-        }
     }
     
     public static var contentSize: WindowResizability {
@@ -28,11 +23,6 @@ public struct WindowResizability : Sendable {
         set {
             unsafe os_log(.fault, log: OSLog.runtimeIssuesLog, "Mutation of WindowResizability is unsupported.\nThis will become an error in the future.")
         }
-        _modify {
-            var value = WindowResizability(role: .contentSize)
-            yield &value
-            unsafe os_log(.fault, log: OSLog.runtimeIssuesLog, "Mutation of WindowResizability is unsupported.\nThis will become an error in the future.")
-        }
     }
     
     public static var contentMinSize: WindowResizability {
@@ -40,11 +30,6 @@ public struct WindowResizability : Sendable {
             return WindowResizability(role: .contentMinSize)
         }
         set {
-            unsafe os_log(.fault, log: OSLog.runtimeIssuesLog, "Mutation of WindowResizability is unsupported.\nThis will become an error in the future.")
-        }
-        _modify {
-            var value = WindowResizability(role: .contentMinSize)
-            yield &value
             unsafe os_log(.fault, log: OSLog.runtimeIssuesLog, "Mutation of WindowResizability is unsupported.\nThis will become an error in the future.")
         }
     }

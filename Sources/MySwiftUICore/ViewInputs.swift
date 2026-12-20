@@ -174,11 +174,6 @@ public struct _ViewInputs {
             
             self.base.options.subtract(.viewStackOrientationIsDepth)
         }
-        _modify {
-            var value = self.stackOrientation
-            yield &value
-            self.stackOrientation = value
-        }
     }
 }
 

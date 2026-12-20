@@ -56,11 +56,6 @@ private import Spatial
                 storage = storage.withAnimatableData(newValue)
             }
         }
-        _modify {
-            var value = self.animatableData
-            yield &value
-            self.animatableData = value
-        }
     }
 }
 

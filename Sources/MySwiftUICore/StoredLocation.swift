@@ -38,9 +38,6 @@ package class StoredLocationBase<Value> : AnyLocation<Value> {
         set {
             _wasRead = newValue
         }
-        _modify {
-            yield &_wasRead
-        }
     }
     
     init(initialValue: Value) {

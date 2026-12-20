@@ -242,14 +242,6 @@ extension _ProposedSize3D {
                 height = newValue
             }
         }
-        _modify {
-            switch axis {
-            case .horizontal:
-                yield &width
-            case .vertical:
-                yield &height
-            }
-        }
     }
     
     subscript(_ axis: _Axis3D) -> CGFloat? {
@@ -271,16 +263,6 @@ extension _ProposedSize3D {
                 height = newValue
             case .depth:
                 depth = newValue
-            }
-        }
-        _modify {
-            switch axis {
-            case .horizontal:
-                yield &width
-            case .vertical:
-                yield &height
-            case .depth:
-                yield &depth
             }
         }
     }
