@@ -2,7 +2,7 @@
 #include <os/lock.h>
 @import _FoundationPrivate;
 
-NSString * _Nullable _getBestLocalization(NSBundle *bundle, NSLocale * _Nullable locale) {
+static NSString * _Nullable _getBestLocalization(NSBundle *bundle, NSLocale * _Nullable locale) {
     /*
      bundle -> x0 -> x19
      locale -> x1 -> x20
@@ -30,19 +30,19 @@ NSString * _Nullable _getBestLocalization(NSBundle *bundle, NSLocale * _Nullable
     
     // <+208>
     NSMutableDictionary<NSString *, NSString *> * _Nullable dictionary = [[cache objectForKey:bundle] retain];
-    NSString * _Nullable cached = [[[dictionary objectForKey:locale.localeIdentifier] retain] autorelease];
+    NSString * _Nullable cached = [[dictionary objectForKey:locale.localeIdentifier] retain];
     
     os_unfair_lock_unlock(&lock);
     
     if (cached != nil) {
         [dictionary release];
-        return cached;
+        return [cached autorelease];
     }
     
     // <+376>
     NSArray<NSString *> *preferredLocalizations = [NSBundle preferredLocalizationsFromArray:bundle.localizations forPreferences:@[locale.languageIdentifier]];
     // x24
-    NSString * _Nullable preferredLocalization = preferredLocalizations.firstObject;
+    NSString * _Nullable preferredLocalization = [preferredLocalizations.firstObject retain];
     
     os_unfair_lock_lock(&lock);
     
@@ -56,7 +56,7 @@ NSString * _Nullable _getBestLocalization(NSBundle *bundle, NSLocale * _Nullable
     os_unfair_lock_unlock(&lock);
     [dictionary release];
     
-    return [[preferredLocalization retain] autorelease];
+    return [preferredLocalization autorelease];
 }
 
 NSString * _LocalizeString(NSBundle *bundle, NSString *key, NSString * _Nullable table, NSLocale * _Nullable locale) {
