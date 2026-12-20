@@ -300,38 +300,7 @@ extension UIMutableTraitsInternal {
             let token = ResolvedProviderTraitToken()!
             
             if let newValue {
-                guard let object = self._object(forTraitToken: token) else {
-                    fatalError()
-                }
-                
-                let boxClass: AnyClass = type(of: object as AnyObject)
-                var valueOffset: Int?
-                
-                unsafe _forEachField(of: boxClass, options: [.classType]) { name, offset, type, _ in
-                    if unsafe String(cString: name) == "value", type == GlassMaterialProvider.ResolvedStyleProvider.self {
-                        valueOffset = offset
-                        return false
-                    }
-                    
-                    return true
-                }
-                
-                guard let valueOffset else {
-                    fatalError()
-                }
-                
-                let box = (boxClass as AnyObject).alloc()
-                
-                unsafe Unmanaged.passUnretained(box).toOpaque()
-                    .advanced(by: valueOffset)
-                    .assumingMemoryBound(to: GlassMaterialProvider.ResolvedStyleProvider.self)
-                    .initialize(to: newValue)
-                
-                var superInfo = unsafe objc_super(receiver: Unmanaged.passRetained(box), super_class: boxClass)
-                let sendSuper = unsafe unsafeBitCast(msui_objc_msgSendSuper2(), to: (@convention(c) (UnsafePointer<objc_super>, Selector) -> Unmanaged<AnyObject>).self)
-                let initializedBox = unsafe sendSuper(&superInfo, #selector(NSObject.init)).takeRetainedValue()
-                
-                self._setObject(initializedBox, forTraitToken: token)
+                self._setObject(makeUIObjCEquatableBox(newValue), forTraitToken: token)
             } else {
                 self._setObject(nil, forTraitToken: token)
             }
@@ -358,38 +327,7 @@ extension UIMutableTraitsInternal {
             let token = GlassPocketContainerToken()!
             
             if let newValue {
-                guard let object = self._object(forTraitToken: token) else {
-                    fatalError()
-                }
-                
-                let boxClass: AnyClass = type(of: object as AnyObject)
-                var valueOffset: Int?
-                
-                unsafe _forEachField(of: boxClass, options: [.classType]) { name, offset, type, _ in
-                    if unsafe String(cString: name) == "value", type == GlassMaterialProvider.Pocket.self {
-                        valueOffset = offset
-                        return false
-                    }
-                    
-                    return true
-                }
-                
-                guard let valueOffset else {
-                    fatalError()
-                }
-                
-                let box = (boxClass as AnyObject).alloc()
-                
-                unsafe Unmanaged.passUnretained(box).toOpaque()
-                    .advanced(by: valueOffset)
-                    .assumingMemoryBound(to: GlassMaterialProvider.Pocket.self)
-                    .initialize(to: newValue)
-                
-                var superInfo = unsafe objc_super(receiver: Unmanaged.passRetained(box), super_class: boxClass)
-                let sendSuper = unsafe unsafeBitCast(msui_objc_msgSendSuper2(), to: (@convention(c) (UnsafePointer<objc_super>, Selector) -> Unmanaged<AnyObject>).self)
-                let initializedBox = unsafe sendSuper(&superInfo, #selector(NSObject.init)).takeRetainedValue()
-                
-                self._setObject(initializedBox, forTraitToken: token)
+                self._setObject(makeUIObjCEquatableBox(newValue), forTraitToken: token)
             } else {
                 self._setObject(nil, forTraitToken: token)
             }
@@ -621,6 +559,44 @@ func modifyMaterialBackdropContext<T>(_ context: AnyObject, mutation: (_ flags: 
     return unsafe mutation(&flags.pointee, &proxy.pointee)
 }
 
+fileprivate func makeUIObjCEquatableBox<Value : Equatable>(_ value: Value) -> AnyObject {
+    let boxClass: AnyClass
+    if Value.self == GlassMaterialProvider.ResolvedStyleProvider.self {
+        boxClass = _typeByName("5UIKit19_UIObjCEquatableBoxCy13DesignLibrary21GlassMaterialProviderV21ResolvedStyleProviderVG") as! AnyClass
+    } else if Value.self == GlassMaterialProvider.Pocket.self {
+        boxClass = _typeByName("5UIKit19_UIObjCEquatableBoxCy13DesignLibrary21GlassMaterialProviderV6PocketVG") as! AnyClass
+    } else {
+        fatalError()
+    }
+    
+    var valueOffset: Int?
+    
+    unsafe _forEachField(of: boxClass, options: [.classType]) { name, offset, type, _ in
+        if unsafe String(cString: name) == "value", type == Value.self {
+            valueOffset = offset
+            return false
+        }
+        
+        return true
+    }
+    
+    guard let valueOffset else {
+        fatalError()
+    }
+    
+    let box = (boxClass as AnyObject).alloc()
+    
+    unsafe Unmanaged.passUnretained(box).toOpaque()
+        .advanced(by: valueOffset)
+        .assumingMemoryBound(to: Value.self)
+        .initialize(to: value)
+    
+    var superInfo = unsafe objc_super(receiver: Unmanaged.passRetained(box), super_class: boxClass)
+    let casted = unsafe unsafeBitCast(msui_objc_msgSendSuper2(), to: (@convention(c) (UnsafePointer<objc_super>, Selector) -> Unmanaged<AnyObject>).self)
+    
+    return unsafe casted(&superInfo, #selector(NSObject.init)).takeRetainedValue()
+}
+
 func makeMaterialBackdropContext(flags: UInt8, proxy: _SwiftUICorePrivate::MaterialBackdropProxy?) -> AnyObject {
     let contextClass: AnyClass = unsafe objc_lookUpClass("_TtC5UIKit23MaterialBackdropContext")!
     let object = (contextClass as AnyObject).alloc()
@@ -651,9 +627,9 @@ func makeMaterialBackdropContext(flags: UInt8, proxy: _SwiftUICorePrivate::Mater
         .initialize(to: proxy)
     
     var superInfo = unsafe objc_super(receiver: Unmanaged.passRetained(object), super_class: contextClass)
-    let sendSuper = unsafe unsafeBitCast(msui_objc_msgSendSuper2(), to: (@convention(c) (UnsafePointer<objc_super>, Selector) -> Unmanaged<AnyObject>).self)
+    let casted = unsafe unsafeBitCast(msui_objc_msgSendSuper2(), to: (@convention(c) (UnsafePointer<objc_super>, Selector) -> Unmanaged<AnyObject>).self)
     
-    return unsafe sendSuper(&superInfo, #selector(NSObject.init)).takeRetainedValue()
+    return unsafe casted(&superInfo, #selector(NSObject.init)).takeRetainedValue()
 }
 
 #endif
