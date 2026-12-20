@@ -313,10 +313,13 @@ extension ModelComponent {
                     )
                 } else {
                     // <+2732>
-                    materialParameterBlockArrayComponent.materialParameterBlockArray_setBlockValueAtIndex(
-                        x22,
-                        material.__parameterBlock.coreParameterBlockValue
-                    )
+                    var material = material
+                    unsafe withUnsafeMutablePointer(to: &material.__parameterBlock) { block in
+                        unsafe materialParameterBlockArrayComponent.materialParameterBlockArray_setBlockValueAtIndex(
+                            x22,
+                            block.pointee.coreParameterBlockValue
+                        )
+                    }
                 }
             }
             
