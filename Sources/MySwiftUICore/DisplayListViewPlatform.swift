@@ -426,6 +426,7 @@ extension DisplayList.ViewUpdater {
                         state: viewState,
                         seeds: seeds
                     )
+                    
                     unsafe self.updatePlatformState(&platformViewInfo, item: item_2, size: size, state: platformState)
                 }
             }
@@ -2884,6 +2885,7 @@ extension DisplayList.ViewUpdater.ViewCache {
                     }
                     
                     var viewInfo = self.map[key]!
+                    
                     guard !viewInfo.isRemoved else {
                         continue
                     }

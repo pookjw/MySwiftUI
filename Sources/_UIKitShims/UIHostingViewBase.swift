@@ -589,6 +589,7 @@ package final class UIHostingViewBase : NSObject {
         }
         
         let newScene = uiView.window?.windowScene // x22
+        
         guard newScene !== observedScene else { return }
         
         let notificationCenter = NotificationCenter.default
@@ -660,6 +661,7 @@ package final class UIHostingViewBase : NSObject {
         }
         
         let newWindow = uiView.window // x19
+        
         guard newWindow !== observedWindow else {
             return
         }

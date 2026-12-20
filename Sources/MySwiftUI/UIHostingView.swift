@@ -436,6 +436,7 @@ open class _UIHostingView<Content : View>: UIView, XcodeViewDebugDataProvider {
         }
         
         let notificationCenter = NotificationCenter.default
+        
         unsafe notificationCenter.addObserver(self, selector: #selector(accessibilityFocusedElementDidChange(_:)), name: UIAccessibility.elementFocusedNotification, object: nil)
         addToHostingViewRegistry()
         
@@ -505,9 +506,11 @@ open class _UIHostingView<Content : View>: UIView, XcodeViewDebugDataProvider {
             let oldValue = super.transform3D
             super.transform3D = newValue
             let base = self.base
+            
             guard let uiView = base.uiView, let updateDelegate = base.viewGraph.updateDelegate else {
                 return
             }
+            
             if !CATransform3DEqualToTransform(uiView.transform3D, oldValue) {
                 updateDelegate.invalidateProperties(.transform, mayDeferUpdate: false)
             }

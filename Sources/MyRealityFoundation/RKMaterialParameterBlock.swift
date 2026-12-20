@@ -202,6 +202,7 @@ public struct __RKMaterialParameterBlock : Sendable {
                 
                 withUnsafeTemporaryAllocation(of: Float.self, capacity: 4) { values in
                     unsafe values.initialize(repeating: 0)
+                    
                     unsafe RECGColorToColorGamut(color, values.baseAddress.unsafelyUnwrapped, &gamut)
                     
                     unsafe coreParameterBlockValue.setColor3(
@@ -216,6 +217,7 @@ public struct __RKMaterialParameterBlock : Sendable {
                 
                 withUnsafeTemporaryAllocation(of: Float.self, capacity: 4) { values in
                     unsafe values.initialize(repeating: 0)
+                    
                     unsafe RECGColorToColorGamut(color, values.baseAddress.unsafelyUnwrapped, &gamut)
                     
                     unsafe coreParameterBlockValue.setColor4(

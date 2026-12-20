@@ -104,6 +104,7 @@ final class AppSceneDelegate : UIResponder, UIWindowSceneDelegate {
             }
             appGraph = AppGraph.shared
         }
+        
         guard let graph = appGraph else {
             
             Update.end()
@@ -177,6 +178,7 @@ final class AppSceneDelegate : UIResponder, UIWindowSceneDelegate {
         if flag_1 {
             // <+3604>
             let configuration = session.configuration
+            
             if let scenes = Log.scenes {
                 scenes.log(level: .info, "Scene session \(session.persistentIdentifier) is using scene bridging with configuration: \(configuration, privacy: .public) with delegateClass: \(String(describing: session.configuration.delegateClass), privacy: .public)")
             }
@@ -223,6 +225,7 @@ final class AppSceneDelegate : UIResponder, UIWindowSceneDelegate {
             if let delegateClass = incomingConfiguration.delegateClass {
                 // <+5524>
                 let sceneDelegate = incomingConfiguration.sceneDelegate()
+                
                 if let casted = delegateClass as? any UIHostingSceneDelegate.Type {
                     // <+5584>
                     BridgedSceneCoordinator.shared.register(casted)

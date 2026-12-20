@@ -408,6 +408,7 @@ final class ForEachState<Data : RandomAccessCollection, ID : Hashable, Content :
                         guard !buffer.isEmpty else {
                             return
                         }
+                        
                         let baseAddress = unsafe buffer.baseAddress!
                         
                         // <+560>
@@ -1287,12 +1288,14 @@ final class ForEachState<Data : RandomAccessCollection, ID : Hashable, Content :
                 self.items.formIndex(after: &startIndex)
                 continue
             }
+            
             guard item.timeToLive == 1 else {
                 // <+412>
                 item.timeToLive &-= 1
                 self.items.formIndex(after: &startIndex)
                 continue
             }
+            
             guard item.refcount == 1 else {
                 self.items.formIndex(after: &startIndex)
                 continue

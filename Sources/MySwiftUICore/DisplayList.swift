@@ -43,6 +43,7 @@ package import RenderBox
         
         self.features = []
         self.properties = []
+        
         for item in items {
             self.features.formUnion(item.features)
             self.properties.formUnion(item.properties)

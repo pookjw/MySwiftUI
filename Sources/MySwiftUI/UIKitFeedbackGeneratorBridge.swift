@@ -108,6 +108,7 @@ class UIKitFeedbackGeneratorBridge<Content : View> {
 
                     let feedback = _UIFeedback(dictionaryRepresentation: ["name": name, "type": "custom"])
                     let entityRef = entity.__coreEntity.__as(CoreRE::Entity.self)
+                    
                     if let feedback {
                         feedback.entityRef = entityRef
                         feedback.play()

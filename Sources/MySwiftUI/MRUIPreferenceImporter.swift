@@ -176,6 +176,7 @@ fileprivate struct ImportedCustomPreferences : StatefulRule {
                 guard let key = entry.key.base as? AnyObject.Type else {
                     return false
                 }
+                
                 return excludedKey == key
             }
         }

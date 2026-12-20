@@ -571,6 +571,7 @@ struct ViewLayoutEngine<L : Layout>: LayoutEngine {
     
     mutating func depthThatFits(_ size: _ProposedSize3D) -> CGFloat {
         var depthCache = depthCache
+        
         let depth = depthCache.depthSize.get(size) {
             var width = size.width
             if let value = width, value.isInfinite {
@@ -586,10 +587,14 @@ struct ViewLayoutEngine<L : Layout>: LayoutEngine {
                 CGSize(width: width ?? 10, height: height ?? 10),
                 proposal: _ProposedSize(width: width, height: height)
             )
+            
             let geometries = childGeometries(at: viewSize, origin: .zero)
+            
             return L.defaultDepthThatFits(size, children: proxies, geometries: geometries)
         }
+        
         self.depthCache = depthCache
+        
         return depth
     }
     

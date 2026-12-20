@@ -298,24 +298,30 @@ extension UIMutableTraitsInternal {
         set {
 #if SwiftUICompatibility
             let token = ResolvedProviderTraitToken()!
+            
             if let newValue {
                 guard let object = self._object(forTraitToken: token) else {
                     fatalError()
                 }
+                
                 let boxClass: AnyClass = type(of: object as AnyObject)
                 var valueOffset: Int?
+                
                 unsafe _forEachField(of: boxClass, options: [.classType]) { name, offset, type, _ in
                     if unsafe String(cString: name) == "value", type == GlassMaterialProvider.ResolvedStyleProvider.self {
                         valueOffset = offset
                         return false
                     }
+                    
                     return true
                 }
 
                 guard let valueOffset else {
                     fatalError()
                 }
+                
                 let box = (boxClass as AnyObject).alloc()
+                
                 unsafe Unmanaged.passUnretained(box).toOpaque()
                     .advanced(by: valueOffset)
                     .assumingMemoryBound(to: GlassMaterialProvider.ResolvedStyleProvider.self)
@@ -324,6 +330,7 @@ extension UIMutableTraitsInternal {
                 var superInfo = unsafe objc_super(receiver: Unmanaged.passRetained(box), super_class: boxClass)
                 let sendSuper = unsafe unsafeBitCast(msui_objc_msgSendSuper2(), to: (@convention(c) (UnsafePointer<objc_super>, Selector) -> Unmanaged<AnyObject>).self)
                 let initializedBox = unsafe sendSuper(&superInfo, #selector(NSObject.init)).takeRetainedValue()
+                
                 self._setObject(initializedBox, forTraitToken: token)
             } else {
                 self._setObject(nil, forTraitToken: token)
@@ -349,24 +356,30 @@ extension UIMutableTraitsInternal {
         set {
 #if SwiftUICompatibility
             let token = GlassPocketContainerToken()!
+            
             if let newValue {
                 guard let object = self._object(forTraitToken: token) else {
                     fatalError()
                 }
+                
                 let boxClass: AnyClass = type(of: object as AnyObject)
                 var valueOffset: Int?
+                
                 unsafe _forEachField(of: boxClass, options: [.classType]) { name, offset, type, _ in
                     if unsafe String(cString: name) == "value", type == GlassMaterialProvider.Pocket.self {
                         valueOffset = offset
                         return false
                     }
+                    
                     return true
                 }
 
                 guard let valueOffset else {
                     fatalError()
                 }
+                
                 let box = (boxClass as AnyObject).alloc()
+                
                 unsafe Unmanaged.passUnretained(box).toOpaque()
                     .advanced(by: valueOffset)
                     .assumingMemoryBound(to: GlassMaterialProvider.Pocket.self)
@@ -375,6 +388,7 @@ extension UIMutableTraitsInternal {
                 var superInfo = unsafe objc_super(receiver: Unmanaged.passRetained(box), super_class: boxClass)
                 let sendSuper = unsafe unsafeBitCast(msui_objc_msgSendSuper2(), to: (@convention(c) (UnsafePointer<objc_super>, Selector) -> Unmanaged<AnyObject>).self)
                 let initializedBox = unsafe sendSuper(&superInfo, #selector(NSObject.init)).takeRetainedValue()
+                
                 self._setObject(initializedBox, forTraitToken: token)
             } else {
                 self._setObject(nil, forTraitToken: token)
@@ -446,11 +460,14 @@ extension UITraitCollection {
             guard let newValue else {
                 fatalError()
             }
+            
             func setStyle<T : _UICustomRawRepresentableTraitDefinition>(_ trait: T.Type) {
                 let style = unsafe unsafeBitCast(newValue, to: T.Value.self)
                 self._setObject(trait._customRawValue(for: style), forTraitToken: GlassBackgroundStyleToken()!)
             }
+            
             let trait = _typeByName("5UIKit26_GlassBackgroundStyleTraitV") as! any _UICustomRawRepresentableTraitDefinition.Type
+            
             setStyle(trait)
         }
     }
@@ -463,7 +480,9 @@ extension UIMutableTraits {
             func getStyle<T : _UICustomRawRepresentableTraitDefinition>(_ trait: T.Type) -> _GlassBackgroundStyle? {
                 return castToGlassBackgroundStyle(self[trait])
             }
+            
             let trait = _typeByName("5UIKit26_GlassBackgroundStyleTraitV") as! any _UICustomRawRepresentableTraitDefinition.Type
+            
             return getStyle(trait)
 #else
 #error("TODO")
@@ -473,10 +492,13 @@ extension UIMutableTraits {
             guard let newValue else {
                 fatalError()
             }
+            
             func setStyle<T : _UICustomRawRepresentableTraitDefinition>(_ trait: T.Type) {
                 self[trait] = unsafe unsafeBitCast(newValue, to: T.Value.self)
             }
+            
             let trait = _typeByName("5UIKit26_GlassBackgroundStyleTraitV") as! any _UICustomRawRepresentableTraitDefinition.Type
+            
             setStyle(trait)
         }
     }
@@ -495,6 +517,7 @@ func castToResolvedStyleProvider(_ provider: Any) -> GlassMaterialProvider.Resol
                     UnsafeRawPointer(bitPattern: UInt(bitPattern: ObjectIdentifier(GlassMaterialProvider.ResolvedStyleProvider.self)))!,
                     0
                 )
+                
                 guard success else {
                     return nil
                 }
@@ -520,6 +543,7 @@ func castToGlassPocketContainer(_ pocket: Any) -> GlassMaterialProvider.Pocket? 
                     UnsafeRawPointer(bitPattern: UInt(bitPattern: ObjectIdentifier(GlassMaterialProvider.Pocket.self)))!,
                     0
                 )
+                
                 guard success else {
                     return nil
                 }
@@ -545,6 +569,7 @@ func castToGlassBackgroundStyle(_ style: Any) -> _GlassBackgroundStyle? {
                     UnsafeRawPointer(bitPattern: UInt(bitPattern: ObjectIdentifier(_typeByName("5UIKit21_GlassBackgroundStyleO")!)))!,
                     0
                 )
+                
                 assert(success)
                 
                 return unsafe resultPointer.baseAddress.unsafelyUnwrapped.move()
@@ -560,11 +585,11 @@ func castToGlassBackgroundStyle(_ style: Any) -> _GlassBackgroundStyle? {
 
 @_silgen_name("swift_dynamicCast")
 fileprivate func swift_dynamicCast(
-  _ dest: UnsafeRawPointer,
-  _ src: UnsafeRawPointer,
-  _ srcMetadata: UnsafeRawPointer,
-  _ dstMetadata: UnsafeRawPointer,
-  _ flags: UInt
+    _ dest: UnsafeRawPointer,
+    _ src: UnsafeRawPointer,
+    _ srcMetadata: UnsafeRawPointer,
+    _ dstMetadata: UnsafeRawPointer,
+    _ flags: UInt
 ) -> Bool
 
 func modifyMaterialBackdropContext<T>(_ context: AnyObject, mutation: (_ flags: inout UInt8, _ proxy: inout _SwiftUICorePrivate::MaterialBackdropProxy?) -> T) -> T {
@@ -627,6 +652,7 @@ func makeMaterialBackdropContext(flags: UInt8, proxy: _SwiftUICorePrivate::Mater
     
     var superInfo = unsafe objc_super(receiver: Unmanaged.passRetained(object), super_class: contextClass)
     let sendSuper = unsafe unsafeBitCast(msui_objc_msgSendSuper2(), to: (@convention(c) (UnsafePointer<objc_super>, Selector) -> Unmanaged<AnyObject>).self)
+    
     return unsafe sendSuper(&superInfo, #selector(NSObject.init)).takeRetainedValue()
 }
 

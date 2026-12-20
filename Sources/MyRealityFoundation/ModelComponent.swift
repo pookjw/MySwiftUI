@@ -314,6 +314,7 @@ extension ModelComponent {
                 } else {
                     // <+2732>
                     var material = material
+                    
                     unsafe withUnsafeMutablePointer(to: &material.__parameterBlock) { block in
                         unsafe materialParameterBlockArrayComponent.materialParameterBlockArray_setBlockValueAtIndex(
                             x22,

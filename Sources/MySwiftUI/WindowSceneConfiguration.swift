@@ -575,6 +575,7 @@ extension ImmersiveSpaceContent {
         guard let primitive = self as? PrimitiveImmersiveSpaceContent.Type else {
             return Body._determineSupportedImmersionStyles()
         }
+        
         let styles = primitive._makeSupportedImmersionStyles()
         precondition(
             !styles.isEmpty, // $s7SwiftUI21ImmersiveSpaceContentPAAE34_determineSupportedImmersionStylesSayAA0H5Style_pGyFZSbyXEfu_TA
@@ -595,6 +596,7 @@ extension ImmersiveSpaceContent {
         if let primitive = self as? PrimitiveImmersiveSpaceContent {
             return primitive._makeView()
         }
+        
         return body._determineView()
     }
 }

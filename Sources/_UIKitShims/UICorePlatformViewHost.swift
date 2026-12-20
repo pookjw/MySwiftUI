@@ -1158,6 +1158,7 @@ extension UICorePlatformViewHost {
             }
             
             let view = self.hostedView
+            
             unsafe view.layer.removeObserver(self, forKeyPath: "separatedOptions.separatedThickness")
             view.unregisterForTraitChanges(traitChangeRegistration)
             // self.traitChangeRegistration = nil은 안 보임

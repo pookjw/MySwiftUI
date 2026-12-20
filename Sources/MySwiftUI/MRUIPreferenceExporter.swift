@@ -61,6 +61,7 @@ private import UIKit
         }
         
         let snapshot = exportedPreferences
+        
         for index in snapshot.indices {
             var preference = snapshot[index]
             preference.preferencesDidChange(preferenceValues)

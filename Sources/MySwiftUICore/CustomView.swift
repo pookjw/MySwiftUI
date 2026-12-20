@@ -47,17 +47,20 @@ extension View {
         
         let body = unsafe makeBody(view: view, inputs: &copy_1.base, fields: fields)
         let outputs: _ViewListOutputs
+        
         do {
             // <+208>
             if Subgraph.shouldRecordTree {
                 Subgraph.beginTreeElement(value: body.0.value, flags: 1)
             }
+            
             defer {
                 // <+312>
                 if Subgraph.shouldRecordTree {
                     Subgraph.endTreeElement(value: body.0.value)
                 }
             }
+            
             // <+296>
             outputs = Body._makeViewList(view: body.0, inputs: copy_1)
         }

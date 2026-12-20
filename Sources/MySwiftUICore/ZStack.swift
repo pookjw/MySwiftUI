@@ -1103,6 +1103,7 @@ extension ZStackLayout3D {
             
             while index < items.count {
                 let item = items[index]
+                
                 if x21 == 0 {
                     let d1 = item.priority
                     

@@ -1891,6 +1891,7 @@ extension Text {
                         guard let storage = text.storage, storage.isDynamic else {
                             return nil
                         }
+                        
                         return storage.updateSchedule
                     }
                 ), // $s7SwiftUI4TextV04makeC10Attributes33_641995D812913A47B866B20B88782376LL4view6inputsAA12_ViewOutputsVAA11_GraphValueVyACG_AA01_M6InputsVtFZ09AttributeO00R0VyAA16TimelineSchedule_pSgGyXEfu0_TA

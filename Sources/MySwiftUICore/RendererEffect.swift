@@ -157,6 +157,7 @@ extension _RendererEffect {
             )
             
             let isScrapeable = Self.isScrapeable
+            
             if isScrapeable && inputOptions.contains(.viewNeedsGeometry) && copy_1.preferences.contains(DisplayList.Key.self, includeHostPreferences: false) && !inputOptions.contains(.doNotScrape) {
                 renderEffectDisplayList.flags.formUnion(.unknown3)
             }

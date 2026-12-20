@@ -31,6 +31,7 @@ package final class ObservationCenter : @unchecked Sendable {
             let key: pthread_key_t = 106 // tls_key::observation_transaction
             let old = unsafe pthread_getspecific(key)
             unsafe _pthread_setspecific_static(key, pointer)
+            
             defer {
                 unsafe _pthread_setspecific_static(key, old)
             }
@@ -51,6 +52,7 @@ package final class ObservationCenter : @unchecked Sendable {
             let key: pthread_key_t = 106 // tls_key::observation_transaction
             let old = unsafe pthread_getspecific(key)
             unsafe _pthread_setspecific_static(key, pointer)
+            
             defer {
                 unsafe _pthread_setspecific_static(key, old)
             }
@@ -75,6 +77,7 @@ package final class ObservationCenter : @unchecked Sendable {
                 let key: pthread_key_t = 106 // tls_key::observation_transaction
                 let old = unsafe pthread_getspecific(key)
                 unsafe _pthread_setspecific_static(key, pointer)
+                
                 defer {
                     unsafe _pthread_setspecific_static(key, old)
                 }

@@ -415,6 +415,7 @@ extension DisplayList {
                         
                         // <+2316>
                         var d8 = (d0 < d10) ? d0 : d10
+                        
                         self.viewCache.index = enteredIndex_1
                         
                         // <+2332>
@@ -3598,6 +3599,7 @@ extension DisplayList {
                                     
                                     // <+6148>
                                     let d10 = unsafe self.viewCache.prepare(item: &item_2, platform: platform, parentState: &copy_8)
+                                    
                                     self.viewCache.index = enteredIndex_1
                                     let d11 = unsafe self.viewCache.prepare(item: &item_4, platform: platform, parentState: &copy_12)
                                     

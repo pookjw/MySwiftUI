@@ -668,6 +668,7 @@ extension Path {
         switch self.storage {
         case .path(var _box):
             self.storage = .empty
+            
             if isKnownUniquelyReferenced(&_box) {
                 box = _box
             } else {

@@ -197,17 +197,21 @@ private import AttributeGraph
                     // <+628>
                     withUnsafeTemporaryAllocation(of: Unmanaged<PropertyList.Element>.self, capacity: depth) { buffer in
                         var current: PropertyList.Element? = otherElements
+                        
                         for index in 0..<depth {
                             let element = current!
                             unsafe buffer.baseAddress.unsafelyUnwrapped.advanced(by: index).initialize(to: .passUnretained(element))
                             current = element.after
                         }
+                        
                         for index in (0..<depth).reversed() {
                             let element = unsafe buffer[index].takeUnretainedValue()
                             self.elements = element.copy(before: element.before, after: self.elements)
                         }
                     }
+                    
                     withExtendedLifetime(otherElements) {}
+                    
                     return
                 } else {
                     // <+388>
