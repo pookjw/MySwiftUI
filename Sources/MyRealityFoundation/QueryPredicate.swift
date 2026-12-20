@@ -130,7 +130,7 @@ extension QueryPredicate {
         }
         
         func makeInternal() -> OpaquePointer? {
-            return unsafe unsafeBitCast(CoreRE::Predicate.hasEntity, to: OpaquePointer.self)
+            return unsafe unsafeBitCast(CoreRE::Predicate.hasEntity(self.componentClass), to: OpaquePointer.self)
         }
         
         func performNativeEntityQuery(for scene: MyRealityFoundation::Scene) -> [MyRealityFoundation::Entity]? {
