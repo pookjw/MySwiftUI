@@ -201,7 +201,7 @@ final class AppGraph : GraphHost {
     }
     
     override func hostKind() -> CustomEventTrace.InstantiationEventType.Kind {
-        assertUnimplemented()
+        return .app
     }
     
     func append<T : Scene>(content: T, namespace: SceneList.Namespace) {

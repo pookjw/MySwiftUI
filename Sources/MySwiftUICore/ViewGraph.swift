@@ -228,9 +228,9 @@ private import Spatial
     }
     
     public override func hostKind() -> CustomEventTrace.InstantiationEventType.Kind {
-        assertUnimplemented()
+        return .view
     }
-
+    
     package override func isHiddenForReuseDidChange() {
         if let preferenceBridge = self._preferenceBridge {
             if self.data.isHiddenForReuse {
