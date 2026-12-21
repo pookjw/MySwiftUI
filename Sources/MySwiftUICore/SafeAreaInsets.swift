@@ -295,9 +295,8 @@ package struct SafeAreaInsets : Equatable {
             }
             
             // <+844>
-            if !x190xdf, var copy = x190x1f8 {
-                copy.applyTransform(item: item)
-                x190x1f8 = copy
+            if !x190xdf {
+                x190x1f8?.applyTransform(item: item)
             }
         }
         
@@ -527,7 +526,51 @@ package struct SafeAreaInsets : Equatable {
             
             if !(d4 < d13) {
                 // <+2040>
-                assertUnimplemented()
+                d9 = d8
+                d15 = d14
+                d11 = x190x8
+
+                if d4 < d12 {
+                    // <+2072>
+                    d1 = x190x30
+                    d2 = x190xc8
+                    d1 = d1 + d2
+
+                    if !(d0 < d1) {
+                        // <+2164>
+                    } else {
+                        // <+2092>
+                        d0 = x190xa8
+                        d8 = d12 - d0
+
+                        if !(d8 >= 0) {
+                            // <+2164>
+                        } else if !(d8 > 0) {
+                            // <+2164>
+                        } else {
+                            // <+2116>
+                            d0 = rect.origin.x
+                            d12 = rect.origin.y
+                            d2 = rect.size.width
+                            d13 = rect.size.height
+                            d1 = d12
+                            d3 = d13
+                            d0 = CGRect(x: d0, y: d1, width: d2, height: d3).minY
+                            d1 = x190xa8
+                            d0 = d1 - d0
+                            d0 = d8 + d0
+                            d1 = d12 + d0
+                            rect.origin.y = d1
+                            d0 = d13 - d0
+                            rect.size.height = d0
+                            // <+2164>
+                        }
+                    }
+                } else {
+                    // <+2164>
+                }
+
+                // <+2164>
             } else {
                 // <+1956>
                 d1 = 0
