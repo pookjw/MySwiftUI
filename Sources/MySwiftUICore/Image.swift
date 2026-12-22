@@ -605,35 +605,6 @@ extension ImageResolutionContext {
     }
 }
 
-extension Image {
-    package enum Location : Equatable {
-        case bundle(Bundle)
-        case system // 0x0
-        case privateSystem // 0x1
-        
-        package static func == (lhs: Image.Location, rhs: Image.Location) -> Bool {
-            assertUnimplemented()
-        }
-        
-        @safe nonisolated(unsafe) static let systemAssetManager: Image.Location.SystemAssetManager = {
-            assertUnimplemented()
-        }()
-        
-        @safe nonisolated(unsafe) static let privateSystemAssetManager: Image.Location.SystemAssetManager = {
-            assertUnimplemented()
-        }()
-    }
-}
-
-extension Image.Location {
-    struct SystemAssetManager {
-        let catalog: CUICatalog
-        private let fillMapping: [String: String]
-        private let nameAliases: [String: String]
-        private let symbols: [String]
-    }
-}
-
 @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
 extension Image : Transferable {
     public static var transferRepresentation: some TransferRepresentation {

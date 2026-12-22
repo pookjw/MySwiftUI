@@ -1,0 +1,5 @@
+framework module SFSymbols {
+    umbrella header "SFSymbols.h"
+    export *
+    module * { export * }
+}

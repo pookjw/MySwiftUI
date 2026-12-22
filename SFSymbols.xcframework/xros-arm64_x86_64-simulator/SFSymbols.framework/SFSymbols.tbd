@@ -1,0 +1,16 @@
+--- !tapi-tbd
+tbd-version:     4
+targets:         [ x86_64-xros-simulator, arm64-xros-simulator ]
+install-name:    '/System/Library/PrivateFrameworks/SFSymbols.framework/SFSymbols'
+swift-abi-version: 7
+exports:
+  - targets:         [ x86_64-xros-simulator, arm64-xros-simulator ]
+    symbols:         [ _$s9SFSymbols22private_nofill_to_fillSDyS2SGvg,
+    _$s9SFSymbols14nofill_to_fillSDyS2SGvg,
+    _$s9SFSymbols20private_name_aliasesSDyS2SGvg,
+    _$s9SFSymbols12name_aliasesSDyS2SGvg,
+    _$s9SFSymbols12symbol_orderSaySSGvg,
+    _$s9SFSymbols20private_symbol_orderSaySSGvg ]
+    objc-classes:         [ SFSCoreGlyphsBundle ]
+    objc-ivars:           [  ]
+...

@@ -115,7 +115,8 @@ let package = Package(
                 .byName(name: "_MySwiftUIUtils"),
                 .byName(name: "CoreUI"),
                 .byName(name: "_CoreTextPrivate"),
-                .byName(name: "CoreMaterial")
+                .byName(name: "CoreMaterial"),
+                .byName(name: "SFSymbols")
             ],
             swiftSettings: [
                 .strictMemorySafety(),
@@ -430,6 +431,10 @@ let package = Package(
         .binaryTarget(
             name: "CoreEmoji",
             path: "CoreEmoji.xcframework"
+        ),
+        .binaryTarget(
+            name: "SFSymbols",
+            path: "SFSymbols.xcframework"
         ),
         .target(
             name: "MySwiftUITestUtils"

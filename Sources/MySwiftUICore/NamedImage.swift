@@ -1,7 +1,8 @@
 // 8E7DCD4CEB1ACDE07B249BFF4CBC75C0
-internal import Foundation
-private import CoreUI
+package import Foundation
+internal import CoreUI
 private import Synchronization
+private import SFSymbols
 
 @usableFromInline
 package class AnyImageProviderBox : @unchecked Sendable {
@@ -344,4 +345,59 @@ class AnyArchivedViewDelegate {
 
 struct CatalogKey {
     // TODO
+}
+
+extension Image {
+    package enum Location : Equatable {
+        case bundle(Bundle)
+        case system // 0x0
+        case privateSystem // 0x1
+        
+        package static func == (lhs: Image.Location, rhs: Image.Location) -> Bool {
+            assertUnimplemented()
+        }
+        
+        @safe nonisolated(unsafe) static let systemAssetManager: Image.Location.SystemAssetManager = {
+            let bundle = SFSCoreGlyphsBundle.public()!
+            let fillMapping = SFSymbols::nofill_to_fill
+            let nameAliases = SFSymbols::name_aliases
+            let symbols = SFSymbols::symbol_order
+            
+            return Image.Location.SystemAssetManager(
+                catalog: try! CUICatalog(name: "Assets", from: bundle, error: ()),
+                fillMapping: fillMapping,
+                nameAliases: nameAliases,
+                symbols: symbols
+            )
+        }()
+        
+        @safe nonisolated(unsafe) static let privateSystemAssetManager: Image.Location.SystemAssetManager = {
+            let bundle = SFSCoreGlyphsBundle.private()!
+            let fillMapping = SFSymbols::private_nofill_to_fill
+            let nameAliases = SFSymbols::private_name_aliases
+            let symbols = SFSymbols::private_symbol_order
+            
+            return Image.Location.SystemAssetManager(
+                catalog: try! CUICatalog(name: "Assets", from: bundle, error: ()),
+                fillMapping: fillMapping,
+                nameAliases: nameAliases,
+                symbols: symbols
+            )
+        }()
+    }
+}
+
+extension Image.Location {
+    struct SystemAssetManager {
+        fileprivate let catalog: CUICatalog
+        fileprivate let fillMapping: [String: String]
+        fileprivate let nameAliases: [String: String]
+        fileprivate let symbols: [String]
+    }
+}
+
+extension CUICatalog {
+    convenience init(name: String, from: Bundle?, error: ()) throws {
+        assertUnimplemented()
+    }
 }

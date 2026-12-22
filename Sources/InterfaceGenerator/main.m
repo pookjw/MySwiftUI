@@ -26,6 +26,7 @@
 #import "Subclasses/RealitySystemSupportInterfaceGenerator.h"
 #import "Subclasses/RealitySimulationServicesInterfaceGenerator.h"
 #import "Subclasses/RenderBoxInterfaceGenerator.h"
+#import "Subclasses/SFSymbolsInterfaceGenerator.h"
 #import "Subclasses/SoftLinkingInterfaceGenerator.h"
 #import "Subclasses/StopwatchSupportInterfaceGenerator.h"
 #import "Subclasses/SwiftInterfaceGenerator.h"
@@ -176,6 +177,7 @@ int main(int argc, const char * argv[]) {
     assert([RealitySystemSupportInterfaceGenerator generateToURL:resolvedURL]);
     assert([RealitySimulationServicesInterfaceGenerator generateToURL:resolvedURL]);
     assert([RenderBoxInterfaceGenerator generateToURL:resolvedURL]);
+    assert([SFSymbolsInterfaceGenerator generateToURL:resolvedURL]);
     assert([SoftLinkingInterfaceGenerator generateToURL:resolvedURL]);
     assert([StopwatchSupportInterfaceGenerator generateToURL:resolvedURL]);
     assert([SwiftInterfaceGenerator generateToURL:resolvedURL]);
