@@ -395,9 +395,3 @@ extension Image.Location {
         fileprivate let symbols: [String]
     }
 }
-
-extension CUICatalog {
-    convenience init(name: String, from: Bundle?, error: ()) throws {
-        assertUnimplemented()
-    }
-}
