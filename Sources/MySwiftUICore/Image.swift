@@ -5,6 +5,7 @@ public import DeveloperToolsSupport
 public import CoreTransferable
 private import RenderBox
 internal import AttributeGraph
+internal import CoreUI
 
 @frozen public struct Image : Equatable, Sendable {
     package var provider: AnyImageProviderBox
@@ -559,7 +560,7 @@ extension View {
 }
 
 package struct ImageResolutionContext {
-    private var environment: EnvironmentValues // 0x0
+    private(set) var environment: EnvironmentValues // 0x0
     fileprivate var symbolAnimator: RBSymbolAnimator? = nil // 0x10
     private var textStyle: Text.Style? // 0x18 (offset field)
     private var transaction: OptionalAttribute<Transaction> // 0x1c (offset field)
@@ -609,10 +610,27 @@ extension Image {
         case bundle(Bundle)
         case system // 0x0
         case privateSystem // 0x1
-
+        
         package static func == (lhs: Image.Location, rhs: Image.Location) -> Bool {
             assertUnimplemented()
         }
+        
+        @safe nonisolated(unsafe) static let systemAssetManager: Image.Location.SystemAssetManager = {
+            assertUnimplemented()
+        }()
+        
+        @safe nonisolated(unsafe) static let privateSystemAssetManager: Image.Location.SystemAssetManager = {
+            assertUnimplemented()
+        }()
+    }
+}
+
+extension Image.Location {
+    struct SystemAssetManager {
+        let catalog: CUICatalog
+        private let fillMapping: [String: String]
+        private let nameAliases: [String: String]
+        private let symbols: [String]
     }
 }
 
@@ -776,6 +794,14 @@ extension Image {
             let body = T.makeView(resolved: resolved, configuration: configuration)
             self.value = body
         }
+    }
+    
+    struct LayoutMetrics {
+        private var baselineOffset: CGFloat
+        private var capHeight: CGFloat
+        private var contentSize: CGSize
+        private var alignmentOrigin: CGPoint
+        private var backgroundSize: CGSize
     }
 }
 

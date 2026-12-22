@@ -6,6 +6,7 @@ public struct ForceEffectEvent<ForceEffectType> where ForceEffectType : ForceEff
     public var parameters: ForceEffectParameters
     
     init(effectData: Data, parameters: ForceEffectParameters) throws where ForceEffectType : Codable {
-        assertUnimplemented()
+        self.effect = try JSONDecoder().decode(ForceEffectType.self, from: effectData)
+        self.parameters = parameters
     }
 }

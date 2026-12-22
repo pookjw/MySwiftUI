@@ -1,3 +1,8 @@
+// 8E7DCD4CEB1ACDE07B249BFF4CBC75C0
+internal import Foundation
+private import CoreUI
+private import Synchronization
+
 @usableFromInline
 package class AnyImageProviderBox : @unchecked Sendable {
     func resolve(in context: ImageResolutionContext) -> Image.Resolved {
@@ -19,7 +24,7 @@ final class ImageProviderBox<T : ImageProvider> : AnyImageProviderBox, @unchecke
     private let base: T
     
     override func resolve(in context: ImageResolutionContext) -> Image.Resolved {
-        assertUnimplemented()
+        return self.base.resolve(in: context)
     }
     
     override func resolveNamedImage(in context: ImageResolutionContext) -> Image.NamedResolved? {
@@ -38,6 +43,10 @@ final class ImageProviderBox<T : ImageProvider> : AnyImageProviderBox, @unchecke
 
 extension Image {
     struct NamedImageProvider : ImageProvider {
+        static func == (lhs: Image.NamedImageProvider, rhs: Image.NamedImageProvider) -> Bool {
+            assertUnimplemented()
+        }
+        
         var name: String // 0x0
         var value: Float? // 0x10
         var location: Image.Location // 0x18
@@ -54,11 +63,124 @@ extension Image {
             self.decorative = decorative
         }
         
-        static func == (lhs: Image.NamedImageProvider, rhs: Image.NamedImageProvider) -> Bool {
-            assertUnimplemented()
+        func resolve(in context: ImageResolutionContext) -> Image.Resolved {
+            /*
+             self -> x20 -> x21
+             context -> x0 -> x19 + 0x38
+             */
+            // <+108>
+            let catalog: CUICatalog
+            
+            switch self.location {
+            case .bundle(let bundle):
+                // <+256>
+                if let _catalog = NamedImage.sharedCache[bundle] {
+                    // <+324>
+                    catalog = _catalog.0
+                } else {
+                    // <+732>
+                    return self.resolveError(in: context.environment)
+                }
+            case .system:
+                // <+216>
+                catalog = Image.Location.systemAssetManager.catalog
+            case .privateSystem:
+                // <+184>
+                catalog = Image.Location.privateSystemAssetManager.catalog
+            }
+            
+            if let vectorInfo = self.vectorInfo(in: context, from: catalog, at: self.location) {
+                // <+460>
+                return self.resolveVector(
+                    info: vectorInfo,
+                    value: self.value,
+                    in: context,
+                    at: self.location,
+                    catalog: catalog
+                )
+            }
+            
+            // <+592>
+            switch self.backupLocation {
+            case .bundle(let bundle):
+                // <+676>
+                if let catalog = NamedImage.sharedCache[bundle] {
+                    // <+720>
+                    if let vectorInfo = self.vectorInfo(in: context, from: catalog.0, at: .bundle(bundle)) {
+                        // <+1024>
+                        return self.resolveVector(
+                            info: vectorInfo,
+                            value: self.value,
+                            in: context,
+                            at: .bundle(bundle),
+                            catalog: catalog.0
+                        )
+                    } else {
+                        // <+1164>
+                        // <+1236>
+                    }
+                } else {
+                    // <+1256>
+                }
+            case .system:
+                // <+876>
+                let catalog = Image.Location.systemAssetManager.catalog
+                
+                if let vectorInfo = self.vectorInfo(in: context, from: catalog, at: .system) {
+                    // <+1024>
+                    return self.resolveVector(
+                        info: vectorInfo,
+                        value: self.value,
+                        in: context,
+                        at: .system,
+                        catalog: catalog
+                    )
+                } else {
+                    // <+1164>
+                    // <+1236>
+                }
+            case .privateSystem:
+                // <+836>
+                let catalog = Image.Location.privateSystemAssetManager.catalog
+                
+                if let vectorInfo = self.vectorInfo(in: context, from: catalog, at: .privateSystem) {
+                    // <+1024>
+                    return self.resolveVector(
+                        info: vectorInfo,
+                        value: self.value,
+                        in: context,
+                        at: .privateSystem,
+                        catalog: catalog
+                    )
+                } else {
+                    // <+1164>
+                    // <+1236>
+                }
+            case nil:
+                // <+1236>
+                break
+            }
+            
+            // <+1256>
+            guard case .bundle(_) = self.location else {
+                return self.resolveError(in: context.environment)
+            }
+            
+            // <+1276>
+            let key = NamedImage.BitmapKey(
+                name: self.name,
+                location: self.location,
+                in: context.environment
+            )
+            
+            guard let info = NamedImage.sharedCache[key, key.location] else {
+                return self.resolveError(in: context.environment)
+            }
+            
+            return self.resolveBitmap(key: key, info: info, in: context)
         }
         
-        func resolve(in context: ImageResolutionContext) -> Image.Resolved {
+        func resolveError(in environment: EnvironmentValues) -> Image.Resolved {
             assertUnimplemented()
         }
         
@@ -86,7 +208,140 @@ extension Image {
     }
 }
 
+extension Image.NamedImageProvider {
+    fileprivate func vectorInfo(
+        in context: ImageResolutionContext,
+        from catalog: CUICatalog,
+        at location: Image.Location
+    ) -> NamedImage.VectorInfo? {
+        assertUnimplemented()
+    }
+    
+    fileprivate func resolveVector(
+        info: NamedImage.VectorInfo,
+        value: Float?,
+        in context: ImageResolutionContext,
+        at location: Image.Location,
+        catalog: CUICatalog
+    ) -> Image.Resolved {
+        assertUnimplemented()
+    }
+    
+    fileprivate func resolveBitmap(
+        key: NamedImage.BitmapKey,
+        info: NamedImage._BitmapInfo<GraphicsImage.Contents>,
+        in context: ImageResolutionContext
+    ) -> Image.Resolved {
+        assertUnimplemented()
+    }
+}
+
 package protocol ImageProvider : Equatable {
     func resolve(in context: ImageResolutionContext) -> Image.Resolved
     func resolveNamedImage(in context: ImageResolutionContext) -> Image.NamedResolved?
+}
+
+enum NamedImage {
+    @safe nonisolated(unsafe) static let sharedCache = NamedImage.Cache(archiveDelegate: nil)
+    
+    struct VectorKey {
+        // TODO
+    }
+    
+    struct BitmapKey : Equatable {
+        private var catalogKey: CatalogKey // 0x0
+        private var name: String // 0x8
+        private var scale: CGFloat // 0x18
+        fileprivate private(set) var location: Image.Location // 0x20
+        private var layoutDirection: LayoutDirection // 0x28
+        private var locale: Locale // 0x30
+        private var gamut: DisplayGamut // 0x40
+        private var idiom: Int // 0x48
+        private var subtype: Int // 0x50
+        private var horizontalSizeClass: Int8 // 0x58
+        private var verticalSizeClass: Int8 // 0x59
+        
+        init(name: String, location: Image.Location, in environment: EnvironmentValues) {
+            assertUnimplemented()
+        }
+        
+        static func == (lhs: Self, rhs: Self) -> Bool {
+            assertUnimplemented()
+        }
+    }
+    
+    enum WeakOrStrongImageContents {
+        // TODO
+    }
+    
+    struct _BitmapInfo<T> {
+        private var contents: T
+        private var scale: CGFloat
+        private var orientation: Image.Orientation
+        private var unrotatedPixelSize: CGSize
+        private var renderingMode: Image.TemplateRenderingMode?
+        private var resizingInfo: Image.ResizingInfo?
+    }
+    
+    struct DecodedInfo {
+        // TODO
+    }
+    
+    enum Key : Equatable {
+        case bitmap(NamedImage.BitmapKey)
+        case uuid(UUID)
+    }
+    
+    enum Errors {
+        // TOOD
+    }
+    
+    final class Cache {
+        let archiveDelegate: AnyArchivedViewDelegate?
+        private let data: Mutex<NamedImage.Cache.Data>
+        
+        init(archiveDelegate: AnyArchivedViewDelegate?) {
+            assertUnimplemented()
+        }
+        
+        func decode(_ key: NamedImage.Key) throws -> NamedImage.DecodedInfo {
+            assertUnimplemented()
+        }
+        
+        fileprivate subscript(_ key: NamedImage.VectorKey, _ catalog: CUICatalog) -> NamedImage.VectorInfo? {
+            assertUnimplemented()
+        }
+        
+        fileprivate subscript(_ key: NamedImage.BitmapKey, _ location: Image.Location) -> NamedImage._BitmapInfo<GraphicsImage.Contents>? {
+            assertUnimplemented()
+        }
+        
+        fileprivate subscript(_ bundle: Bundle) -> (CUICatalog, retain: Bool)? {
+            assertUnimplemented()
+        }
+        
+        @objc func releaseImages() {
+            assertUnimplemented()
+        }
+    }
+    
+    fileprivate struct VectorInfo {
+        private var glyph: CUINamedVectorGlyph
+        private var flipsRightToLeft: Bool
+        private var layoutMetrics: Image.LayoutMetrics
+        private weak var catalog: CUICatalog?
+    }
+}
+
+extension NamedImage.Cache {
+    fileprivate struct Data {
+        // TODO
+    }
+}
+
+class AnyArchivedViewDelegate {
+}
+
+struct CatalogKey {
+    // TODO
 }

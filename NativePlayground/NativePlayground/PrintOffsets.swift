@@ -318,6 +318,8 @@ func printOffsets() {
     printFields("7SwiftUI13_SymbolEffectV19HiddenConfigurationV", isClassType: false)
     printFields("7SwiftUI19ResolvedVectorGlyphV", isClassType: false)
     printFields("7SwiftUI24_ShapeStyle_ResolverModeV", isClassType: false)
+    printFields("7SwiftUI10NamedImageO5CacheC", isClassType: true)
+    printFields("7SwiftUI10NamedImageO9BitmapKeyV", isClassType: false)
     
     print(_mangledTypeName(_UIHostingView<AnyView>.self)!)
     print(NSStringFromClass(_UIHostingView<AnyView>.self))
