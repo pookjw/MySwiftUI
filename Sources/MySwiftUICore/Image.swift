@@ -560,7 +560,7 @@ extension View {
 
 package struct ImageResolutionContext {
     private var environment: EnvironmentValues // 0x0
-    private var symbolAnimator: RBSymbolAnimator? = nil // 0x10
+    fileprivate var symbolAnimator: RBSymbolAnimator? = nil // 0x10
     private var textStyle: Text.Style? // 0x18 (offset field)
     private var transaction: OptionalAttribute<Transaction> // 0x1c (offset field)
     private var symbolRenderingOptions = SymbolRenderingOptions(renderingMode: nil, variableValueMode: nil, colorMode: nil) // 0x20 (offset field)
@@ -605,10 +605,14 @@ extension ImageResolutionContext {
 }
 
 extension Image {
-    package enum Location {
+    package enum Location : Equatable {
         case bundle(Bundle)
         case system // 0x0
         case privateSystem // 0x1
+
+        package static func == (lhs: Image.Location, rhs: Image.Location) -> Bool {
+            assertUnimplemented()
+        }
     }
 }
 
@@ -693,8 +697,84 @@ extension Image {
         
         typealias Value = T.Body
         
-        func updateValue() {
-            assertUnimplemented()
+        mutating func updateValue() {
+            // <+260>
+            // x19 + 0x60, w25
+            let (view, viewChanged) = self.$view.changedValue(options: [])
+            let (enviromment, envirommentChanged) = self.$environment.changedValue(options: [])
+            
+            if viewChanged {
+                // <+352>
+                // <+508>
+            } else if envirommentChanged {
+                // <+372>
+                if self.tracker.hasDifferentUsedValues(enviromment.plist) {
+                    // <+508>
+                } else if self.hasValue {
+                    // <+432>
+                    return
+                } else {
+                    // <+508>
+                }
+            } else {
+                // <+332>
+                // <+420>
+                if self.hasValue {
+                    // <+432>
+                    return
+                } else {
+                    // <+508>
+                }
+            }
+            
+            
+            // <+508>
+            self.tracker.reset()
+            
+            // <+624>
+            let environment = EnvironmentValues(enviromment.plist, tracker: self.tracker)
+            
+            var context = ImageResolutionContext(
+                environment: environment,
+                textStyle: nil,
+                transaction: OptionalAttribute(self.$transaction)
+            )
+            
+            context.options.formUnion(self.options)
+            context.symbolAnimator = self.symbolAnimator
+            
+            // x19 + 0xb0
+            var resolved = view.provider.resolve(in: context)
+            if
+                let contents = resolved.image.contents,
+                case .vectorGlyph(var glyph) = contents
+            {
+                // <+864>
+                glyph.updateSymbolEffects(
+                    &self.symbolEffects,
+                    effects: environment.symbolEffects,
+                    transaction: self.$transaction,
+                    animationsDisabled: self.options.contains(.animationsDisabled)
+                )
+                
+                resolved.image.contents = .vectorGlyph(glyph)
+                self.symbolAnimator = glyph.animator
+            } else {
+                // <+1260>
+                let image = resolved.image
+                resolved.image = image
+                self.symbolAnimator = nil
+            }
+            
+            let configuration = AccessibilityImageConfiguration(
+                image: view,
+                label: resolved.label,
+                isDecorative: resolved.decorative,
+                isHidden: self.symbolEffects.hidden.isHidden
+            )
+            
+            let body = T.makeView(resolved: resolved, configuration: configuration)
+            self.value = body
         }
     }
 }

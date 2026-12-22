@@ -1,5 +1,8 @@
 // 2975F89CBD28662DFA5DA6D958CBE343
 internal import RenderBox
+internal import CoreUI
+internal import AttributeGraph
+internal import CoreGraphics
 
 struct _SymbolEffect {
     // TODO
@@ -64,7 +67,7 @@ extension _SymbolEffect {
     struct HiddenConfiguration {
         private var kind: _SymbolEffect.HiddenConfiguration.Kind // 0x0
         private var layered: Bool // 0x5
-        private var isHidden: Bool // 0x6
+        private(set) var isHidden: Bool // 0x6
         
         init() {
             self.kind = .appearDisappear([])
@@ -87,7 +90,7 @@ extension _SymbolEffect {
         private var added: [_SymbolEffect.Added] // 0x0
         private var scale: _SymbolEffect.ScaleConfiguration // 0x8
         private var scaleOptions: _SymbolEffect.Options // 0x10
-        private var hidden: _SymbolEffect.HiddenConfiguration // 0x24
+        private(set) var hidden: _SymbolEffect.HiddenConfiguration // 0x24
         private var hiddenOptions: _SymbolEffect.Options // 0x2c
         private var isFirstUpdate: Bool // 0x3d
         
@@ -110,5 +113,98 @@ extension _SymbolEffect.HiddenConfiguration {
     enum Kind {
         case appearDisappear(RBSymbolAnimationAppearDisappearFlags)
         case drawOnOff(RBSymbolAnimationDrawOnOffFlags)
+    }
+}
+
+struct ResolvedVectorGlyph : Equatable {
+    let animator: RBSymbolAnimator // 0x0
+    let layoutDirection: LayoutDirection // 0x8
+    let location: Image.Location // 0x10
+    var animatorVersion: UInt32 // 0x18
+    var allowsContentTransitions: Bool // 0x1c
+    var preservesVectorRepresentation: Bool // 0x1d
+    let catalog: CUICatalog // 0x20
+    
+    static func == (lhs: ResolvedVectorGlyph, rhs: ResolvedVectorGlyph) -> Bool {
+       assertUnimplemented()
+    }
+
+    init(
+        glyph: CUINamedVectorGlyph,
+        value: Float?,
+        flipsRightToLeft: Bool,
+        in: ImageResolutionContext,
+        at: Image.Location,
+        catalog: CUICatalog
+    ) {
+        assertUnimplemented()
+    }
+    
+    func isClear(styles: _ShapeStyle_Pack) -> Bool {
+        if self.animator.styleMask & 0x1200 == 0 {
+            return styles.isClear(name: .foreground)
+        } else {
+            return false
+        }
+    }
+    
+    var styleResolverMode: _ShapeStyle_ResolverMode {
+        return _ShapeStyle_ResolverMode(rbSymbolStyleMask: self.animator.styleMask, location: self.location)
+    }
+    
+    var glyph: CUINamedVectorGlyph? {
+        return self.animator.glyph
+    }
+    
+    var flipsRightToLeft: Bool {
+        return self.animator.flipsRightToLeft
+    }
+    
+    var value: Float? {
+        let d0 = self.animator.variableValue
+        let s1 = Float(d0)
+        return d0.isFinite ? s1 : nil
+    }
+    
+    var renderingMode: SymbolRenderingMode.Storage? {
+        assertUnimplemented()
+    }
+    
+    var resolvedRenderingMode: SymbolRenderingMode.Storage? {
+        assertUnimplemented()
+    }
+    
+    var alignmentRect: CGRect {
+        return self.animator.alignmentRect
+    }
+    
+    @inline(always) // 원래 없음
+    mutating func updateSymbolEffects(_ phase: inout _SymbolEffect.Phase, effects: [_SymbolEffect.Identified], transaction: Attribute<Transaction>, animationsDisabled: Bool) {
+        self.animator.updateSymbolEffects(&phase, effects: effects, transaction: transaction, animationsDisabled: animationsDisabled)
+        self.animatorVersion = self.animator.version
+        self.allowsContentTransitions = self.allowsContentTransitions && !phase.hidden.isHidden
+    }
+}
+
+extension RBSymbolAnimator {
+    fileprivate func updateSymbolEffects(_: inout _SymbolEffect.Phase, effects: [_SymbolEffect.Identified], transaction: Attribute<Transaction>, animationsDisabled: Bool) {
+        assertUnimplemented()
+    }
+}
+
+extension EnvironmentValues {
+    var symbolEffects: [_SymbolEffect.Identified] {
+        get {
+            return self[EnvironmentValues.SymbolEffectsKey.self]
+        }
+        set {
+            self[EnvironmentValues.SymbolEffectsKey.self] = newValue
+        }
+    }
+    
+    fileprivate struct SymbolEffectsKey : EnvironmentKey {
+        static var defaultValue: [_SymbolEffect.Identified] {
+            return []
+        }
     }
 }

@@ -8,6 +8,10 @@ package struct AccessibilityImageConfiguration {
     private var label: AccessibilityImageLabel?
     private var isDecorative: Bool
     private var isHidden: Bool
+    
+    init(image: Image, label: AccessibilityImageLabel?, isDecorative: Bool = false, isHidden: Bool = false) {
+        assertUnimplemented()
+    }
 }
 
 extension _GraphInputs {

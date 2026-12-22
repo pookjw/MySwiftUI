@@ -1,11 +1,15 @@
 internal import Foundation
 
 enum NamedImage {
-    struct BitmapKey {
+    struct BitmapKey : Equatable {
         // TODO
+
+        static func == (lhs: Self, rhs: Self) -> Bool {
+            assertUnimplemented()
+        }
     }
     
-    enum Key {
+    enum Key : Equatable {
         case bitmap(NamedImage.BitmapKey)
         case uuid(UUID)
     }

@@ -597,7 +597,15 @@ package struct VariableBlurStyle {
     }
     
     var isIdentity: Bool {
-        assertUnimplemented()
+        if !(radius > 0) {
+            return true
+        }
+        
+        guard case .none = mask else {
+            return false
+        }
+        
+        return true
     }
 }
 

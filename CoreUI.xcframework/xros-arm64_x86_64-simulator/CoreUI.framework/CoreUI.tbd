@@ -9,6 +9,8 @@ exports:
     objc-classes:         [ CUIDesignColor,
     CUIDesignLibrary,
     CUINamedLookup,
-    CUINamedColor ]
+    CUINamedColor,
+    CUICatalog,
+    CUINamedVectorGlyph ]
     objc-ivars:           [  ]
 ...

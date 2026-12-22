@@ -11,18 +11,47 @@ extension Image {
             assertUnimplemented()
         }
         
-        private(set) var image: GraphicsImage { // 0x0
+        var image: GraphicsImage { // 0x0
             didSet {
-                assertUnimplemented()
+                let options = self.styleResolverMode.options
+                
+                if let contents = self.image.contents {
+                    if case .vectorGlyph(let glyph) = contents {
+                        // <+108>
+                        self.styleResolverMode = _ShapeStyle_ResolverMode(
+                            rbSymbolStyleMask: glyph.animator.styleMask,
+                            location: glyph.location
+                        )
+                    } else {
+                        // <+244>
+                        self.styleResolverMode = _ShapeStyle_ResolverMode(
+                            foregroundLevels: (self.image.maskColor != nil) ? 1 : 0,
+                            options: []
+                        )
+                    }
+                } else {
+                    // <+236>
+                    self.styleResolverMode = _ShapeStyle_ResolverMode(
+                        foregroundLevels: 0,
+                        options: []
+                    )
+                }
+                
+                if options.contains(.background) {
+                    self.styleResolverMode.options.formUnion(.background)
+                } else {
+                    self.styleResolverMode.options.subtract(.background)
+                }
             }
         }
-        //        private var label: AccessibilityImageLabel? // 0x70
+        
+        private(set) var label: AccessibilityImageLabel? // 0x70
         //        private var _basePlatformItemImage: EquatableOptionalObject<AnyObject> // 0x90
         //        private var _layoutMetrics: IndirectOptional<Image.LayoutMetrics> // 0x98
-        private var decorative: Bool // 0xa0
+        private(set) var decorative: Bool // 0xa0
         //        private var backgroundShape: SymbolVariants.Shape? // 0xa1
         private var backgroundCornerRadius: Float? // 0xa4
-        private var styleResolverMode: _ShapeStyle_ResolverMode // 0xb0
+        var styleResolverMode: _ShapeStyle_ResolverMode // 0xb0
         
         package nonisolated static func _makeView(view: _GraphValue<Image.Resolved>, inputs: _ViewInputs) -> _ViewOutputs {
             /*
@@ -291,6 +320,66 @@ fileprivate struct ResolvedImageLayoutComputer : AsyncAttribute, StatefulRule {
     typealias Value = LayoutComputer
     
     func updateValue() {
+        self.update(to: ResolvedImageLayoutEngine(image: self.image))
+    }
+}
+
+fileprivate struct ResolvedImageLayoutEngine : LayoutEngine {
+    private(set) var image: Image.Resolved
+    
+    func layoutPriority() -> Double {
+        assertUnimplemented()
+    }
+    
+    func ignoresAutomaticPadding() -> Bool {
+        assertUnimplemented()
+    }
+    
+    func requiresSpacingProjection() -> Bool {
+        assertUnimplemented()
+    }
+    
+    func spacing() -> Spacing {
+        assertUnimplemented()
+    }
+    
+    func sizeThatFits(_ proposedSize: _ProposedSize) -> CGSize {
+        assertUnimplemented()
+    }
+    
+    func lengthThatFits(_ proposedSize: _ProposedSize, in axis: Axis) -> CGFloat {
+        assertUnimplemented()
+    }
+    
+    func childGeometries(at viewSize: ViewSize, origin: CGPoint) -> [ViewGeometry] {
+        assertUnimplemented()
+    }
+    
+    func explicitAlignment(_ alignmentKey: AlignmentKey, at viewSize: ViewSize) -> CGFloat? {
+        assertUnimplemented()
+    }
+    
+    func childPlacement(at viewSize: ViewSize) -> _Placement {
+        assertUnimplemented()
+    }
+    
+    func childPlacement(at viewSize: ViewSize, placementContext: _PositionAwarePlacementContext) -> _Placement {
+        assertUnimplemented()
+    }
+    
+    func depthThatFits(_ proposedSize: _ProposedSize3D) -> CGFloat {
+        assertUnimplemented()
+    }
+    
+    func explicitDepthAlignment(_ alignmentKey: DepthAlignmentKey, at viewSize: ViewSize3D) -> CGFloat? {
+        assertUnimplemented()
+    }
+    
+    func requiresTrueDepthLayout() -> Bool {
+        assertUnimplemented()
+    }
+    
+    var debugContentDescription: String? {
         assertUnimplemented()
     }
 }

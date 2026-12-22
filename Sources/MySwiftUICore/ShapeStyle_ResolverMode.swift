@@ -1,9 +1,9 @@
 internal import Foundation
 
 struct _ShapeStyle_ResolverMode {
-    var bundle: Bundle?
-    var foregroundLevels: UInt16
-    var options: _ShapeStyle_ResolverMode.Options
+    var bundle: Bundle? // 0x0
+    var foregroundLevels: UInt16 // 0x8
+    var options: _ShapeStyle_ResolverMode.Options // 0xa
     
     init(foregroundLevels: UInt16 = 0, options: _ShapeStyle_ResolverMode.Options = []) {
         self.bundle = nil
@@ -11,9 +11,9 @@ struct _ShapeStyle_ResolverMode {
         self.options = options
     }
     
-//    init(rbSymbolStyleMask: UInt32, location: Image.Location) {
-//        assertUnimplemented()
-//    }
+    init(rbSymbolStyleMask: UInt32, location: Image.Location) {
+        assertUnimplemented()
+    }
 }
 
 extension _ShapeStyle_ResolverMode : Equatable {

@@ -10,12 +10,16 @@ package struct GraphicsImage : Equatable, ProtobufEncodableMessage, ProtobufDeco
     private var isAntialiased: Bool // 0x69
     private var interpolation: Image.Interpolation // 0x6a
     private var allowedDynamicRange: Image.DynamicRange // 0x6b
-    private var isTemplate: Bool
+    private var isTemplate: Bool {
+        assertUnimplemented()
+    }
     var bitmapOrientation: Image.Orientation
     var headroom: Float
     var pixelSize: CGSize
     var size: CGSize
-    var styleResolverMode: _ShapeStyle_ResolverMode
+    var styleResolverMode: _ShapeStyle_ResolverMode {
+        assertUnimplemented()
+    }
     
     init(contents: GraphicsImage.Contents?, scale: CGFloat, unrotatedPixelSize: CGSize, orientation: Image.Orientation, isTemplate: Bool, resizingInfo: Image.ResizingInfo?, antialiased: Bool, interpolation: Image.Interpolation) {
         assertUnimplemented()
@@ -52,15 +56,15 @@ package struct GraphicsImage : Equatable, ProtobufEncodableMessage, ProtobufDeco
 
 extension GraphicsImage {
     enum Contents : Equatable {
-        static func == (lhs: GraphicsImage.Contents, rhs: GraphicsImage.Contents) -> Bool {
-            assertUnimplemented()
-        }
-        
         case cgImage(CGImage)
         case ioSurface(IOSurfaceRef)
         indirect case vectorGlyph(ResolvedVectorGlyph)
         indirect case vectorLayer(VectorImageLayer)
         indirect case color(Color.ResolvedHDR)
         indirect case named(NamedImage.Key)
+
+        static func == (lhs: Self, rhs: Self) -> Bool {
+            assertUnimplemented()
+        }
     }
 }

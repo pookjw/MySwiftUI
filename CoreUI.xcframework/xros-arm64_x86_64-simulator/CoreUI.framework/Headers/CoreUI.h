@@ -3,3 +3,5 @@
 #import <CoreUI/CUIDesignColor.h>
 #import <CoreUI/CUINamedLookup.h>
 #import <CoreUI/CUINamedColor.h>
+#import <CoreUI/CUICatalog.h>
+#import <CoreUI/CUINamedVectorGlyph.h>
