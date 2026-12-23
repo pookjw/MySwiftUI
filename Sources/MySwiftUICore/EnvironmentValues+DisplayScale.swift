@@ -198,40 +198,34 @@ extension EnvironmentValues {
 extension EnvironmentValues {
     var symbolFont: Font? {
         get {
-            assertUnimplemented()
+            return self[SymbolFontKey.self]
         }
         set {
-            assertUnimplemented()
-        }
-        _modify {
-            assertUnimplemented()
+            self[SymbolFontKey.self] = newValue
         }
     }
 }
 
 fileprivate struct SymbolFontKey : EnvironmentKey {
     static var defaultValue: Font? {
-        assertUnimplemented()
+        return nil
     }
 }
 
 extension EnvironmentValues {
     var defaultSymbolFont: Font? {
         get {
-            assertUnimplemented()
+            return self[DefaultSymbolFontKey.self]
         }
         set {
-            assertUnimplemented()
-        }
-        _modify {
-            assertUnimplemented()
+            self[DefaultSymbolFontKey.self] = newValue
         }
     }
 }
 
 fileprivate struct DefaultSymbolFontKey : EnvironmentKey {
     static var defaultValue: Font? {
-        assertUnimplemented()
+        return nil
     }
 }
 
