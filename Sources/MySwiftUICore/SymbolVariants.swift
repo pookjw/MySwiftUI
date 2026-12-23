@@ -103,7 +103,16 @@ public struct SymbolVariants : Hashable, Sendable {
     }
     
     func shapeVariantName(name: String) -> String? {
-        assertUnimplemented()
+        switch self.shape {
+        case .circle:
+            return "\(name).circle"
+        case .square:
+            return "\(name).square"
+        case .rectangle:
+            return "\(name).rectangle"
+        case nil:
+            return nil
+        }
     }
 }
 

@@ -173,12 +173,24 @@ extension EnvironmentValues {
 
 extension EnvironmentValues {
     var effectiveSymbolFont: Font {
-        assertUnimplemented()
+        return self[EnvironmentValues.EffectiveSymbolFontKey.self]
     }
     
     fileprivate struct EffectiveSymbolFontKey : DerivedEnvironmentKey {
         static func value(in environment: EnvironmentValues) -> Font {
-            assertUnimplemented()
+            if let symbolFont = environment.symbolFont {
+                return symbolFont
+            }
+            
+            if let font = environment.font {
+                return font
+            }
+            
+            if let defaultSymbolFont = environment.defaultSymbolFont {
+                return defaultSymbolFont
+            }
+            
+            return environment.effectiveFont
         }
     }
 }

@@ -3,6 +3,7 @@ package import Foundation
 internal import CoreUI
 private import Synchronization
 private import SFSymbols
+private import _CoreTextPrivate
 
 @usableFromInline
 package class AnyImageProviderBox : @unchecked Sendable {
@@ -232,7 +233,7 @@ extension Image.NamedImageProvider {
         let name = self.name
         var vectorInfo: NamedImage.VectorInfo?
         
-        if symbolVariants.contains(symbolVariants.slash) {
+        if symbolVariants.contains(.slash) {
             // <+664>
             let slashName = "\(name).slash"
             
@@ -405,10 +406,69 @@ package protocol ImageProvider : Equatable {
 enum NamedImage {
     @safe nonisolated(unsafe) static let sharedCache = NamedImage.Cache(archiveDelegate: nil)
     
-    struct VectorKey {
-        // TODO
+    struct VectorKey : Hashable {
+        static func == (lhs: NamedImage.VectorKey, rhs: NamedImage.VectorKey) -> Bool {
+            assertUnimplemented()
+        }
         
-        init(name: String, location: Image.Location, in: EnvironmentValues, textStyle: Text.Style?, idiom: Int) {
+        var catalogKey: CatalogKey // 0x0
+        var name: String // 0x8
+        var scale: CGFloat // 0x18
+        var layoutDirection: LayoutDirection // 0x20
+        var locale: Locale // 0x20 (offset field)
+        var weight: Font.Weight // 0x24 (offset field)
+        var imageScale: Image.HashableScale // 0x28 (offset field)
+        var pointSize: CGFloat // 0x2c (offset field)
+        var location: Image.Location // 0x30 (offset field)
+        var idiom: Int // 0x34 (offset field)
+        
+        init(
+            name: String,
+            location: Image.Location,
+            in environment: EnvironmentValues,
+            textStyle: Text.Style?,
+            idiom: Int
+        ) {
+            // <+188>
+            self.catalogKey = CatalogKey(environment)
+            self.name = name
+            self.scale = environment.displayScale
+            self.layoutDirection = environment.layoutDirection
+            self.locale = environment.locale
+            
+            let traits: Font.ResolvedTraits
+            if let textStyle {
+                // <+780>
+                traits = textStyle.fontTraits(in: environment)
+            } else {
+                // <+720>
+                traits = environment.effectiveSymbolFont.resolveTraits(in: environment)
+            }
+            
+            let d9 = traits.pointSize
+            var d8 = traits.weight
+            
+            let legibilityWeight = environment.legibilityWeight
+            switch legibilityWeight {
+            case .regular:
+                // <+1028>
+                break
+            case .bold:
+                // <+1016>
+                d8 = CTFontGetAccessibilityBoldWeightOfWeight(d8)
+            case nil:
+                // <+1028>
+                break
+            }
+            
+            self.weight = Font.Weight(value: d8)
+            self.imageScale = Image.HashableScale(environment.imageScale)
+            self.pointSize = d9
+            self.location = location
+            self.idiom = idiom
+        }
+        
+        func hash(into hasher: inout Hasher) {
             assertUnimplemented()
         }
     }
@@ -507,8 +567,27 @@ extension NamedImage.Cache {
 class AnyArchivedViewDelegate {
 }
 
-struct CatalogKey {
-    // TODO
+struct CatalogKey : Hashable, ProtobufDecodableMessage, ProtobufEncodableMessage {
+    var colorScheme: ColorScheme
+    var contrast: ColorSchemeContrast
+    
+    init(_ environment: EnvironmentValues) {
+        self.colorScheme = environment.colorScheme
+        self.contrast = environment.colorSchemeContrast
+    }
+    
+    init(colorScheme: ColorScheme, contrast: ColorSchemeContrast) {
+        self.colorScheme = colorScheme
+        self.contrast = contrast
+    }
+    
+    init(from decoder: inout ProtobufDecoder) throws {
+        assertUnimplemented()
+    }
+    
+    func encode(to encoder: inout ProtobufEncoder) throws {
+        assertUnimplemented()
+    }
 }
 
 extension Image {
@@ -549,11 +628,68 @@ extension Image {
             )
         }()
         
-        func fillVariant(_: SymbolVariants, name: String) -> String? {
+        func fillVariant(_ variants: SymbolVariants, name: String) -> String? {
+            guard variants.contains(.fill) else {
+                return nil
+            }
+            
+            switch self {
+            case .bundle(_):
+                // <+212>
+                return "\(name).fill"
+            case .system:
+                // <+108>
+                return Image.Location.systemAssetManager.fillMapping[name]
+            case .privateSystem:
+                // <+72>
+                return Image.Location.privateSystemAssetManager.fillMapping[name]
+            }
+        }
+        
+        fileprivate func aliasedName(_ name: String) -> String {
+            switch self {
+            case .bundle(_):
+                // <+144>
+                return name
+            case .system:
+                // <+32>
+                return Image.Location.systemAssetManager.nameAliases[name] ?? name
+            case .privateSystem:
+                // <+68>
+                return Image.Location.privateSystemAssetManager.nameAliases[name] ?? name
+            }
+        }
+    }
+    
+    enum HashableScale : Hashable {
+        case small
+        case medium
+        case large
+        case ccSmall
+        case ccMedium
+        case ccLarge
+        case wtMedium
+        
+        init(_ scale: Image.Scale) {
+            switch scale {
+            case .small:
+                self = .small
+            case .medium:
+                self = .medium
+            case .large:
+                self = .large
+            }
+        }
+        
+        fileprivate func circleDotFillSize(pointSize: CGFloat, weight: Font.Weight) -> CGFloat {
             assertUnimplemented()
         }
         
-        fileprivate func aliasedName(_: String) -> String {
+        fileprivate var allowedScaleRange: ClosedRange<CGFloat> {
+            assertUnimplemented()
+        }
+        
+        fileprivate func maxRadius(diameter: CGFloat) -> CGFloat {
             assertUnimplemented()
         }
     }

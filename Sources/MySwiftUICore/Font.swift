@@ -234,6 +234,10 @@ extension Font {
     public func resolve(in context: Font.Context) -> Font.Resolved {
         assertUnimplemented()
     }
+    
+    func resolveTraits(in: EnvironmentValues) -> Font.ResolvedTraits {
+        assertUnimplemented()
+    }
 }
 
 @available(iOS 26.0, macOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, *)
@@ -757,8 +761,8 @@ extension Font {
     }
     
     struct ResolvedTraits {
-        private var pointSize: CGFloat
-        private var weight: CGFloat
+        private(set) var pointSize: CGFloat
+        private(set) var weight: CGFloat
         private var width: CGFloat?
         
         init(_: CTFontDescriptor) {

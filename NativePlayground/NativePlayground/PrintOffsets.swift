@@ -320,6 +320,7 @@ func printOffsets() {
     printFields("7SwiftUI24_ShapeStyle_ResolverModeV", isClassType: false)
     printFields("7SwiftUI10NamedImageO5CacheC", isClassType: true)
     printFields("7SwiftUI10NamedImageO9BitmapKeyV", isClassType: false)
+    printFields("7SwiftUI10NamedImageO9VectorKeyV", isClassType: false)
     
     print(_mangledTypeName(_UIHostingView<AnyView>.self)!)
     print(NSStringFromClass(_UIHostingView<AnyView>.self))
