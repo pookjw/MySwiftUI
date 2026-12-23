@@ -215,6 +215,14 @@ extension Image.NamedImageProvider {
         from catalog: CUICatalog,
         at location: Image.Location
     ) -> NamedImage.VectorInfo? {
+        /*
+         self -> x20
+         context -> x0 -> x23
+         catalog -> x1 -> x19 + 0x88
+         location -> x2 -> x21
+         */
+        // <+540> environment, <+564>/<+592> SymbolVariantsKey
+        _ = context.environment.symbolVariants
         assertUnimplemented()
     }
     

@@ -1050,7 +1050,7 @@ extension DisplayList.ViewUpdater {
                             layer.allowsEdgeAntialiasing = isAntialiased
                             
                             // (inlined)
-                            layer.updateEDR(allowedDynamicRange: allowedDynamicRange, contentHeadroom: color._headroom)
+                            layer.updateEDR(allowedDynamicRange: allowedDynamicRange, contentHeadroom: color.headroom ?? 1)
                         default:
                             assertUnimplemented()
                         }
