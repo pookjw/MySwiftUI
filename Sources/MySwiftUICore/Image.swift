@@ -562,7 +562,7 @@ extension View {
 package struct ImageResolutionContext {
     private(set) var environment: EnvironmentValues // 0x0
     fileprivate var symbolAnimator: RBSymbolAnimator? = nil // 0x10
-    private var textStyle: Text.Style? // 0x18 (offset field)
+    private(set) var textStyle: Text.Style? // 0x18 (offset field)
     private var transaction: OptionalAttribute<Transaction> // 0x1c (offset field)
     private var symbolRenderingOptions = SymbolRenderingOptions(renderingMode: nil, variableValueMode: nil, colorMode: nil) // 0x20 (offset field)
     private var allowedDynamicRange: Image.DynamicRange? // 0x24 (offset field)
@@ -768,11 +768,11 @@ extension Image {
     }
     
     struct LayoutMetrics {
-        private var baselineOffset: CGFloat
-        private var capHeight: CGFloat
-        private var contentSize: CGSize
-        private var alignmentOrigin: CGPoint
-        private var backgroundSize: CGSize
+        private var baselineOffset: CGFloat // 0x0
+        private var capHeight: CGFloat // 0x8
+        private var contentSize: CGSize // 0x10
+        private var alignmentOrigin: CGPoint // 0x20
+        private var backgroundSize: CGSize // 0x30
     }
 }
 

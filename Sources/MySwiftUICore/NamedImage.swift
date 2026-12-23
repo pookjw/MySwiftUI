@@ -221,9 +221,157 @@ extension Image.NamedImageProvider {
          catalog -> x1 -> x19 + 0x88
          location -> x2 -> x21
          */
-        // <+540> environment, <+564>/<+592> SymbolVariantsKey
-        _ = context.environment.symbolVariants
-        assertUnimplemented()
+        // <+540>
+        var symbolVariants = context.environment.symbolVariants
+        
+        if symbolVariants.contains(.background) {
+            symbolVariants.subtract(.background)
+            symbolVariants.formUnion(.fill)
+        }
+        
+        let name = self.name
+        var vectorInfo: NamedImage.VectorInfo?
+        
+        if symbolVariants.contains(symbolVariants.slash) {
+            // <+664>
+            let slashName = "\(name).slash"
+            
+            if let variantName = symbolVariants.shapeVariantName(name: slashName) {
+                var aliasedName = location.aliasedName(variantName)
+                
+                if let fillVariant = location.fillVariant(symbolVariants, name: aliasedName) {
+                    aliasedName = fillVariant
+                }
+                
+                let viewGraphIdiom = context.environment.viewGraphIdiom
+                let cuiDeviceClass = viewGraphIdiom.cuiDeviceClass
+                
+                let vectoryKey = NamedImage.VectorKey(
+                    name: aliasedName,
+                    location: location,
+                    in: context.environment,
+                    textStyle: context.textStyle,
+                    idiom: cuiDeviceClass.rawValue
+                )
+                
+                vectorInfo = NamedImage.sharedCache[vectoryKey, catalog]
+            }
+            
+            // <+1280>
+            if vectorInfo == nil {
+                let name = location.aliasedName(slashName)
+                
+                if let fillVariant = location.fillVariant(symbolVariants, name: name) {
+                    let viewGraphIdiom = context.environment.viewGraphIdiom
+                    let cuiDeviceClass = viewGraphIdiom.cuiDeviceClass
+
+                    let vectorKey = NamedImage.VectorKey(
+                        name: fillVariant,
+                        location: location,
+                        in: context.environment,
+                        textStyle: context.textStyle,
+                        idiom: cuiDeviceClass.rawValue
+                    )
+
+                    vectorInfo = NamedImage.sharedCache[vectorKey, catalog]
+                    // <+2052>
+                } else {
+                    // <+2088>
+                }
+            }
+            
+            if vectorInfo == nil {
+                let aliasedName = location.aliasedName(slashName)
+                let viewGraphIdiom = context.environment.viewGraphIdiom
+                let cuiDeviceClass = viewGraphIdiom.cuiDeviceClass
+                
+                let vectoryKey = NamedImage.VectorKey(
+                    name: aliasedName,
+                    location: location,
+                    in: context.environment,
+                    textStyle: context.textStyle,
+                    idiom: cuiDeviceClass.rawValue
+                )
+                
+                vectorInfo = NamedImage.sharedCache[vectoryKey, catalog]
+            }
+        }
+        
+        // <+1752>
+        if vectorInfo == nil, let variantName = symbolVariants.shapeVariantName(name: name) {
+            // <+1784>
+            var aliasedName = location.aliasedName(variantName)
+            
+            if let fillVariant = location.fillVariant(symbolVariants, name: aliasedName) {
+                // <+1864>
+                aliasedName = fillVariant
+            }
+            
+            // <+1888>
+            let viewGraphIdiom = context.environment.viewGraphIdiom
+            // <+2296>
+            let cuiDeviceClass = viewGraphIdiom.cuiDeviceClass
+            
+            let vectoryKey = NamedImage.VectorKey(
+                name: aliasedName,
+                location: location,
+                in: context.environment,
+                textStyle: context.textStyle,
+                idiom: cuiDeviceClass.rawValue
+            )
+            
+            vectorInfo = NamedImage.sharedCache[vectoryKey, catalog]
+        }
+        
+        // <+2528>
+        if vectorInfo == nil {
+            let aliasedName = location.aliasedName(name)
+            
+            if let fillVariant = location.fillVariant(symbolVariants, name: aliasedName) {
+                let viewGraphIdiom = context.environment.viewGraphIdiom
+                let cuiDeviceClass = viewGraphIdiom.cuiDeviceClass
+                
+                let vectoryKey = NamedImage.VectorKey(
+                    name: fillVariant,
+                    location: location,
+                    in: context.environment,
+                    textStyle: context.textStyle,
+                    idiom: cuiDeviceClass.rawValue
+                )
+                
+                vectorInfo = NamedImage.sharedCache[vectoryKey, catalog]
+            } else {
+                // <+2984>
+            }
+        }
+        
+        // <+2984>
+        if vectorInfo == nil {
+            let aliasedName = location.aliasedName(name)
+            let viewGraphIdiom = context.environment.viewGraphIdiom
+            let cuiDeviceClass = viewGraphIdiom.cuiDeviceClass
+            
+            let vectoryKey = NamedImage.VectorKey(
+                name: aliasedName,
+                location: location,
+                in: context.environment,
+                textStyle: context.textStyle,
+                idiom: cuiDeviceClass.rawValue
+            )
+            
+            vectorInfo = NamedImage.sharedCache[vectoryKey, catalog]
+        }
+        
+        guard let vectorInfo else {
+            return nil
+        }
+        
+        // <+3512>
+        guard context.environment.shouldRedactSymbolImages else {
+            return vectorInfo
+        }
+        
+        return self.placeholderVectorInfo(in: context)
     }
     
     fileprivate func resolveVector(
@@ -243,6 +391,10 @@ extension Image.NamedImageProvider {
     ) -> Image.Resolved {
         assertUnimplemented()
     }
+    
+    fileprivate func placeholderVectorInfo(in: ImageResolutionContext) -> NamedImage.VectorInfo? {
+        assertUnimplemented()
+    }
 }
 
 package protocol ImageProvider : Equatable {
@@ -255,6 +407,10 @@ enum NamedImage {
     
     struct VectorKey {
         // TODO
+        
+        init(name: String, location: Image.Location, in: EnvironmentValues, textStyle: Text.Style?, idiom: Int) {
+            assertUnimplemented()
+        }
     }
     
     struct BitmapKey : Equatable {
@@ -335,10 +491,10 @@ enum NamedImage {
     }
     
     fileprivate struct VectorInfo {
-        private var glyph: CUINamedVectorGlyph
-        private var flipsRightToLeft: Bool
-        private var layoutMetrics: Image.LayoutMetrics
-        private weak var catalog: CUICatalog?
+        private var glyph: CUINamedVectorGlyph // 0x0
+        private var flipsRightToLeft: Bool // 0x8
+        private var layoutMetrics: Image.LayoutMetrics // 0x10
+        private weak var catalog: CUICatalog? // 0x50
     }
 }
 
@@ -392,6 +548,14 @@ extension Image {
                 symbols: symbols
             )
         }()
+        
+        func fillVariant(_: SymbolVariants, name: String) -> String? {
+            assertUnimplemented()
+        }
+        
+        fileprivate func aliasedName(_: String) -> String {
+            assertUnimplemented()
+        }
     }
 }
 
@@ -401,5 +565,17 @@ extension Image.Location {
         fileprivate let fillMapping: [String: String]
         fileprivate let nameAliases: [String: String]
         fileprivate let symbols: [String]
+    }
+}
+
+extension EnvironmentValues {
+    var shouldRedactSymbolImages: Bool {
+        return self[ShouldRedactSymbolImagesKey.self]
+    }
+}
+
+struct ShouldRedactSymbolImagesKey : DerivedEnvironmentKey {
+    static func value(in environment: EnvironmentValues) -> Bool {
+        assertUnimplemented()
     }
 }

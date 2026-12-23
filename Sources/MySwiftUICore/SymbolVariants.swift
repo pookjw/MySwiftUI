@@ -53,6 +53,10 @@ public struct SymbolVariants : Hashable, Sendable {
         return SymbolVariants(flags: self.flags.union(.unknown1), shape: self.shape)
     }
     
+    var background: SymbolVariants {
+        return SymbolVariants(flags: self.flags.union(.unknown2), shape: self.shape)
+    }
+    
     public func contains(_ other: SymbolVariants) -> Bool {
         let w8 = other.flags
         let w9_1 = other.shape
@@ -87,6 +91,19 @@ public struct SymbolVariants : Hashable, Sendable {
         if let shape = other.shape {
             self.shape = shape
         }
+    }
+    
+    @inline(always)
+    mutating func subtract(_ other: SymbolVariants) {
+        if self.flags.contains(other.flags) {
+            self.shape = other.shape
+        }
+        
+        self.flags.subtract(other.flags)
+    }
+    
+    func shapeVariantName(name: String) -> String? {
+        assertUnimplemented()
     }
 }
 
@@ -127,10 +144,16 @@ extension View {
 extension EnvironmentValues {
     public var symbolVariants: SymbolVariants {
         get {
-            assertUnimplemented()
+            return self[SymbolVariantsKey.self]
         }
         set {
-            assertUnimplemented()
+            self[SymbolVariantsKey.self] = newValue
         }
+    }
+}
+
+fileprivate struct SymbolVariantsKey : EnvironmentKey {
+    static var defaultValue: SymbolVariants {
+        return .none
     }
 }

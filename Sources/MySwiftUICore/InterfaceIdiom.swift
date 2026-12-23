@@ -19,7 +19,7 @@ package struct InterfaceIdiom : Hashable, Sendable {
 }
 
 extension InterfaceIdiom {
-    private enum Role : Sendable {
+    fileprivate enum Role : Sendable {
         case carPlay
         case clarityUI
         case complication

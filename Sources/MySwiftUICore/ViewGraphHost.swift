@@ -3,6 +3,7 @@ private import Foundation
 internal import AttributeGraph
 package import QuartzCore
 internal import CoreGraphics
+internal import CoreUI
 
 @_spi(Internal) public final class ViewGraphHost {
     @safe nonisolated(unsafe) package static var isDefaultEnvironmentConfigured: Bool = false
@@ -362,6 +363,39 @@ extension ViewGraphHost {
         
         package init(_ idiom: InterfaceIdiom) {
             self.base = idiom
+        }
+        
+        var cuiDeviceClass: CUINamedImageDeviceClass {
+            switch self.base {
+            case .carPlay:
+                return .carPlay
+            case .clarityUI:
+                return .unknown
+            case .complication:
+                return .unknown
+            case .widget:
+                return .unknown
+            case .mac:
+                return .mac
+            case .macCatalyst:
+                return .mac
+            case .phone:
+                return .phone
+            case .pad:
+                return .pad
+            case .tv:
+                return .TV
+            case .touchBar:
+                return .unknown
+            case .watch:
+                return .watch
+            case .vision:
+                return .vision
+            case .nokit:
+                return .unknown
+            default:
+                return .unknown
+            }
         }
     }
     

@@ -58,6 +58,17 @@ typedef struct CUIDesignColorTraits {
     NSInteger value2;
 } CUIDesignColorTraits;
 
+typedef NS_ENUM(NSInteger, CUINamedImageDeviceClass) {
+    CUINamedImageDeviceClassUnknown = 0,
+    CUINamedImageDeviceClassPhone = 1,
+    CUINamedImageDeviceClassPad = 2,
+    CUINamedImageDeviceClassTV = 3,
+    CUINamedImageDeviceClassCarPlay = 4,
+    CUINamedImageDeviceClassWatch = 5,
+    CUINamedImageDeviceClassMac = 7,
+    CUINamedImageDeviceClassVision = 8
+};
+
 NS_ASSUME_NONNULL_END
 
 #endif
