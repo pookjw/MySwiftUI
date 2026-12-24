@@ -12,8 +12,15 @@ extension EnvironmentValues {
         set {
             self[DisplayScaleKey.self] = newValue
         }
-        _modify {
-            yield &self[DisplayScaleKey.self]
+    }
+    
+    @available(macOS 11.0, *)
+    public var imageScale: Image.Scale {
+        get {
+            return self[ImageScaleKey.self]
+        }
+        set {
+            self[ImageScaleKey.self] = newValue
         }
     }
     
@@ -23,9 +30,6 @@ extension EnvironmentValues {
         }
         set {
             self[DefaultPixelLengthKey.self] = newValue
-        }
-        _modify {
-            yield &self[DefaultPixelLengthKey.self]
         }
     }
     
@@ -315,5 +319,11 @@ struct UnderlineStyleKey : EnvironmentKey {
 struct TextScaleKey : EnvironmentKey {
     static var defaultValue: Text.Scale? {
         return nil
+    }
+}
+
+fileprivate struct ImageScaleKey : EnvironmentKey {
+    static var defaultValue: Image.Scale {
+        return .medium
     }
 }

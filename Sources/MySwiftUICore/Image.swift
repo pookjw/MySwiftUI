@@ -499,12 +499,6 @@ extension Image {
 extension Image.TemplateRenderingMode : Hashable {}
 
 extension EnvironmentValues {
-    @available(macOS 11.0, *)
-    public var imageScale: Image.Scale {
-        get { assertUnimplemented() }
-        set { assertUnimplemented() }
-    }
-    
     @available(iOS 17.0, macOS 14.0, tvOS 17.0, *)
     @available(watchOS, unavailable)
     public var allowedDynamicRange: Image.DynamicRange? {
