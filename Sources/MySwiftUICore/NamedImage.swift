@@ -471,9 +471,17 @@ enum NamedImage {
         func hash(into hasher: inout Hasher) {
             assertUnimplemented()
         }
+        
+        fileprivate func loadVectorInfo(from catalog: CUICatalog, idiom: Int) -> NamedImage.VectorInfo? {
+            assertUnimplemented()
+        }
     }
     
-    struct BitmapKey : Equatable {
+    struct BitmapKey : Hashable, ProtobufEncodableMessage, ProtobufDecodableMessage {
+        static func == (lhs: Self, rhs: Self) -> Bool {
+            assertUnimplemented()
+        }
+        
         private var catalogKey: CatalogKey // 0x0
         private var name: String // 0x8
         private var scale: CGFloat // 0x18
@@ -490,7 +498,15 @@ enum NamedImage {
             assertUnimplemented()
         }
         
-        static func == (lhs: Self, rhs: Self) -> Bool {
+        init(from decoder: inout ProtobufDecoder) throws {
+            assertUnimplemented()
+        }
+        
+        func encode(to encoder: inout ProtobufEncoder) throws {
+            assertUnimplemented()
+        }
+        
+        func hash(into hasher: inout Hasher) {
             assertUnimplemented()
         }
     }
@@ -523,10 +539,32 @@ enum NamedImage {
     
     final class Cache {
         let archiveDelegate: AnyArchivedViewDelegate?
-        private let data: Mutex<NamedImage.Cache.Data>
+        private let data: Synchronization::Mutex<NamedImage.Cache.Data>
         
         init(archiveDelegate: AnyArchivedViewDelegate?) {
-            assertUnimplemented()
+            self.archiveDelegate = archiveDelegate
+            self.data = Synchronization::Mutex.init(
+                NamedImage.Cache.Data(
+                    vectors: [:],
+                    bitmaps: [:],
+                    uuids: [:],
+                    catalogs: [:]
+                )
+            )
+            
+            NotificationCenter.default.addObserver(
+                self,
+                selector: #selector(releaseImages),
+                name: Notification.Name(rawValue: "UIApplicationDidReceiveMemoryWarningNotification"),
+                object: nil
+            )
+            
+            NotificationCenter.default.addObserver(
+                self,
+                selector: #selector(releaseImages),
+                name: Notification.Name(rawValue: "UIApplicationDidEnterBackgroundNotification"),
+                object: nil
+            )
         }
         
         func decode(_ key: NamedImage.Key) throws -> NamedImage.DecodedInfo {
@@ -534,7 +572,28 @@ enum NamedImage {
         }
         
         fileprivate subscript(_ key: NamedImage.VectorKey, _ catalog: CUICatalog) -> NamedImage.VectorInfo? {
-            assertUnimplemented()
+            let vectorInfo = self.data.withLock { data in
+                return data.vectors[key]
+            }
+            
+            if
+                let vectorInfo,
+                let other = vectorInfo.catalog,
+                other == catalog
+            {
+                return vectorInfo
+            }
+            
+            // <+412>
+            guard let info = key.loadVectorInfo(from: catalog, idiom: key.idiom) else {
+                return nil
+            }
+            
+            self.data.withLock { data in
+                data.vectors[key] = info
+            }
+            
+            return info
         }
         
         fileprivate subscript(_ key: NamedImage.BitmapKey, _ location: Image.Location) -> NamedImage._BitmapInfo<GraphicsImage.Contents>? {
@@ -550,17 +609,20 @@ enum NamedImage {
         }
     }
     
-    fileprivate struct VectorInfo {
+    fileprivate struct VectorInfo : @unchecked Sendable {
         private var glyph: CUINamedVectorGlyph // 0x0
         private var flipsRightToLeft: Bool // 0x8
         private var layoutMetrics: Image.LayoutMetrics // 0x10
-        private weak var catalog: CUICatalog? // 0x50
+        private(set) weak var catalog: CUICatalog? // 0x50
     }
 }
 
 extension NamedImage.Cache {
     fileprivate struct Data {
-        // TODO
+        var vectors: [NamedImage.VectorKey: NamedImage.VectorInfo]
+        private(set) var bitmaps: [NamedImage.BitmapKey: NamedImage._BitmapInfo<NamedImage.WeakOrStrongImageContents>]
+        private(set) var uuids: [UUID: NamedImage.DecodedInfo]
+        private(set) var catalogs: [URL: WeakBox<CUICatalog>]
     }
 }
 
