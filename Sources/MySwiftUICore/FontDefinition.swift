@@ -39,7 +39,7 @@ extension FontDefinition {
     }
     
     static func resolveTextStyleFontInfo(textStyle: Font.TextStyle, design: Font.Design?, weight: Font.Weight?, in context: Font.Context) -> Font.ResolvedTraits {
-        assertUnimplemented()
+        return Font.ResolvedTraits(textStyle: textStyle, weight: weight, sizeCategory: context.sizeCategory)
     }
     
     static func resolveSystemFont(size: CGFloat, design: Font.Design?, weight: Font.Weight?, in context: Font.Context) -> CTFontDescriptor {
@@ -145,10 +145,6 @@ enum DefaultFontDefinition : FontDefinition {
         )
         
         return fontDescriptor
-    }
-    
-    static func resolveTextStyleFontInfo(textStyle: Font.TextStyle, design: Font.Design?, weight: Font.Weight?, in context: Font.Context) -> Font.ResolvedTraits {
-        assertUnimplemented()
     }
     
     static func resolveSystemFont(size: CGFloat, design: Font.Design?, weight: Font.Weight?, in context: Font.Context) -> CTFontDescriptor {

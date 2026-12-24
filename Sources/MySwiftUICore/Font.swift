@@ -79,7 +79,7 @@ private import os.log
         // <+136>
         var values: (CGFloat, CGFloat) = (0, 0)
         
-        unsafe CTFontDescriptorGetTextStyleSize(
+        _ = unsafe CTFontDescriptorGetTextStyleSize(
             textStyle.ctTextStyle,
             unsafeBitCast(category.ctTextSize, to: UnsafeRawPointer.self),
             .invalid,
@@ -87,7 +87,7 @@ private import os.log
             &values.1
         )
         
-        unsafe CTFontDescriptorGetTextStyleSize(
+        _ = unsafe CTFontDescriptorGetTextStyleSize(
             textStyle.ctTextStyle,
             unsafeBitCast(
                 CoreGlue2.shared.systemDefaultDynamicTypeSize.ctTextSize,
@@ -235,8 +235,14 @@ extension Font {
         assertUnimplemented()
     }
     
-    func resolveTraits(in: EnvironmentValues) -> Font.ResolvedTraits {
-        assertUnimplemented()
+    func resolveTraits(in environment: EnvironmentValues) -> Font.ResolvedTraits {
+        var traits = self.provider.resolveTraits(in: environment.fontResolutionContext)
+        
+        for modifier in environment.fontModifiers {
+            modifier.modify(traits: &traits)
+        }
+        
+        return traits
     }
 }
 
@@ -761,13 +767,76 @@ extension Font {
     }
     
     struct ResolvedTraits {
-        private(set) var pointSize: CGFloat
+        var pointSize: CGFloat
         private(set) var weight: CGFloat
         private var width: CGFloat?
+        
+        init(pointSize: CGFloat, weight: CGFloat) {
+            self.pointSize = pointSize
+            self.weight = weight
+            self.width = nil
+        }
         
         init(_: CTFontDescriptor) {
             assertUnimplemented()
         }
+        
+        init(textStyle: Font.TextStyle, weight: Font.Weight?, dynamicTypeSize: DynamicTypeSize) {
+            let ctTextStyle = textStyle.ctTextStyle
+            let ctTextSize = dynamicTypeSize.ctTextSize
+            var d1: CGFloat = 0
+            
+            let d0 = withUnsafeMutablePointer(to: &d1) { pointer in
+                return unsafe CTFontDescriptorGetTextStyleSize(
+                    ctTextStyle,
+                    unsafeBitCast(ctTextSize, to: UnsafeRawPointer.self),
+                    .invalid,
+                    pointer,
+                    nil
+                )
+            }
+            
+            self.init(pointSize: d0, weight: weight?.value ?? d1)
+        }
+        
+        init(textStyle: Font.TextStyle, weight: Font.Weight?, sizeCategory: ContentSizeCategory) {
+            let ctTextStyle = textStyle.ctTextStyle
+            let ctTextSize = DynamicTypeSize(sizeCategory).ctTextSize
+            var d1: CGFloat = 0
+            
+            let d0 = withUnsafeMutablePointer(to: &d1) { pointer in
+                return unsafe CTFontDescriptorGetTextStyleSize(
+                    ctTextStyle,
+                    unsafeBitCast(ctTextSize, to: UnsafeRawPointer.self),
+                    .invalid,
+                    pointer,
+                    nil
+                )
+            }
+            
+            self.init(pointSize: d0, weight: weight?.value ?? d1)
+        }
+        
+        init(textStyle: Font.PrivateTextStyle, weight: Font.Weight?, dynamicTypeSize: DynamicTypeSize) {
+            let ctTextSize = dynamicTypeSize.ctTextSize
+            var d0: CGFloat = 0
+            
+            let d8 = withUnsafeMutablePointer(to: &d0) { pointer in
+                return unsafe CTFontDescriptorGetTextStyleSize(
+                    textStyle.value,
+                    unsafeBitCast(ctTextSize, to: UnsafeRawPointer.self),
+                    .invalid,
+                    pointer,
+                    nil
+                )
+            }
+            
+            self.init(pointSize: d8, weight: weight?.value ?? d0)
+        }
+    }
+    
+    struct PrivateTextStyle {
+        fileprivate private(set) var value: CFString
     }
     
     struct TextStyleProvider : CodableByProxy, FontProvider {
@@ -789,7 +858,12 @@ extension Font {
         }
         
         func resolveTraits(in context: Font.Context) -> Font.ResolvedTraits {
-            assertUnimplemented()
+            return context.fontDefinition.base.resolveTextStyleFontInfo(
+                textStyle: self.style,
+                design: self.design,
+                weight: self.weight,
+                in: context
+            )
         }
         
         func removing<T>(modifier: T.Type) -> any FontProvider where T : StaticFontModifier {
@@ -932,7 +1006,7 @@ final class FontBox<T : FontProvider> : AnyFontBox, @unchecked Sendable {
     }
     
     override func resolveTraits(in context: Font.Context) -> Font.ResolvedTraits {
-        assertUnimplemented()
+        return self.base.resolveTraits(in: context)
     }
     
     override func isEqual(to other: AnyFontBox) -> Bool {
