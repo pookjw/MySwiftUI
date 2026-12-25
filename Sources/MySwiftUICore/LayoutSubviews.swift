@@ -729,7 +729,7 @@ package struct LayoutProxy : Equatable {
     }
     
     func idealDepth() -> CGFloat {
-        return layoutComputer.depthThatFits(.unspecified)
+        return depth(in: .unspecified)
     }
     
     func finallyPlaced3D(at placement: Placement3D, in size: Size3D, layoutDirection: LayoutDirection) -> ViewGeometry3D {

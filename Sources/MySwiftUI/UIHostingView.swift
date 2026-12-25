@@ -984,7 +984,7 @@ open class _UIHostingView<Content : View>: UIView, XcodeViewDebugDataProvider {
         updateBackgroundColor()
         
         if
-            (shouldDisableUIKitAnimation && isLinkedOnOrAfter(.v3)),
+            (shouldDisableUIKitAnimations && isLinkedOnOrAfter(.v3)),
             let transaction = Transaction.currentUIViewTransaction(canDisableAnimations: true)
         {
             viewGraph.emptyTransaction(transaction)
@@ -1207,7 +1207,7 @@ open class _UIHostingView<Content : View>: UIView, XcodeViewDebugDataProvider {
         assertUnimplemented()
     }
     
-    private var shouldDisableUIKitAnimation: Bool {
+    private var shouldDisableUIKitAnimations: Bool {
         if let sceneBridge, sceneBridge.isAnimatingSceneResize {
             return true
         }
@@ -2044,7 +2044,7 @@ extension _UIHostingView : @preconcurrency HostingViewProtocol {
 
 extension _UIHostingView : @preconcurrency UIHostingViewBaseDelegate {
     package final func baseShouldDisableUIKitAnimationsWhenRendering(_ base: _UIKitShims::UIHostingViewBase) -> Bool {
-        return shouldDisableUIKitAnimation
+        return shouldDisableUIKitAnimations
     }
     
     package final func baseDidMoveToScene(_ base: _UIKitShims::UIHostingViewBase, oldScene: UIScene?, newScene: UIScene?) {
