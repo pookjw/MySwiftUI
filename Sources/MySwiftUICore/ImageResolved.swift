@@ -11,7 +11,7 @@ extension Image {
             assertUnimplemented()
         }
         
-        var image: GraphicsImage { // 0x0
+        @safe nonisolated(unsafe) var image: GraphicsImage { // 0x0
             didSet {
                 let options = self.styleResolverMode.options
                 
@@ -46,10 +46,10 @@ extension Image {
         }
         
         private(set) var label: AccessibilityImageLabel? // 0x70
-        //        private var _basePlatformItemImage: EquatableOptionalObject<AnyObject> // 0x90
-        //        private var _layoutMetrics: IndirectOptional<Image.LayoutMetrics> // 0x98
+        @EquatableOptionalObject private var basePlatformItemImage: AnyObject? // 0x90
+        @IndirectOptional var layoutMetrics: Image.LayoutMetrics? = nil // 0x98
         private(set) var decorative: Bool // 0xa0
-        //        private var backgroundShape: SymbolVariants.Shape? // 0xa1
+        private var backgroundShape: SymbolVariants.Shape? = nil // 0xa1
         private var backgroundCornerRadius: Float? // 0xa4
         var styleResolverMode: _ShapeStyle_ResolverMode // 0xb0
         
@@ -284,6 +284,37 @@ extension Image {
 }
 
 extension Image.Resolved {
+    nonisolated init(
+        image: GraphicsImage,
+        decorative: Bool,
+        label: AccessibilityImageLabel?,
+        basePlatformItemImage: AnyObject?,
+        backgroundShape: SymbolVariants.Shape?,
+        backgroundCornerRadius: CGFloat?
+    ) {
+        self.image = image
+        self.label = label
+        self._basePlatformItemImage = EquatableOptionalObject(wrappedValue: basePlatformItemImage)
+        self.decorative = decorative
+        self.styleResolverMode = image.styleResolverMode
+        self.backgroundShape = backgroundShape
+        
+        var options = self.styleResolverMode.options
+        options.subtract(.background)
+        
+        if backgroundShape != nil {
+            options.formUnion(.background)
+        }
+        
+        self.styleResolverMode.options = options
+        
+        if let backgroundCornerRadius {
+            self.backgroundCornerRadius = Float(backgroundCornerRadius)
+        } else {
+            self.backgroundCornerRadius = nil
+        }
+    }
+    
     struct UpdateData {
         @Attribute fileprivate private(set) var time: Time
         @Attribute fileprivate private(set) var position: CGPoint

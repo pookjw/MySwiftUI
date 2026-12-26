@@ -6,6 +6,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface RBSymbolAnimator : NSObject
 @property (retain, nonatomic, nullable) CUINamedVectorGlyph *glyph;
+@property (nonatomic) CGPoint anchorPoint;
 @property (nonatomic) CGFloat variableValue;
 @property (nonatomic) BOOL flipsRightToLeft;
 @property (nonatomic, readonly) unsigned int styleMask;

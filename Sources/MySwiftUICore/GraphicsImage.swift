@@ -9,20 +9,50 @@ package struct GraphicsImage : Equatable, ProtobufEncodableMessage, ProtobufDeco
     private var resizingInfo: Image.ResizingInfo? // 0x48
     private var isAntialiased: Bool // 0x69
     private var interpolation: Image.Interpolation // 0x6a
-    private var allowedDynamicRange: Image.DynamicRange // 0x6b
-    private var isTemplate: Bool {
+    private var allowedDynamicRange: Image.DynamicRange = .standard // 0x6b
+    
+    var isTemplate: Bool {
         assertUnimplemented()
     }
-    var bitmapOrientation: Image.Orientation
-    var headroom: Float
-    var pixelSize: CGSize
-    var size: CGSize
+    
+    var bitmapOrientation: Image.Orientation {
+        assertUnimplemented()
+    }
+    
+    var headroom: Float {
+        assertUnimplemented()
+    }
+    
+    var pixelSize: CGSize {
+        assertUnimplemented()
+    }
+    
+    var size: CGSize {
+        assertUnimplemented()
+    }
+    
     var styleResolverMode: _ShapeStyle_ResolverMode {
         assertUnimplemented()
     }
     
-    init(contents: GraphicsImage.Contents?, scale: CGFloat, unrotatedPixelSize: CGSize, orientation: Image.Orientation, isTemplate: Bool, resizingInfo: Image.ResizingInfo?, antialiased: Bool, interpolation: Image.Interpolation) {
-        assertUnimplemented()
+    init(
+        contents: GraphicsImage.Contents?,
+        scale: CGFloat,
+        unrotatedPixelSize: CGSize,
+        orientation: Image.Orientation,
+        isTemplate: Bool,
+        resizingInfo: Image.ResizingInfo?,
+        antialiased: Bool = true,
+        interpolation: Image.Interpolation = .low
+    ) {
+        self.contents = contents
+        self.scale = scale
+        self.unrotatedPixelSize = unrotatedPixelSize
+        self.orientation = orientation
+        self.maskColor = isTemplate ? .white : nil
+        self.resizingInfo = resizingInfo
+        self.isAntialiased = antialiased
+        self.interpolation = interpolation
     }
     
     package static func == (a: GraphicsImage, b: GraphicsImage) -> Bool {
@@ -62,8 +92,8 @@ extension GraphicsImage {
         indirect case vectorLayer(VectorImageLayer)
         indirect case color(Color.ResolvedHDR)
         indirect case named(NamedImage.Key)
-
-        static func == (lhs: Self, rhs: Self) -> Bool {
+        
+        static func == (lhs: GraphicsImage.Contents, rhs: GraphicsImage.Contents) -> Bool {
             assertUnimplemented()
         }
     }

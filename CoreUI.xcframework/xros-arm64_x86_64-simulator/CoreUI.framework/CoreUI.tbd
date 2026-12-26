@@ -12,6 +12,7 @@ exports:
     CUINamedColor,
     CUICatalog,
     CUINamedVectorGlyph,
-    CUIVectorGlyphLayer ]
+    CUIVectorGlyphLayer,
+    CUIVectorGlyphGraphicVariantOptions ]
     objc-ivars:           [  ]
 ...

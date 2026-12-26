@@ -6,3 +6,4 @@
 #import <CoreUI/CUICatalog.h>
 #import <CoreUI/CUINamedVectorGlyph.h>
 #import <CoreUI/CUIVectorGlyphLayer.h>
+#import <CoreUI/CUIVectorGlyphGraphicVariantOptions.h>

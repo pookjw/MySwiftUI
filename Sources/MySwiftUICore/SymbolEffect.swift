@@ -133,11 +133,49 @@ struct ResolvedVectorGlyph : Equatable {
         glyph: CUINamedVectorGlyph,
         value: Float?,
         flipsRightToLeft: Bool,
-        in: ImageResolutionContext,
-        at: Image.Location,
+        in context: ImageResolutionContext,
+        at location: Image.Location,
         catalog: CUICatalog
     ) {
-        assertUnimplemented()
+        let symbolAnimator: RBSymbolAnimator
+        if let _symbolAnimator = context.symbolAnimator {
+            symbolAnimator = _symbolAnimator
+            self.animator = _symbolAnimator
+            
+            let variableValue: CGFloat
+            if let value {
+                variableValue = CGFloat(value)
+            } else {
+                variableValue = .infinity
+            }
+            
+            self.allowsContentTransitions = context.willUpdateVectorGlyph(to: glyph, variableValue: variableValue)
+        } else {
+            symbolAnimator = RBSymbolAnimator()
+            self.animator = symbolAnimator
+            symbolAnimator.anchorPoint = .zero
+            self.allowsContentTransitions = false
+        }
+        
+        // <+352>
+        symbolAnimator.glyph = glyph
+        
+        let variableValue: CGFloat
+        if let value {
+            variableValue = CGFloat(value)
+        } else {
+            variableValue = .infinity
+        }
+        
+        symbolAnimator.variableValue = variableValue
+        symbolAnimator.flipsRightToLeft = flipsRightToLeft
+        context.updateSymbolAnimator(symbolAnimator)
+        
+        self.layoutDirection = context.environment.layoutDirection
+        self.location = location
+        self.catalog = catalog
+        self.animatorVersion = symbolAnimator.version
+        self.preservesVectorRepresentation = true
     }
     
     func isClear(styles: _ShapeStyle_Pack) -> Bool {

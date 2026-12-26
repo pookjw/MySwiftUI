@@ -1,9 +1,10 @@
 // 10D838C6E672964CE3DB0EADFD20CA25
 internal import CoreGraphics
+internal import CoreUI
 
 public struct SymbolVariants : Hashable, Sendable {
     private var flags: SymbolVariants.Flags
-    private var shape: SymbolVariants.Shape?
+    private(set) var shape: SymbolVariants.Shape?
     
     public static var none: SymbolVariants {
         return SymbolVariants(flags: [], shape: nil)
@@ -93,7 +94,7 @@ public struct SymbolVariants : Hashable, Sendable {
         }
     }
     
-    @inline(always)
+    @inline(always) // 원래 없음
     mutating func subtract(_ other: SymbolVariants) {
         if self.flags.contains(other.flags) {
             self.shape = other.shape
@@ -112,6 +113,20 @@ public struct SymbolVariants : Hashable, Sendable {
             return "\(name).rectangle"
         case nil:
             return nil
+        }
+    }
+    
+    @inline(always) // 원래 없음
+    var cuiShape: CUIShape {
+        let shape = self.shape ?? .square
+        
+        switch shape {
+        case .circle:
+            return .unknown1
+        case .square:
+            return .unknown0
+        case .rectangle:
+            return .unknown0
         }
     }
 }
@@ -159,10 +174,41 @@ extension EnvironmentValues {
             self[SymbolVariantsKey.self] = newValue
         }
     }
+    
+    @inline(always) // 원래 없음
+    var symbolsGrowToFitBackground: Bool {
+        get {
+            return self[SymbolsGrowToFitBackgroundKey.self]
+        }
+        set {
+            self[SymbolsGrowToFitBackgroundKey.self] = newValue
+        }
+    }
+    
+    var symbolBackgroundCornerRadius: CGFloat? {
+        get {
+            return self[SymbolBackgroundCornerRadiusKey.self]
+        }
+        set {
+            self[SymbolBackgroundCornerRadiusKey.self] = newValue
+        }
+    }
 }
 
 fileprivate struct SymbolVariantsKey : EnvironmentKey {
     static var defaultValue: SymbolVariants {
         return .none
+    }
+}
+
+fileprivate struct SymbolsGrowToFitBackgroundKey : EnvironmentKey {
+    static var defaultValue: Bool {
+        return false
+    }
+}
+
+fileprivate struct SymbolBackgroundCornerRadiusKey : EnvironmentKey {
+    static var defaultValue: CGFloat? {
+        return nil
     }
 }

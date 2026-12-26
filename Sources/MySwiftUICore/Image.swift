@@ -3,7 +3,7 @@ public import CoreGraphics
 public import Foundation
 public import DeveloperToolsSupport
 public import CoreTransferable
-private import RenderBox
+internal import RenderBox
 internal import AttributeGraph
 internal import CoreUI
 
@@ -555,7 +555,7 @@ extension View {
 
 package struct ImageResolutionContext {
     private(set) var environment: EnvironmentValues // 0x0
-    fileprivate var symbolAnimator: RBSymbolAnimator? = nil // 0x10
+    fileprivate(set) var symbolAnimator: RBSymbolAnimator? = nil // 0x10
     private(set) var textStyle: Text.Style? // 0x18 (offset field)
     private var transaction: OptionalAttribute<Transaction> // 0x1c (offset field)
     private var symbolRenderingOptions = SymbolRenderingOptions(renderingMode: nil, variableValueMode: nil, colorMode: nil) // 0x20 (offset field)
@@ -570,6 +570,14 @@ package struct ImageResolutionContext {
         self.environment = environment
         self.textStyle = textStyle
         self.transaction = transaction
+    }
+    
+    func willUpdateVectorGlyph(to glyph: CUINamedVectorGlyph, variableValue: CGFloat) -> Bool {
+        assertUnimplemented()
+    }
+    
+    func updateSymbolAnimator(_: RBSymbolAnimator) {
+        assertUnimplemented()
     }
 }
 
@@ -762,11 +770,11 @@ extension Image {
     }
     
     struct LayoutMetrics {
-        private var baselineOffset: CGFloat // 0x0
-        private var capHeight: CGFloat // 0x8
-        private var contentSize: CGSize // 0x10
-        private var alignmentOrigin: CGPoint // 0x20
-        private var backgroundSize: CGSize // 0x30
+        var baselineOffset: CGFloat // 0x0
+        var capHeight: CGFloat // 0x8
+        var contentSize: CGSize // 0x10
+        var alignmentOrigin: CGPoint // 0x20
+        var backgroundSize: CGSize // 0x30
         
         init(glyph: CUINamedVectorGlyph, flipsRightToLeft: Bool) {
             self.backgroundSize = .zero

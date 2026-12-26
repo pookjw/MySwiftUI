@@ -383,7 +383,140 @@ extension Image.NamedImageProvider {
         at location: Image.Location,
         catalog: CUICatalog
     ) -> Image.Resolved {
-        assertUnimplemented()
+        /*
+         info -> x0 -> x23
+         value -> x1 -> x27
+         context -> x2 -> x25
+         location -> x3 -> x22
+         catalog -> x4 -> x19 + 0x58
+         */
+        // <+132>
+        // inlined
+        let resolvedVectorGlyph = ResolvedVectorGlyph(
+            glyph: info.glyph,
+            value: value,
+            flipsRightToLeft: info.flipsRightToLeft,
+            in: context,
+            at: location,
+            catalog: catalog
+        )
+        
+        // <+556>
+        var unrotatedPixelSize = resolvedVectorGlyph.animator.alignmentRect.size
+        var info = info
+        let symbolVariants = context.environment.symbolVariants
+        let backgroundShape: SymbolVariants.Shape?
+        let backgroundCornerRadius: CGFloat?
+        
+        if symbolVariants.contains(.background) {
+            // <+704>
+            backgroundShape = symbolVariants.shape ?? .square
+            let symbolsGrowToFitBackground = context.environment.symbolsGrowToFitBackground
+            
+            // <+892>
+            let options = CUIVectorGlyphGraphicVariantOptions()
+            options.shape = symbolVariants.cuiShape
+            options.imageScaling = symbolsGrowToFitBackground ? .unknown1 : .unknown3
+            
+            if let variant = info.glyph.graphicVariant(with: options) {
+                // <+976>
+                let interiorAlignmentRect = variant.interiorAlignmentRect
+                unrotatedPixelSize = interiorAlignmentRect.size
+                info.layoutMetrics.baselineOffset = variant.baselineOffset
+                info.layoutMetrics.capHeight = variant.capHeight
+                info.layoutMetrics.contentSize = variant.contentBounds.size
+                info.layoutMetrics.alignmentOrigin = interiorAlignmentRect.origin
+                info.layoutMetrics.backgroundSize = variant.alignmentRect.size
+                backgroundCornerRadius = context.environment.symbolBackgroundCornerRadius
+                
+                if symbolVariants == .none {
+                    // <+1148>
+                    if let metrics = context.environment._visionOSGlyphOnlyButtonNudgingMetrics {
+                        // <+1188>
+                        info.layoutMetrics.adjustForImageAlignmentRoundingIfNeeded(
+                            glyph: info.glyph,
+                            nudging: metrics
+                        )
+                        
+                        // <+1216>
+                    } else {
+                        // <+1212>
+                    }
+                } else {
+                    // <+1216>
+                }
+            } else {
+                // <+2000>
+                backgroundCornerRadius = context.environment.symbolBackgroundCornerRadius
+                
+                if
+                    symbolVariants == .none,
+                    let metrics = context.environment._visionOSGlyphOnlyButtonNudgingMetrics
+                {
+                    info.layoutMetrics.adjustForImageAlignmentRoundingIfNeeded(
+                        glyph: info.glyph,
+                        nudging: metrics
+                    )
+                }
+                
+                // <+1216>
+            }
+        } else if symbolVariants == .none {
+            backgroundShape = nil
+            backgroundCornerRadius = nil
+            // <+808>
+            if let metrics = context.environment._visionOSGlyphOnlyButtonNudgingMetrics {
+                info.layoutMetrics.adjustForImageAlignmentRoundingIfNeeded(
+                    glyph: info.glyph,
+                    nudging: metrics
+                )
+            }
+            
+            // <+1216>
+        } else {
+            backgroundShape = nil
+            backgroundCornerRadius = nil
+            // <+856>
+            // <+1216>
+        }
+        
+        // <+1216>
+        let scale = info.glyph.scale()
+        
+        var image = GraphicsImage(
+            contents: .vectorGlyph(resolvedVectorGlyph),
+            scale: scale,
+            unrotatedPixelSize: CGSize(
+                width: unrotatedPixelSize.width * scale,
+                height: unrotatedPixelSize.height * scale
+            ),
+            orientation: .up,
+            isTemplate: true,
+            resizingInfo: nil,
+            antialiased: true,
+            interpolation: .low
+        )
+        
+        if context.environment.shouldRedactSymbolImages {
+            var resolved = Color.foreground.provider.resolveHDR(in: context.environment)
+            resolved.opacity *= 0.16
+            image.contents = .color(resolved)
+        }
+        
+        // <+1676>
+        var resolved = Image.Resolved(
+            image: image,
+            decorative: self.decorative,
+            label: self.label,
+            basePlatformItemImage: nil,
+            backgroundShape: backgroundShape,
+            backgroundCornerRadius: backgroundCornerRadius
+        )
+        
+        // <+1904>
+        resolved.layoutMetrics = info.layoutMetrics
+        
+        return resolved
     }
     
     fileprivate func resolveBitmap(
@@ -850,7 +983,7 @@ enum NamedImage {
     fileprivate struct VectorInfo : @unchecked Sendable {
         private(set) var glyph: CUINamedVectorGlyph // 0x0
         private(set) var flipsRightToLeft: Bool // 0x8
-        private(set) var layoutMetrics: Image.LayoutMetrics // 0x10
+        var layoutMetrics: Image.LayoutMetrics // 0x10
         private(set) weak var catalog: CUICatalog? // 0x50
     }
 }
@@ -1225,5 +1358,11 @@ extension EnvironmentValues {
 struct UnredactSymbolImage : EnvironmentKey {
     static var defaultValue: Bool {
         return false
+    }
+}
+
+extension Image.LayoutMetrics {
+    mutating func adjustForImageAlignmentRoundingIfNeeded(glyph: CUINamedVectorGlyph, nudging: [String: CGSize]) {
+        assertUnimplemented()
     }
 }

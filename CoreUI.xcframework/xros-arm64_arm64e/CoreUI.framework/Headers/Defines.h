@@ -97,6 +97,16 @@ typedef NS_ENUM(NSInteger, _CUIThemeVectorGlyphWeight) {
 
 typedef CGFloat _CUIVectorGlyphContinuousWeight NS_TYPED_EXTENSIBLE_ENUM;
 
+typedef NS_ENUM(NSInteger, CUIShape) {
+    CUIShapeUnknown0 = 0,
+    CUIShapeUnknown1 = 1
+};
+
+typedef NS_ENUM(NSInteger, CUIImageScaling) {
+    CUIImageScalingUnknown1 = 1,
+    CUIImageScalingUnknown3 = 3
+};
+
 NS_ASSUME_NONNULL_END
 
 #endif
