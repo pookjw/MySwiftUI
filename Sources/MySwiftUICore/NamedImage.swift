@@ -994,7 +994,37 @@ extension Image {
         }
         
         fileprivate var allowedScaleRange: ClosedRange<CGFloat> {
-            assertUnimplemented()
+            switch self {
+            case .small, .medium, .large:
+                // <+172>
+                return 1.0...1.0
+            case .ccSmall, .ccMedium, .ccLarge:
+                // <+48>
+                let d8: CGFloat
+                if 
+                    let value = UserDefaults.standard.value(forKey: "CCImageScale_MinimumScale"),
+                    let casted = value as? CGFloat
+                {
+                    d8 = casted
+                } else {
+                    d8 = 0
+                }
+                
+                let d1: CGFloat
+                if 
+                    let value = UserDefaults.standard.value(forKey: "CCImageScale_MaximumScale"),
+                    let casted = value as? CGFloat
+                {
+                    d1 = casted
+                } else {
+                    d1 = .greatestFiniteMagnitude
+                }
+                
+                return d8...d1
+            case .wtMedium:
+                // <+508>
+                return 0.75...1.0
+            }
         }
         
         fileprivate func maxRadius(diameter: CGFloat) -> CGFloat {
