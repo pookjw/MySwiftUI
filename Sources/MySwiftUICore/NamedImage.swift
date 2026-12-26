@@ -4,6 +4,7 @@ internal import CoreUI
 private import Synchronization
 private import SFSymbols
 private import _CoreTextPrivate
+private import RenderBox
 
 @usableFromInline
 package class AnyImageProviderBox : @unchecked Sendable {
@@ -634,8 +635,91 @@ enum NamedImage {
             )
         }
         
-        fileprivate func symbolSizeScale(for: CUINamedVectorGlyph) -> CGFloat {
-            assertUnimplemented()
+        fileprivate func symbolSizeScale(for glyph: CUINamedVectorGlyph) -> CGFloat {
+            let allowedScaleRange = self.imageScale.allowedScaleRange
+            
+            guard allowedScaleRange.lowerBound < allowedScaleRange.upperBound else {
+                return allowedScaleRange.lowerBound
+            }
+            
+            let d9 = allowedScaleRange.lowerBound
+            let d8 = allowedScaleRange.upperBound
+            
+            guard let monochromeLayers = glyph.monochromeLayers() else {
+                return 1
+            }
+            
+            let metricCenter = glyph.metricCenter
+            let scale = glyph.scale()
+            
+            var accumulator = RadiusAccumulator(
+                value0: Float(metricCenter.x),
+                value1: Float(metricCenter.y),
+                value2: Float(1.0 / scale),
+                value3: 0
+            )
+            
+            for layer in monochromeLayers {
+                guard layer.opacity > 0 else {
+                    continue
+                }
+                
+                if let tags = layer.tags {
+                    var hasSlash = false
+                    
+                    for tag in tags {
+                        if tag == "_slash" {
+                            hasSlash = true
+                            break
+                        }
+                    }
+                    
+                    if hasSlash {
+                        continue
+                    }
+                }
+                
+                if let tags = layer.tags {
+                    var hasBadge = false
+                    
+                    for tag in tags {
+                        if tag == "_badge" {
+                            hasBadge = true
+                            break
+                        }
+                    }
+                    
+                    if hasBadge {
+                        continue
+                    }
+                }
+                
+                // <+664>
+                guard let shape = unsafe layer.shape() else {
+                    continue
+                }
+                
+                // inlined
+                unsafe accumulator.addPath(shape.takeUnretainedValue())
+            }
+            
+            // <+728>
+            var d0 = self.imageScale.circleDotFillSize(pointSize: self.pointSize, weight: self.weight)
+            d0 = self.imageScale.maxRadius(diameter: d0)
+            let d1 = d0
+            let s2 = accumulator.value3
+            d0 = 1
+            
+            guard s2 > 0 else {
+                return d0
+            }
+            
+            d0 = CGFloat(sqrtf(s2))
+            d0 = d1 / d0
+            d0 = (d9 <= d0) ? d0 : d9
+            d0 = (d8 < d0) ? d8 : d0
+            
+            return d0
         }
     }
     
@@ -1018,5 +1102,60 @@ extension Font.Weight {
     
     fileprivate var glyphContinuousWeight: _CUIVectorGlyphContinuousWeight {
         assertUnimplemented()
+    }
+    
+    fileprivate var allowedScaleRange: ClosedRange<CGFloat> {
+        assertUnimplemented()
+    }
+}
+
+fileprivate struct RadiusAccumulator {
+    let value0: Float
+    let value1: Float
+    let value2: Float
+    var value3: Float
+    
+    mutating func addPath(_ path: CGPath) {
+        unsafe _withUnprotectedUnsafePointer(to: RBPathCallbacks.cgPath) { callbacks in
+            let path = unsafe RBPath(
+                unknown0: Unmanaged.passUnretained(path).toOpaque(),
+                callbacks: callbacks
+            )
+            
+            withUnsafeMutablePointer(to: &self) { pointer in
+                unsafe path.applyLines(
+                    UnsafeMutableRawPointer(pointer),
+                    1
+                ) { pointer, element, values in
+                    // $s7SwiftUI17RadiusAccumulator33_8E7DCD4CEB1ACDE07B249BFF4CBC75C0LLV7addPathyySo9CGPathRefaFySpyADGXEfU_SbSv_So06RBLineN7ElementVSPy12CoreGraphics7CGFloatVGtcfU_To
+                    guard (element == .unknown0) || (element == .unknown1) else {
+                        return true
+                    }
+                    
+                    let selfPtr = unsafe pointer
+                        .assumingMemoryBound(to: RadiusAccumulator.self)
+                    var v0_0 = unsafe selfPtr.pointee.value0
+                    var v0_1 = unsafe selfPtr.pointee.value1
+                    var v1_0 = unsafe Float(values.pointee)
+                    var v1_1 = unsafe Float(values.advanced(by: 1).pointee)
+                    let v2_0 = unsafe selfPtr.pointee.value2
+                    let v3_0 = unsafe selfPtr.pointee.value3
+                    
+                    v1_0 = v1_0 * v2_0
+                    v1_1 = v1_1 * v2_0
+                    v0_0 = v1_0 - v0_0
+                    v0_1 = v1_1 - v0_1
+                    v0_0 = v0_0 * v0_0
+                    v0_1 = v0_1 * v0_1
+                    v0_0 = v0_0 + v0_1
+                    
+                    if v3_0 < v0_0 {
+                        unsafe selfPtr.pointee.value3 = v0_0
+                    }
+                    
+                    return true
+                }
+            }
+        }
     }
 }

@@ -12,6 +12,7 @@ RB_EXTERN RBPath RBPathMakeRoundedRect(RBPathRoundedCornerStyle cornerStyle, con
 RB_EXTERN bool RBPathApplyShape(RBPath, bool, void *, void (*)(void *, RBPathShapeType, const RBPathShape *)) NS_SWIFT_NAME(RBPath.applyShape(self:_:_:_:));
 RB_EXTERN CGRect RBPathGetBoundingRect(RBPath) NS_SWIFT_NAME(getter:RBPath.boundingRect(self:));
 RB_EXTERN CGPathRef RBPathCopyCGPath(RBPath) NS_SWIFT_NAME(getter:RBPath.cgPath(self:)) CF_RETURNS_RETAINED;
+RB_EXTERN void RBPathApplyLines(RBPath, void *, CGFloat, BOOL (*)(void *, RBLinePathElement, const CGFloat *)) NS_SWIFT_NAME(RBPath.applyLines(self:_:_:_:));
 
 RB_EXTERN const RBPathCallbacks RBPathCGPathCallbacks NS_SWIFT_NAME(RBPathCallbacks.cgPath);
 RB_EXTERN const RBPath RBPathEmpty NS_SWIFT_NAME(RBPath.empty);

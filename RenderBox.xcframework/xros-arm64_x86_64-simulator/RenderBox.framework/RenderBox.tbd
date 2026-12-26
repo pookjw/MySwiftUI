@@ -85,7 +85,8 @@ exports:
     _RBDrawingStateGetTransition,
     _RBDrawingStateSetTransition,
     _RBDrawingStateSetAttribute,
-    _RBDisplayListRenderRasterizationScale ]
+    _RBDisplayListRenderRasterizationScale,
+    _RBPathApplyLines ]
     objc-classes:         [ RBDisplayList,
     RBShape,
     RBFill,

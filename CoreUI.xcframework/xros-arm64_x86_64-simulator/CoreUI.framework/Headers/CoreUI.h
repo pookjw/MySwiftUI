@@ -5,3 +5,4 @@
 #import <CoreUI/CUINamedColor.h>
 #import <CoreUI/CUICatalog.h>
 #import <CoreUI/CUINamedVectorGlyph.h>
+#import <CoreUI/CUIVectorGlyphLayer.h>

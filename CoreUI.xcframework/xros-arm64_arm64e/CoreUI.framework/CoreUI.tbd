@@ -11,6 +11,7 @@ exports:
     CUINamedLookup,
     CUINamedColor,
     CUICatalog,
-    CUINamedVectorGlyph ]
+    CUINamedVectorGlyph,
+    CUIVectorGlyphLayer ]
     objc-ivars:           [  ]
 ...
