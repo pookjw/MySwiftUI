@@ -83,7 +83,16 @@ typedef NS_ENUM(NSInteger, CUIGlyphSize) {
 };
 
 typedef NS_ENUM(NSInteger, _CUIThemeVectorGlyphWeight) {
-    _CUIThemeVectorGlyphWeightUnknown0 = 0
+    _CUIThemeVectorGlyphWeightUnknown0 = 0,
+    _CUIThemeVectorGlyphWeightUnknown1 = 1,
+    _CUIThemeVectorGlyphWeightUnknown2 = 2,
+    _CUIThemeVectorGlyphWeightUnknown3 = 3,
+    _CUIThemeVectorGlyphWeightUnknown4 = 4,
+    _CUIThemeVectorGlyphWeightUnknown5 = 5,
+    _CUIThemeVectorGlyphWeightUnknown6 = 6,
+    _CUIThemeVectorGlyphWeightUnknown7 = 7,
+    _CUIThemeVectorGlyphWeightUnknown8 = 8,
+    _CUIThemeVectorGlyphWeightUnknown9 = 9
 };
 
 typedef CGFloat _CUIVectorGlyphContinuousWeight NS_TYPED_EXTENSIBLE_ENUM;

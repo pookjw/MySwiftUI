@@ -942,7 +942,78 @@ struct ShouldRedactSymbolImagesKey : DerivedEnvironmentKey {
 
 extension Font.Weight {
     fileprivate var glyphWeight: _CUIThemeVectorGlyphWeight {
-        assertUnimplemented()
+        var d0 = self.value
+        var d1: CGFloat = -0.8
+        d1 = abs(d1 - d0)
+        var d2: CGFloat = 0.001
+        
+        guard !(d1 < d2) else {
+            return .unknown1
+        }
+        
+        // <+56>
+        d1 = -0.6
+        d1 = abs(d1 - d0)
+        d2 = 0.001
+        
+        guard !(d1 < d2) else {
+            return .unknown2
+        }
+        
+        // <+108>
+        d1 = -0.4
+        d1 = abs(d1 - d0)
+        d2 = 0.001
+        
+        guard !(d1 < d2) else {
+            return .unknown3
+        }
+        
+        d1 = 0
+        d1 = abs(d1 - d0)
+        d2 = 0.001
+        
+        guard !(d1 < d2) else {
+            return .unknown4
+        }
+        
+        d1 = 0.23
+        d1 = abs(d1 - d0)
+        d2 = 0.001
+        
+        guard !(d1 < d2) else {
+            return .unknown5
+        }
+        
+        d1 = 0.3
+        d1 = abs(d1 - d0)
+        d2 = 0.001
+        
+        guard !(d1 < d2) else {
+            return .unknown6
+        }
+        
+        d1 = 0.4
+        d1 = abs(d1 - d0)
+        d2 = 0.001
+        
+        guard !(d1 < d2) else {
+            return .unknown7
+        }
+        
+        d1 = 0.56
+        d1 = abs(d1 - d0)
+        d2 = 0.001
+        
+        guard !(d1 < d2) else {
+            return .unknown8
+        }
+        
+        d1 = 0.62
+        d0 = abs(d1 - d0)
+        d1 = 0.001
+        
+        return (d0 < d1) ? .unknown9 : .unknown4
     }
     
     fileprivate var glyphContinuousWeight: _CUIVectorGlyphContinuousWeight {
