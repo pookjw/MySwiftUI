@@ -769,7 +769,46 @@ extension Image {
         private var backgroundSize: CGSize // 0x30
         
         init(glyph: CUINamedVectorGlyph, flipsRightToLeft: Bool) {
-            assertUnimplemented()
+            self.backgroundSize = .zero
+            
+            var d9 = glyph.baselineOffset
+            self.baselineOffset = d9
+            
+            var d8 = glyph.capHeight
+            self.capHeight = d8
+            
+            if isLinkedOnOrAfter(.v2_1) {
+                // <+284>
+                let alignmentRect = glyph.alignmentRect
+                let d11 = alignmentRect.origin.x
+                let d12 = alignmentRect.origin.y
+                d9 = alignmentRect.size.width
+                let d10 = alignmentRect.size.height
+                
+                self.alignmentOrigin = alignmentRect.origin
+                
+                let contentBounds = glyph.contentBounds
+                self.contentSize = contentBounds.size
+                
+                guard flipsRightToLeft else {
+                    return
+                }
+                
+                d8 = contentBounds.size.width
+                d9 = CGRect(x: d11, y: d12, width: d9, height: d10).maxX
+                self.alignmentOrigin.x = d8 - d9
+            } else if isLinkedOnOrAfter(.v2) {
+                // <+388>
+                self.alignmentOrigin = .zero
+                self.contentSize = glyph.alignmentRect.size
+            } else {
+                // <+232>
+                self.alignmentOrigin = CGPoint(x: 0, y: -d9)
+                
+                let alignmentRect = glyph.alignmentRect
+                d9 = alignmentRect.size.width
+                self.contentSize = CGSize(width: d9, height: d8)
+            }
         }
     }
 }
