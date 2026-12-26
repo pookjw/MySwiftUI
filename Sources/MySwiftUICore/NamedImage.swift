@@ -473,6 +473,168 @@ enum NamedImage {
         }
         
         fileprivate func loadVectorInfo(from catalog: CUICatalog, idiom: Int) -> NamedImage.VectorInfo? {
+            let values: [(ColorScheme?, ColorSchemeContrast)]
+            if self.catalogKey.contrast == .standard {
+                // <+156>
+                values = [
+                    (self.catalogKey.colorScheme, .standard),
+                    (nil, .standard)
+                ]
+            } else {
+                // <+88>
+                values = [
+                    (self.catalogKey.colorScheme, self.catalogKey.contrast),
+                    (self.catalogKey.colorScheme, .standard),
+                    (nil, self.catalogKey.contrast),
+                    (nil, .standard)
+                ]
+            }
+            
+            var glyph: CUINamedVectorGlyph? = nil
+            
+            let block: ((String) -> CUINamedVectorGlyph?) = { key in
+                // $s7SwiftUI10NamedImageO9VectorKeyV04loadE4Info33_8E7DCD4CEB1ACDE07B249BFF4CBC75C0LL4from5idiomAC0eH0AGLLVSgSo10CUICatalogC_SitFSo08CUINamedE5GlyphCSgSSXEfU_
+                /*
+                 key -> x0/x1 -> x26/x23
+                 catalog -> x2 -> x24
+                 self -> x3 -> x22
+                 idiom -> x4 -> x27
+                 */
+                let glyphSize: CUIGlyphSize
+                switch self.imageScale {
+                case .small:
+                    glyphSize = .unknown1
+                case .medium:
+                    glyphSize = .unknown2
+                case .large:
+                    glyphSize = .unknown3
+                case .ccSmall:
+                    glyphSize = .unknown1
+                case .ccMedium:
+                    glyphSize = .unknown2
+                case .ccLarge:
+                    glyphSize = .unknown3
+                case .wtMedium:
+                    glyphSize = .unknown2
+                }
+                
+                let glyph_1 = catalog.namedVectorGlyph(
+                    withName: self.name,
+                    scaleFactor: self.scale,
+                    deviceIdiom: idiom,
+                    layoutDirection: (self.layoutDirection == .leftToRight) ? .unknown5 : .unknown4,
+                    glyphSize: glyphSize,
+                    glyphWeight: self.weight.glyphWeight,
+                    glyphPointSize: self.pointSize,
+                    appearanceName: key,
+                    locale: self.locale
+                )
+                
+                guard let glyph_1 else {
+                    return nil
+                }
+                
+                let scale = self.symbolSizeScale(for: glyph_1)
+                
+                guard !(scale == 1) else {
+                    return glyph_1
+                }
+                
+                let value: CGFloat
+                switch self.imageScale {
+                case .small:
+                    value = 1
+                case .medium:
+                    value = 1.276
+                case .large:
+                    value = 1.647
+                case .ccSmall:
+                    value = 1
+                case .ccMedium:
+                    value = 1.276
+                case .ccLarge:
+                    value = 1.647
+                case .wtMedium:
+                    value = 1.276
+                }
+                
+                let glyph_2 = catalog.namedVectorGlyph(
+                    withName: self.name,
+                    scaleFactor: self.scale,
+                    deviceIdiom: idiom,
+                    layoutDirection: (self.layoutDirection == .leftToRight) ? .unknown5 : .unknown4,
+                    glyphContinuousSize: scale * value,
+                    glyphContinuousWeight: self.weight.glyphContinuousWeight,
+                    glyphPointSize: self.pointSize,
+                    appearanceName: key,
+                    locale: self.locale
+                )
+                
+                return glyph_2 ?? glyph_1
+            }
+            
+            for (scheme, contrast) in values {
+                guard glyph == nil else {
+                    continue
+                }
+                
+                let key: String
+                switch scheme {
+                case .light:
+                    switch contrast {
+                    case .standard:
+                        key = "UIAppearanceLight"
+                    case .increased:
+                        key = "UIAppearanceHighContrastLight"
+                    }
+                case .dark:
+                    switch contrast {
+                    case .standard:
+                        key = "UIAppearanceDark"
+                    case .increased:
+                        key = "UIAppearanceHighContrastDark"
+                    }
+                case nil:
+                    switch contrast {
+                    case .standard:
+                        key = "UIAppearanceAny"
+                    case .increased:
+                        key = "UIAppearanceHighContrastAny"
+                    }
+                }
+                
+                glyph = block(key)
+            }
+            
+            guard let glyph else {
+                return nil
+            }
+            
+            let layoutDirection = glyph.layoutDirection
+            let isFlippable = glyph.isFlippable
+            
+            let flipsRightToLeft: Bool
+            if !isFlippable || (layoutDirection == .unknown0) {
+                // <+652>
+                flipsRightToLeft = false
+            } else {
+                // <+624>
+                let x8: CUIUserInterfaceLayoutDirection = (self.layoutDirection == .leftToRight) ? .unknown5 : .unknown4
+                flipsRightToLeft = (x8 != layoutDirection)
+            }
+            
+            // <+652>
+            let metrics = Image.LayoutMetrics(glyph: glyph, flipsRightToLeft: flipsRightToLeft)
+            
+            return NamedImage.VectorInfo(
+                glyph: glyph,
+                flipsRightToLeft: flipsRightToLeft,
+                layoutMetrics: metrics,
+                catalog: catalog
+            )
+        }
+        
+        fileprivate func symbolSizeScale(for: CUINamedVectorGlyph) -> CGFloat {
             assertUnimplemented()
         }
     }
@@ -610,9 +772,9 @@ enum NamedImage {
     }
     
     fileprivate struct VectorInfo : @unchecked Sendable {
-        private var glyph: CUINamedVectorGlyph // 0x0
-        private var flipsRightToLeft: Bool // 0x8
-        private var layoutMetrics: Image.LayoutMetrics // 0x10
+        private(set) var glyph: CUINamedVectorGlyph // 0x0
+        private(set) var flipsRightToLeft: Bool // 0x8
+        private(set) var layoutMetrics: Image.LayoutMetrics // 0x10
         private(set) weak var catalog: CUICatalog? // 0x50
     }
 }
@@ -774,6 +936,16 @@ extension EnvironmentValues {
 
 struct ShouldRedactSymbolImagesKey : DerivedEnvironmentKey {
     static func value(in environment: EnvironmentValues) -> Bool {
+        assertUnimplemented()
+    }
+}
+
+extension Font.Weight {
+    fileprivate var glyphWeight: _CUIThemeVectorGlyphWeight {
+        assertUnimplemented()
+    }
+    
+    fileprivate var glyphContinuousWeight: _CUIVectorGlyphContinuousWeight {
         assertUnimplemented()
     }
 }

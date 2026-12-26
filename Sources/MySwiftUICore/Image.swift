@@ -767,6 +767,10 @@ extension Image {
         private var contentSize: CGSize // 0x10
         private var alignmentOrigin: CGPoint // 0x20
         private var backgroundSize: CGSize // 0x30
+        
+        init(glyph: CUINamedVectorGlyph, flipsRightToLeft: Bool) {
+            assertUnimplemented()
+        }
     }
 }
 

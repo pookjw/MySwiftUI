@@ -2,6 +2,7 @@
 #define CUI_Defines_h
 
 #import <Foundation/Foundation.h>
+#import <CoreGraphics/CoreGraphics.h>
 
 NS_ASSUME_NONNULL_BEGIN
 
@@ -68,6 +69,24 @@ typedef NS_ENUM(NSInteger, CUINamedImageDeviceClass) {
     CUINamedImageDeviceClassMac = 7,
     CUINamedImageDeviceClassVision = 8
 };
+
+typedef NS_ENUM(NSInteger, CUIUserInterfaceLayoutDirection) {
+    CUIUserInterfaceLayoutDirectionUnknown0 = 0,
+    CUIUserInterfaceLayoutDirectionUnknown4 = 4,
+    CUIUserInterfaceLayoutDirectionUnknown5 = 5
+};
+
+typedef NS_ENUM(NSInteger, CUIGlyphSize) {
+    CUIGlyphSizeUnknown1 = 1,
+    CUIGlyphSizeUnknown2 = 2,
+    CUIGlyphSizeUnknown3 = 3
+};
+
+typedef NS_ENUM(NSInteger, _CUIThemeVectorGlyphWeight) {
+    _CUIThemeVectorGlyphWeightUnknown0 = 0
+};
+
+typedef CGFloat _CUIVectorGlyphContinuousWeight NS_TYPED_EXTENSIBLE_ENUM;
 
 NS_ASSUME_NONNULL_END
 

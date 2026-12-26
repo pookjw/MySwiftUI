@@ -74,8 +74,7 @@ extension _ZStackLayout : _VariadicView_ImplicitRoot {
 extension _ZStackLayout : DerivedSpatialLayout {
     @_implements(SpatialLayout, layoutProperties)
     nonisolated static var spatialLayoutProperties: SpatialLayoutProperties {
-        // s7SwiftUI13SpatialLayoutPAAE010makeStaticcD4View4root6inputs10properties4listAA01_G7OutputsVAA11_GraphValueVyxG_AA01_G6InputsVAA0cD10PropertiesVAA01_G13List_Elements_ptFZAA07_ZStackD0V_Tt4B5에 inline으로 정의된 것으로 추정
-        return SpatialLayoutProperties(value: 0x22)
+        return SpatialLayoutProperties(value: 0x01010002)
     }
     
     nonisolated func makeCache(subviews: SpatialLayoutSubviews) -> ZStackSpatialLayout.Cache3D {

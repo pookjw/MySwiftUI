@@ -2880,7 +2880,7 @@ extension DisplayList.ViewUpdater.ViewCache {
                     }
                     
                     // <+3180>
-                    guard let key = unsafe self.reverseMap[unsafeBitCast(subview, to: OpaquePointer.self)] else {
+                    guard let key = unsafe self.reverseMap[unsafeBitCast(subview as AnyObject, to: OpaquePointer.self)] else {
                         continue
                     }
                     
