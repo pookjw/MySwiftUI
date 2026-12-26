@@ -408,10 +408,6 @@ enum NamedImage {
     @safe nonisolated(unsafe) static let sharedCache = NamedImage.Cache(archiveDelegate: nil)
     
     struct VectorKey : Hashable {
-        static func == (lhs: NamedImage.VectorKey, rhs: NamedImage.VectorKey) -> Bool {
-            assertUnimplemented()
-        }
-        
         var catalogKey: CatalogKey // 0x0
         var name: String // 0x8
         var scale: CGFloat // 0x18
@@ -467,10 +463,6 @@ enum NamedImage {
             self.pointSize = d9
             self.location = location
             self.idiom = idiom
-        }
-        
-        func hash(into hasher: inout Hasher) {
-            assertUnimplemented()
         }
         
         fileprivate func loadVectorInfo(from catalog: CUICatalog, idiom: Int) -> NamedImage.VectorInfo? {
@@ -899,13 +891,26 @@ struct CatalogKey : Hashable, ProtobufDecodableMessage, ProtobufEncodableMessage
 }
 
 extension Image {
-    package enum Location : Equatable {
+    package enum Location : Hashable {
         case bundle(Bundle)
         case system // 0x0
         case privateSystem // 0x1
         
         package static func == (lhs: Image.Location, rhs: Image.Location) -> Bool {
-            assertUnimplemented()
+            switch (lhs, rhs) {
+            case (.bundle(let lhsBundle), .bundle(let rhsBundle)):
+                if lhsBundle === rhsBundle {
+                    return true
+                }
+                
+                return lhsBundle.bundlePath == rhsBundle.bundlePath
+            case (.system, .system):
+                return true
+            case (.privateSystem, .privateSystem):
+                return true
+            default:
+                return false
+            }
         }
         
         @safe nonisolated(unsafe) static let systemAssetManager: Image.Location.SystemAssetManager = {
@@ -951,6 +956,18 @@ extension Image {
             case .privateSystem:
                 // <+72>
                 return Image.Location.privateSystemAssetManager.fillMapping[name]
+            }
+        }
+        
+        package func hash(into hasher: inout Hasher) {
+            switch self {
+            case .bundle(let bundle):
+                hasher.combine(0)
+                bundle.bundleURL.hash(into: &hasher)
+            case .system:
+                hasher.combine(1)
+            case .privateSystem:
+                hasher.combine(2)
             }
         }
         
@@ -1050,7 +1067,11 @@ extension EnvironmentValues {
 
 struct ShouldRedactSymbolImagesKey : DerivedEnvironmentKey {
     static func value(in environment: EnvironmentValues) -> Bool {
-        assertUnimplemented()
+        guard environment.shouldRedactContent else {
+            return false
+        }
+        
+        return !environment.unredactSymbolImage
     }
 }
 
@@ -1187,5 +1208,22 @@ fileprivate struct RadiusAccumulator {
                 }
             }
         }
+    }
+}
+
+extension EnvironmentValues {
+    var unredactSymbolImage: Bool {
+        get {
+            return self[UnredactSymbolImage.self]
+        }
+        set {
+            self[UnredactSymbolImage.self] = newValue
+        }
+    }
+}
+
+struct UnredactSymbolImage : EnvironmentKey {
+    static var defaultValue: Bool {
+        return false
     }
 }
