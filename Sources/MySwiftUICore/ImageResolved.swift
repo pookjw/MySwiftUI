@@ -407,10 +407,10 @@ fileprivate struct ResolvedImageLayoutEngine : LayoutEngine {
     }
     
     func requiresTrueDepthLayout() -> Bool {
-        assertUnimplemented()
+        return false
     }
     
     var debugContentDescription: String? {
-        assertUnimplemented()
+        return nil
     }
 }

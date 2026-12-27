@@ -5,12 +5,21 @@ internal import AttributeGraph
 internal import CoreGraphics
 
 struct _SymbolEffect {
-    // TODO
+    private var storage: _SymbolEffect.Storage
+    private var options: _SymbolEffect.Options
 }
 
 extension _SymbolEffect {
     enum Storage {
-        // TODO
+        case pulse(_SymbolEffect.PulseConfiguration)
+        case breathe(_SymbolEffect.BreatheConfiguration)
+        case bounce(_SymbolEffect.BounceConfiguration)
+        case wiggle(_SymbolEffect.WiggleConfiguration)
+        case rotate(_SymbolEffect.RotateConfiguration)
+        case variableColor(_SymbolEffect.VariableColorConfiguration)
+        case scale(_SymbolEffect.ScaleConfiguration)
+        case hidden(_SymbolEffect.HiddenConfiguration)
+        case none
     }
     
     enum Trigger {
@@ -55,7 +64,7 @@ extension _SymbolEffect {
     }
     
     struct ScaleConfiguration {
-        private var level: RBSymbolScaleLevel
+        fileprivate private(set) var level: RBSymbolScaleLevel
         private var layered: Bool
         
         init() {
@@ -83,16 +92,18 @@ extension _SymbolEffect {
     }
     
     struct Identified {
-        // TODO
+        private var identifier: Int // 0x0
+        private var serial: Int // 0x8
+        private var effect: _SymbolEffect // 0x10
     }
     
     struct Phase {
-        private var added: [_SymbolEffect.Added] // 0x0
-        private var scale: _SymbolEffect.ScaleConfiguration // 0x8
+        fileprivate private(set) var added: [_SymbolEffect.Added] // 0x0
+        fileprivate private(set) var scale: _SymbolEffect.ScaleConfiguration // 0x8
         private var scaleOptions: _SymbolEffect.Options // 0x10
         private(set) var hidden: _SymbolEffect.HiddenConfiguration // 0x24
         private var hiddenOptions: _SymbolEffect.Options // 0x2c
-        private var isFirstUpdate: Bool // 0x3d
+        fileprivate var isFirstUpdate: Bool // 0x3d
         
         init() {
             self.added = []
@@ -105,7 +116,11 @@ extension _SymbolEffect {
     }
     
     fileprivate struct Added {
-        // TODO
+        private var identifier: Int
+        private var serial: Int
+        private var effect: _SymbolEffect.Storage
+        private var animationID: UInt32
+        private var priority: Float
     }
 }
 
@@ -225,7 +240,50 @@ struct ResolvedVectorGlyph : Equatable {
 }
 
 extension RBSymbolAnimator {
-    fileprivate func updateSymbolEffects(_: inout _SymbolEffect.Phase, effects: [_SymbolEffect.Identified], transaction: Attribute<Transaction>, animationsDisabled: Bool) {
+    fileprivate func updateSymbolEffects(
+        _ phase: inout _SymbolEffect.Phase,
+        effects: [_SymbolEffect.Identified],
+        transaction: Attribute<Transaction>,
+        animationsDisabled: Bool
+    ) {
+        /*
+         self -> x20 -> sp + 0xa0
+         phase -> x0 -> x27
+         effects -> x1 -> x20
+         transaction -> w2 -> w21
+         animationsDisabled -> w3 -> sp + 0xc0
+         */
+        // <+68>
+        if phase.added.isEmpty {
+            // <+144>
+            if (phase.scale.level != .unknown0) || phase.hidden.isHidden || !effects.isEmpty {
+                // <+84>
+            } else {
+                // <+6212>
+                phase.isFirstUpdate = false
+                return
+            }
+        } else {
+            // <+84>
+        }
+        
+        // <+84>
+//        // sp + 0x2c
+//        var disablesAnimations: Bool!
+//        // x23
+//        var animationListener: AnimationListener?
+//        // sp + 0x90
+//        var animationLogicalListener: AnimationListener?
+//        
+//        Graph.withoutUpdate {
+//            // sp + 0x2c
+//            let transaction = transaction.value
+//            disablesAnimations = transaction.disablesAnimations
+//            animationListener = transaction.animationListener
+//            animationLogicalListener = transaction.animationLogicalListener
+//        }
+        
+        // <+220>
         assertUnimplemented()
     }
 }

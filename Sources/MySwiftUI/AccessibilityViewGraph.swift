@@ -169,8 +169,9 @@ struct SwiftUITextAccessibilityProvider : TextAccessibilityProvider {
 }
 
 struct SwiftUIImageAccessibilityProvider : ImageAccessibilityProvider {
-    static func makeView(resolved: Image.Resolved, configuration: AccessibilityImageConfiguration) -> Image.Resolved {
-        assertUnimplemented()
+    static func makeView(resolved: Image.Resolved, configuration: AccessibilityImageConfiguration) -> some View {
+        return resolved
+            .modifier(AccessibilityImageModifier(configuration: configuration))
     }
 }
 
@@ -456,4 +457,63 @@ fileprivate struct LargeContentViewerBehavior : ViewInput {
 
 protocol AccessibilityLargeContentViewFlags {
     static var behavior: AccessibilityLargeContentViewBehavior { get }
+}
+
+struct AccessibilityImageModifier : AccessibilityViewModifier {
+    fileprivate private(set) var configuration: AccessibilityImageConfiguration
+    
+    static var options: AccessibilityModifierOptions {
+        return [.unknown0, .unknown1]
+    }
+    
+    func willCreateNode(for nodes: [AccessibilityNode]) -> Bool {
+        assertUnimplemented()
+    }
+    
+    func initialAttachment(for nodes: [AccessibilityNode]) -> AccessibilityAttachment {
+        assertUnimplemented()
+    }
+    
+    func updatedAttachment(for token: AccessibilityAttachmentToken, nodes: [AccessibilityNode], atIndex index: Int) -> AccessibilityAttachment {
+        assertUnimplemented()
+    }
+    
+    func createOrUpdateNode(viewRendererHost: ViewRendererHost?, existingNode: AccessibilityNode?) -> AccessibilityNode {
+        assertUnimplemented()
+    }
+    
+    func scrapeableContent(environment: EnvironmentValues, idiom: AnyInterfaceIdiom) -> ScrapeableContent.Content? {
+        assertUnimplemented()
+    }
+    
+    nonisolated static func makeAccessibilityViewModifier(modifier: _GraphValue<Self>, inputs: _ViewInputs, body: (_Graph, _ViewInputs) -> _ViewOutputs) -> _ViewOutputs {
+        var outputs = body(_Graph(), inputs)
+        
+        guard !inputs.preferences.contains(AccessibilityNodesKey.self) else {
+            return outputs
+        }
+        
+        guard inputs.preferences.contains(AccessibilityAttachment.Key.self) else {
+            return outputs
+        }
+        
+        let tree = OptionalAttribute(outputs[AccessibilityAttachment.Key.self])
+        let attachment = modifier.value.attachment
+        
+        let transform = AccessibilityAttachment.DeferredTransform(
+            tree: tree,
+            attachment: attachment
+        )
+        
+        outputs[AccessibilityAttachment.Key.self] = Attribute(transform)
+        return outputs
+    }
+    
+    var supportsPlaceholders: Bool {
+        return false
+    }
+    
+    nonisolated var attachment: AccessibilityAttachment {
+        assertUnimplemented()
+    }
 }

@@ -10,7 +10,10 @@ package struct AccessibilityImageConfiguration {
     private var isHidden: Bool
     
     init(image: Image, label: AccessibilityImageLabel?, isDecorative: Bool = false, isHidden: Bool = false) {
-        assertUnimplemented()
+        self.image = image
+        self.label = label
+        self.isDecorative = isDecorative
+        self.isHidden = isHidden
     }
 }
 

@@ -3,7 +3,7 @@ internal import AttributeGraph
 
 extension AccessibilityAttachment {
     struct Key : PreferenceKey {
-        @safe nonisolated(unsafe) static let defaultValue = AccessibilityAttachment.Tree.empty
+        static let defaultValue = AccessibilityAttachment.Tree.empty
         
         static func reduce(value: inout AccessibilityAttachment.Tree, nextValue: () -> AccessibilityAttachment.Tree) {
             assertUnimplemented()
