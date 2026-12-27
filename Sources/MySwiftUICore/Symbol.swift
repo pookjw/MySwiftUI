@@ -7,9 +7,7 @@ public struct SymbolRenderingMode : Sendable {
     public static let hierarchical: SymbolRenderingMode = { assertUnimplemented() }()
     public static let palette: SymbolRenderingMode = { assertUnimplemented() }()
     
-    static let preferredIfEnabled: SymbolRenderingMode? = {
-        assertUnimplemented()
-    }()
+    static let preferredIfEnabled: SymbolRenderingMode? = isLinkedOnOrAfter(.v4) ? SymbolRenderingMode(storage: .preferred) : nil
     
     private(set) var storage: SymbolRenderingMode.Storage
 }

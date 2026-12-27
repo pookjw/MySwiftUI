@@ -32,7 +32,24 @@ package struct GraphicsImage : Equatable, ProtobufEncodableMessage, ProtobufDeco
     }
     
     var styleResolverMode: _ShapeStyle_ResolverMode {
-        assertUnimplemented()
+        if let contents {
+            if case .vectorGlyph(let glyph) = contents {
+                // <+52>
+                return _ShapeStyle_ResolverMode(
+                    rbSymbolStyleMask: glyph.animator.styleMask,
+                    location: glyph.location
+                )
+            } else {
+                // <+148>
+                return _ShapeStyle_ResolverMode(
+                    foregroundLevels: (self.maskColor == nil) ? 0 : 1,
+                    options: []
+                )
+            }
+        } else {
+            // <+40>
+            return _ShapeStyle_ResolverMode(foregroundLevels: 0, options: [])
+        }
     }
     
     init(
