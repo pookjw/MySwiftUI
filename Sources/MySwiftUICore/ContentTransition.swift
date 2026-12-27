@@ -30,7 +30,7 @@ public struct ContentTransition : Equatable, Sendable {
         assertUnimplemented()
     }
     
-    static let `default` = ContentTransition(
+    package static let `default` = ContentTransition(
         storage: .named(
             ContentTransition.NamedTransition(
                 name: .default,
@@ -43,7 +43,7 @@ public struct ContentTransition : Equatable, Sendable {
     var storage: ContentTransition.Storage // 0x0
     var isReplaceable: Bool // 0xe
     
-    init(storage: ContentTransition.Storage) {
+    package init(storage: ContentTransition.Storage) {
         self.storage = storage
         self.isReplaceable = false
     }
@@ -103,8 +103,8 @@ public struct ContentTransition : Equatable, Sendable {
 }
 
 extension ContentTransition {
-    enum Storage : Equatable {
-        static func == (lhs: ContentTransition.Storage, rhs: ContentTransition.Storage) -> Bool {
+    package enum Storage : Equatable {
+        package static func == (lhs: ContentTransition.Storage, rhs: ContentTransition.Storage) -> Bool {
             assertUnimplemented()
         }
         
@@ -113,12 +113,12 @@ extension ContentTransition {
         case symbolReplace(_SymbolEffect.ReplaceConfiguration)
     }
     
-    struct NamedTransition : Hashable {
-        static func == (lhs: ContentTransition.NamedTransition, rhs: ContentTransition.NamedTransition) -> Bool {
+    package struct NamedTransition : Hashable {
+        package static func == (lhs: ContentTransition.NamedTransition, rhs: ContentTransition.NamedTransition) -> Bool {
             assertUnimplemented()
         }
         
-        func hash(into hasher: inout Hasher) {
+        package func hash(into hasher: inout Hasher) {
             assertUnimplemented()
         }
         
@@ -277,8 +277,8 @@ extension ContentTransition {
         }
     }
     
-    struct CustomTransition : Equatable {
-        static func == (lhs: ContentTransition.CustomTransition, rhs: ContentTransition.CustomTransition) -> Bool {
+    package struct CustomTransition : Equatable {
+        package static func == (lhs: ContentTransition.CustomTransition, rhs: ContentTransition.CustomTransition) -> Bool {
             assertUnimplemented()
         }
         

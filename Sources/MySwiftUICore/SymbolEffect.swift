@@ -4,7 +4,7 @@ internal import CoreUI
 internal import AttributeGraph
 internal import CoreGraphics
 
-struct _SymbolEffect {
+package struct _SymbolEffect {
     private var storage: _SymbolEffect.Storage
     private var options: _SymbolEffect.Options
 }
@@ -85,10 +85,15 @@ extension _SymbolEffect {
         }
     }
     
-    struct ReplaceConfiguration {
-        //        private var flags: RBSymbolAnimationReplaceFlags
+    // $s7SwiftUI17ContentTransitionV12symbolEffect_7optionsACx_7Symbols06SymbolF7OptionsVtAF0cdiF0RzAF0iF0RzlFZ에서 Destructor를 생략하고 Copy하기애 BitwiseCopyable일 것
+    package struct ReplaceConfiguration : BitwiseCopyable {
+        private var flags: RBSymbolAnimationReplaceFlags
         private var layered: Bool
         private(set) var speed: Float
+        
+        package init() {
+            assertUnimplemented()
+        }
     }
     
     struct Identified {

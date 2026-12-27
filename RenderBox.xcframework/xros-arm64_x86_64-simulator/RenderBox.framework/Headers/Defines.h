@@ -431,6 +431,10 @@ typedef NS_OPTIONS(uint32_t, RBSymbolAnimationDrawOnOffFlags) {
     RBSymbolAnimationDrawOnOffFlagsNone = 0
 };
 
+typedef NS_OPTIONS(uint32_t, RBSymbolAnimationReplaceFlags) {
+    RBSymbolAnimationReplaceFlagsNone = 0
+};
+
 typedef NS_ENUM(uint8_t, RBLinePathElement) {
     RBLinePathElementUnknown0 = 0,
     RBLinePathElementUnknown1 = 1,

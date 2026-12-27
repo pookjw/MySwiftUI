@@ -1,5 +1,7 @@
+// 1E42BCA1B3AC632454FB5BE9F835FBCE
 public import MySwiftUICore
 public import Symbols
+private import AttributeGraph
 
 @available(iOS 17.0, macOS 14.0, tvOS 17.0, watchOS 10.0, *)
 extension View {
@@ -57,7 +59,13 @@ extension _IndefiniteSymbolEffectModifier : Sendable {}
     }
 
     public static func _makeInputs(modifier: _GraphValue<Self>, inputs: inout _GraphInputs) {
-        assertUnimplemented()
+        let environment = _DiscreteSymbolEffectModifier.EffectEnvironment(
+            modifier: modifier.value,
+            environment: inputs.environment,
+            identifier: AGMakeUniqueID()
+        )
+        
+        inputs.environment = Attribute(environment)
     }
 
     public typealias Body = Never
@@ -67,6 +75,18 @@ extension _IndefiniteSymbolEffectModifier : Sendable {}
 extension _DiscreteSymbolEffectModifier : Sendable {}
 
 extension _DiscreteSymbolEffectModifier : PrimitiveViewModifier {
+}
+
+extension _DiscreteSymbolEffectModifier {
+    fileprivate struct EffectEnvironment : AsyncAttribute, Rule {
+        @Attribute private(set) var modifier: _DiscreteSymbolEffectModifier<T>
+        @Attribute private(set) var environment: EnvironmentValues
+        let identifier: Int
+        
+        var value: EnvironmentValues {
+            assertUnimplemented()
+        }
+    }
 }
 
 @available(iOS 18.0, macOS 15.0, tvOS 18.0, watchOS 11.0, visionOS 2.0, *)
@@ -139,7 +159,15 @@ extension SymbolEffectTransition : Sendable {}
 @available(iOS 17.0, macOS 14.0, tvOS 17.0, watchOS 10.0, *)
 extension ContentTransition {
     public static func symbolEffect<T>(_ effect: T, options: SymbolEffectOptions = .default) -> ContentTransition where T : ContentTransitionSymbolEffect, T : SymbolEffect {
-        assertUnimplemented()
+        // <+392>
+        guard let configuration_1 = _SymbolEffect.ReplaceConfiguration(effect.configuration, options: options) else {
+            return .default
+        }
+        
+        // <+504>
+        var configuration_2 = _SymbolEffect.ReplaceConfiguration()
+        configuration_2 = configuration_1
+        return ContentTransition(storage: .symbolReplace(configuration_2))
     }
 
     @_alwaysEmitIntoClient public static var symbolEffect: ContentTransition {
@@ -180,3 +208,9 @@ extension View {
 extension _SymbolEffectsRemovedModifier : Sendable {}
 
 extension _SymbolEffectsRemovedModifier : BitwiseCopyable {}
+
+extension _SymbolEffect.ReplaceConfiguration {
+    init?(_: SymbolEffectConfiguration, options: SymbolEffectOptions) {
+        assertUnimplemented()
+    }
+}
