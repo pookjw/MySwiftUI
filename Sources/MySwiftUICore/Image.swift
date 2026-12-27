@@ -577,8 +577,16 @@ package struct ImageResolutionContext {
     }
     
     func updateSymbolAnimator(_ animator: RBSymbolAnimator) {
+        var optionsCache: SymbolRenderingOptions? = nil
+        
         var envOptions: SymbolRenderingOptions {
-            assertUnimplemented()
+            if let optionsCache {
+                return optionsOverride
+            }
+            
+            let options = self.environment.symbolRenderingOptions
+            optionsCache = options
+            return options
         }
         
         let renderingMode: RBSymbolRenderingMode

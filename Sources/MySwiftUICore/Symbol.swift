@@ -89,3 +89,20 @@ struct SymbolRenderingOptions : Equatable, Codable {
         assertUnimplemented()
     }
 }
+
+extension EnvironmentValues {
+    var symbolRenderingOptions: SymbolRenderingOptions {
+        get {
+            return self[SymbolRenderingOptionsKey.self]
+        }
+        set {
+            self[SymbolRenderingOptionsKey.self] = newValue
+        }
+    }
+}
+
+fileprivate struct SymbolRenderingOptionsKey : EnvironmentKey {
+    static var defaultValue: SymbolRenderingOptions {
+        return SymbolRenderingOptions(renderingMode: nil, variableValueMode: nil, colorMode: nil)
+    }
+}
