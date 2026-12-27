@@ -9,6 +9,9 @@ import UIKit
 import MySwiftUI
 
 fileprivate struct MyView: View {
+    @State private var isMuted = false
+    @State private var bounceCount = 0
+
     var body: some View {
         VStack(alignment: .center, spacing: 16) {
             Image("demo")
@@ -29,6 +32,25 @@ fileprivate struct MyView: View {
                 .renderingMode(.template)
                 .foregroundStyle(.orange)
             
+            Image(systemName: isMuted ? "bell.slash.fill" : "bell.fill")
+                .font(.system(size: 32))
+                .foregroundStyle(.orange)
+                .symbolEffect(.bounce, value: bounceCount)
+                .contentTransition(.symbolEffect(.replace))
+                .frame(width: 60, height: 48)
+                .task {
+                    do {
+                        while !Task.isCancelled {
+                            try await Task.sleep(for: .seconds(1))
+                            bounceCount &+= 1
+                            try await Task.sleep(for: .seconds(1))
+                            withAnimation { isMuted.toggle() }
+                        }
+                    } catch {
+                        return
+                    }
+                }
+
             AsyncImage(url: URL(string: "https://picsum.photos/300/200")) { image in
                 image
                     .resizable()
