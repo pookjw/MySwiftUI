@@ -581,7 +581,7 @@ package struct ImageResolutionContext {
         
         var envOptions: SymbolRenderingOptions {
             if let optionsCache {
-                return optionsOverride
+                return optionsCache
             }
             
             let options = self.environment.symbolRenderingOptions

@@ -86,8 +86,24 @@ extension ShapeStyle {
         assertUnimplemented()
     }
     
-    func isMultiLevel(in: EnvironmentValues) -> Bool {
-        assertUnimplemented()
+    func isMultiLevel(in environment: EnvironmentValues) -> Bool {
+        var shape = _ShapeStyle_Shape(
+            operation: .multiLevel,
+            result: .none,
+            environment: environment,
+            foregroundStyle: nil,
+            bounds: nil,
+            role: .fill,
+            substrate: nil
+        )
+        
+        self._apply(to: &shape)
+        
+        if case .bool(let value) = shape.result {
+            return value
+        } else {
+            return false
+        }
     }
     
     package func copyStyle(
