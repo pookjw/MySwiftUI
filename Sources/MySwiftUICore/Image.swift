@@ -576,8 +576,94 @@ package struct ImageResolutionContext {
         assertUnimplemented()
     }
     
-    func updateSymbolAnimator(_: RBSymbolAnimator) {
-        assertUnimplemented()
+    func updateSymbolAnimator(_ animator: RBSymbolAnimator) {
+        var envOptions: SymbolRenderingOptions {
+            assertUnimplemented()
+        }
+        
+        let renderingMode: RBSymbolRenderingMode
+        if let mode = self.symbolRenderingOptions.renderingMode ?? envOptions.renderingMode {
+            // <+176>
+            switch mode.storage {
+            case .monochrome:
+                renderingMode = .unknown1
+            case .multicolor:
+                renderingMode = .unknown2
+            case .hierarchical:
+                renderingMode = .unknown3
+            case .palette:
+                renderingMode = .unknown4
+            case .preferred:
+                renderingMode = .unknown0
+            case .hierarchicalUnlessSlashed:
+                renderingMode = .unknown128
+            case .hierarchicalSlashBadge:
+                renderingMode = .unknown129
+            case .paletteSlashBadge:
+                renderingMode = .unknown130
+            }
+        } else {
+            // <+96>
+            if ForegroundStyle().isMultiLevel(in: self.environment) {
+                // <+108>
+                renderingMode = .unknown4
+                // <+188>
+            } else {
+                // <+116>
+                if self.options.contains(.inferSymbolRenderingMode) {
+                    // <+136>
+                    if let mode = SymbolRenderingMode.preferredIfEnabled {
+                        // <+176>
+                        switch mode.storage {
+                        case .monochrome:
+                            renderingMode = .unknown1
+                        case .multicolor:
+                            renderingMode = .unknown2
+                        case .hierarchical:
+                            renderingMode = .unknown3
+                        case .palette:
+                            renderingMode = .unknown4
+                        case .preferred:
+                            renderingMode = .unknown0
+                        case .hierarchicalUnlessSlashed:
+                            renderingMode = .unknown128
+                        case .hierarchicalSlashBadge:
+                            renderingMode = .unknown129
+                        case .paletteSlashBadge:
+                            renderingMode = .unknown130
+                        }
+                    } else {
+                        renderingMode = .unknown1
+                    }
+                } else {
+                    renderingMode = .unknown255
+                }
+            }
+        }
+        
+        animator.renderingMode = renderingMode
+        
+        var renderingOptions: RBSymbolRenderingOptions
+        if let colorMode = self.symbolRenderingOptions.colorMode ?? envOptions.colorMode {
+            // <+244>
+            renderingOptions = (colorMode == .flat) ? [.unknown1] : [.unknown0]
+        } else {
+            // <+236>
+            renderingOptions = []
+        }
+        
+        // <+256>
+        if let variableValueMode = self.symbolRenderingOptions.variableValueMode ?? envOptions.variableValueMode {
+            if variableValueMode == .draw {
+                renderingOptions.formUnion([.unknown5])
+            } else {
+                renderingOptions.formUnion([.unknown4])
+            }
+        } else {
+            // <+316>
+        }
+        
+        animator.renderingOptions = renderingOptions
     }
 }
 

@@ -27,9 +27,3 @@ extension _AnchoredShapeStyle {
         assertUnimplemented()
     }
 }
-
-extension ShapeStyle {
-    @inlinable public func `in`(_ rect: CGRect) -> some ShapeStyle {
-        return _AnchoredShapeStyle(style: self, bounds: rect)
-    }
-}

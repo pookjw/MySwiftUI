@@ -483,6 +483,7 @@ extension Image.NamedImageProvider {
         // <+1216>
         let scale = info.glyph.scale()
         
+        // inlined
         var image = GraphicsImage(
             contents: .vectorGlyph(resolvedVectorGlyph),
             scale: scale,

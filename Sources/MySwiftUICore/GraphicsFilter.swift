@@ -11,7 +11,7 @@ package enum GraphicsFilter {
     case chromaticAberrationMap(GraphicsFilter.DisplacementMap)
     case shadow(ResolvedShadowStyle)
     case projection(ProjectionTransform)
-    case colorMatrix((_ColorMatrix, premultiplied: Bool))
+    case colorMatrix(_ColorMatrix, premultiplied: Bool)
     case colorMultiply(Color.ResolvedHDR) // 0xc800000
     case alphaMultiply(Color.ResolvedHDR) // 0x10000000
     case hueRotation(Angle)
@@ -64,9 +64,9 @@ package enum GraphicsFilter {
         case .projection(_):
             // <+480>
             return false
-        case .colorMatrix(let colorMatrix):
+        case .colorMatrix(let colorMatrix, _):
             // <+388>
-            return colorMatrix.0.isIdentity
+            return colorMatrix.isIdentity
         case .colorMultiply(let resolved):
             // <+184>
             return resolved == .white

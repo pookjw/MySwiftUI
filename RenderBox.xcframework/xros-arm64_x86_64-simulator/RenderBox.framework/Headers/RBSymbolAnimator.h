@@ -1,10 +1,13 @@
 #import <Foundation/Foundation.h>
 #import <CoreUI/CUINamedVectorGlyph.h>
 #import <CoreGraphics/CoreGraphics.h>
+#import <RenderBox/Defines.h>
 
 NS_ASSUME_NONNULL_BEGIN
 
 @interface RBSymbolAnimator : NSObject
+@property (nonatomic) RBSymbolRenderingMode renderingMode;
+@property (nonatomic) RBSymbolRenderingOptions renderingOptions;
 @property (retain, nonatomic, nullable) CUINamedVectorGlyph *glyph;
 @property (nonatomic) CGPoint anchorPoint;
 @property (nonatomic) CGFloat variableValue;

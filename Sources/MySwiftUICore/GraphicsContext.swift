@@ -2230,7 +2230,7 @@ extension GraphicsContext {
             // <+488>
             self.copyOnWrite()
             self.storage.state.addProjectionTransform(transform)
-        case .colorMatrix((let matrix, let premultiplied)):
+        case .colorMatrix(let matrix, let premultiplied):
             // <+1252>
             self.copyOnWrite()
             

@@ -421,7 +421,7 @@ extension Material where Self == SimpleMaterial {
 
 @_spi(Internal) public enum DirectUniformsState {
     case shared(DirectParameterBuffer)
-    case unique((DirectParameterBuffer, DirectParameterBuffer))
+    case unique(DirectParameterBuffer, DirectParameterBuffer)
     case empty
 }
 

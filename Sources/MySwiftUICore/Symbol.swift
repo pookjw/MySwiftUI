@@ -1,3 +1,5 @@
+// FE3FF33C1D9A704A22DF5519034B23F2
+
 @available(iOS 15.0, macOS 12.0, tvOS 15.0, watchOS 8.0, *)
 public struct SymbolRenderingMode : Sendable {
     public static let monochrome: SymbolRenderingMode = { assertUnimplemented() }()
@@ -5,7 +7,11 @@ public struct SymbolRenderingMode : Sendable {
     public static let hierarchical: SymbolRenderingMode = { assertUnimplemented() }()
     public static let palette: SymbolRenderingMode = { assertUnimplemented() }()
     
-    private var storage: SymbolRenderingMode.Storage
+    static let preferredIfEnabled: SymbolRenderingMode? = {
+        assertUnimplemented()
+    }()
+    
+    private(set) var storage: SymbolRenderingMode.Storage
 }
 
 extension SymbolRenderingMode {
@@ -60,9 +66,9 @@ extension SymbolColorRenderingMode {
 }
 
 struct SymbolRenderingOptions : Equatable, Codable {
-    private(set) var renderingMode: SymbolRenderingMode?
-    private(set) var variableValueMode: SymbolVariableValueMode?
-    private(set) var colorMode: SymbolColorRenderingMode?
+    private(set) var renderingMode: SymbolRenderingMode? // 0x0
+    private(set) var variableValueMode: SymbolVariableValueMode? // 0x1
+    private(set) var colorMode: SymbolColorRenderingMode? // 0x2
     
     @inline(always) // 원래 없음
     init(renderingMode: SymbolRenderingMode?, variableValueMode: SymbolVariableValueMode?, colorMode: SymbolColorRenderingMode?) {

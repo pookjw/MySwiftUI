@@ -292,12 +292,12 @@ extension _ColorMatrix {
         case .projection(_):
             // <+1168>
             return nil
-        case .colorMatrix(let matrix):
+        case .colorMatrix(let colorMatrix, let matrixPremultiplied):
             // <+352>
-            if premultiplied != matrix.premultiplied {
+            if premultiplied != matrixPremultiplied {
                 return nil
             } else {
-                self = matrix.0
+                self = colorMatrix
             }
         case .colorMultiply(let resolved):
             // <+228>

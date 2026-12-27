@@ -1,5 +1,5 @@
 // 3890C65F12EA82A4BC5FBD33046B67FA
-internal import CoreGraphics
+public import CoreGraphics
 internal import AttributeGraph
 private import RenderBox
 
@@ -21,7 +21,55 @@ public protocol ShapeStyle : Sendable {
 }
 
 extension ShapeStyle {
+    @available(iOS 15.0, macOS 12.0, tvOS 15.0, watchOS 8.0, *)
+    @inlinable @_disfavoredOverload public func opacity(_ opacity: Double) -> some ShapeStyle {
+        _OpacityShapeStyle(style: self, opacity: Float(opacity))
+    }
+    
+    func opacities(_ opacities: [Double]) -> some ShapeStyle {
+        return __MSUI_UnimplementedShapeStyle<Self>()
+    }
+    
+    func opacities(_ opacities: Double...) -> some ShapeStyle {
+        return __MSUI_UnimplementedShapeStyle<Self>()
+    }
+    
+    @available(iOS 15.0, macOS 12.0, tvOS 15.0, watchOS 8.0, *)
+    @_disfavoredOverload @inlinable public func blendMode(_ mode: BlendMode) -> some ShapeStyle {
+        _BlendModeShapeStyle(style: self, blendMode: mode)
+    }
+    
+    @available(iOS 18.0, macOS 15.0, tvOS 18.0, watchOS 11.0, visionOS 2.0, *)
+    public func materialActiveAppearance(_ appearance: MaterialActiveAppearance) -> some ShapeStyle {
+        return __MSUI_UnimplementedShapeStyle<Self>()
+    }
+    
+    @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
+    @inlinable public func shadow(_ style: ShadowStyle) -> some ShapeStyle {
+        return _ShadowShapeStyle(style: self, shadowStyle: style)
+    }
+    
+    @inlinable public func `in`(_ rect: CGRect) -> some ShapeStyle {
+        return _AnchoredShapeStyle(style: self, bounds: rect)
+    }
+    
+    func mix<T : ShapeStyle>(_: T, by: Double) -> some ShapeStyle {
+        return __MSUI_UnimplementedShapeStyle<Self>()
+    }
+    
+    func fallbackColor(in: EnvironmentValues, level: Int) -> Color? {
+        assertUnimplemented()
+    }
+    
+    public static func _apply(to type: inout _ShapeStyle_ShapeType) {
+        assertUnimplemented()
+    }
+    
     nonisolated public static func _makeView<S>(view: _GraphValue<_ShapeView<S, Self>>, inputs: _ViewInputs) -> _ViewOutputs where S : Shape {
+        assertUnimplemented()
+    }
+    
+    func mapCopiedStyle<T : ShapeStyle>(in: inout _ShapeStyle_Shape, body: (AnyShapeStyle) -> T) {
         assertUnimplemented()
     }
     
@@ -34,13 +82,126 @@ extension ShapeStyle {
         resolved._apply(to: &shape)
     }
     
-    public static func _apply(to type: inout _ShapeStyle_ShapeType) {
-        assertUnimplemented()
-    }
-    
     func primaryStyle(in environment: EnvironmentValues) -> AnyShapeStyle? {
         assertUnimplemented()
     }
+    
+    func isMultiLevel(in: EnvironmentValues) -> Bool {
+        assertUnimplemented()
+    }
+    
+    package func copyStyle(
+        name: _ShapeStyle_Name = .foreground,
+        in environment: EnvironmentValues,
+        foregroundStyle: AnyShapeStyle?
+    ) -> AnyShapeStyle {
+        /*
+         self -> x20
+         name -> x0 -> x29 - 0xc0
+         environment -> x1 -> x23/x24
+         foregroundStyle -> x2
+         */
+        var shape = _ShapeStyle_Shape(
+            operation: .copyStyle(name: name),
+            result: .none,
+            environment: environment,
+            foregroundStyle: foregroundStyle,
+            bounds: nil,
+            role: .fill,
+            substrate: nil
+        )
+        
+        self._apply(to: &shape)
+        
+        if case .style(let style) = shape.result {
+            return style
+        } else {
+            return AnyShapeStyle(self)
+        }
+    }
+    
+    func resolveBackgroundMaterial(in: EnvironmentValues, level: Int = 0) -> Material.ResolvedMaterial? {
+        assertUnimplemented()
+    }
+    
+    func resolveGradient(in: EnvironmentValues, level: Int = 0) -> ResolvedGradient? {
+        assertUnimplemented()
+    }
+    
+    func offset(by: Int) -> OffsetShapeStyle<Self> {
+        assertUnimplemented()
+    }
+    
+    public func _fillingContainerShape() -> some View {
+        return __MSUI_UnimplementedView<Self>()
+    }
+    
+    static func legacyMakeShapeView<T : Shape>(view: _GraphValue<_ShapeView<T, Self>>, inputs: _ViewInputs) -> _ViewOutputs {
+        assertUnimplemented()
+    }
+}
+
+@available(iOS 15.0, macOS 12.0, tvOS 15.0, watchOS 8.0, *)
+@frozen public struct _OpacityShapeStyle<Style> : ShapeStyle where Style : ShapeStyle {
+    public var style: Style
+    public var opacity: Float
+
+    @inlinable public init(style: Style, opacity: Float) {
+        self.style = style
+        self.opacity = opacity
+    }
+
+    public func _apply(to shape: inout _ShapeStyle_Shape) {
+        assertUnimplemented()
+    }
+
+    public static func _apply(to type: inout _ShapeStyle_ShapeType) {
+        assertUnimplemented()
+    }
+
+    public typealias Resolved = Never
+}
+
+@available(iOS 15.0, macOS 12.0, tvOS 15.0, watchOS 8.0, *)
+@frozen public struct _BlendModeShapeStyle<Style> : ShapeStyle where Style : ShapeStyle {
+    public var style: Style
+    public var blendMode: BlendMode
+
+    @inlinable public init(style: Style, blendMode: BlendMode) {
+        self.style = style
+        self.blendMode = blendMode
+    }
+
+    public func _apply(to shape: inout _ShapeStyle_Shape) {
+        assertUnimplemented()
+    }
+
+    public static func _apply(to type: inout _ShapeStyle_ShapeType) {
+        assertUnimplemented()
+    }
+
+    public typealias Resolved = Never
+}
+
+@available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
+@frozen public struct _ShadowShapeStyle<Style> : ShapeStyle where Style : ShapeStyle {
+    @usableFromInline internal var style: Style
+    @usableFromInline internal var shadowStyle: ShadowStyle
+
+    @inlinable internal init(style: Style, shadowStyle: ShadowStyle) {
+        self.style = style
+        self.shadowStyle = shadowStyle
+    }
+
+    public func _apply(to shape: inout _ShapeStyle_Shape) {
+        assertUnimplemented()
+    }
+
+    public static func _apply(to type: inout _ShapeStyle_ShapeType) {
+        assertUnimplemented()
+    }
+
+    public typealias Resolved = Never
 }
 
 extension ShapeStyle where Self.Resolved == Never {
@@ -1577,6 +1738,12 @@ fileprivate struct CompositedItemAccumulator {
     }
     
     func add(item: DisplayList.Item, blend: GraphicsBlendMode, needsDrawingGroup: Bool) {
+        assertUnimplemented()
+    }
+}
+
+package struct __MSUI_UnimplementedShapeStyle<T> : ShapeStyle {
+    package nonisolated init() {
         assertUnimplemented()
     }
 }

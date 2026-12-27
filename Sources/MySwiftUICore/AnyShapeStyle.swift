@@ -58,38 +58,6 @@ package class AnyShapeStyleBox : @unchecked Sendable {
     }
 }
 
-extension ShapeStyle {
-    package func copyStyle(
-        name: _ShapeStyle_Name = .foreground,
-        in environment: EnvironmentValues,
-        foregroundStyle: AnyShapeStyle?
-    ) -> AnyShapeStyle {
-        /*
-         self -> x20
-         name -> x0 -> x29 - 0xc0
-         environment -> x1 -> x23/x24
-         foregroundStyle -> x2
-         */
-        var shape = _ShapeStyle_Shape(
-            operation: .copyStyle(name: name),
-            result: .none,
-            environment: environment,
-            foregroundStyle: foregroundStyle,
-            bounds: nil,
-            role: .fill,
-            substrate: nil
-        )
-        
-        self._apply(to: &shape)
-        
-        if case .style(let style) = shape.result {
-            return style
-        } else {
-            return AnyShapeStyle(self)
-        }
-    }
-}
-
 package enum _ShapeStyle_Name : UInt8, Comparable {
     package static func < (lhs: borrowing _ShapeStyle_Name, rhs: borrowing _ShapeStyle_Name) -> Bool {
         return lhs.rawValue < rhs.rawValue

@@ -80,7 +80,7 @@ extension DisplayList.ViewUpdater {
                         result = true
                     case .projection(_):
                         result = false
-                    case .colorMatrix(_):
+                    case .colorMatrix(_, _):
                         result = false
                     case .colorMultiply(_):
                         result = false

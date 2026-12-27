@@ -348,7 +348,7 @@ extension ModelComponent {
                 case .shared(_):
                     // <+3376>
                     assertUnimplemented()
-                case .unique(_):
+                case .unique(_, _):
                     // <+3304>
                     assertUnimplemented()
                 case .empty:

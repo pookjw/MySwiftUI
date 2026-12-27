@@ -392,7 +392,7 @@ extension DisplayList {
                                 {
                                     // <+5556>
                                     let colorMatrix_3 = colorMatrix_1 * colorMatrix_2
-                                    self.value = .effect(.filter(.colorMatrix((colorMatrix_3, premultiplied: false))), displayList)
+                                    self.value = .effect(.filter(.colorMatrix(colorMatrix_3, premultiplied: false)), displayList)
                                     return
                                 } else {
                                     return

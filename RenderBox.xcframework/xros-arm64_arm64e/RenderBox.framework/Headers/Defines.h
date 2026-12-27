@@ -437,6 +437,26 @@ typedef NS_ENUM(uint8_t, RBLinePathElement) {
     RBLinePathElementUnknown2 = 2
 };
 
+typedef NS_ENUM(unsigned int, RBSymbolRenderingMode) {
+    RBSymbolRenderingModeUnknown0 = 0,
+    RBSymbolRenderingModeUnknown1 = 1,
+    RBSymbolRenderingModeUnknown2 = 2,
+    RBSymbolRenderingModeUnknown3 = 3,
+    RBSymbolRenderingModeUnknown4 = 4,
+    RBSymbolRenderingModeUnknown128 = 128,
+    RBSymbolRenderingModeUnknown129 = 129,
+    RBSymbolRenderingModeUnknown130 = 130,
+    RBSymbolRenderingModeUnknown255 = 255
+};
+
+typedef NS_OPTIONS(unsigned int, RBSymbolRenderingOptions) {
+    RBSymbolRenderingOptionsNone = 0,
+    RBSymbolRenderingOptionsUnknown0 = (1 << 0),
+    RBSymbolRenderingOptionsUnknown1 = (1 << 1),
+    RBSymbolRenderingOptionsUnknown4 = (1 << 4),
+    RBSymbolRenderingOptionsUnknown5 = (1 << 5)
+};
+
 NS_ASSUME_NONNULL_END
 
 #endif

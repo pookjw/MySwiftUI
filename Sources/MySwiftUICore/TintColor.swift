@@ -37,9 +37,3 @@ fileprivate struct TintKey : EnvironmentKey {
         return nil
     }
 }
-
-extension ShapeStyle {
-    func fallbackColor(in environmentValues: EnvironmentValues, level: Int) -> Color? {
-        assertUnimplemented()
-    }
-}

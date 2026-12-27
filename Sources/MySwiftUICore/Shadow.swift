@@ -47,7 +47,7 @@ package struct ResolvedShadowStyle : Equatable, Animatable, ProtobufEncodableMes
     }
 }
 
-public struct ShadowStyle : Equatable {
+public struct ShadowStyle : Equatable, Sendable {
     private var storage: ShadowStyle.Storage
     private var midpoint: Float
     
