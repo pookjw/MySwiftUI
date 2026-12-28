@@ -1,5 +1,5 @@
 // 2975F89CBD28662DFA5DA6D958CBE343
-internal import RenderBox
+package import RenderBox
 internal import CoreUI
 internal import AttributeGraph
 internal import CoreGraphics
@@ -87,12 +87,14 @@ extension _SymbolEffect {
     
     // $s7SwiftUI17ContentTransitionV12symbolEffect_7optionsACx_7Symbols06SymbolF7OptionsVtAF0cdiF0RzAF0iF0RzlFZ에서 Destructor를 생략하고 Copy하기애 BitwiseCopyable일 것
     package struct ReplaceConfiguration : BitwiseCopyable {
-        private var flags: RBSymbolAnimationReplaceFlags
-        private var layered: Bool
-        private(set) var speed: Float
+        package var flags: RBSymbolAnimationReplaceFlags
+        package var layered: Bool
+        package var speed: Float
         
         package init() {
-            assertUnimplemented()
+            self.flags = []
+            self.layered = true
+            self.speed = 1
         }
     }
     

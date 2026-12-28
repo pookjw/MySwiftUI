@@ -65,7 +65,7 @@ UIKIT_EXTERN _UIViewSeparatedStateRequestReason const _UIViewSeparatedStateReque
 - (void)_registerForGeometryChanges;
 - (_UIBaselineOffsetPair)_baselineOffsetsAtSize:(CGSize)size;
 - (void)_didChangeToFirstResponder:(UIResponder * _Nullable)responder;
-- (void)_geometryChanged:(void *)context forAncestor:(UIView * _Nullable)ancestor;
+- (void)_geometryChanged:(const void *)context forAncestor:(UIView * _Nullable)ancestor;
 - (UIResponder<_UIGestureRecognizerContainer> * _Nullable)_hitTestWithContext:(_UIHitTestContext * _Nullable)context;
 - (void)_safeAreaCornerInsetsDidChange;
 - (CGSize)_layoutSizeThatFits:(CGSize)size fixedAxes:(UIAxis)axes;

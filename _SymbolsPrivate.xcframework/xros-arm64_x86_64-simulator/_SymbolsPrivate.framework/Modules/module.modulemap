@@ -1,0 +1,5 @@
+framework module _SymbolsPrivate {
+    umbrella header "_SymbolsPrivate.h"
+    export *
+    module * { export * }
+}

@@ -2,6 +2,8 @@
 public import MySwiftUICore
 public import Symbols
 private import AttributeGraph
+private import _SymbolsPrivate
+private import RenderBox
 
 @available(iOS 17.0, macOS 14.0, tvOS 17.0, watchOS 10.0, *)
 extension View {
@@ -210,7 +212,114 @@ extension _SymbolEffectsRemovedModifier : Sendable {}
 extension _SymbolEffectsRemovedModifier : BitwiseCopyable {}
 
 extension _SymbolEffect.ReplaceConfiguration {
-    init?(_: SymbolEffectConfiguration, options: SymbolEffectOptions) {
-        assertUnimplemented()
+    init?(_ configuration: SymbolEffectConfiguration, options: SymbolEffectOptions) {
+        /*
+         configuration -> x0 -> x25
+         options -> x1 -> x29 - 0x88
+         return pointer -> x8 -> x29 - 0x98
+         */
+        // <+1052>
+        // x29 - 0xb8
+        var configuration_1 = _SymbolEffect.ReplaceConfiguration()
+        // x24
+        let effect = configuration.effect
+        
+        switch effect {
+        case .pulse, .bounce, .variableColor, .scale, .appear, .disappear, .wiggle, .rotate, .breathe:
+            // <+2228>
+            return nil
+        case .replace(let effect):
+            // <+1232>
+            let w19: Bool
+            if effect.style != nil {
+                // <+1768>
+                w19 = false
+            } else {
+                // <+1536>
+                w19 = isLinkedOnOrAfter(.v6)
+            }
+            
+            // <+2532>
+            // x29 - 0xe8 (x26)
+            var configuration_2 = _SymbolEffect.ReplaceConfiguration()
+            configuration_2.layered = effect.isLayered ?? true
+            configuration_2.speed = Float(options.speed)
+            
+            if let style = effect.style {
+                // <+2692>
+                switch style {
+                case .downUp:
+                    // <+2788>
+                    configuration_2.flags.formUnion([.unknown1])
+                    // <+2964>
+                case .offUp:
+                    // <+2916>
+                    configuration_2.flags.formUnion([.unknown2])
+                    // <+2964>
+                case .upUp:
+                    // <+2860>
+                    configuration_2.flags.formUnion([.unknown0, .unknown1])
+                    // <+2964>
+                @unknown default:
+                    // <+3448>
+                    break
+                }
+                
+                // <+2964>
+            } else {
+                // <+2652>
+                // <+2964>
+            }
+            
+            // <+2964>
+            if w19 {
+                // <+3096>
+            } else {
+                // <+2984>
+                configuration_2.flags.formUnion([.unknown5])
+                configuration_2.flags.formUnion([.unknown6])
+                configuration_2.flags.formUnion([.unknown7])
+            }
+            
+            // <+3096>
+            configuration_1 = configuration_2
+        case .automatic(_):
+            // <+1592>
+            // x26
+            var configuration_2 = _SymbolEffect.ReplaceConfiguration()
+            configuration_2.speed = Float(options.speed)
+            configuration_1 = configuration_2
+        case .magicReplace(let effect):
+            // <+1964>
+            let fallback = effect.fallback
+            // x27
+            var configuration_2 = _SymbolEffect.ReplaceConfiguration()
+            configuration_2.layered = fallback.isLayered ?? true
+            configuration_2.speed = Float(options.speed)
+            
+            if let style = fallback.style {
+                // <+3300>
+                switch style {
+                case .downUp:
+                    configuration_2.flags.formUnion([.unknown1])
+                case .offUp:
+                    configuration_2.flags.formUnion([.unknown2])
+                case .upUp:
+                    configuration_2.flags.formUnion([.unknown0, .unknown1])
+                @unknown default:
+                    // <+3752>
+                    break
+                }
+            } else {
+                // <+2192>
+            }
+            
+            configuration_1 = configuration_2
+        default:
+            // <+2228>
+            return nil
+        }
+        
+        self = configuration_1
     }
 }

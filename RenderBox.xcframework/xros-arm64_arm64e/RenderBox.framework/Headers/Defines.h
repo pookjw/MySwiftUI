@@ -432,7 +432,13 @@ typedef NS_OPTIONS(uint32_t, RBSymbolAnimationDrawOnOffFlags) {
 };
 
 typedef NS_OPTIONS(uint32_t, RBSymbolAnimationReplaceFlags) {
-    RBSymbolAnimationReplaceFlagsNone = 0
+    RBSymbolAnimationReplaceFlagsNone = 0,
+    RBSymbolAnimationReplaceFlagsUnknown0 = (1 << 0),
+    RBSymbolAnimationReplaceFlagsUnknown1 = (1 << 1),
+    RBSymbolAnimationReplaceFlagsUnknown2 = (1 << 2),
+    RBSymbolAnimationReplaceFlagsUnknown5 = (1 << 5),
+    RBSymbolAnimationReplaceFlagsUnknown6 = (1 << 6),
+    RBSymbolAnimationReplaceFlagsUnknown7 = (1 << 7)
 };
 
 typedef NS_ENUM(uint8_t, RBLinePathElement) {

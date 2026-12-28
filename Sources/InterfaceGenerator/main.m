@@ -32,6 +32,7 @@
 #import "Subclasses/SwiftInterfaceGenerator.h"
 #import "Subclasses/SwiftUICoreInterfaceGenerator.h"
 #import "Subclasses/SwiftUIInterfaceGenerator.h"
+#import "Subclasses/SymbolsInterfaceGenerator.h"
 #import "Subclasses/TCCInterfaceGenerator.h"
 #import "Subclasses/UIAccessibilityInterfaceGenerator.h"
 #import "Subclasses/UIFoundationInterfaceGenerator.h"
@@ -183,6 +184,7 @@ int main(int argc, const char * argv[]) {
     assert([SwiftInterfaceGenerator generateToURL:resolvedURL]);
     assert([SwiftUICoreInterfaceGenerator generateToURL:resolvedURL]);
     assert([SwiftUIInterfaceGenerator generateToURL:resolvedURL]);
+    assert([SymbolsInterfaceGenerator generateToURL:resolvedURL]);
     assert([TCCInterfaceGenerator generateToURL:resolvedURL]);
     assert([UIAccessibilityInterfaceGenerator generateToURL:resolvedURL]);
     assert([UIFoundationInterfaceGenerator generateToURL:resolvedURL]);

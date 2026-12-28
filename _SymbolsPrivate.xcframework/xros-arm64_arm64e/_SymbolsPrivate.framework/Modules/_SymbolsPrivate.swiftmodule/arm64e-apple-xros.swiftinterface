@@ -1,0 +1,75 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.4.4 effective-5.10 (swiftlang-6.4.4.3.15 clang-2100.5.3.3)
+// swift-module-flags: -target arm64e-apple-xros27.3 -enable-objc-interop -enable-library-evolution -language-mode 5 -O -library-level api -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -user-module-version 209 -module-name _SymbolsPrivate -module-abi-name Symbols
+// swift-module-flags-ignorable:  -formal-cxx-interoperability-mode=off -interface-compiler-version 6.4.4
+@_exported import _SymbolsPrivate
+import Symbols
+import Swift
+
+public struct MagicReplaceSymbolEffect : Symbols.SymbolEffect {
+  public var fallback: Symbols.ReplaceSymbolEffect { get set }
+
+  public static func == (a: _SymbolsPrivate.MagicReplaceSymbolEffect, b: _SymbolsPrivate.MagicReplaceSymbolEffect) -> Swift.Bool
+  public func hash(into hasher: inout Swift.Hasher)
+  public var hashValue: Swift.Int { get }
+  public var configuration: Symbols.SymbolEffectConfiguration { get }
+}
+
+@available(visionOS 26.0, *)
+@_originallyDefinedIn(module: "Symbols", visionOS 26.0)
+extension Symbols.SymbolEffectConfiguration {
+  public enum Effect : Swift.Hashable {
+    public static func == (a: Symbols.SymbolEffectConfiguration.Effect, b: Symbols.SymbolEffectConfiguration.Effect) -> Swift.Bool
+    public func hash(into hasher: inout Swift.Hasher)
+    public var hashValue: Swift.Int { get }
+    case pulse(Symbols.PulseSymbolEffect)
+    case bounce(Symbols.BounceSymbolEffect)
+    case variableColor(Symbols.VariableColorSymbolEffect)
+    case scale(Symbols.ScaleSymbolEffect)
+    case appear(Symbols.AppearSymbolEffect)
+    case disappear(Symbols.DisappearSymbolEffect)
+    case replace(Symbols.ReplaceSymbolEffect)
+    case automatic(Symbols.AutomaticSymbolEffect)
+    case wiggle(Symbols.WiggleSymbolEffect)
+    case rotate(Symbols.RotateSymbolEffect)
+    case breathe(Symbols.BreatheSymbolEffect)
+    case magicReplace(_SymbolsPrivate.MagicReplaceSymbolEffect)
+    case drawOn(Symbols.DrawOnSymbolEffect)
+    case drawOff(Symbols.DrawOffSymbolEffect)
+  }
+  
+  public var effect: Symbols.SymbolEffectConfiguration.Effect {
+    get
+    set
+  }
+}
+
+@available(visionOS 26.0, *)
+@_originallyDefinedIn(module: "Symbols", visionOS 26.0)
+extension Symbols.ReplaceSymbolEffect {
+  public enum ReplaceStyle : Swift.Hashable {
+    case downUp
+    case upUp
+    case offUp
+    public static func == (a: Symbols.ReplaceSymbolEffect.ReplaceStyle, b: Symbols.ReplaceSymbolEffect.ReplaceStyle) -> Swift.Bool
+    public func hash(into hasher: inout Swift.Hasher)
+    public var hashValue: Swift.Int { get }
+  }
+  
+  public var style: Symbols.ReplaceSymbolEffect.ReplaceStyle? {
+    get
+  }
+  
+  public var isLayered: Swift.Bool? {
+    get
+  }
+}
+
+@available(visionOS 26.0, *)
+@_originallyDefinedIn(module: "Symbols", visionOS 26.0)
+extension Symbols.SymbolEffectOptions {
+  public var speed: Swift.Double {
+    get
+    set
+  }
+}

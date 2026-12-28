@@ -615,7 +615,7 @@ open class _UIHostingView<Content : View>: UIView, XcodeViewDebugDataProvider {
         super._didChange(toFirstResponder: responder)
     }
     
-    open override func _geometryChanged(_ context: UnsafeMutableRawPointer, forAncestor ancestor: UIView?) {
+    open override func _geometryChanged(_ context: UnsafeRawPointer, forAncestor ancestor: UIView?) {
         unsafe base._geometryChanged(context, forAncestor: ancestor)
     }
     

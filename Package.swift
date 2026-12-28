@@ -73,6 +73,7 @@ let package = Package(
                 .byName(name: "_DesignLibraryShims"),
                 .byName(name: "TCC"),
                 .byName(name: "UIAccessibility"),
+                .byName(name: "_SymbolsPrivate"),
                 .byName(name: "FrontBoardServices"),
                 .byName(name: "UIIntelligenceSupport"),
                 .byName(name: "_AccessibilityPrivate"),
@@ -435,6 +436,10 @@ let package = Package(
         .binaryTarget(
             name: "SFSymbols",
             path: "SFSymbols.xcframework"
+        ),
+        .binaryTarget(
+            name: "_SymbolsPrivate",
+            path: "_SymbolsPrivate.xcframework"
         ),
         .target(
             name: "MySwiftUITestUtils"

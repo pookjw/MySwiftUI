@@ -500,7 +500,7 @@ package final class UIHostingViewBase : NSObject {
         updateDelegate.invalidateProperties(values, mayDeferUpdate: false)
     }
     
-    package func _geometryChanged(_ context: UnsafeMutableRawPointer, forAncestor ancestor: UIView?) {
+    package func _geometryChanged(_ context: UnsafeRawPointer, forAncestor ancestor: UIView?) {
         guard let updateDelegate = viewGraph.updateDelegate else {
             return
         }

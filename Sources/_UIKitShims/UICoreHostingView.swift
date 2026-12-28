@@ -84,7 +84,7 @@ class UICoreHostingView<Content : View>: UIView {
         assertUnimplemented()
     }
     
-    override func _geometryChanged(_ context: UnsafeMutableRawPointer, forAncestor ancestor: UIView?) {
+    override func _geometryChanged(_ context: UnsafeRawPointer, forAncestor ancestor: UIView?) {
         assertUnimplemented()
     }
     
