@@ -5,7 +5,7 @@ internal import AttributeGraph
 internal import CoreGraphics
 
 package struct _SymbolEffect {
-    private var storage: _SymbolEffect.Storage
+    private(set) var storage: _SymbolEffect.Storage
     private var options: _SymbolEffect.Options
 }
 
@@ -101,7 +101,7 @@ extension _SymbolEffect {
     struct Identified {
         private var identifier: Int // 0x0
         private var serial: Int // 0x8
-        private var effect: _SymbolEffect // 0x10
+        fileprivate private(set) var effect: _SymbolEffect // 0x10
     }
     
     struct Phase {
@@ -261,7 +261,9 @@ extension RBSymbolAnimator {
          animationsDisabled -> w3 -> sp + 0xc0
          */
         // <+68>
-        if phase.added.isEmpty {
+        let added = phase.added
+        
+        if added.isEmpty {
             // <+144>
             if (phase.scale.level != .unknown0) || phase.hidden.isHidden || !effects.isEmpty {
                 // <+84>
@@ -275,22 +277,42 @@ extension RBSymbolAnimator {
         }
         
         // <+84>
-//        // sp + 0x2c
-//        var disablesAnimations: Bool!
-//        // x23
-//        var animationListener: AnimationListener?
-//        // sp + 0x90
-//        var animationLogicalListener: AnimationListener?
-//        
-//        Graph.withoutUpdate {
-//            // sp + 0x2c
-//            let transaction = transaction.value
-//            disablesAnimations = transaction.disablesAnimations
-//            animationListener = transaction.animationListener
-//            animationLogicalListener = transaction.animationLogicalListener
-//        }
+        // sp + 0x2c, x23, sp + 0x90
+        let (disablesAnimations, animationListener, animationLogicalListener): (Bool, AnimationListener?, AnimationListener?) = Graph.withoutUpdate {
+            // sp + 0x2c
+            let transaction = transaction.value
+            let disablesAnimations = transaction.disablesAnimations
+            let animationListener = transaction.animationListener
+            let animationLogicalListener = transaction.animationLogicalListener
+            
+            return (disablesAnimations, animationListener, animationLogicalListener)
+        }
         
         // <+220>
+        let x290xc8: Bool
+        var x290xb8: [BitVector64]
+        if added.count > 64 {
+            x290xc8 = true
+            x290xb8 = Array(repeating: BitVector64(), count: (added.count + 63) >> 6)
+        } else {
+            x290xc8 = false
+            x290xb8 = []
+        }
+        
+        // <+372>
+        for effect in effects {
+            switch effect.effect.storage {
+            case .pulse, .breathe, .bounce, .wiggle, .rotate, .variableColor, .scale:
+                // <+776>
+            case .hidden(let hiddenConfiguration):
+                // <+504>
+            case .none:
+                // <+560>
+            }
+            
+            assertUnimplemented()
+        }
+        
         assertUnimplemented()
     }
 }
