@@ -16,6 +16,9 @@ NS_ASSUME_NONNULL_BEGIN
 @property (readonly, nonatomic) unsigned int version;
 @property (readonly, nonatomic) CGRect alignmentRect;
 @property (readonly, nonatomic) CGRect unroundedAlignmentRect;
+- (void)setPriority:(float)priority ofAnimationWithID:(unsigned int)id;
+- (void)cancelAnimationWithID:(unsigned int)id;
+- (unsigned int)addAnimation:(RBSymbolAnimationType)type options:(NSDictionary<RBSymbolAnimationOptionKey, id> * _Nullable)options;
 @end
 
 NS_ASSUME_NONNULL_END

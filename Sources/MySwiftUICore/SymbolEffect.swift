@@ -5,12 +5,16 @@ internal import AttributeGraph
 internal import CoreGraphics
 
 package struct _SymbolEffect {
-    private(set) var storage: _SymbolEffect.Storage
-    private var options: _SymbolEffect.Options
+    private(set) var storage: _SymbolEffect.Storage // 0x0
+    fileprivate var options: _SymbolEffect.Options // 0x1c
 }
 
 extension _SymbolEffect {
-    enum Storage {
+    enum Storage : Equatable, ProtobufEncodableMessage, ProtobufDecodableMessage {
+        static func == (lhs: _SymbolEffect.Storage, rhs: _SymbolEffect.Storage) -> Bool {
+            assertUnimplemented()
+        }
+        
         case pulse(_SymbolEffect.PulseConfiguration)
         case breathe(_SymbolEffect.BreatheConfiguration)
         case bounce(_SymbolEffect.BounceConfiguration)
@@ -20,16 +24,62 @@ extension _SymbolEffect {
         case scale(_SymbolEffect.ScaleConfiguration)
         case hidden(_SymbolEffect.HiddenConfiguration)
         case none
+        
+        init(from decoder: inout ProtobufDecoder) throws {
+            assertUnimplemented()
+        }
+        
+        func encode(to encoder: inout ProtobufEncoder) throws {
+            assertUnimplemented()
+        }
+        
+        fileprivate var trigger: _SymbolEffect.Trigger? {
+            get {
+                switch self {
+                case .pulse(let configuration):
+                    return configuration.trigger
+                case .breathe(let configuration):
+                    return configuration.trigger
+                case .bounce(let configuration):
+                    return configuration.trigger
+                case .wiggle(let configuration):
+                    return configuration.trigger
+                case .rotate(let configuration):
+                    return configuration.trigger
+                case .variableColor(let configuration):
+                    return configuration.trigger
+                case .scale(_):
+                    return nil
+                case .hidden(_):
+                    return nil
+                case .none:
+                    return nil
+                }
+            }
+            set {
+                assertUnimplemented()
+            }
+        }
+        
+        fileprivate func matchesType(of: _SymbolEffect.Storage) -> Bool {
+            assertUnimplemented()
+        }
     }
     
+    // nil -> 0xf000000000000006
     enum Trigger {
-        // TODO
+        case value(AnyEquatable)
+        case condition(Bool)
+        
+        func activates(after: _SymbolEffect.Trigger?) -> Bool {
+            assertUnimplemented()
+        }
     }
     
     struct Options {
-        private var speed: Float
-        private var repeatCount: Float?
-        private var repeatDelay: Float?
+        fileprivate var speed: Float
+        fileprivate var repeatCount: Float?
+        fileprivate var repeatDelay: Float?
         
         init() {
             self.speed = 1
@@ -39,28 +89,38 @@ extension _SymbolEffect {
     }
     
     struct PulseConfiguration {
-        private var trigger: _SymbolEffect.Trigger?
+        fileprivate private(set) var trigger: _SymbolEffect.Trigger?
         private var layered: Bool
     }
     
     struct BreatheConfiguration {
-        // TODO
+        fileprivate private(set) var trigger: _SymbolEffect.Trigger?
+        private var flags: RBSymbolAnimationBreatheFlags
+        private var layered: Bool
     }
     
     struct BounceConfiguration {
-        // TODO
+        fileprivate private(set) var trigger: _SymbolEffect.Trigger?
+        private var flags: RBSymbolAnimationBounceFlags
     }
     
     struct WiggleConfiguration {
-        // TODO
+        fileprivate private(set) var trigger: _SymbolEffect.Trigger? // 0x0
+        private var angle: Angle? // 0x8
+        private var flags: RBSymbolAnimationWiggleFlags // 0x14
+        private var layered: Bool // 0x18
+        private var appliesRTL: Bool // 0x19
     }
     
     struct RotateConfiguration {
-        // TODO
+        fileprivate private(set) var trigger: _SymbolEffect.Trigger?
+        private var flags: RBSymbolAnimationRotateFlags
+        private var layered: Bool
     }
     
     struct VariableColorConfiguration {
-        // TODO
+        fileprivate private(set) var trigger: _SymbolEffect.Trigger? // 0x0
+        private var flags: RBSymbolAnimationVariableColorFlags // 0x8
     }
     
     struct ScaleConfiguration {
@@ -99,9 +159,9 @@ extension _SymbolEffect {
     }
     
     struct Identified {
-        private var identifier: Int // 0x0
-        private var serial: Int // 0x8
-        fileprivate private(set) var effect: _SymbolEffect // 0x10
+        fileprivate private(set) var identifier: Int // 0x0
+        fileprivate private(set) var serial: Int // 0x8
+        fileprivate var effect: _SymbolEffect // 0x10
     }
     
     struct Phase {
@@ -123,11 +183,11 @@ extension _SymbolEffect {
     }
     
     fileprivate struct Added {
-        private var identifier: Int
-        private var serial: Int
-        private var effect: _SymbolEffect.Storage
-        private var animationID: UInt32
-        private var priority: Float
+        private(set) var identifier: Int
+        private(set) var serial: Int
+        var effect: _SymbolEffect.Storage
+        fileprivate(set) var animationID: UInt32
+        var priority: Float
     }
 }
 
@@ -261,6 +321,7 @@ extension RBSymbolAnimator {
          animationsDisabled -> w3 -> sp + 0xc0
          */
         // <+68>
+        // sp + 0xe0
         let added = phase.added
         
         if added.isEmpty {
@@ -288,28 +349,217 @@ extension RBSymbolAnimator {
             return (disablesAnimations, animationListener, animationLogicalListener)
         }
         
-        // <+220>
-        let x290xc8: Bool
-        var x290xb8: [BitVector64]
-        if added.count > 64 {
-            x290xc8 = true
-            x290xb8 = Array(repeating: BitVector64(), count: (added.count + 63) >> 6)
-        } else {
-            x290xc8 = false
-            x290xb8 = []
-        }
+        // <+312>
+        // inlined
+        var x290xc8 = BitVector(count: added.count)
         
         // <+372>
-        for effect in effects {
-            switch effect.effect.storage {
-            case .pulse, .breathe, .bounce, .wiggle, .rotate, .variableColor, .scale:
+        if !effects.isEmpty {
+            // <+388>
+            var sp0xb8 = added.count
+            var s8: Float = 0
+            var x25: [_SymbolEffect.Added] = []
+            let s13: Float = 1
+            
+            effectLoop: for effect in effects {
+                let trigger: _SymbolEffect.Trigger?
+                switch effect.effect.storage {
+                case .pulse(let configuration):
+                    trigger = configuration.trigger
+                    // <+776>
+                case .breathe(let configuration):
+                    trigger = configuration.trigger
+                    // <+776>
+                case .bounce(let configuration):
+                    trigger = configuration.trigger
+                    // <+776>
+                case .wiggle(let configuration):
+                    trigger = configuration.trigger
+                    // <+776>
+                case .rotate(let configuration):
+                    trigger = configuration.trigger
+                    // <+776>
+                case .variableColor(let configuration):
+                    trigger = configuration.trigger
+                    // <+776>
+                case .scale(_):
+                    // <+696>
+                    continue effectLoop
+                case .hidden(_):
+                    // <+504>
+                    continue effectLoop
+                case .none:
+                    trigger = nil
+                    // <+776>
+                }
+                
                 // <+776>
-            case .hidden(let hiddenConfiguration):
-                // <+504>
-            case .none:
+                if let firstIndex = added.firstIndex(where: { $0.identifier == effect.identifier && $0.serial == effect.serial }) {
+                    // <+888>
+                    var addedElement = added[firstIndex]
+                    x290xc8[firstIndex] = true
+                    
+                    // <+988>
+                    sp0xb8 &-= 1
+                    
+                    if let trigger {
+                        // <+1092>
+                        if addedElement.effect.matchesType(of: effect.effect.storage) {
+                            // <+1164>
+                            let activated = trigger.activates(after: addedElement.effect.trigger)
+                            
+                            if activated {
+                                if addedElement.animationID != 0 {
+                                    self.cancelAnimation(withID: addedElement.animationID)
+                                }
+                                
+                                // <+1524>
+                                // <+1540>
+                            } else {
+                                // <+1080>
+                                if addedElement.animationID != 0 {
+                                    // <+1244>
+                                    if !(addedElement.priority == s8) {
+                                        addedElement.priority = s8
+                                        self.setPriority(s8, ofAnimationWithID: addedElement.animationID)
+                                    }
+                                    
+                                    // <+1272>
+                                    s8 = s8 + s13
+                                    
+                                    // <+1276>
+                                } else {
+                                    // <+1276>
+                                }
+                                
+                                // <+1276>
+                                addedElement.effect.trigger = trigger
+                                x25.append(addedElement)
+                                // <+560>
+                                continue effectLoop
+                            }
+                            
+                            // <+1540>
+                        } else {
+                            // <+1228>
+                            if addedElement.animationID != 0 {
+                                // <+1244>
+                                if !(addedElement.priority == s8) {
+                                    addedElement.priority = s8
+                                    self.setPriority(s8, ofAnimationWithID: addedElement.animationID)
+                                }
+                                
+                                // <+1272>
+                                s8 = s8 + s13
+                                
+                                // <+1276>
+                            } else {
+                                // <+1276>
+                            }
+                            
+                            // <+1276>
+                            addedElement.effect.trigger = trigger
+                            x25.append(addedElement)
+                            // <+560>
+                            continue effectLoop
+                        }
+                        
+                        // <+1540>
+                    } else {
+                        if effect.effect.storage == addedElement.effect {
+                            // <+1080>
+                            if addedElement.animationID != 0 {
+                                // <+1244>
+                                if !(addedElement.priority == s8) {
+                                    addedElement.priority = s8
+                                    self.setPriority(s8, ofAnimationWithID: addedElement.animationID)
+                                }
+                                
+                                // <+1272>
+                                s8 = s8 + s13
+                                
+                                // <+1276>
+                            } else {
+                                // <+1276>
+                            }
+                            
+                            // <+1276>
+                            addedElement.effect.trigger = trigger
+                            x25.append(addedElement)
+                            // <+560>
+                            continue effectLoop
+                        } else {
+                            // <+1508>
+                            if addedElement.animationID != 0 {
+                                self.cancelAnimation(withID: addedElement.animationID)
+                            }
+                            
+                            // <+1540>
+                        }
+                        
+                        // <+1540>
+                    }
+                    
+                    // <+1540>
+                } else {
+                    // <+1540>
+                }
+                
+                // <+1540>
+                var sp0x170 = _SymbolEffect.Added(
+                    identifier: effect.identifier,
+                    serial: effect.serial,
+                    effect: effect.effect.storage,
+                    animationID: 0,
+                    priority: .nan
+                )
+                
+                if animationsDisabled {
+                    // <+3920>
+                } else {
+                    // <+1580>
+                    let options: [RBSymbolAnimationOptionKey: Any]
+                    let animationType: RBSymbolAnimationType
+                    
+                    if let trigger {
+                        // <+1676>
+                        assertUnimplemented()
+                    } else {
+                        // <+1616>
+                        assertUnimplemented()
+                    }
+                    
+                    let animationID = self.add(animationType, options: options)
+                    if animationID == 0 {
+                        // <+3892>
+                        sp0x170.animationID = 0
+                    } else {
+                        if let animationListener {
+                            animationListener.animationWasAdded()
+                        }
+                        
+                        if let animationLogicalListener {
+                            animationLogicalListener.animationWasAdded()
+                        }
+                        
+                        sp0x170.animationID = animationID
+                        sp0x170.priority = s8
+                        s8 = s8 + s13
+                    }
+                    
+                    // <+3912>
+                }
+                
+                // <+3920>
+                x25.append(sp0x170)
                 // <+560>
+                continue effectLoop
             }
             
+            // <+4168>
+            assertUnimplemented()
+        } else {
+            // <+4212>
             assertUnimplemented()
         }
         

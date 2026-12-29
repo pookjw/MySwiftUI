@@ -323,6 +323,8 @@ func printOffsets() {
     printFields("7SwiftUI10NamedImageO9VectorKeyV", isClassType: false)
     printFields("7SwiftUI22SymbolRenderingOptionsV", isClassType: false)
     printFields("7SwiftUI13_SymbolEffectV", isClassType: false)
+    printFields("7SwiftUI13_SymbolEffectV26VariableColorConfigurationV", isClassType: false)
+    printFields("7SwiftUI13_SymbolEffectV19WiggleConfigurationV", isClassType: false)
     
     print(_mangledTypeName(_UIHostingView<AnyView>.self)!)
     print(NSStringFromClass(_UIHostingView<AnyView>.self))

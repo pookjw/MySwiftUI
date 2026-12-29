@@ -467,6 +467,32 @@ typedef NS_OPTIONS(unsigned int, RBSymbolRenderingOptions) {
     RBSymbolRenderingOptionsUnknown5 = (1 << 5)
 };
 
+typedef NS_OPTIONS(uint32_t, RBSymbolAnimationBreatheFlags) {
+    RBSymbolAnimationBreatheFlagsNone = 0
+};
+
+typedef NS_OPTIONS(uint32_t, RBSymbolAnimationBounceFlags) {
+    RBSymbolAnimationBounceFlagsNone = 0
+};
+
+typedef NS_OPTIONS(uint32_t, RBSymbolAnimationWiggleFlags) {
+    RBSymbolAnimationWiggleFlagsNone = 0
+};
+
+typedef NS_OPTIONS(uint32_t, RBSymbolAnimationRotateFlags) {
+    RBSymbolAnimationRotateFlagsNone = 0
+};
+
+typedef NS_OPTIONS(uint32_t, RBSymbolAnimationVariableColorFlags) {
+    RBSymbolAnimationVariableColorFlagsNone = 0
+};
+
+typedef NS_ENUM(unsigned int, RBSymbolAnimationType) {
+    RBSymbolAnimationTypeUnknown0 = 0
+};
+
+typedef NSString * RBSymbolAnimationOptionKey NS_TYPED_EXTENSIBLE_ENUM;
+
 NS_ASSUME_NONNULL_END
 
 #endif
