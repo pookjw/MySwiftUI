@@ -10,11 +10,11 @@ struct BitVector : MutableCollection, RandomAccessCollection {
         self.vector = BitVector64()
         
         if count > 64 {
-            self.kind = .inline
-            self.array = []
-        } else {
             self.kind = .array
             self.array = Array(repeating: BitVector64(), count: (count + 63) >> 6)
+        } else {
+            self.kind = .inline
+            self.array = []
         }
         
         self.endIndex = count
@@ -30,7 +30,7 @@ struct BitVector : MutableCollection, RandomAccessCollection {
             case .inline:
                 return self.vector[position]
             case .array:
-                return self.array[position >> 6][position]
+                return self.array[position >> 6][position & 63]
             }
         }
         set {

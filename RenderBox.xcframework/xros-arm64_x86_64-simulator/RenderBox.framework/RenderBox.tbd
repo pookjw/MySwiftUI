@@ -86,7 +86,15 @@ exports:
     _RBDrawingStateSetTransition,
     _RBDrawingStateSetAttribute,
     _RBDisplayListRenderRasterizationScale,
-    _RBPathApplyLines ]
+    _RBPathApplyLines,
+    _RBSymbolAnimationByLayer,
+    _RBSymbolAnimationSpeed,
+    _RBSymbolAnimationBreatheOptions,
+    _RBSymbolAnimationBounceOptions,
+    _RBSymbolAnimationWiggleOptions,
+    _RBSymbolAnimationWiggleAngle,
+    _RBSymbolAnimationRotateOptions,
+    _RBSymbolAnimationVariableColorOptions ]
     objc-classes:         [ RBDisplayList,
     RBShape,
     RBFill,

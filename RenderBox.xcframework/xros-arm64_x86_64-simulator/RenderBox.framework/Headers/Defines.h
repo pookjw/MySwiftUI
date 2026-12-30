@@ -488,10 +488,24 @@ typedef NS_OPTIONS(uint32_t, RBSymbolAnimationVariableColorFlags) {
 };
 
 typedef NS_ENUM(unsigned int, RBSymbolAnimationType) {
-    RBSymbolAnimationTypeUnknown0 = 0
+    RBSymbolAnimationTypeUnknown0 = 0,
+    RBSymbolAnimationTypeUnknown1 = 1,
+    RBSymbolAnimationTypeUnknown2 = 2,
+    RBSymbolAnimationTypeUnknown3 = 3,
+    RBSymbolAnimationTypeUnknown10 = 10,
+    RBSymbolAnimationTypeUnknown11 = 11,
+    RBSymbolAnimationTypeUnknown12 = 12
 };
 
 typedef NSString * RBSymbolAnimationOptionKey NS_TYPED_EXTENSIBLE_ENUM;
+RB_EXTERN RBSymbolAnimationOptionKey const RBSymbolAnimationByLayer;
+RB_EXTERN RBSymbolAnimationOptionKey const RBSymbolAnimationSpeed;
+RB_EXTERN RBSymbolAnimationOptionKey const RBSymbolAnimationBreatheOptions;
+RB_EXTERN RBSymbolAnimationOptionKey const RBSymbolAnimationBounceOptions;
+RB_EXTERN RBSymbolAnimationOptionKey const RBSymbolAnimationWiggleOptions;
+RB_EXTERN RBSymbolAnimationOptionKey const RBSymbolAnimationWiggleAngle;
+RB_EXTERN RBSymbolAnimationOptionKey const RBSymbolAnimationRotateOptions;
+RB_EXTERN RBSymbolAnimationOptionKey const RBSymbolAnimationVariableColorOptions;
 
 NS_ASSUME_NONNULL_END
 
