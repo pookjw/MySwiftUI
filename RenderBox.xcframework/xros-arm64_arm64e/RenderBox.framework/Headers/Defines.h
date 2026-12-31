@@ -493,14 +493,21 @@ typedef NS_ENUM(unsigned int, RBSymbolAnimationType) {
     RBSymbolAnimationTypeUnknown2 = 2,
     RBSymbolAnimationTypeUnknown3 = 3,
     RBSymbolAnimationTypeUnknown4 = 4,
+    RBSymbolAnimationTypeUnknown5 = 5,
+    RBSymbolAnimationTypeUnknown9 = 9,
     RBSymbolAnimationTypeUnknown10 = 10,
     RBSymbolAnimationTypeUnknown11 = 11,
-    RBSymbolAnimationTypeUnknown12 = 12
+    RBSymbolAnimationTypeUnknown12 = 12,
+    RBSymbolAnimationTypeUnknown13 = 13,
+    RBSymbolAnimationTypeUnknown14 = 14
 };
 
 typedef NSString * RBSymbolAnimationOptionKey NS_TYPED_EXTENSIBLE_ENUM;
 RB_EXTERN RBSymbolAnimationOptionKey const RBSymbolAnimationByLayer;
 RB_EXTERN RBSymbolAnimationOptionKey const RBSymbolAnimationSpeed;
+RB_EXTERN RBSymbolAnimationOptionKey const RBSymbolAnimationRepeatCount;
+RB_EXTERN RBSymbolAnimationOptionKey const RBSymbolAnimationRepeatDelay;
+RB_EXTERN RBSymbolAnimationOptionKey const RBSymbolAnimationPriority;
 RB_EXTERN RBSymbolAnimationOptionKey const RBSymbolAnimationBreatheOptions;
 RB_EXTERN RBSymbolAnimationOptionKey const RBSymbolAnimationBounceOptions;
 RB_EXTERN RBSymbolAnimationOptionKey const RBSymbolAnimationWiggleOptions;

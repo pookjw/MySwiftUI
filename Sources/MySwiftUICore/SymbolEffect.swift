@@ -209,9 +209,9 @@ struct ResolvedVectorGlyph : Equatable {
     let catalog: CUICatalog // 0x20
     
     static func == (lhs: ResolvedVectorGlyph, rhs: ResolvedVectorGlyph) -> Bool {
-       assertUnimplemented()
+        assertUnimplemented()
     }
-
+    
     init(
         glyph: CUINamedVectorGlyph,
         value: Float?,
@@ -605,19 +605,44 @@ extension RBSymbolAnimator {
                         
                         if let animationType {
                             // <+2976>
-                            let animationID = self.add(animationType, options: options)
+                            options[RBSymbolAnimationOptionKey.speed] = effect.effect.options.speed
+                            
+                            // <+3076>
+                            let repeatCount: Float
+                            if let _repeatCount = effect.effect.options.repeatCount {
+                                repeatCount = _repeatCount
+                            } else {
+                                if trigger != nil {
+                                    repeatCount = 1
+                                } else {
+                                    repeatCount = .infinity
+                                }
+                            }
+                            
+                            options[RBSymbolAnimationOptionKey.repeatCount] = repeatCount
+                            
+                            // <+3244>
+                            if let repeatDelay = effect.effect.options.repeatDelay {
+                                options[RBSymbolAnimationOptionKey.repeatDelay] = repeatDelay
+                            }
+                            
+                            // <+3344>
+                            options[RBSymbolAnimationOptionKey.priority] = s8
+                            
+                            // <+3428>
+                            // inlined
+                            let animationID = self.addAnimation(
+                                animationType,
+                                options: options,
+                                animationListener: animationListener,
+                                logicalListener: animationLogicalListener
+                            )
+                            
                             if animationID == 0 {
                                 // <+3892>
                                 sp0x170.animationID = 0
                             } else {
-                                if let animationListener {
-                                    animationListener.animationWasAdded()
-                                }
-                                
-                                if let animationLogicalListener {
-                                    animationLogicalListener.animationWasAdded()
-                                }
-                                
+                                // <+3876>
                                 sp0x170.animationID = animationID
                                 sp0x170.priority = s8
                                 s8 = s8 + s13
@@ -698,47 +723,21 @@ extension RBSymbolAnimator {
                     if (scaleConfiguration.level != sp0x1c) || (scaleConfiguration.layered != sp0x18) {
                         // <+4776>
                         var options: [RBSymbolAnimationOptionKey: Any] = [:]
-                        options[RBSymbolAnimationOptionKey.byLayer] = (scaleConfiguration.level != sp0x1c) ? sp0x1c : scaleConfiguration.layered 
+                        options[RBSymbolAnimationOptionKey.byLayer] = scaleConfiguration.layered
                         options[RBSymbolAnimationOptionKey.speed] = scaleOptions.speed
                         
                         if (scaleConfiguration.level.rawValue | sp0x1c.rawValue) == 0 {
                             // <+5008>
                             // <+5396>
-                        } else if (animationListener != nil) || (animationLogicalListener != nil) {
-                            // <+5068>
-                            let block: @convention(block) (Bool, UInt32) -> Void = { _, _ in
-                                // $sSo16RBSymbolAnimatorC7SwiftUIE12addAnimation33_2975F89CBD28662DFA5DA6D958CBE343LL_7options17animationListener07logicalO0s6UInt32VSo0aF0V_SDySo0aF9OptionKeyaypGnAC0fO0CSgARtFySb_AJtcfU_TA.14
-                                assertUnimplemented()
-                            }
-                            
-                            options[RBSymbolAnimationOptionKey.onCompletion] = block
-                            let id = self.add(.unknown4, options: options)
-                            
-                            if id != 0 {
-                                if let animationListener {
-                                    animationListener.animationWasAdded()
-                                }
-                                
-                                if let animationLogicalListener {
-                                    animationLogicalListener.animationWasAdded()
-                                }
-                            }
-                            
-                            // <+5396>
                         } else {
-                            // <+5256>
-                            let id = self.add(.unknown4, options: options)
-                            
-                            if id != 0 {
-                                if let animationListener {
-                                    animationListener.animationWasAdded()
-                                }
-                                
-                                if let animationLogicalListener {
-                                    animationLogicalListener.animationWasAdded()
-                                }
-                            }
-                            
+                            // <+4912>
+                            // inlined
+                            self.addAnimation(
+                                .unknown4,
+                                options: options,
+                                animationListener: animationListener,
+                                logicalListener: animationLogicalListener
+                            )
                             // <+5396>
                         }
                         
@@ -807,7 +806,10 @@ extension RBSymbolAnimator {
                 }
             } else if (disablesAnimations || animationsDisabled) {
                 // <+4972>
-                assertUnimplemented()
+                scaleConfiguration.level = .unknown0
+                hiddenConfiguration.isHidden = false
+                // <+6052>
+                flag_2 = false
             } else {
                 // <+4728>
                 if phase.isFirstUpdate {
@@ -816,56 +818,21 @@ extension RBSymbolAnimator {
                 } else {
                     // <+4780>
                     var options: [RBSymbolAnimationOptionKey: Any] = [:]
-                    options[RBSymbolAnimationOptionKey.byLayer] = (scaleConfiguration.level != sp0x1c) ? sp0x1c : scaleConfiguration.layered 
+                    options[RBSymbolAnimationOptionKey.byLayer] = sp0x18
                     options[RBSymbolAnimationOptionKey.speed] = scaleOptions.speed
                     
                     if (scaleConfiguration.level.rawValue | sp0x1c.rawValue) == 0 {
                         // <+5008>
                         // <+5396>
-                    } else if (animationListener != nil) || (animationLogicalListener != nil) {
-                        // <+5068>
-                        let block: @convention(block) (Bool, UInt32) -> Void = { _, _ in
-                            // $sSo16RBSymbolAnimatorC7SwiftUIE12addAnimation33_2975F89CBD28662DFA5DA6D958CBE343LL_7options17animationListener07logicalO0s6UInt32VSo0aF0V_SDySo0aF9OptionKeyaypGnAC0fO0CSgARtFySb_AJtcfU_TA.14
-                            Update.enqueueAction(reason: nil) {
-                                // $sSo16RBSymbolAnimatorC7SwiftUIE12addAnimation33_2975F89CBD28662DFA5DA6D958CBE343LL_7options17animationListener07logicalO0s6UInt32VSo0aF0V_SDySo0aF9OptionKeyaypGnAC0fO0CSgARtFySb_AJtcfU_yycfU_TA
-                                if let animationListener {
-                                    animationListener.animationWasRemoved()
-                                }
-                                
-                                if let animationLogicalListener {
-                                    animationLogicalListener.animationWasRemoved()
-                                }
-                            }
-                        }
-                        
-                        options[RBSymbolAnimationOptionKey.onCompletion] = block
-                        let id = self.add(.unknown4, options: options)
-                        
-                        if id != 0 {
-                            if let animationListener {
-                                animationListener.animationWasAdded()
-                            }
-                            
-                            if let animationLogicalListener {
-                                animationLogicalListener.animationWasAdded()
-                            }
-                        }
-                        
-                        // <+5396>
                     } else {
-                        // <+5256>
-                        let id = self.add(.unknown4, options: options)
-                        
-                        if id != 0 {
-                            if let animationListener {
-                                animationListener.animationWasAdded()
-                            }
-                            
-                            if let animationLogicalListener {
-                                animationLogicalListener.animationWasAdded()
-                            }
-                        }
-                        
+                        // <+4912>
+                        // inlined
+                        self.addAnimation(
+                            .unknown4,
+                            options: options,
+                            animationListener: animationListener,
+                            logicalListener: animationLogicalListener
+                        )
                         // <+5396>
                     }
                     
@@ -884,49 +851,31 @@ extension RBSymbolAnimator {
         if flag_2 {
             // <+5416>
             var options: [RBSymbolAnimationOptionKey: Any] = [:]
+            let animationType: RBSymbolAnimationType
             
             switch hiddenConfiguration.kind {
             case .appearDisappear(let flags):
                 // <+5504>
                 options[RBSymbolAnimationOptionKey.appearDisappearOptions] = flags.rawValue
+                animationType = hiddenConfiguration.isHidden ? .unknown9 : .unknown5
             case .drawOnOff(let flags):
                 // <+5440>
                 options[RBSymbolAnimationOptionKey.drawOnOffOptions] = flags.rawValue
+                animationType = hiddenConfiguration.isHidden ? .unknown14 : .unknown13
             }
             
             // <+5564>
             options[RBSymbolAnimationOptionKey.byLayer] = hiddenConfiguration.layered
             options[RBSymbolAnimationOptionKey.speed] = hiddenOptions.speed
             
-            if (animationListener != nil) || (animationLogicalListener != nil) {
-                let block: @convention(block) (Bool, UInt32) -> Void = { _, _ in
-                    // $sSo16RBSymbolAnimatorC7SwiftUIE12addAnimation33_2975F89CBD28662DFA5DA6D958CBE343LL_7options17animationListener07logicalO0s6UInt32VSo0aF0V_SDySo0aF9OptionKeyaypGnAC0fO0CSgARtFySb_AJtcfU_TA.14
-                    Update.enqueueAction(reason: nil) {
-                        // $sSo16RBSymbolAnimatorC7SwiftUIE12addAnimation33_2975F89CBD28662DFA5DA6D958CBE343LL_7options17animationListener07logicalO0s6UInt32VSo0aF0V_SDySo0aF9OptionKeyaypGnAC0fO0CSgARtFySb_AJtcfU_yycfU_TA
-                        if let animationListener {
-                            animationListener.animationWasRemoved()
-                        }
-                        
-                        if let animationLogicalListener {
-                            animationLogicalListener.animationWasRemoved()
-                        }
-                    }
-                }
-                
-                options[RBSymbolAnimationOptionKey.onCompletion] = block
-            }
-            
-            let id = self.add(.unknown4, options: options)
-            
-            if id != 0 {
-                if let animationListener {
-                    animationListener.animationWasAdded()
-                }
-                
-                if let animationLogicalListener {
-                    animationLogicalListener.animationWasAdded()
-                }
-            }
+            // <+5684>
+            // inlined
+            self.addAnimation(
+                animationType,
+                options: options,
+                animationListener: animationListener,
+                logicalListener: animationLogicalListener
+            )
             
             // <+6052>
         } else {
@@ -943,6 +892,48 @@ extension RBSymbolAnimator {
         phase.hidden = hiddenConfiguration
         phase.hiddenOptions = hiddenOptions
         phase.isFirstUpdate = false
+    }
+    
+    @discardableResult
+    fileprivate func addAnimation(
+        _ animation: RBSymbolAnimationType,
+        options: consuming [RBSymbolAnimationOptionKey: Any],
+        animationListener: AnimationListener?,
+        logicalListener: AnimationListener?
+    ) -> UInt32 {
+        var options = options
+        
+        if (animationListener != nil) || (logicalListener != nil) {
+            let block: @convention(block) (Bool, UInt32) -> Void = { _, _ in
+                // $sSo16RBSymbolAnimatorC7SwiftUIE12addAnimation33_2975F89CBD28662DFA5DA6D958CBE343LL_7options17animationListener07logicalO0s6UInt32VSo0aF0V_SDySo0aF9OptionKeyaypGnAC0fO0CSgARtFySb_AJtcfU_TA.14
+                Update.enqueueAction(reason: nil) {
+                    // $sSo16RBSymbolAnimatorC7SwiftUIE12addAnimation33_2975F89CBD28662DFA5DA6D958CBE343LL_7options17animationListener07logicalO0s6UInt32VSo0aF0V_SDySo0aF9OptionKeyaypGnAC0fO0CSgARtFySb_AJtcfU_yycfU_TA
+                    if let animationListener {
+                        animationListener.animationWasRemoved()
+                    }
+                    
+                    if let logicalListener {
+                        logicalListener.animationWasRemoved()
+                    }
+                }
+            }
+            
+            options[RBSymbolAnimationOptionKey.onCompletion] = block
+        }
+        
+        let id = self.add(animation, options: options)
+        
+        if id != 0 {
+            if let animationListener {
+                animationListener.animationWasAdded()
+            }
+            
+            if let logicalListener {
+                logicalListener.animationWasAdded()
+            }
+        }
+        
+        return id
     }
 }
 
