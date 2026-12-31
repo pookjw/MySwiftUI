@@ -492,6 +492,7 @@ typedef NS_ENUM(unsigned int, RBSymbolAnimationType) {
     RBSymbolAnimationTypeUnknown1 = 1,
     RBSymbolAnimationTypeUnknown2 = 2,
     RBSymbolAnimationTypeUnknown3 = 3,
+    RBSymbolAnimationTypeUnknown4 = 4,
     RBSymbolAnimationTypeUnknown10 = 10,
     RBSymbolAnimationTypeUnknown11 = 11,
     RBSymbolAnimationTypeUnknown12 = 12
@@ -506,6 +507,9 @@ RB_EXTERN RBSymbolAnimationOptionKey const RBSymbolAnimationWiggleOptions;
 RB_EXTERN RBSymbolAnimationOptionKey const RBSymbolAnimationWiggleAngle;
 RB_EXTERN RBSymbolAnimationOptionKey const RBSymbolAnimationRotateOptions;
 RB_EXTERN RBSymbolAnimationOptionKey const RBSymbolAnimationVariableColorOptions;
+RB_EXTERN RBSymbolAnimationOptionKey const RBSymbolAnimationOnCompletion;
+RB_EXTERN RBSymbolAnimationOptionKey const RBSymbolAnimationDrawOnOffOptions;
+RB_EXTERN RBSymbolAnimationOptionKey const RBSymbolAnimationAppearDisappearOptions;
 
 NS_ASSUME_NONNULL_END
 

@@ -6,6 +6,8 @@
 NS_ASSUME_NONNULL_BEGIN
 
 @interface RBSymbolAnimator : NSObject
+@property (nonatomic, getter=isHidden) BOOL hidden;
+@property (nonatomic) RBSymbolScaleLevel scaleLevel;
 @property (nonatomic) RBSymbolRenderingMode renderingMode;
 @property (nonatomic) RBSymbolRenderingOptions renderingOptions;
 @property (retain, nonatomic, nullable) CUINamedVectorGlyph *glyph;

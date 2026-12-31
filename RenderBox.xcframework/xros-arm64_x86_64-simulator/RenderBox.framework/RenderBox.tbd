@@ -94,7 +94,10 @@ exports:
     _RBSymbolAnimationWiggleOptions,
     _RBSymbolAnimationWiggleAngle,
     _RBSymbolAnimationRotateOptions,
-    _RBSymbolAnimationVariableColorOptions ]
+    _RBSymbolAnimationVariableColorOptions,
+    _RBSymbolAnimationOnCompletion,
+    _RBSymbolAnimationDrawOnOffOptions,
+    _RBSymbolAnimationAppearDisappearOptions ]
     objc-classes:         [ RBDisplayList,
     RBShape,
     RBFill,
