@@ -4,6 +4,8 @@
 NS_ASSUME_NONNULL_BEGIN
 
 @interface CUICatalog : NSObject
++ (CUICatalog * _Nullable)defaultUICatalogForBundle:(NSBundle *)bundle;
+- (nullable instancetype)initWithURL:(NSURL *)url error:(NSError * __autoreleasing _Nullable * _Nullable)error;
 - (nullable instancetype)initWithName:(NSString *)name fromBundle:(NSBundle * _Nullable)bundle;
 - (nullable instancetype)initWithName:(NSString *)name fromBundle:(NSBundle * _Nullable)bundle error:(NSError * __autoreleasing _Nullable * _Nullable)error;
 - (CUINamedVectorGlyph * _Nullable)namedVectorGlyphWithName:(NSString *)name scaleFactor:(CGFloat)scaleFactor deviceIdiom:(NSInteger)deviceIdiom layoutDirection:(CUIUserInterfaceLayoutDirection)layoutDirection glyphSize:(CUIGlyphSize)glyphSize glyphWeight:(_CUIThemeVectorGlyphWeight)glyphWeight glyphPointSize:(CGFloat)glyphPointSize appearanceName:(NSString *)appearanceName locale:(NSLocale *)locale;

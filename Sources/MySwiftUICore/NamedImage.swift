@@ -980,7 +980,46 @@ package enum NamedImage {
         }
         
         fileprivate subscript(_ bundle: Bundle) -> (CUICatalog, retain: Bool)? {
-            assertUnimplemented()
+            // <+176>
+            if let catalog = CUICatalog.defaultUICatalog(for: bundle) {
+                return (catalog, false)
+            }
+            
+            // <+208>
+            guard let url = bundle.url(forResource: "Assets", withExtension: "car") else {
+                return nil
+            }
+            
+            // <+292>
+            let catalog: CUICatalog? = self.data.withLock { data in
+                // $s7SwiftUI10NamedImageO5CacheCySo10CUICatalogC_Sb6retaintSgSo8NSBundleCcigAGSgAE4Data33_8E7DCD4CEB1ACDE07B249BFF4CBC75C0LLVzYuYTXEfU_
+                guard let box = data.catalogs[url] else {
+                    return nil
+                }
+                
+                return box.base
+            }
+            
+            if let catalog {
+                return (catalog, true)
+            }
+            
+            // <+404>
+            self.data.withLock { data in
+                data.catalogs = data.catalogs.filter { value in
+                    return value.value.base != nil
+                }
+            }
+            
+            guard let catalog = try? CUICatalog(url: url) else {
+                return nil
+            }
+            
+            self.data.withLock { data in
+                data.catalogs[url] = WeakBox(catalog)
+            }
+            
+            return (catalog, true)
         }
         
         @objc func releaseImages() {
@@ -1001,7 +1040,7 @@ extension NamedImage.Cache {
         var vectors: [NamedImage.VectorKey: NamedImage.VectorInfo]
         private(set) var bitmaps: [NamedImage.BitmapKey: NamedImage._BitmapInfo<NamedImage.WeakOrStrongImageContents>]
         private(set) var uuids: [UUID: NamedImage.DecodedInfo]
-        private(set) var catalogs: [URL: WeakBox<CUICatalog>]
+        fileprivate(set) var catalogs: [URL: WeakBox<CUICatalog>]
     }
 }
 
