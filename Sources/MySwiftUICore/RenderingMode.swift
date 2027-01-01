@@ -14,7 +14,27 @@ extension Image {
         }
         
         func resolve(in context: ImageResolutionContext) -> Image.Resolved {
-            assertUnimplemented()
+            var context = context
+            
+            if !context.environment.imageIsTemplate(renderingMode: self.renderingMode) && (context.symbolRenderingMode == nil) {
+                context.symbolRenderingMode = .multicolor
+            }
+            
+            var resolved = self.base.provider.resolve(in: context)
+            
+            if case .vectorGlyph(_) = resolved.image.contents {
+                return resolved
+            }
+            
+            let isTemplate = context.environment.imageIsTemplate(renderingMode: self.renderingMode)
+            
+            if isTemplate {
+                resolved.image.maskColor = .white
+            } else {
+                resolved.image.maskColor = nil
+            }
+            
+            return resolved
         }
         
         func resolveNamedImage(in context: ImageResolutionContext) -> Image.NamedResolved? {

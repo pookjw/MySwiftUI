@@ -359,15 +359,15 @@ fileprivate struct ResolvedImageLayoutEngine : LayoutEngine {
     private(set) var image: Image.Resolved
     
     func layoutPriority() -> Double {
-        assertUnimplemented()
+        return 0
     }
     
     func ignoresAutomaticPadding() -> Bool {
-        assertUnimplemented()
+        return false
     }
     
     func requiresSpacingProjection() -> Bool {
-        assertUnimplemented()
+        return false
     }
     
     func spacing() -> Spacing {

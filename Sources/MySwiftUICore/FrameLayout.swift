@@ -137,11 +137,11 @@ extension _FrameLayout : UnaryLayout {
     }
     
     func layoutPriority(child: LayoutProxy) -> Double {
-        assertUnimplemented()
+        return 0
     }
     
     func ignoresAutomaticPadding(child: LayoutProxy) -> Bool {
-        assertUnimplemented()
+        return false
     }
 }
 
