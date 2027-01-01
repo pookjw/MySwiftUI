@@ -1,4 +1,5 @@
 // 39057DDA72E946BD17E1F42CCA55F7F6
+private import CoreGraphics
 
 package struct InterfaceIdiom : Hashable, Sendable {
     package static var phone: InterfaceIdiom { return InterfaceIdiom(role: .phone) }
@@ -335,6 +336,73 @@ extension EnvironmentValues {
     fileprivate struct __Key__interfaceIdiom : EnvironmentKey {
         static var defaultValue: ViewGraphHost.Idiom {
             return .phone
+        }
+    }
+    
+    var cuiAssetSubtype: Int {
+        let w22 = self.viewGraphIdiom
+        let configuration = self.viewGraphAssetCatalogConfiguration
+        let d10 = configuration.referenceBounds.size.height
+        var d0 = configuration.pointsPerInch
+        let d11 = configuration.referenceBounds.origin.y
+        let d8 = configuration.referenceBounds.size.width
+        let d9 = configuration.referenceBounds.origin.x
+        var d1: CGFloat = 163
+        let x21 = (d0 == d1) ? 0xa3 : 0
+        let d12 = self.displayScale
+        
+        switch w22.base {
+        case .carPlay:
+            return 0
+        case .clarityUI:
+            return 0
+        case .complication:
+            return 0
+        case .widget:
+            return 0
+        case .mac:
+            return 0
+        case .macCatalyst:
+            return 0
+        case .phone:
+            // <+444>
+            d0 = CGRect(x: d9, y: d11, width: d8, height: d10).height
+            d1 = 667
+            
+            if !(d0 > d1) {
+                // <+492>
+                let x8 = 0x239
+                d1 = 568
+                let d2: CGFloat = 480
+                var x9 = 0x238
+                x9 = (d0 > d2) ? x9 : 0
+                return !(d0 > d1) ? x9 : x8
+            } else {
+                return 0x23a
+            }
+        case .pad:
+            // <+536>
+            return x21
+        case .tv:
+            // <+348>
+            d0 = CGRect(x: d9, y: d11, width: d8, height: d10).height
+            d0 = d12 * d0
+            d1 = 1080
+            return (d0 < d1) ? 0x2d0 : 0
+        case .touchBar:
+            // <+436>
+            return 0
+        case .watch:
+            // <+400>
+            return 0x140
+        case .vision:
+            // <+340>
+            return 0xe40
+        case .nokit:
+            // <+436>
+            return 0
+        default:
+            return 0
         }
     }
 }

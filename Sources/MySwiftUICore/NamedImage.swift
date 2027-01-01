@@ -866,15 +866,45 @@ package enum NamedImage {
         private var scale: CGFloat // 0x18
         fileprivate private(set) var location: Image.Location // 0x20
         private var layoutDirection: LayoutDirection // 0x28
-        private var locale: Locale // 0x30
-        private var gamut: DisplayGamut // 0x40
-        private var idiom: Int // 0x48
-        private var subtype: Int // 0x50
-        private var horizontalSizeClass: Int8 // 0x58
-        private var verticalSizeClass: Int8 // 0x59
+        private var locale: Locale // 0x24 (offset field)
+        private var gamut: DisplayGamut // 0x28 (offset field)
+        private var idiom: Int // 0x2c (offset field)
+        private var subtype: Int // 0x30 (offset field)
+        private var horizontalSizeClass: Int8 // 0x34 (offset field)
+        private var verticalSizeClass: Int8 // 0x38 (offset field)
         
         init(name: String, location: Image.Location, in environment: EnvironmentValues) {
-            assertUnimplemented()
+            self.catalogKey = CatalogKey(environment)
+            self.name = name
+            self.scale = environment.displayScale
+            self.location = location
+            self.layoutDirection = environment.layoutDirection
+            self.locale = environment.locale
+            self.gamut = environment.displayGamut
+            self.idiom = environment.viewGraphIdiom.cuiDeviceClass.rawValue
+            self.subtype = environment.cuiAssetSubtype
+            
+            if let horizontalSizeClass = environment.horizontalSizeClass {
+                switch horizontalSizeClass {
+                case .compact:
+                    self.horizontalSizeClass = 1
+                case .regular:
+                    self.horizontalSizeClass = 2
+                }
+            } else {
+                self.horizontalSizeClass = 0
+            }
+            
+            if let verticalSizeClass = environment.verticalSizeClass {
+                switch verticalSizeClass {
+                case .compact:
+                    self.verticalSizeClass = 1
+                case .regular:
+                    self.verticalSizeClass = 2
+                }
+            } else {
+                self.verticalSizeClass = 0
+            }
         }
         
         package init(from decoder: inout ProtobufDecoder) throws {
