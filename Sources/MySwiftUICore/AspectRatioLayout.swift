@@ -1,3 +1,4 @@
+// 16C39F04401F65ECECDD878223AA3E56
 public import CoreGraphics
 
 @frozen public struct _AspectRatioLayout {
@@ -28,7 +29,21 @@ extension _AspectRatioLayout : UnaryLayout {
     }
     
     nonisolated func sizeThatFits(in size: _ProposedSize, context: SizeAndSpacingContext, child: LayoutProxy) -> CGSize {
-        assertUnimplemented()
+        if (size.width == nil) && (size.height == nil) {
+            return child.size(in: size)
+        }
+        
+        let effectiveRatio = self.effectiveRatio(child: child)
+        
+        let scaledSize: CGSize
+        switch self.contentMode {
+        case .fit:
+            scaledSize = effectiveRatio.scaledToFit(size)
+        case .fill:
+            scaledSize = effectiveRatio.scaledToFill(size)
+        }
+        
+        return child.size(in: _ProposedSize(scaledSize))
     }
     
     nonisolated func layoutPriority(child: LayoutProxy) -> Double {
@@ -37,6 +52,29 @@ extension _AspectRatioLayout : UnaryLayout {
     
     nonisolated func ignoresAutomaticPadding(child: LayoutProxy) -> Bool {
         assertUnimplemented()
+    }
+}
+
+extension _AspectRatioLayout {
+    fileprivate nonisolated func effectiveRatio(child: LayoutProxy) -> CGSize {
+        let ratio: CGSize
+        if let aspectRatio {
+            // <+92>
+            if aspectRatio.isInfinite {
+                ratio = CGSize(width: 1, height: 0)
+            } else {
+                ratio = CGSize(width: aspectRatio, height: 1)
+            }
+        } else {
+            ratio = child.size(in: .unspecified)
+        }
+
+        // <+124>
+        if ratio.width == ratio.height {
+            return CGSize(width: 1, height: 1)
+        } else {
+            return ratio
+        }
     }
 }
 

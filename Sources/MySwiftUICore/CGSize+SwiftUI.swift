@@ -294,6 +294,14 @@ extension CGSize {
             return CGSize(width: self.height, height: self.width)
         }
     }
+    
+    func scaledToFit(_: _ProposedSize) -> CGSize {
+        assertUnimplemented()
+    }
+    
+    func scaledToFill(_: _ProposedSize) -> CGSize {
+        assertUnimplemented()
+    }
 }
 
 extension CGSize : ProtobufEncodableMessage, ProtobufDecodableMessage {

@@ -202,7 +202,14 @@ extension Image {
         }
         
         func resolve(in context: ImageResolutionContext) -> Image.Resolved {
-            assertUnimplemented()
+            var resolved = self.base.provider.resolve(in: context)
+            
+            resolved.image.resizingInfo = Image.ResizingInfo(
+                capInsets: self.capInsets,
+                mode: self.resizingMode
+            )
+            
+            return resolved
         }
         
         func resolveNamedImage(in context: ImageResolutionContext) -> Image.NamedResolved? {

@@ -6,7 +6,7 @@ package struct GraphicsImage : Equatable, ProtobufEncodableMessage, ProtobufDeco
     private(set) var unrotatedPixelSize: CGSize // 0x18
     private(set) var orientation: Image.Orientation // 0x28
     var maskColor: Color.ResolvedHDR? // 0x2c
-    private var resizingInfo: Image.ResizingInfo? // 0x48
+    var resizingInfo: Image.ResizingInfo? // 0x48
     private var isAntialiased: Bool // 0x69
     private var interpolation: Image.Interpolation // 0x6a
     package var allowedDynamicRange: Image.DynamicRange = .standard // 0x6b
