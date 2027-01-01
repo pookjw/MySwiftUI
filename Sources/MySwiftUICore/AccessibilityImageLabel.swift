@@ -1,6 +1,6 @@
 // 96A6D9E0D6EA43C386EBC45EDA3A548B
 
-enum AccessibilityImageLabel {
+package enum AccessibilityImageLabel {
     case text(Text)
     case systemSymbol(String)
 }

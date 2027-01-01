@@ -281,6 +281,10 @@ extension CGSize {
     func centeredIn(_ rect: CGRect) -> CGRect {
         assertUnimplemented()
     }
+    
+    package func unapply(_: Image.Orientation) -> CGSize {
+        assertUnimplemented()
+    }
 }
 
 extension CGSize : ProtobufEncodableMessage, ProtobufDecodableMessage {

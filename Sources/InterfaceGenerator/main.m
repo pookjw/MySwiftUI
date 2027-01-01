@@ -11,6 +11,7 @@
 #import "Subclasses/CoreMaterialInterfaceGenerator.h"
 #import "Subclasses/CoreREInterfaceGenerator.h"
 #import "Subclasses/CoreServicesInterfaceGenerator.h"
+#import "Subclasses/CoreSVGInterfaceGenerator.h"
 #import "Subclasses/CoreTextInterfaceGenerator.h"
 #import "Subclasses/CoreUIInterfaceGenerator.h"
 #import "Subclasses/DesignLibraryInterfaceGenerator.h"
@@ -160,6 +161,7 @@ int main(int argc, const char * argv[]) {
     assert([CoreMaterialInterfaceGenerator generateToURL:resolvedURL]);
     assert([CoreREInterfaceGenerator generateToURL:resolvedURL]);
     assert([CoreServicesInterfaceGenerator generateToURL:resolvedURL]);
+    assert([CoreSVGInterfaceGenerator generateToURL:resolvedURL]);
     assert([CoreTextInterfaceGenerator generateToURL:resolvedURL]);
     assert([CoreUIInterfaceGenerator generateToURL:resolvedURL]);
     assert([DarwinInterfaceGenerator generateToURL:resolvedURL]);

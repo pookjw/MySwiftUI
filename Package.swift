@@ -88,7 +88,10 @@ let package = Package(
                 .byName(name: "RealitySystemSupport"),
                 .byName(name: "FeatureFlags"),
                 .byName(name: "MyRealityKit"),
-                .byName(name: "MyPreviewsMacros", condition: .when(traits: ["MyPreviewsMacrosWIP"]))
+                .byName(name: "MyPreviewsMacros", condition: .when(traits: ["MyPreviewsMacrosWIP"])),
+                .byName(name: "CoreUI"),
+                .byName(name: "SFSymbols"),
+                .byName(name: "CoreSVG")
             ],
             swiftSettings: [
                 .strictMemorySafety(),
@@ -117,7 +120,8 @@ let package = Package(
                 .byName(name: "CoreUI"),
                 .byName(name: "_CoreTextPrivate"),
                 .byName(name: "CoreMaterial"),
-                .byName(name: "SFSymbols")
+                .byName(name: "SFSymbols"),
+                .byName(name: "CoreSVG")
             ],
             swiftSettings: [
                 .strictMemorySafety(),
@@ -440,6 +444,10 @@ let package = Package(
         .binaryTarget(
             name: "_SymbolsPrivate",
             path: "_SymbolsPrivate.xcframework"
+        ),
+        .binaryTarget(
+            name: "CoreSVG",
+            path: "CoreSVG.xcframework"
         ),
         .target(
             name: "MySwiftUITestUtils"

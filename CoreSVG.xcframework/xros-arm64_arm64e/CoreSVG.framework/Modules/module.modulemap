@@ -1,0 +1,5 @@
+framework module CoreSVG {
+    umbrella header "CoreSVG.h"
+    export *
+    module * { export * }
+}

@@ -47,7 +47,7 @@ extension Image {
         
         private(set) var label: AccessibilityImageLabel? // 0x70
         @EquatableOptionalObject private var basePlatformItemImage: AnyObject? // 0x90
-        @IndirectOptional var layoutMetrics: Image.LayoutMetrics? = nil // 0x98
+        @IndirectOptional package var layoutMetrics: Image.LayoutMetrics? = nil // 0x98
         private(set) var decorative: Bool // 0xa0
         private var backgroundShape: SymbolVariants.Shape? = nil // 0xa1
         private var backgroundCornerRadius: Float? // 0xa4
@@ -284,7 +284,7 @@ extension Image {
 }
 
 extension Image.Resolved {
-    nonisolated init(
+    package nonisolated init(
         image: GraphicsImage,
         decorative: Bool,
         label: AccessibilityImageLabel?,

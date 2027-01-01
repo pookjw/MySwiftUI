@@ -1,9 +1,9 @@
 @propertyWrapper
-enum IndirectOptional<T> : ExpressibleByNilLiteral {
+package enum IndirectOptional<T> : ExpressibleByNilLiteral {
     indirect case some(T)
     case none
     
-    var wrappedValue: T? {
+    package var wrappedValue: T? {
         get {
             switch self {
             case .some(let value):
@@ -21,15 +21,15 @@ enum IndirectOptional<T> : ExpressibleByNilLiteral {
         }
     }
     
-    init(_ value: T) {
+    package init(_ value: T) {
         self = .some(value)
     }
     
-    init(nilLiteral: Void) {
+    package init(nilLiteral: Void) {
         self = .none
     }
     
-    init(wrappedValue: T?) {
+    package init(wrappedValue: T?) {
         if let wrappedValue {
             self = .some(wrappedValue)
         } else {
@@ -39,13 +39,13 @@ enum IndirectOptional<T> : ExpressibleByNilLiteral {
 }
 
 extension IndirectOptional : Equatable where T : Equatable {
-    static func == (lhs: IndirectOptional<T>, rhs: IndirectOptional<T>) -> Bool {
+    package static func == (lhs: IndirectOptional<T>, rhs: IndirectOptional<T>) -> Bool {
         assertUnimplemented()
     }
 }
 
 extension IndirectOptional : Hashable where T : Hashable {
-    func hash(into hasher: inout Hasher) {
+    package func hash(into hasher: inout Hasher) {
         assertUnimplemented()
     }
 }

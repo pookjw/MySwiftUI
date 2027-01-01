@@ -260,6 +260,10 @@ extension EnvironmentValues {
             self[DefaultTrackingKey.self] = newValue
         }
     }
+    
+    package func imageIsTemplate(renderingMode: Image.TemplateRenderingMode?) -> Bool {
+        assertUnimplemented()
+    }
 }
 
 fileprivate struct DefaultBaselineOffsetKey : EnvironmentKey {

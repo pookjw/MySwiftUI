@@ -214,7 +214,7 @@ extension Image {
 }
 
 extension Image {
-    struct ResizingInfo {
+    package struct ResizingInfo {
         private var capInsets: EdgeInsets
         private var mode: Image.ResizingMode
     }
@@ -562,6 +562,15 @@ package struct ImageResolutionContext {
     private var allowedDynamicRange: Image.DynamicRange? // 0x24 (offset field)
     var options: ImageResolutionContext.Options = [.inferSymbolRenderingMode] // 0x28 (offset field)
     
+    package var symbolRenderingMode: SymbolRenderingMode? {
+        get {
+            assertUnimplemented()
+        }
+        set {
+            assertUnimplemented()
+        }
+    }
+    
     init(
         environment: EnvironmentValues,
         textStyle: Text.Style?,
@@ -672,6 +681,10 @@ package struct ImageResolutionContext {
         }
         
         animator.renderingOptions = renderingOptions
+    }
+    
+    package func effectiveAllowedDynamicRange(for: GraphicsImage) -> Image.DynamicRange {
+        assertUnimplemented()
     }
 }
 
@@ -863,7 +876,7 @@ extension Image {
         }
     }
     
-    struct LayoutMetrics {
+    package struct LayoutMetrics {
         var baselineOffset: CGFloat // 0x0
         var capHeight: CGFloat // 0x8
         var contentSize: CGSize // 0x10
@@ -911,6 +924,10 @@ extension Image {
                 d9 = alignmentRect.size.width
                 self.contentSize = CGSize(width: d9, height: d8)
             }
+        }
+        
+        package init(baselineOffset: CGFloat, capHeight: CGFloat, contentSize: CGSize, alignmentOrigin: CGPoint) {
+            assertUnimplemented()
         }
     }
 }

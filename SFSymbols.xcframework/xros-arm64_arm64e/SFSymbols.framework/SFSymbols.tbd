@@ -11,6 +11,7 @@ exports:
     _$s9SFSymbols12name_aliasesSDyS2SGvg,
     _$s9SFSymbols12symbol_orderSaySSGvg,
     _$s9SFSymbols20private_symbol_orderSaySSGvg ]
-    objc-classes:         [ SFSCoreGlyphsBundle ]
+    objc-classes:         [ SFSCoreGlyphsBundle,
+    SFSSymbolAssetInfo ]
     objc-ivars:           [  ]
 ...

@@ -132,7 +132,7 @@ public struct SymbolVariants : Hashable, Sendable {
 }
 
 extension SymbolVariants {
-    enum Shape : Hashable {
+    package enum Shape : Hashable {
         case circle
         case square
         case rectangle

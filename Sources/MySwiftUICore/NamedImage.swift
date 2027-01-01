@@ -1,6 +1,6 @@
 // 8E7DCD4CEB1ACDE07B249BFF4CBC75C0
 package import Foundation
-internal import CoreUI
+package import CoreUI
 private import Synchronization
 private import SFSymbols
 private import _CoreTextPrivate
@@ -538,7 +538,7 @@ package protocol ImageProvider : Equatable {
     func resolveNamedImage(in context: ImageResolutionContext) -> Image.NamedResolved?
 }
 
-enum NamedImage {
+package enum NamedImage {
     @safe nonisolated(unsafe) static let sharedCache = NamedImage.Cache(archiveDelegate: nil)
     
     struct VectorKey : Hashable {
@@ -849,8 +849,8 @@ enum NamedImage {
         }
     }
     
-    struct BitmapKey : Hashable, ProtobufEncodableMessage, ProtobufDecodableMessage {
-        static func == (lhs: Self, rhs: Self) -> Bool {
+    package struct BitmapKey : Hashable, ProtobufEncodableMessage, ProtobufDecodableMessage {
+        package static func == (lhs: Self, rhs: Self) -> Bool {
             assertUnimplemented()
         }
         
@@ -870,15 +870,15 @@ enum NamedImage {
             assertUnimplemented()
         }
         
-        init(from decoder: inout ProtobufDecoder) throws {
+        package init(from decoder: inout ProtobufDecoder) throws {
             assertUnimplemented()
         }
         
-        func encode(to encoder: inout ProtobufEncoder) throws {
+        package func encode(to encoder: inout ProtobufEncoder) throws {
             assertUnimplemented()
         }
         
-        func hash(into hasher: inout Hasher) {
+        package func hash(into hasher: inout Hasher) {
             assertUnimplemented()
         }
     }
@@ -900,7 +900,7 @@ enum NamedImage {
         // TODO
     }
     
-    enum Key : Equatable {
+    package enum Key : Equatable {
         case bitmap(NamedImage.BitmapKey)
         case uuid(UUID)
     }
@@ -1074,6 +1074,10 @@ extension Image {
                 symbols: symbols
             )
         }()
+        
+        package var catalog: CUICatalog? {
+            assertUnimplemented()
+        }
         
         func fillVariant(_ variants: SymbolVariants, name: String) -> String? {
             guard variants.contains(.fill) else {

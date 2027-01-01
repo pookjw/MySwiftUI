@@ -1,6 +1,6 @@
 // 2975F89CBD28662DFA5DA6D958CBE343
 package import RenderBox
-internal import CoreUI
+package import CoreUI
 internal import AttributeGraph
 internal import CoreGraphics
 
@@ -199,7 +199,7 @@ extension _SymbolEffect.HiddenConfiguration {
     }
 }
 
-struct ResolvedVectorGlyph : Equatable {
+package struct ResolvedVectorGlyph : Equatable {
     let animator: RBSymbolAnimator // 0x0
     let layoutDirection: LayoutDirection // 0x8
     let location: Image.Location // 0x10
@@ -208,11 +208,11 @@ struct ResolvedVectorGlyph : Equatable {
     var preservesVectorRepresentation: Bool // 0x1d
     let catalog: CUICatalog // 0x20
     
-    static func == (lhs: ResolvedVectorGlyph, rhs: ResolvedVectorGlyph) -> Bool {
+    package static func == (lhs: ResolvedVectorGlyph, rhs: ResolvedVectorGlyph) -> Bool {
         assertUnimplemented()
     }
     
-    init(
+    package init(
         glyph: CUINamedVectorGlyph,
         value: Float?,
         flipsRightToLeft: Bool,
