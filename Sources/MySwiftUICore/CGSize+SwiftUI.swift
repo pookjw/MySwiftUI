@@ -282,8 +282,17 @@ extension CGSize {
         assertUnimplemented()
     }
     
-    package func unapply(_: Image.Orientation) -> CGSize {
-        assertUnimplemented()
+    package func unapply(_ orientation: Image.Orientation) -> CGSize {
+        self.apply(orientation)
+    }
+    
+    func apply(_ orientation: Image.Orientation) -> CGSize {
+        switch orientation {
+        case .up, .upMirrored, .down, .downMirrored:
+            return self
+        case .left, .leftMirrored, .right, .rightMirrored:
+            return CGSize(width: self.height, height: self.width)
+        }
     }
 }
 

@@ -267,7 +267,7 @@ extension UIImage {
             d1 = d9 - d1
             
             layoutMetrics = Image.LayoutMetrics(
-                baselineOffset: baselineOffsetFromBottom ?? 0,
+                baselineOffset: d0,
                 capHeight: d1,
                 contentSize: size,
                 alignmentOrigin: CGPoint(x: contentInsets.left, y: contentInsets.top)
@@ -304,7 +304,7 @@ extension UIImage {
         d9 = d8 * d9
         d10 = d8 * d10
         
-        var graphicsImage = GraphicsImage.init(
+        var graphicsImage = GraphicsImage(
             contents: contents,
             scale: d8,
             unrotatedPixelSize: CGSize(width: d9, height: d10),
@@ -346,6 +346,18 @@ extension UIImage {
     }
     
     fileprivate var resizingInfo: Image.ResizingInfo? {
-        assertUnimplemented()
+        if self.capInsets == .zero {
+            return nil
+        }
+        
+        return Image.ResizingInfo(
+            capInsets: EdgeInsets(
+                top: self.capInsets.top,
+                leading: self.capInsets.left,
+                bottom: self.capInsets.bottom,
+                trailing: self.capInsets.right
+            ),
+            mode: (self.resizingMode == .tile) ? .tile : .stretch
+        )
     }
 }

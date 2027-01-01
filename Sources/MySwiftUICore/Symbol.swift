@@ -2,12 +2,15 @@
 
 @available(iOS 15.0, macOS 12.0, tvOS 15.0, watchOS 8.0, *)
 public struct SymbolRenderingMode : Sendable {
-    public static let monochrome: SymbolRenderingMode = { assertUnimplemented() }()
-    public static let multicolor: SymbolRenderingMode = { assertUnimplemented() }()
-    public static let hierarchical: SymbolRenderingMode = { assertUnimplemented() }()
-    public static let palette: SymbolRenderingMode = { assertUnimplemented() }()
-    
+    public static let monochrome = SymbolRenderingMode(storage: .monochrome)
+    public static let multicolor = SymbolRenderingMode(storage: .multicolor)
+    public static let hierarchical = SymbolRenderingMode(storage: .hierarchical)
+    public static let palette = SymbolRenderingMode(storage: .palette)
+    static let preferred = SymbolRenderingMode(storage: .preferred)
     static let preferredIfEnabled: SymbolRenderingMode? = isLinkedOnOrAfter(.v4) ? SymbolRenderingMode(storage: .preferred) : nil
+    static let hierarchicalUnlessSlashed = SymbolRenderingMode(storage: .hierarchicalUnlessSlashed)
+    static let hierarchicalSlashBadge = SymbolRenderingMode(storage: .hierarchicalSlashBadge)
+    static let paletteSlashBadge = SymbolRenderingMode(storage: .paletteSlashBadge)
     
     private(set) var storage: SymbolRenderingMode.Storage
 }
@@ -64,7 +67,7 @@ extension SymbolColorRenderingMode {
 }
 
 struct SymbolRenderingOptions : Equatable, Codable {
-    private(set) var renderingMode: SymbolRenderingMode? // 0x0
+    var renderingMode: SymbolRenderingMode? // 0x0
     private(set) var variableValueMode: SymbolVariableValueMode? // 0x1
     private(set) var colorMode: SymbolColorRenderingMode? // 0x2
     

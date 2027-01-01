@@ -1076,7 +1076,17 @@ extension Image {
         }()
         
         package var catalog: CUICatalog? {
-            assertUnimplemented()
+            switch self {
+            case .bundle(let bundle):
+                // <+88>
+                return NamedImage.sharedCache[bundle]?.0
+            case .system:
+                // <+56>
+                return Image.Location.systemAssetManager.catalog
+            case .privateSystem:
+                // <+28>
+                return Image.Location.privateSystemAssetManager.catalog
+            }
         }
         
         func fillVariant(_ variants: SymbolVariants, name: String) -> String? {

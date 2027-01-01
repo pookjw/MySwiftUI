@@ -262,7 +262,11 @@ extension EnvironmentValues {
     }
     
     package func imageIsTemplate(renderingMode: Image.TemplateRenderingMode?) -> Bool {
-        assertUnimplemented()
+        if let renderingMode {
+            return renderingMode == .template
+        } else {
+            return self[DefaultRenderingModeKey.self] == .template
+        }
     }
 }
 
@@ -329,5 +333,11 @@ struct TextScaleKey : EnvironmentKey {
 fileprivate struct ImageScaleKey : EnvironmentKey {
     static var defaultValue: Image.Scale {
         return .medium
+    }
+}
+
+fileprivate struct DefaultRenderingModeKey : EnvironmentKey {
+    static var defaultValue: Image.TemplateRenderingMode {
+        return .original
     }
 }

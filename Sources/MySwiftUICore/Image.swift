@@ -217,6 +217,11 @@ extension Image {
     package struct ResizingInfo {
         private var capInsets: EdgeInsets
         private var mode: Image.ResizingMode
+        
+        package init(capInsets: EdgeInsets, mode: Image.ResizingMode) {
+            self.capInsets = capInsets
+            self.mode = mode
+        }
     }
     
     public enum ResizingMode : Sendable {
@@ -320,14 +325,6 @@ extension Image {
     public enum TemplateRenderingMode : Sendable {
         case template
         case original
-        
-        public static func == (a: Image.TemplateRenderingMode, b: Image.TemplateRenderingMode) -> Bool {
-            assertUnimplemented()
-        }
-        
-        public func hash(into hasher: inout Hasher) {
-            assertUnimplemented()
-        }
     }
     
     @available(macOS 11.0, *)
@@ -335,14 +332,6 @@ extension Image {
         case small
         case medium
         case large
-        
-        public static func == (a: Image.Scale, b: Image.Scale) -> Bool {
-            assertUnimplemented()
-        }
-        
-        public func hash(into hasher: inout Hasher) {
-            assertUnimplemented()
-        }
     }
 }
 
@@ -564,10 +553,10 @@ package struct ImageResolutionContext {
     
     package var symbolRenderingMode: SymbolRenderingMode? {
         get {
-            assertUnimplemented()
+            return self.symbolRenderingOptions.renderingMode
         }
         set {
-            assertUnimplemented()
+            self.symbolRenderingOptions.renderingMode = newValue
         }
     }
     
@@ -683,8 +672,17 @@ package struct ImageResolutionContext {
         animator.renderingOptions = renderingOptions
     }
     
-    package func effectiveAllowedDynamicRange(for: GraphicsImage) -> Image.DynamicRange {
-        assertUnimplemented()
+    package func effectiveAllowedDynamicRange(for graphicsImage: GraphicsImage) -> Image.DynamicRange {
+        guard
+            let contents = graphicsImage.contents,
+            case .cgImage(let cgImage) = contents,
+            let colorSpace = cgImage.colorSpace,
+            CGColorSpaceUsesITUR_2100TF(colorSpace)
+        else {
+            return .standard
+        }
+        
+        return self.environment.effectiveAllowedDynamicRange(explicitRange: self.allowedDynamicRange)
     }
 }
 
@@ -927,7 +925,11 @@ extension Image {
         }
         
         package init(baselineOffset: CGFloat, capHeight: CGFloat, contentSize: CGSize, alignmentOrigin: CGPoint) {
-            assertUnimplemented()
+            self.backgroundSize = .zero
+            self.baselineOffset = baselineOffset
+            self.capHeight = capHeight
+            self.contentSize = contentSize
+            self.alignmentOrigin = alignmentOrigin
         }
     }
 }
