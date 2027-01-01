@@ -246,7 +246,91 @@ extension Image {
         }
         
         package func sizeThatFits(in proposedSize: _ProposedSize) -> CGSize {
-            assertUnimplemented()
+            var d2 = self.image.scale
+            let d3 = self.image.unrotatedPixelSize.width
+            let d4 = self.image.unrotatedPixelSize.height
+            
+            if let resizingInfo = self.image.resizingInfo {
+                // <+40>
+                var d0: CGFloat = 0
+                
+                if let _d0 = proposedSize.width {
+                    var d1 = resizingInfo.capInsets.trailing
+                    let d5 = resizingInfo.capInsets.leading
+                    d1 = d1 + d5
+                    d0 = (d1 >= _d0) ? d1 : _d0
+                }
+                
+                // <+80>
+                var d1: CGFloat = 0
+                
+                if let _d1 = proposedSize.height {
+                    var d5 = resizingInfo.capInsets.bottom
+                    let d6 = resizingInfo.capInsets.top
+                    d5 = d5 + d6
+                    d1 = (d5 >= _d1) ? d5 : _d1
+                }
+                
+                // <+112>
+                if (proposedSize.width == nil) && !(d2 == 0) {
+                    switch self.image.orientation {
+                    case .up, .upMirrored, .down, .downMirrored:
+                        d0 = d3
+                    case .left, .leftMirrored, .right, .rightMirrored:
+                        d0 = d4
+                    }
+                    
+                    var d5: CGFloat = 1
+                    d5 = d5 / d2
+                    d0 = d5 * d0
+                }
+                
+                // <+152>
+                if (proposedSize.height == nil) && !(d2 == 0) {
+                    // <+224>
+                    switch self.image.orientation {
+                    case .up, .upMirrored, .down, .downMirrored:
+                        d1 = d4
+                    case .left, .leftMirrored, .right, .rightMirrored:
+                        d1 = d3
+                    }
+                    
+                    let d3: CGFloat = 1
+                    d2 = d3 / d2
+                    d1 = d2 * d1
+                }
+                
+                return CGSize(width: d0, height: d1)
+            } else {
+                // <+24>
+                if let layoutMetrics {
+                    return layoutMetrics.contentSize
+                } else {
+                    // <+176>
+                    if d2 == 0 {
+                        return .zero
+                    } else {
+                        var d1: CGFloat
+                        var d0: CGFloat
+                        
+                        switch self.image.orientation {
+                        case .up, .upMirrored, .down, .downMirrored:
+                            d1 = d4
+                            d0 = d3
+                        case .left, .leftMirrored, .right, .rightMirrored:
+                            d1 = d3
+                            d0 = d4
+                        }
+                        
+                        let d3: CGFloat = 1
+                        d2 = d3 / d2
+                        d0 = d2 * d0
+                        d1 = d2 * d1
+                        
+                        return CGSize(width: d0, height: d1)
+                    }
+                }
+            }
         }
         
         static var defaultTransition: ContentTransition {
@@ -375,7 +459,7 @@ fileprivate struct ResolvedImageLayoutEngine : LayoutEngine {
     }
     
     func sizeThatFits(_ proposedSize: _ProposedSize) -> CGSize {
-        assertUnimplemented()
+        return self.image.sizeThatFits(in: proposedSize)
     }
     
     func lengthThatFits(_ proposedSize: _ProposedSize, in axis: Axis) -> CGFloat {

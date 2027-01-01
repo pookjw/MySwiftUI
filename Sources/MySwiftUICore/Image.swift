@@ -215,7 +215,7 @@ extension Image {
 
 extension Image {
     package struct ResizingInfo {
-        private var capInsets: EdgeInsets
+        private(set) var capInsets: EdgeInsets
         private var mode: Image.ResizingMode
         
         package init(capInsets: EdgeInsets, mode: Image.ResizingMode) {
