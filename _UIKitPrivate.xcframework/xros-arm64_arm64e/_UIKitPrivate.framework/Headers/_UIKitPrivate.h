@@ -81,3 +81,4 @@
 #import <_UIKitPrivate/UIListContentConfiguration+Private.h>
 #import <_UIKitPrivate/UIInteraction_Private.h>
 #import <_UIKitPrivate/UIInteractionEffect.h>
+#import <_UIKitPrivate/UIImage+Private.h>

@@ -554,7 +554,7 @@ extension View {
 }
 
 package struct ImageResolutionContext {
-    private(set) var environment: EnvironmentValues // 0x0
+    package private(set) var environment: EnvironmentValues // 0x0
     fileprivate(set) var symbolAnimator: RBSymbolAnimator? = nil // 0x10
     private(set) var textStyle: Text.Style? // 0x18 (offset field)
     private var transaction: OptionalAttribute<Transaction> // 0x1c (offset field)

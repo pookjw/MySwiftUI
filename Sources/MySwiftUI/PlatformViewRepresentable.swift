@@ -432,7 +432,12 @@ final class UIKitPlatformViewHost<Representable : CoreViewRepresentable>: UICore
          */
         // x20
         // inlined
-        return baseTraitCollection.resolvedTraitCollection(environment: environment, wrapper: wrapper)
+        return baseTraitCollection.resolvedTraitCollection(
+            environment: environment,
+            wrapper: wrapper,
+            forImageAssetsOnly: false,
+            options: []
+        )
     }
 }
 

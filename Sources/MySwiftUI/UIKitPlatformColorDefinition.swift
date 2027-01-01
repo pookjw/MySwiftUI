@@ -90,9 +90,15 @@ extension UITraitCollection {
         return resolved
     }
     
-    @MainActor @preconcurrency func resolvedTraitCollection(environment: MySwiftUICore::EnvironmentValues, wrapper: ViewGraphHostEnvironmentWrapper) -> UITraitCollection {
-        let resolved_1 = self.resolvedPreTraitCollection(environment: environment, wrapper: wrapper, forImageAssetsOnly: false)
-        let resolved_2 = resolved_1.coreResolvedBaseTraitCollection(environment: environment, wrapper: wrapper, options: [])
+    @inline(always) // 원래 없음
+    @MainActor @preconcurrency func resolvedTraitCollection(
+        environment: MySwiftUICore::EnvironmentValues,
+        wrapper: ViewGraphHostEnvironmentWrapper?,
+        forImageAssetsOnly: Bool,
+        options: UICoreTraitCollectionResolutionOptions
+    ) -> UITraitCollection {
+        let resolved_1 = self.resolvedPreTraitCollection(environment: environment, wrapper: wrapper, forImageAssetsOnly: forImageAssetsOnly)
+        let resolved_2 = resolved_1.coreResolvedBaseTraitCollection(environment: environment, wrapper: wrapper, options: options)
         let resolved_3 = resolved_2.coreResolvedGlassMaterialTraitCollection(environment: environment, wrapper: wrapper)
         return resolved_3
     }
