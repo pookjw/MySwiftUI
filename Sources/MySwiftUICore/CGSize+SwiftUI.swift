@@ -295,12 +295,145 @@ extension CGSize {
         }
     }
     
-    func scaledToFit(_: _ProposedSize) -> CGSize {
-        assertUnimplemented()
+    func scaledToFit(_ size: _ProposedSize) -> CGSize {
+        var d0 = self.width
+        var d1 = self.height
+        
+        if var d3 = size.width {
+            // <+40>
+            var d4: CGFloat = 0
+            let flag = (d3 == 0) && (d0 == d4)
+            d3 = d3 / d0
+            d4 = .infinity
+            d3 = flag ? d4 : d3
+            // <+72>
+            
+            if var d2 = size.height {
+                // <+80>
+                if (d1 != 0) || !(d2 == 0) {
+                    // <+96>
+                    d2 = d2 / d1
+                    
+                    if !(d2 < d3) {
+                        // <+112>
+                    } else {
+                        d3 = d2
+                        // <+112>
+                    }
+                    
+                    // <+112>
+                } else {
+                    // <+112>
+                }
+            } else {
+                // <+112>
+            }
+            
+            // <+112>
+            var d2 = d0 * d3
+            d4 = 0
+            d0 = (d0 == 0) ? d4 : d2
+            d2 = d1 * d3
+            d1 = (d1 == 0) ? d4 : d2
+            
+            return CGSize(width: d0, height: d1)
+        } else if var d2 = size.height {
+            var d3: CGFloat = .infinity
+            
+            // <+80>
+            if (d1 != 0) || !(d2 == 0) {
+                // <+96>
+                d2 = d2 / d1
+                
+                if !(d2 < d3) {
+                    // <+112>
+                } else {
+                    d3 = d2
+                    // <+112>
+                }
+                
+                // <+112>
+            } else {
+                // <+112>
+            }
+            
+            // <+112>
+            var d2 = d0 * d3
+            let d4: CGFloat = 0
+            d0 = (d0 == 0) ? d4 : d2
+            d2 = d1 * d3
+            d1 = (d1 == 0) ? d4 : d2
+            
+            return CGSize(width: d0, height: d1)
+        } else {
+            return self
+        }
     }
     
-    func scaledToFill(_: _ProposedSize) -> CGSize {
-        assertUnimplemented()
+    func scaledToFill(_ size: _ProposedSize) -> CGSize {
+        var d0 = self.width
+        var d1 = self.height
+        
+        if var d3 = size.width {
+            // <+40>
+            var d4: CGFloat = 0
+            let flag = (d3 == 0) && (d0 == d4)
+            d3 = d3 / d0
+            d4 = -.infinity
+            d3 = flag ? d4 : d3
+            
+            // <+72>
+            if var d2 = size.height {
+                // <+80>
+                if (d1 != 0) || (d2 != 0) {
+                    // <+108>
+                    d4 = d2 / d1
+                    // <+112>
+                } else {
+                    d4 = -.infinity
+                    // <+112>
+                }
+                
+                // <+112>
+            } else {
+                // <+112>
+            }
+            
+            // <+112>
+            var d2 = (d3 <= d4) ? d4 : d3
+            d3 = d0 * d2
+            d4 = 0
+            d0 = (d0 == 0) ? d4 : d3
+            d2 = d1 * d2
+            d1 = (d1 == 0) ? d4 : d2
+            
+            return CGSize(width: d0, height: d1)
+        } else if let d2 = size.height {
+            var d3: CGFloat = -.infinity
+            
+            // <+80>
+            var d4: CGFloat
+            if (d1 != 0) || (d2 != 0) {
+                // <+108>
+                d4 = d2 / d1
+                // <+112>
+            } else {
+                d4 = -.infinity
+                // <+112>
+            }
+            
+            // <+112>
+            var d2 = (d3 <= d4) ? d4 : d3
+            d3 = d0 * d2
+            d4 = 0
+            d0 = (d0 == 0) ? d4 : d3
+            d2 = d1 * d2
+            d1 = (d1 == 0) ? d4 : d2
+            
+            return CGSize(width: d0, height: d1)
+        } else {
+            return self
+        }
     }
 }
 
