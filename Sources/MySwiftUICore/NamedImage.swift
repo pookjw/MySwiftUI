@@ -954,7 +954,26 @@ package enum NamedImage {
             // <+292>
             let namedImage: CUINamedImage? = catalog.findAsset(key: self.catalogKey, matchTypes: types) { key in
                 // $s7SwiftUI10NamedImageO9BitmapKeyV04loadE4Info8location5idiom7subtypeAC01_eH0Vy_AA08GraphicsD0V8ContentsOGSgAA0D0V8LocationO_S2itFSo08CUINamedD0CSgSSXEfU_TA
-                assertUnimplemented()
+                /*
+                 key -> x0/x1
+                 catalog -> x2
+                 self -> x3
+                 idiom -> x4
+                 subtype -> x5
+                 layoutDirection -> x6
+                 */
+                return unsafe catalog.image(
+                    withName: self.name,
+                    scaleFactor: self.scale,
+                    deviceIdiom: idiom,
+                    deviceSubtype: UInt(bitPattern: subtype),
+                    displayGamut: CUIDisplayGamut(rawValue: self.gamut.rawValue).unsafelyUnwrapped,
+                    layoutDirection: layoutDirection,
+                    sizeClassHorizontal: CUIUserInterfaceSizeClass(rawValue: Int(self.horizontalSizeClass)).unsafelyUnwrapped,
+                    sizeClassVertical: CUIUserInterfaceSizeClass(rawValue: Int(self.verticalSizeClass)).unsafelyUnwrapped,
+                    appearanceName: key,
+                    locale: self.locale
+                )
             }
             
             guard let namedImage else {

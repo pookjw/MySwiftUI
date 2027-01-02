@@ -123,6 +123,10 @@ typedef NS_ENUM(NSInteger, CUIResizingMode) {
     CUIResizingModeUnknown0 = 0
 };
 
+typedef NS_ENUM(NSInteger, CUIUserInterfaceSizeClass) {
+    CUIUserInterfaceSizeClassUnknown0 = 0
+};
+
 NS_ASSUME_NONNULL_END
 
 #endif
