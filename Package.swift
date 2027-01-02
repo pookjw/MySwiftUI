@@ -104,6 +104,7 @@ let package = Package(
         .target(
             name: "MySwiftUICore",
             dependencies: [
+                .byName(name: "_CoreGraphicsPrivate"),
                 .byName(name: "_DarwinPrivate"),
                 .byName(name: "_DyldPrivate"),
                 .byName(name: "AttributeGraph"),
@@ -448,6 +449,10 @@ let package = Package(
         .binaryTarget(
             name: "CoreSVG",
             path: "CoreSVG.xcframework"
+        ),
+        .binaryTarget(
+            name: "_CoreGraphicsPrivate",
+            path: "_CoreGraphicsPrivate.xcframework"
         ),
         .target(
             name: "MySwiftUITestUtils"

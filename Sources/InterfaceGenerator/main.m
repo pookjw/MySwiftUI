@@ -8,6 +8,7 @@
 #import "Subclasses/BoardServicesInterfaceGenerator.h"
 #import "Subclasses/CoreEmojiInterfaceGenerator.h"
 #import "Subclasses/CoreFoundationInterfaceGenerator.h"
+#import "Subclasses/CoreGraphicsInterfaceGenerator.h"
 #import "Subclasses/CoreMaterialInterfaceGenerator.h"
 #import "Subclasses/CoreREInterfaceGenerator.h"
 #import "Subclasses/CoreServicesInterfaceGenerator.h"
@@ -158,6 +159,7 @@ int main(int argc, const char * argv[]) {
     assert([BoardServicesInterfaceGenerator generateToURL:resolvedURL]);
     assert([CoreEmojiInterfaceGenerator generateToURL:resolvedURL]);
     assert([CoreFoundationInterfaceGenerator generateToURL:resolvedURL]);
+    assert([CoreGraphicsInterfaceGenerator generateToURL:resolvedURL]);
     assert([CoreMaterialInterfaceGenerator generateToURL:resolvedURL]);
     assert([CoreREInterfaceGenerator generateToURL:resolvedURL]);
     assert([CoreServicesInterfaceGenerator generateToURL:resolvedURL]);

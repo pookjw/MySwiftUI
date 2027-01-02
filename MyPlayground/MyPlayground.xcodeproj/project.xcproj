@@ -39,6 +39,7 @@
         { "path": "../SFSymbols.xcframework", "target-membership": [ "MyPlayground/frameworks" ] },
         { "path": "../_SymbolsPrivate.xcframework", "target-membership": [ "MyPlayground/frameworks" ] },
         { "path": "../CoreSVG.xcframework", "target-membership": [ "MyPlayground/frameworks" ] },
+        { "path": "../_CoreGraphicsPrivate.xcframework", "target-membership": [ "MyPlayground/frameworks" ] },
         { "path": "../CoreEmoji.xcframework", "target-membership": [ "MyPlayground/frameworks" ] },
         { "path": "../CoreMaterial.xcframework", "target-membership": [ "MyPlayground/frameworks" ] },
         { "path": "../_DarwinPrivate.xcframework", "target-membership": [ "MyPlayground/frameworks" ] },

@@ -1,5 +1,6 @@
 package import CoreGraphics
 package import CoreSVG
+internal import CoreUI
 
 package struct VectorImageLayer : Equatable {
     package static func == (lhs: VectorImageLayer, rhs: VectorImageLayer) -> Bool {
@@ -15,6 +16,10 @@ package struct VectorImageLayer : Equatable {
     }
     
     package init(svgDocument: CGSVGDocument, size: CGSize) {
+        assertUnimplemented()
+    }
+    
+    init?(image: CUINamedVectorImage, location: Image.Location, size: CGSize) {
         assertUnimplemented()
     }
 }

@@ -107,6 +107,22 @@ typedef NS_ENUM(NSInteger, CUIImageScaling) {
     CUIImageScalingUnknown3 = 3
 };
 
+typedef NS_ENUM(NSInteger, CUITemplateRenderingMode) {
+    CUITemplateRenderingModeUnknown0 = 0,
+    CUITemplateRenderingModeUnknown1 = 1
+};
+
+typedef struct CUIEdgeInsets {
+    CGFloat top;
+    CGFloat leading;
+    CGFloat bottom;
+    CGFloat trailing;
+} CUIEdgeInsets;
+
+typedef NS_ENUM(NSInteger, CUIResizingMode) {
+    CUIResizingModeUnknown0 = 0
+};
+
 NS_ASSUME_NONNULL_END
 
 #endif

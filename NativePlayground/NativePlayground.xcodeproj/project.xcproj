@@ -33,6 +33,7 @@
         { "path": "../CoreEmoji.xcframework", "target-membership": [ "NativePlayground/frameworks" ] },
         { "path": "../CoreMaterial.xcframework", "target-membership": [ "NativePlayground/frameworks" ] },
         { "path": "../CoreSVG.xcframework", "target-membership": [ "NativePlayground/frameworks" ] },
+        { "path": "../_CoreGraphicsPrivate.xcframework", "target-membership": [ "NativePlayground/frameworks" ] },
         { "path": "../CoreUI.xcframework", "target-membership": [ "NativePlayground/frameworks" ] },
         { "path": "../FeatureFlags.xcframework", "target-membership": [ "NativePlayground/frameworks" ] },
         { "path": "../RealityFusion.xcframework", "target-membership": [ "NativePlayground/frameworks" ] },

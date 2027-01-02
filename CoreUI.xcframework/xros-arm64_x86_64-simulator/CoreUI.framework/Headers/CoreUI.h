@@ -7,3 +7,5 @@
 #import <CoreUI/CUINamedVectorGlyph.h>
 #import <CoreUI/CUIVectorGlyphLayer.h>
 #import <CoreUI/CUIVectorGlyphGraphicVariantOptions.h>
+#import <CoreUI/CUINamedImage.h>
+#import <CoreUI/CUINamedVectorImage.h>

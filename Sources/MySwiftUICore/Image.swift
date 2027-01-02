@@ -210,6 +210,10 @@ extension Image {
         case leftMirrored = 3
         case right = 7
         case rightMirrored = 5
+        
+        init?(exifValue: Int) {
+            assertUnimplemented()
+        }
     }
 }
 

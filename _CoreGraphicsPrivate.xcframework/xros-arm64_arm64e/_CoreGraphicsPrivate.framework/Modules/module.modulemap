@@ -1,0 +1,5 @@
+framework module _CoreGraphicsPrivate {
+    umbrella header "_CoreGraphicsPrivate.h"
+    export *
+    module * { export * }
+}

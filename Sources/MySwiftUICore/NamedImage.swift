@@ -5,6 +5,7 @@ private import Synchronization
 private import SFSymbols
 private import _CoreTextPrivate
 private import RenderBox
+private import _CoreGraphicsPrivate
 
 @usableFromInline
 package class AnyImageProviderBox : @unchecked Sendable {
@@ -920,7 +921,181 @@ package enum NamedImage {
         }
         
         func loadBitmapInfo(location: Image.Location, idiom: Int, subtype: Int) -> NamedImage._BitmapInfo<GraphicsImage.Contents>? {
-            assertUnimplemented()
+            let catalog: CUICatalog
+            switch location {
+            case .bundle(let bundle):
+                // <+132>
+                guard let existing = NamedImage.sharedCache[bundle] else {
+                    return nil
+                }
+                
+                catalog = existing.0
+            case .system:
+                // <+100>
+                catalog = Image.Location.systemAssetManager.catalog
+            case .privateSystem:
+                // <+72>
+                catalog = Image.Location.privateSystemAssetManager.catalog
+            }
+            
+            let layoutDirection: CUIUserInterfaceLayoutDirection = (self.layoutDirection == .leftToRight) ? .unknown5 : .unknown4
+            
+            // <+168>
+            let types: [CatalogAssetMatchType]
+            if idiom == 8 {
+                types = [
+                    .cuiIdiom(8),
+                    .appearance
+                ]
+            } else {
+                types = [.appearance]
+            }
+            
+            // <+292>
+            let namedImage: CUINamedImage? = catalog.findAsset(key: self.catalogKey, matchTypes: types) { key in
+                // $s7SwiftUI10NamedImageO9BitmapKeyV04loadE4Info8location5idiom7subtypeAC01_eH0Vy_AA08GraphicsD0V8ContentsOGSgAA0D0V8LocationO_S2itFSo08CUINamedD0CSgSSXEfU_TA
+                assertUnimplemented()
+            }
+            
+            guard let namedImage else {
+                return nil
+            }
+            
+            let imageLayer: VectorImageLayer?
+            if isLinkedOnOrAfter(.v3) && namedImage.preservedVectorRepresentation {
+                // <+496>
+                let namedVectorImage = catalog.namedVectorImage(
+                    withName: self.name,
+                    scaleFactor: self.scale,
+                    displayGamut: self.gamut.rawValue,
+                    layoutDirection: layoutDirection,
+                    appearanceName: namedImage.appearance,
+                    locale: self.locale
+                )
+                
+                if let namedVectorImage {
+                    let appearance_1 = namedVectorImage.appearance
+                    let appearance_2 = namedImage.appearance
+                    
+                    if appearance_1 == appearance_2 {
+                        // <+920>
+                        imageLayer = VectorImageLayer(image: namedVectorImage, location: location, size: namedImage.size)
+                    } else {
+                        // <+1128>
+                        imageLayer = nil
+                    }
+                } else {
+                    // <+1128>
+                    imageLayer = nil
+                }
+            } else {
+                // <+1128>
+                imageLayer = nil
+            }
+            
+            let contents: GraphicsImage.Contents
+            let unrotatedPixelSize: CGSize // d11, d9
+            if let imageLayer {
+                contents = .vectorLayer(imageLayer)
+                let size = namedImage.size
+                let scale = namedImage.scale
+                unrotatedPixelSize = CGSize(width: size.width * scale, height: size.height * scale)
+                // <+1316>
+            } else {
+                // <+1128>
+                guard let image = namedImage.image else {
+                    return nil
+                }
+                
+                if
+                    case .bundle(let bundle) = location,
+                    let cached = NamedImage.sharedCache[bundle],
+                    cached.retain
+                {
+                    // <+1200>
+                    withExtendedLifetime(cached.0) {
+                        unsafe CGImageSetProperty(
+                            image,
+                            "com.apple.SwiftUI.ObjectToRetain" as CFString,
+                            Unmanaged.passUnretained(cached.0).toOpaque()
+                        )
+                    }
+                    
+                    // <+1272>
+                }
+                
+                // <+1272>
+                unrotatedPixelSize = CGSize(width: image.width, height: image.height)
+                contents = .cgImage(image)
+                // <+1316>
+            }
+            
+            // <+1316>
+            let renderingMode: Image.TemplateRenderingMode?
+            switch namedImage.templateRenderingMode {
+            case .unknown0:
+                renderingMode = .original
+            case .unknown1:
+                renderingMode = .template
+            default:
+                renderingMode = nil
+            }
+            
+            var orientation = Image.Orientation(exifValue: Int(namedImage.exifOrientation & 0xf)) ?? .up
+            
+            let layoutDirection_2 = namedImage.layoutDirection
+            if namedImage.isFlippable && (layoutDirection_2 != .unknown0) && (layoutDirection != layoutDirection_2) {
+                switch orientation {
+                case .up:
+                    orientation = .upMirrored
+                case .upMirrored:
+                    orientation = .up
+                case .down:
+                    orientation = .downMirrored
+                case .downMirrored:
+                    orientation = .down
+                case .left:
+                    orientation = .leftMirrored
+                case .leftMirrored:
+                    orientation = .left
+                case .right:
+                    orientation = .rightMirrored
+                case .rightMirrored:
+                    orientation = .right
+                }
+            }
+            
+            // <+1432>
+            let scale = namedImage.scale
+            
+            let resizingInfo: Image.ResizingInfo?
+            if namedImage.hasSliceInformation {
+                // <+1456>
+                let cuiEdgeInsets = namedImage.edgeInsets
+                let resizingMode = namedImage.resizingMode
+                
+                resizingInfo = Image.ResizingInfo(
+                    capInsets: EdgeInsets(
+                        top: cuiEdgeInsets.top,
+                        leading: cuiEdgeInsets.leading,
+                        bottom: cuiEdgeInsets.bottom,
+                        trailing: cuiEdgeInsets.trailing
+                    ),
+                    mode: (resizingMode != .unknown0) ? .stretch : .tile
+                )
+            } else {
+                // <+1568>
+                resizingInfo = nil
+            }
+            
+            return NamedImage._BitmapInfo(
+                contents: contents,
+                scale: scale,
+                orientation: orientation,
+                unrotatedPixelSize: unrotatedPixelSize,
+                renderingMode: renderingMode,
+                resizingInfo: resizingInfo
+            )
         }
     }
     
@@ -1508,6 +1683,22 @@ struct UnredactSymbolImage : EnvironmentKey {
 
 extension Image.LayoutMetrics {
     mutating func adjustForImageAlignmentRoundingIfNeeded(glyph: CUINamedVectorGlyph, nudging: [String: CGSize]) {
+        assertUnimplemented()
+    }
+}
+
+enum CatalogAssetMatchType {
+    case cuiIdiom(Int)
+    case always
+    case appearance
+}
+
+extension CUICatalog {
+    func findAsset<T : CUINamedLookup, U : Collection>(
+        key: CatalogKey,
+        matchTypes: U,
+        assetLookup: (String) -> T?
+    ) -> T? where U.Element == CatalogAssetMatchType {
         assertUnimplemented()
     }
 }

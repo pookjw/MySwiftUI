@@ -1,0 +1,9 @@
+#include <CoreGraphics/CoreGraphics.h>
+
+CF_IMPLICIT_BRIDGING_ENABLED
+CF_ASSUME_NONNULL_BEGIN
+
+CG_EXTERN void CGImageSetProperty(CGImageRef, CFStringRef, const void *);
+
+CF_ASSUME_NONNULL_END
+CF_IMPLICIT_BRIDGING_DISABLED
