@@ -102,7 +102,7 @@ package struct GraphicsImage : Equatable, ProtobufEncodableMessage, ProtobufDeco
 }
 
 extension GraphicsImage {
-    package enum Contents : Equatable {
+    package enum Contents : Equatable, @unchecked Sendable {
         case cgImage(CGImage)
         case ioSurface(IOSurfaceRef)
         indirect case vectorGlyph(ResolvedVectorGlyph)
@@ -113,5 +113,15 @@ extension GraphicsImage {
         package static func == (lhs: GraphicsImage.Contents, rhs: GraphicsImage.Contents) -> Bool {
             assertUnimplemented()
         }
+        
+        init?(_: GraphicsImage.WeakContents) {
+            assertUnimplemented()
+        }
+    }
+    
+    enum WeakContents {
+        case cgImage(WeakBox<CGImage>)
+        case ioSurface(WeakBox<IOSurfaceRef>)
+        case vectorLayer(WeakBox<VectorImageContents>)
     }
 }

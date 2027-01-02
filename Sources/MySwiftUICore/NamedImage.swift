@@ -868,8 +868,8 @@ package enum NamedImage {
         private var layoutDirection: LayoutDirection // 0x28
         private var locale: Locale // 0x24 (offset field)
         private var gamut: DisplayGamut // 0x28 (offset field)
-        private var idiom: Int // 0x2c (offset field)
-        private var subtype: Int // 0x30 (offset field)
+        fileprivate private(set) var idiom: Int // 0x2c (offset field)
+        fileprivate private(set) var subtype: Int // 0x30 (offset field)
         private var horizontalSizeClass: Int8 // 0x34 (offset field)
         private var verticalSizeClass: Int8 // 0x38 (offset field)
         
@@ -918,19 +918,39 @@ package enum NamedImage {
         package func hash(into hasher: inout Hasher) {
             assertUnimplemented()
         }
+        
+        func loadBitmapInfo(location: Image.Location, idiom: Int, subtype: Int) -> NamedImage._BitmapInfo<GraphicsImage.Contents>? {
+            assertUnimplemented()
+        }
     }
     
-    enum WeakOrStrongImageContents {
-        // TODO
+    enum WeakOrStrongImageContents : Sendable {
+        case strong(GraphicsImage.Contents)
+        case weak(GraphicsImage.WeakContents)
     }
     
-    struct _BitmapInfo<T> {
-        private var contents: T
-        private var scale: CGFloat
-        private var orientation: Image.Orientation
-        private var unrotatedPixelSize: CGSize
-        private var renderingMode: Image.TemplateRenderingMode?
-        private var resizingInfo: Image.ResizingInfo?
+    struct _BitmapInfo<T : Sendable> : Sendable {
+        var contents: T
+        var scale: CGFloat
+        var orientation: Image.Orientation
+        var unrotatedPixelSize: CGSize
+        var renderingMode: Image.TemplateRenderingMode?
+        var resizingInfo: Image.ResizingInfo?
+        
+        init(
+            contents: T,
+            scale: CGFloat,
+            orientation: Image.Orientation,
+            unrotatedPixelSize: CGSize,
+            renderingMode: Image.TemplateRenderingMode?,
+            resizingInfo: Image.ResizingInfo?
+        ) {
+            assertUnimplemented()
+        }
+        
+        init<U : Sendable>(_: NamedImage._BitmapInfo<U>, contents: T) {
+            assertUnimplemented()
+        }
     }
     
     struct DecodedInfo {
@@ -1006,7 +1026,41 @@ package enum NamedImage {
         }
         
         fileprivate subscript(_ key: NamedImage.BitmapKey, _ location: Image.Location) -> NamedImage._BitmapInfo<GraphicsImage.Contents>? {
-            assertUnimplemented()
+            let info = self.data.withLock { data -> NamedImage._BitmapInfo<GraphicsImage.Contents>?? in
+                // $s7SwiftUI10NamedImageO5CacheCyAC11_BitmapInfoVy_AA08GraphicsD0V8ContentsOGSgAC0F3KeyV_AA0D0V8LocationOtcigAMSgAE4Data33_8E7DCD4CEB1ACDE07B249BFF4CBC75C0LLVzYuYTXEfU_
+                guard let index = data.bitmaps.index(forKey: key) else {
+                    return nil
+                }
+                
+                var existing = data.bitmaps.values[index]
+                switch existing.contents {
+                case .strong(let contents):
+                    return NamedImage._BitmapInfo(existing, contents: contents)
+                case .weak(let contents):
+                    guard let strongContents = GraphicsImage.Contents(contents) else {
+                        data.bitmaps.remove(at: index)
+                        return nil
+                    }
+                    
+                    existing.contents = .strong(strongContents)
+                    data.bitmaps.values[index] = existing
+                    return NamedImage._BitmapInfo(existing, contents: strongContents)
+                }
+            }
+            
+            if let info {
+                return info
+            }
+            
+            guard let newInfo = key.loadBitmapInfo(location: location, idiom: key.idiom, subtype: key.subtype) else {
+                return nil
+            }
+            
+            self.data.withLock { data in
+                data.bitmaps[key] = NamedImage._BitmapInfo(newInfo, contents: .strong(newInfo.contents))
+            }
+            
+            return newInfo
         }
         
         fileprivate subscript(_ bundle: Bundle) -> (CUICatalog, retain: Bool)? {
@@ -1068,7 +1122,7 @@ package enum NamedImage {
 extension NamedImage.Cache {
     fileprivate struct Data {
         var vectors: [NamedImage.VectorKey: NamedImage.VectorInfo]
-        private(set) var bitmaps: [NamedImage.BitmapKey: NamedImage._BitmapInfo<NamedImage.WeakOrStrongImageContents>]
+        fileprivate(set) var bitmaps: [NamedImage.BitmapKey: NamedImage._BitmapInfo<NamedImage.WeakOrStrongImageContents>]
         private(set) var uuids: [UUID: NamedImage.DecodedInfo]
         fileprivate(set) var catalogs: [URL: WeakBox<CUICatalog>]
     }
